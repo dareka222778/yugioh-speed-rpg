@@ -2,16 +2,16 @@
   "runId": "work-20261128T173356-0300-M708",
   "mission": "M708",
   "priority": "P1",
-  "status": "reserved-and-implementing",
+  "status": "adapter-behavior-verified-draft-pr-blocked-by-shared-ci",
   "branch": "feat/work-m708-battle-destroyed-swarm-20261128",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "startedAt": "2026-11-28T17:33:56-03:00",
   "endedAt": null,
-  "effectiveWorkMinutes": 0,
+  "effectiveWorkMinutes": 22,
   "minimumEffectiveWorkMinutes": 60,
   "sharedBaseHead": "96f6f66ade3fc14e876e59ec5cc0ec8390a217f0",
-  "branchBaseHead": null,
-  "headSha": null,
+  "branchBaseHead": "04808ceaa9180abbf4af48d89903656a2d1ab0ce",
+  "headSha": "7005cfce4df82bf3358991ade6ae3c0ccb6a4ed4",
   "conditionalHeadUpdate": true,
   "reservedFiles": [
     "src/battleDestroyedSwarmTagAdapter.ts",
@@ -22,65 +22,63 @@
     "coordination/runs/work-20261128T173356-0300-M708.json"
   ],
   "scope": "Adapter TagDuel 2v2 isolado para Nimble Momonga (22567609/CID 4922) e Giant Germ (95178994/CID 4921): gatilho somente quando destruídos em batalha e enviados ao Cemitério; ganho de 1000 LP ou dano de 500 LP à equipe adversária; Invocação-Especial opcional de cópias do Deck físico do assento ativo da equipe controladora, até as zonas livres, em Defesa face-down ou Ataque face-up; embaralhamento HMAC persistido, UID/propriedade física, mãos privadas, replay idempotente e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, banco, inventário ou produção.",
-  "nonOverlap": [
-    "M707 permanece ativo no PR #627; nenhum arquivo reservado por M707 será alterado.",
-    "M696 permanece ativo e com falha na suíte focada; seus arquivos de adapter/teste/evidência/CI não serão alterados.",
-    "Nenhum arquivo central de resolver, catálogo, certificações, comandos, SQLite ou dados de jogadores será tocado sem handoff explícito."
+  "blocksCompleted": [
+    "Confirmei textos, CIDs e primeira impressão TCG de ambas as cartas no banco oficial da Konami; as duas identidades estavam ausentes do catálogo/certificações e sem PR/reserva.",
+    "Implementei adapter isolado com seleção opcional de cópias, LP compartilhado, posição correta, limite real de 3 zonas, revalidação, shuffle HMAC e idempotência.",
+    "Escrevi 30 cenários focados para destruição por batalha, Deck físico ativo, privacidade dos parceiros, posições, LP, zonas, mão 6 na End Phase, Extra 5, RNG e conservação de inventário.",
+    "Adicionei auditoria que impede admissão/certificação automática e workflow focado de typecheck, build, testes e auditoria.",
+    "Nenhum arquivo central, catálogo, certificação, comando Discord, SQLite ou produção foi alterado.",
+    "CI focada de push 46187862243 passou no SHA 40ca5d0be319564a2ea2818f4a621a3d76470ef1: npm run check, build, 30/30 testes e auditoria verdes; auditoria confirmou 969 engine cards, 2 cartas verificadas apenas no adapter, 0 certificados novos e 0 inventário concedido.",
+    "PR #628 abriu como draft; workflows focados M708 46187988608 (push) e 46187995436 (pull_request) passaram, assim como Milestone 1000 46187995451 e Card batch fast feedback 46187995460.",
+    "Engine validation 46187995434 passou build, verificação de archives e soak; o job npm test falhou em três testes reservados a M707: dois fixtures sem carta física (54652250 e 86318356) e um teste que não rejeitou a sexta carta do Extra Deck.",
+    "Solicitei transferência cooperativa desses três testes no PR #627, comentário 7245657805; não alterei arquivos M707."
   ],
-  "research": {
-    "historicalCutoff": "2004-09-30",
-    "officialCards": [
-      {
-        "id": "22567609",
-        "name": "Nimble Momonga",
-        "konamiCid": 4922,
-        "firstTCGRelease": "2002-09-16 (MRL-086)",
-        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4922&request_locale=en",
-        "officialText": "If this card is destroyed by battle and sent to the GY: Gain 1000 LP, then you can Special Summon any number of Nimble Momonga from your Deck in face-down Defense Position."
-      },
-      {
-        "id": "95178994",
-        "name": "Giant Germ",
-        "konamiCid": 4921,
-        "firstTCGRelease": "2002-09-16 (MRL-085)",
-        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4921&request_locale=en",
-        "officialText": "When this card is destroyed by battle and sent to the Graveyard: Inflict 500 damage to your opponent, then you can Special Summon any number of Giant Germs from your Deck in face-up Attack Position."
-      }
-    ]
-  },
   "baseline": {
     "engineV9Certified": 969,
     "remainingTo1000": 31,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
     "newEngineCertified": 0,
     "inventoryGranted": 0
   },
-  "blocksCompleted": [
-    "HEAD real da branch compartilhada verificado em 96f6f66ade3fc14e876e59ec5cc0ec8390a217f0; coordination/state.json estava atrasado em 7294afb297b18d45d68afe4e4a3ab9b601e21bf5.",
-    "PR #627/M707 permanece draft e com CI focada verde; Engine validation no commit PR falhou. M696 permanece reservado e não será tocado.",
-    "IDs 22567609 e 95178994 ausentes de cardMetadata/cardCertifications, sem PR aberto e sem reserva ativa; texto e impressão inicial confirmados na base oficial Konami.",
-    "Reserva M708 criada com compare-and-swap contra o HEAD compartilhado."
+  "changes": [
+    "src/battleDestroyedSwarmTagAdapter.ts",
+    "tests/battleDestroyedSwarmTagAdapter.test.cjs",
+    "docs/evidence/m708-battle-destroyed-swarm.json",
+    "scripts/audit-battle-destroyed-swarm-m708.cjs",
+    ".github/workflows/m708-battle-destroyed-swarm.yml"
   ],
-  "changes": [],
   "tests": {
-    "focused": null,
-    "typecheck": null,
-    "build": null,
-    "audit": null,
-    "fullRegression": null,
+    "focused": "passed: push 46187988608 and pull_request 46187995436",
+    "typecheck": "passed in focused workflow",
+    "build": "passed in focused workflow and extended-soak job",
+    "audit": "passed; 969 engine cards, 2 adapter-verified cards, 0 new engine certificates",
+    "fullRegression": "failed in Engine validation 46187995434 due 3 M707 tests in tests/ragingFlameSpriteTagAdapter.test.cjs; handoff requested PR #627 comment 7245657805",
     "discordLive": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 628,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/628",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "base": "feat/rea-engine-recovery-20261026",
+    "head": "feat/work-m708-battle-destroyed-swarm-20261128",
+    "headSha": "7005cfce4df82bf3358991ade6ae3c0ccb6a4ed4",
+    "focusedChecks": "green",
+    "engineValidation": "failed on M707-owned tests",
+    "mergeable": "reconciliation-pending"
+  },
   "production": {
     "merge": false,
     "deploy": false,
     "backupVerified": false
   },
   "blockers": [
-    "Integração central/certificação depende de handoff explícito; escopo permanece adapter isolado.",
-    "Gateway Discord live e persistência SQLite não são exercitados por adapter isolado."
+    "A integração central e a certificação dependem de handoff explícito; M708 não altera arquivos centrais.",
+    "M696 continua ativo com falha na suíte focada; seus arquivos reservados não foram tocados.",
+    "O gateway Discord live não foi executado; sem deploy ou backup de produção."
   ],
-  "nextTask": "Implementar adapter reutilizável de gatilhos pós-destruição em batalha para Nimble Momonga e Giant Germ, com escolha opcional de cópias do Deck físico e limites de zona.",
+  "nextTask": "Aguardar handoff M707 para os testes de regressão; continuar M709 independente. Não promover PR nem produção até CI ampla adequada.",
   "nextWindow": "2026-11-28T22:30:00-03:00",
   "releasedToAuxiliary": []
 }

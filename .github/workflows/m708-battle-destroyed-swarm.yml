@@ -1,0 +1,28 @@
+name: M708 battle-destroyed swarm
+on:
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - src/battleDestroyedSwarmTagAdapter.ts
+      - tests/battleDestroyedSwarmTagAdapter.test.cjs
+      - docs/evidence/m708-battle-destroyed-swarm.json
+      - scripts/audit-battle-destroyed-swarm-m708.cjs
+      - .github/workflows/m708-battle-destroyed-swarm.yml
+  push:
+    branches:
+      - feat/work-m708-battle-destroyed-swarm-20261128
+jobs:
+  battle-destroyed-swarm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/battleDestroyedSwarmTagAdapter.test.cjs
+      - run: node scripts/audit-battle-destroyed-swarm-m708.cjs
