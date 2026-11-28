@@ -2,7 +2,7 @@
   "runId": "work-20261128T125935-0300-M706",
   "mission": "M706",
   "priority": "P1",
-  "status": "implemented-awaiting-ci",
+  "status": "fixing-initial-focused-ci",
   "branch": "feat/work-m706-battle-damage-deck-effects-20261128",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "startedAt": "2026-11-28T12:59:35-03:00",
@@ -75,7 +75,8 @@
   "blocksCompleted": [
     "Verificado HEAD real 7294afb297b18d45d68afe4e4a3ab9b601e21bf5 na branch compartilhada e na branch isolada M706; coordination/state.json estava defasado em 0e79ea.",
     "Implementado adapter isolado para Vampire Lady e Nubian Guard com eventos de dano de batalha positivo, seleção privada do Deck do assento adversário ativo, GY compartilhado e retorno ao Deck do proprietário físico.",
-    "Incluídos testes de privacidade, escolha inválida, cartas ausentes, alvo/source stale, negação, replay, conservação de inventário e invariantes 20–30/3+3/Extra 5/mão 6 apenas na End Phase."
+    "Incluídos testes de privacidade, escolha inválida, cartas ausentes, alvo/source stale, negação, replay, conservação de inventário e invariantes 20–30/3+3/Extra 5/mão 6 apenas na End Phase.",
+    "CI M706 #46166054283 confirmou npm ci, typecheck e build; a suíte não iniciou por erro sintático de aspas no nome de um teste. Corrigido o título e a validação de seleção para que fonte perdida/negada não exija escolha privada."
   ],
   "changes": [
     "src/battleDamageDeckTagAdapter.ts",
@@ -86,11 +87,11 @@
     "coordination/runs/work-20261128T125935-0300-M706.json"
   ],
   "tests": {
-    "focused": "pending GitHub Actions",
-    "typecheck": "pending GitHub Actions",
-    "build": "pending GitHub Actions",
-    "audit": "pending GitHub Actions",
-    "fullRegression": "not run yet; base HEAD has pre-existing M696 failures",
+    "focused": "failed before test execution due SyntaxError in test title; fix committed",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "skipped after test failure",
+    "fullRegression": "not run; base has pre-existing M696 failures",
     "discordLive": false
   },
   "pullRequest": null,

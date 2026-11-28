@@ -111,7 +111,7 @@ test('M706 identities and official CIDs remain outside playable metadata/certifi
  }
 });
 
-test('battle damage event rejects effect damage, zero damage and damage to the attacker's own team',()=>{
+test("battle damage event rejects effect damage, zero damage and damage to the attacker's own team",()=>{
  const session=setup(),source=deploy(session,0,fixture.vampire),defender=deploy(session,1,fixture.enemy);
  const event=battle(session,'bad-event',source,defender);
  assert.throws(()=>adapter.prepareVampireLadyEffect(session,{...event,damageKind:'effect'},source.uid,'monster'),/dano de batalha positivo/);

@@ -247,9 +247,6 @@ export function resolveVampireLadyEffect(
  if(!plan)throw new Error('Vampire Lady não foi preparada.');
  if(!Object.hasOwn(session.vampireOptions,eventId))throw new Error('A escolha privada do oponente ainda não foi apresentada.');
  const options=session.vampireOptions[eventId];
- if(options.length&&(!selectedUid||!options.some(option=>option.uid===selectedUid)))
-  throw new Error('Selecione uma carta da lista privada do próprio Deck.');
- if(!options.length&&selectedUid!==undefined)throw new Error('Não há carta elegível no Deck para selecionar.');
  const before=inventorySnapshot(session.duel),handsBefore=handSnapshot(session.duel);
  const source=findMonster(session.duel,plan.sourceUid);
  let status:VampireLadyResult['status']='sent-to-grave',sentUid:string|undefined,sentCardId:string|undefined;
@@ -260,9 +257,12 @@ export function resolveVampireLadyEffect(
  else if(session.duel.core.turn!==plan.turn||session.duel.core.phase!=='battle'||session.duel.cursor!==plan.activeSeat||
   session.duel.active[plan.team]!==plan.activeSeat||session.duel.core.current!==plan.team)status='active-seat-changed';
  else if(session.duel.active[plan.opponentTeam]!==plan.opponentSeat)status='opponent-seat-changed';
- else if(!options.length)status='no-eligible-card';
- else{
-  const selected=options.find(option=>option.uid===selectedUid);
+ else if(!options.length){
+  if(selectedUid!==undefined)throw new Error('Não há carta elegível no Deck para selecionar.');
+  status='no-eligible-card';
+ }else{
+  if(!selectedUid||!options.some(option=>option.uid===selectedUid))
+   throw new Error('Selecione uma carta da lista privada do próprio Deck.');
   const deck=session.duel.core.players[plan.opponentTeam].deck;
   const index=deck.findIndex(card=>card.uid===selectedUid);
   if(!selected||index<0||!targetBindingValid(session.duel.core,selected.binding))status='selected-card-lost';
