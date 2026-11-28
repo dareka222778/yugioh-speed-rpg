@@ -32,7 +32,7 @@
   },
   "tests": {
     "suite": "tests/cobramanSakuzyTagAdapter.test.cjs",
-    "authoredCases": 22,
+    "authoredCases": 24,
     "scenarios": [
       "official identity absent from playable metadata and certifications",
       "Flip Summon, battle flip and effect flip all trigger",
@@ -55,7 +55,9 @@
       "negated self-set consumes once-per-turn activation",
       "two copies have independent UID/epoch markers",
       "self-set rejects wrong phase, wrong team turn and face-down source",
-      "seven-card hand is not trimmed before End Phase"
+      "seven-card hand is not trimmed before End Phase",
+      "reveal preserves the 20-30 Deck, Extra Deck 5, 3+3 zones and separate Field Zone",
+      "reveal never grants inventory or changes private hands, Decks or Extra Decks"
     ]
   },
   "counts": {

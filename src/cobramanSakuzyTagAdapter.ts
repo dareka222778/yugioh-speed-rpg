@@ -85,12 +85,12 @@ function sourceContext(
 ):CobramanSource{
   assertState(state);
   if(typeof sourceUid!=='string'||!sourceUid)throw Error('UID da fonte Cobraman Sakuzy ausente.');
-  const before=inventorySnapshot(state);
   const ownerSeat=validatePhysicalOwner(state,sourceUid);
   const matches=state.core.players.flatMap((player,team)=>player.monsters
     .filter(monster=>monster.uid===sourceUid)
     .map(monster=>({monster,team:team as 0|1})));
   if(matches.length!==1)throw Error('Cobraman Sakuzy deve ocupar uma única Zona de Monstro.');
+  const before=inventorySnapshot(state);
   const {monster,team}=matches[0];
   if(monster.id!==COBRAMAN_SAKUZY_ID)throw Error('A fonte não é Cobraman Sakuzy.');
   const metadata=lookup(monster.id);
