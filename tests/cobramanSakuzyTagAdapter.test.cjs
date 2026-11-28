@@ -271,6 +271,7 @@ test('a seven-card hand is not trimmed by the reveal; End Phase owns the hand-li
   const held=holder(duel,0);
   held.hand.push(held.deck.shift());
   held.hand.push(held.deck.shift());
+  held.hand.push(held.deck.shift());
   assert.equal(held.hand.length,7);
   const plan=planCobramanSakuzyFlipFaceUp(duel,event(duel,source),source.uid,lookup);
   const result=resolveCobramanSakuzyFlipFaceUp(duel,plan);
