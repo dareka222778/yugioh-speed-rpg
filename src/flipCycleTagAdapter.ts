@@ -5,6 +5,7 @@ import {tagInventory,type TagDuel} from './tagDuel';
 export const STEALTH_BIRD_ID='03510565';
 export const DES_LACOODA_ID='02326738';
 export const GUARDIAN_SPHINX_ID='40659562';
+export const COBRAMAN_SAKUZY_ID='75109441';
 
 export type FlipCycleState=TagDuel&{
   /** Durable, JSON-serialized once-per-turn use markers, keyed by physical UID + zone epoch. */
@@ -33,7 +34,7 @@ export type FlipSummonPlan={
 export type SelfSetPlan={
   kind:'self-set';
   sourceUid:string;
-  cardId:typeof STEALTH_BIRD_ID|typeof DES_LACOODA_ID|typeof GUARDIAN_SPHINX_ID;
+  cardId:typeof STEALTH_BIRD_ID|typeof DES_LACOODA_ID|typeof GUARDIAN_SPHINX_ID|typeof COBRAMAN_SAKUZY_ID;
   controllerTeam:0|1;
   activeSeat:number;
   turn:number;
@@ -41,7 +42,7 @@ export type SelfSetPlan={
 };
 type SourceContext={monster:TagDuel['core']['players'][number]['monsters'][number];ownerSeat:number;controllerTeam:0|1;activeSeat:number;instanceKey:string};
 
-const cardIds=new Set<string>([STEALTH_BIRD_ID,DES_LACOODA_ID,GUARDIAN_SPHINX_ID]);
+const cardIds=new Set<string>([STEALTH_BIRD_ID,DES_LACOODA_ID,GUARDIAN_SPHINX_ID,COBRAMAN_SAKUZY_ID]);
 const cardLookup:FlipCycleCardLookup=(id)=>getPlayableCard(id);
 
 function assertState(state:FlipCycleState):void{

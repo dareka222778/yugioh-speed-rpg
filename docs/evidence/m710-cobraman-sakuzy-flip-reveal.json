@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "mission": "M710",
+  "runId": "work-20261128T181322-0300-M710",
+  "status": "adapter-only-not-certified",
+  "card": {
+    "name": "Cobraman Sakuzy",
+    "passcode": "75109441",
+    "konamiDatabaseId": 5429,
+    "attribute": "EARTH",
+    "level": 3,
+    "atk": 800,
+    "def": 1400,
+    "race": "Reptile",
+    "officialCardDatabase": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5429&request_locale=en",
+    "officialText": "You can flip this card into face-down Defense Position once per turn during your Main Phase. When this card is flipped face-up, look at all Set Spell and Trap Cards on your opponent's side of the field and then return them to their original position.",
+    "officialTextSha256": "7ba3945ce5e1acb688958ee63224245c1ce0824fce2e164f7093711d97a14785",
+    "firstTCGPrinting": {
+      "date": "2003-07-18",
+      "set": "PGD-032",
+      "product": "Pharaonic Guardian"
+    }
+  },
+  "design": {
+    "flipTrigger": "Any actual face-down to face-up transition: Flip Summon, battle flip or effect flip; not limited to Flip Summon.",
+    "reveal": "No target list. Current opposing Set Spell/Trap cards are read at resolution, including a face-down Field Spell in the separate Field Zone.",
+    "privacy": "Reveal payload is outside shared state and tagged private-controller-seat; recipient is the active physical seat representing the team that controls Cobraman, not its original owner if stolen.",
+    "sourceRemoval": "A trigger already planned resolves even if Cobraman leaves the field before resolution.",
+    "unchangedPosition": "Cards remain face-down in their original zones; the effect only looks at them.",
+    "selfSet": "Reuses M550/M551's durable per-UID/epoch once-per-turn Main Phase marker; activation negation consumes the use.",
+    "rules": "Main Deck 20-30; Extra Deck 5; 3 Monster + 3 Spell/Trap Zones; Field Zone remains separate; hand-limit discard remains an End Phase responsibility."
+  },
+  "tests": {
+    "suite": "tests/cobramanSakuzyTagAdapter.test.cjs",
+    "authoredCases": 22,
+    "scenarios": [
+      "official identity absent from playable metadata and certifications",
+      "Flip Summon, battle flip and effect flip all trigger",
+      "requires real down-to-up transition in current turn",
+      "reveals only opposing set backrow and set Field card",
+      "enumerates current Set cards at resolution, no activation-time target list",
+      "trigger survives source leaving field",
+      "effect negation returns no private reveal",
+      "trigger works during opponent turn and routes to controller active seat",
+      "stolen Cobraman uses current controller, not physical owner, for privacy",
+      "empty opposing Set zones resolve empty",
+      "face-up backrow, hands and Decks are not revealed",
+      "duplicate physical UIDs fail closed",
+      "malformed physical owner on Set card fails closed",
+      "fourth Spell/Trap Zone rejected; Field Zone separate",
+      "fourth Monster Zone rejected",
+      "wrong identity or duplicate source UID rejected",
+      "face-down source and invalid physical owner rejected",
+      "self-set marker persists through JSON and resets next turn",
+      "negated self-set consumes once-per-turn activation",
+      "two copies have independent UID/epoch markers",
+      "self-set rejects wrong phase, wrong team turn and face-down source",
+      "seven-card hand is not trimmed before End Phase"
+    ]
+  },
+  "counts": {
+    "baselineEngineV9Certified": 969,
+    "target": 1000,
+    "remaining": 31,
+    "adapterBehaviorVerifiedCards": 1,
+    "newEngineCertificates": 0,
+    "automaticCertifications": 0,
+    "inventoryGrants": 0
+  },
+  "certification": {
+    "newEngineCertificates": 0,
+    "automatic": 0,
+    "reason": "Cobraman Sakuzy remains absent from metadata, manifest and certifications; adapter tests are not engine certification."
+  },
+  "integration": {
+    "status": "pending-cooperative-handoff",
+    "targetPR": 17,
+    "centralFilesModified": false,
+    "catalogModified": false,
+    "certificationsModified": false,
+    "discordCommandsModified": false,
+    "playerDataModified": false,
+    "productionTouched": false
+  },
+  "security": {
+    "inventoryGrants": 0,
+    "noPlayerDataWrite": true,
+    "noSharedStateReveal": true,
+    "noPublicLogOfHiddenCardIds": true,
+    "noCentralResolverChange": true
+  },
+  "limitations": [
+    "Adapter isolated and not connected to central trigger queue or Discord commands.",
+    "The caller must deliver privateReveal only to recipientSeat; no live Discord gateway test was performed.",
+    "No catalog admission or engine certification is claimed."
+  ]
+}

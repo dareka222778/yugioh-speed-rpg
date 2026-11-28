@@ -1,0 +1,40 @@
+name: M710 Cobraman Sakuzy private reveal
+on:
+  push:
+    branches:
+      - feat/work-m710-cobraman-sakuzy-private-reveal-20261128
+    paths:
+      - 'src/flipCycleTagAdapter.ts'
+      - 'src/cobramanSakuzyTagAdapter.ts'
+      - 'tests/cobramanSakuzyTagAdapter.test.cjs'
+      - 'docs/evidence/m710-cobraman-sakuzy-flip-reveal.json'
+      - 'scripts/audit-cobraman-sakuzy-m710.cjs'
+      - '.github/workflows/m710-cobraman-sakuzy-flip-reveal.yml'
+  pull_request:
+    paths:
+      - 'src/flipCycleTagAdapter.ts'
+      - 'src/cobramanSakuzyTagAdapter.ts'
+      - 'tests/cobramanSakuzyTagAdapter.test.cjs'
+      - 'docs/evidence/m710-cobraman-sakuzy-flip-reveal.json'
+      - 'scripts/audit-cobraman-sakuzy-m710.cjs'
+      - '.github/workflows/m710-cobraman-sakuzy-flip-reveal.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cobraman-sakuzy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/cobramanSakuzyTagAdapter.test.cjs
+      - run: node scripts/audit-cobraman-sakuzy-m710.cjs
