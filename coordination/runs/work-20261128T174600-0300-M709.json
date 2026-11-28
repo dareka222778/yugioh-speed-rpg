@@ -7,7 +7,7 @@
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "startedAt": "2026-11-28T17:46:00-03:00",
   "endedAt": null,
-  "effectiveWorkMinutes": 0,
+  "effectiveWorkMinutes": 26,
   "minimumEffectiveWorkMinutes": 60,
   "sharedBaseHead": "04808ceaa9180abbf4af48d89903656a2d1ab0ce",
   "branchBaseHead": "191c60760770241830341c97641b6fca06c7aafb",
@@ -28,7 +28,8 @@
     "Escrevi cenários focados para proteção de dano, mão física ativa, propriedade física, RNG, zonas e inventário.",
     "Nenhum arquivo central, catálogo, certificação, comando Discord, SQLite ou produção foi alterado.",
     "Ajustei o conjunto M709 para 44 cenários, incluindo battleDamageGuard por atacante e prova de que a mão acima de seis não é automaticamente descartada durante a Battle Phase.",
-    "A primeira CI M709 (run 46188800092) detectou um único erro de tipo: TargetBinding usa a zona 'monsters'. Corrigi a zona e reforcei a fixture de Ox face-down e a comparação de ATK/DEF com o mesmo contexto de cálculo."
+    "A primeira CI M709 (run 46188800092) detectou um único erro de tipo: TargetBinding usa a zona 'monsters'. Corrigi a zona e reforcei a fixture de Ox face-down e a comparação de ATK/DEF com o mesmo contexto de cálculo.",
+    "CI M709 run 46188923273: typecheck e build passaram; 42/44 testes passaram. As duas falhas eram fixtures que não colocavam a sessão na Battle Phase antes de testar a rejeição de gatilhos de cartas sem pós-Damage Step; ajustei combatScenario/oxScenario para sincronizar turno e fase."
   ],
   "changes": [
     "src/piercingBattleDamageTagAdapter.ts",
@@ -46,11 +47,11 @@
     "inventoryGranted": 0
   },
   "tests": {
-    "focused": "pending rerun",
-    "typecheck": "first push run 46188800092 failed on TargetBinding zone literal; fix committed, rerun pending",
-    "build": "pending GitHub Actions",
-    "audit": "pending GitHub Actions",
-    "fullRegression": "not run; active M696 Engine validation failure remains separate",
+    "focused": "run 46188923273: 42/44 passed; two phase-fixture failures fixed, rerun pending",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "pending rerun",
+    "fullRegression": "not run; shared Engine validation remains blocked by three M707-owned tests",
     "discordLive": false
   },
   "pullRequest": null,

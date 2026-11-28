@@ -88,6 +88,7 @@ function combatScenario(attackerId,attackerTeam=0,options={}){
  const attacker=moveToField(session,attackerTeam,ownerSeat,attackerId,'atk',true,options.atkBoost??5000,0);
  const defenderTeam=1-attackerTeam,defenderSeat=session.duel.active[defenderTeam];
  const defender=moveToField(session,defenderTeam,defenderSeat,fixture.warrior,'def',options.defenderFaceUp??true,0,options.defBoost??0);
+ setTurn(session,attackerTeam);
  return {session,attacker,defender,attackerTeam,defenderTeam,ownerSeat,defenderSeat};
 }
 function oxScenario(raceId,options={}){
@@ -95,6 +96,7 @@ function oxScenario(raceId,options={}){
  const ox=moveToField(session,team,partner,fixture.ox,options.oxFaceUp===false?'def':'atk',options.oxFaceUp??true,0,0);
  const attacker=moveToField(session,team,active,raceId,'atk',true,5000,0);
  const defender=moveToField(session,1,session.duel.active[1],fixture.warrior,'def',true,0,0);
+ setTurn(session,team);
  return {session,ox,attacker,defender,team};
 }
 
