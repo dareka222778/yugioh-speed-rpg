@@ -26,7 +26,8 @@
     "Implementei cálculo de piercing por ATK/DEF efetivos e aura de Enraged Battle Ox com filtro de raça e negação.",
     "Implementei efeito pós-Damage Step de Spear Dragon e descarte aleatório HMAC de Mefist apenas após dano real.",
     "Escrevi cenários focados para proteção de dano, mão física ativa, propriedade física, RNG, zonas e inventário.",
-    "Nenhum arquivo central, catálogo, certificação, comando Discord, SQLite ou produção foi alterado."
+    "Nenhum arquivo central, catálogo, certificação, comando Discord, SQLite ou produção foi alterado.",
+    "Ajustei o conjunto M709 para 44 cenários, incluindo battleDamageGuard por atacante e prova de que a mão acima de seis não é automaticamente descartada durante a Battle Phase."
   ],
   "changes": [
     "src/piercingBattleDamageTagAdapter.ts",

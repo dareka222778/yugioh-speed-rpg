@@ -56,7 +56,7 @@
   ],
   "behaviorTests": {
     "suite": "tests/piercingBattleDamageTagAdapter.test.cjs",
-    "authoredCases": 32,
+    "authoredCases": 44,
     "adapterBehaviorVerifiedCards": 0,
     "engineBehaviorCertifiedCards": 0,
     "execution": "pending-CI",

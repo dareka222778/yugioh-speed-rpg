@@ -163,8 +163,7 @@ test('An Enraged Battle Ox controlled by the opposing team does not grant pierci
 });
 
 test('Negating the intrinsic monster effect removes piercing',()=>{
- const x=combatScenario(fixture.spear,0,{isNegated:(duel,uid)=>uid===xPlaceholder});
- function xPlaceholder(){return '';}
+ const x=combatScenario(fixture.spear);
  const attackerUid=x.attacker.uid;
  const negated=adapter.createPiercingSession(x.session.duel,lookup,(duel,uid)=>uid===attackerUid);
  const result=adapter.calculatePiercingDamage(negated,attackerUid,x.defender.uid);
@@ -201,6 +200,13 @@ test('Damage prevention preserves the piercing rule but reduces actual damage to
  assert.equal(result.piercing,true);assert.equal(result.damage,0);assert.equal(result.damagePrevented,true);
 });
 
+test('A per-attacker battle-damage guard prevents piercing LP damage',()=>{
+ const x=combatScenario(fixture.spear);
+ x.session.duel.core.players[x.defenderTeam].battleDamageGuard={turn:x.session.duel.core.turn,attacker:x.attacker.uid};
+ const result=adapter.calculatePiercingDamage(x.session,x.attacker.uid,x.defender.uid);
+ assert.equal(result.piercing,true);assert.equal(result.damage,0);assert.equal(result.damagePrevented,true);
+});
+
 test('A team battle-protection flag prevents piercing LP damage',()=>{
  const x=combatScenario(fixture.spear);x.session.duel.core.players[x.defenderTeam].battleProtectedUntil=x.session.duel.core.turn;
  const result=adapter.calculatePiercingDamage(x.session,x.attacker.uid,x.defender.uid);
@@ -218,6 +224,14 @@ test('Spear Dragon changes to Defense Position at the end of the Damage Step eve
  assert.equal(result.status,'position-changed');assert.equal(result.positionChanged,true);
  const monster=x.session.duel.core.players[x.team].monsters.find(m=>m.uid===x.attacker.uid);
  assert.equal(monster.position,'def');
+});
+
+test('Spear Dragon does not enforce the hand limit during the Battle Phase',()=>{
+ const x=scenario('spear-dragon',0),held=holder(x.session.duel,x.opponentSeat);
+ while(held.hand.length<7){const card=held.deck.shift();assert.ok(card);held.hand.push(card);}
+ const before=held.hand.map(card=>card.uid);
+ adapter.resolveAfterDamageStep(x.session,x.event.eventId);
+ assert.deepEqual(held.hand.map(card=>card.uid),before);assert.equal(held.hand.length,7);
 });
 
 test('Spear Dragon position change is negated when its effect is negated',()=>{
@@ -319,7 +333,7 @@ test('The secret random seed is not exposed in the result',()=>{
  assert.equal(Object.hasOwn(result,'seed'),false);assert.equal(Object.hasOwn(result,'randomSeed'),false);
 });
 
-test('A seven-card opponent hand is not discarded early outside End Phase',()=>{
+test('Mefist removes exactly one random card and does not perform a second hand-limit discard',()=>{
  const x=scenario('mefist',500),held=holder(x.session.duel,x.opponentSeat);
  while(held.hand.length<7){const card=held.deck.shift();assert.ok(card);held.hand.push(card);}
  const before=held.hand.length;
