@@ -2,16 +2,16 @@
   "runId": "work-20261128T173356-0300-M708",
   "mission": "M708",
   "priority": "P1",
-  "status": "adapter-behavior-verified-pr-open-draft",
+  "status": "adapter-behavior-verified-draft-pr-blocked-by-shared-ci",
   "branch": "feat/work-m708-battle-destroyed-swarm-20261128",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "startedAt": "2026-11-28T17:33:56-03:00",
   "endedAt": null,
-  "effectiveWorkMinutes": 10,
+  "effectiveWorkMinutes": 22,
   "minimumEffectiveWorkMinutes": 60,
   "sharedBaseHead": "96f6f66ade3fc14e876e59ec5cc0ec8390a217f0",
   "branchBaseHead": "04808ceaa9180abbf4af48d89903656a2d1ab0ce",
-  "headSha": null,
+  "headSha": "7005cfce4df82bf3358991ade6ae3c0ccb6a4ed4",
   "conditionalHeadUpdate": true,
   "reservedFiles": [
     "src/battleDestroyedSwarmTagAdapter.ts",
@@ -28,7 +28,10 @@
     "Escrevi 30 cenários focados para destruição por batalha, Deck físico ativo, privacidade dos parceiros, posições, LP, zonas, mão 6 na End Phase, Extra 5, RNG e conservação de inventário.",
     "Adicionei auditoria que impede admissão/certificação automática e workflow focado de typecheck, build, testes e auditoria.",
     "Nenhum arquivo central, catálogo, certificação, comando Discord, SQLite ou produção foi alterado.",
-    "CI focada de push 46187862243 passou no SHA 40ca5d0be319564a2ea2818f4a621a3d76470ef1: npm run check, build, 30/30 testes e auditoria verdes; auditoria confirmou 969 engine cards, 2 cartas verificadas apenas no adapter, 0 certificados novos e 0 inventário concedido."
+    "CI focada de push 46187862243 passou no SHA 40ca5d0be319564a2ea2818f4a621a3d76470ef1: npm run check, build, 30/30 testes e auditoria verdes; auditoria confirmou 969 engine cards, 2 cartas verificadas apenas no adapter, 0 certificados novos e 0 inventário concedido.",
+    "PR #628 abriu como draft; workflows focados M708 46187988608 (push) e 46187995436 (pull_request) passaram, assim como Milestone 1000 46187995451 e Card batch fast feedback 46187995460.",
+    "Engine validation 46187995434 passou build, verificação de archives e soak; o job npm test falhou em três testes reservados a M707: dois fixtures sem carta física (54652250 e 86318356) e um teste que não rejeitou a sexta carta do Extra Deck.",
+    "Solicitei transferência cooperativa desses três testes no PR #627, comentário 7245657805; não alterei arquivos M707."
   ],
   "baseline": {
     "engineV9Certified": 969,
@@ -45,11 +48,11 @@
     ".github/workflows/m708-battle-destroyed-swarm.yml"
   ],
   "tests": {
-    "focused": "30/30 passed in workflow 46187862243",
-    "typecheck": "passed",
-    "build": "passed",
-    "audit": "passed; 969 engine-certified cards, 2 adapter-verified cards, 0 new engine certificates",
-    "fullRegression": "not run; shared Engine validation still has active M696 failure",
+    "focused": "passed: push 46187988608 and pull_request 46187995436",
+    "typecheck": "passed in focused workflow",
+    "build": "passed in focused workflow and extended-soak job",
+    "audit": "passed; 969 engine cards, 2 adapter-verified cards, 0 new engine certificates",
+    "fullRegression": "failed in Engine validation 46187995434 due 3 M707 tests in tests/ragingFlameSpriteTagAdapter.test.cjs; handoff requested PR #627 comment 7245657805",
     "discordLive": false
   },
   "pullRequest": {
@@ -60,10 +63,10 @@
     "merged": false,
     "base": "feat/rea-engine-recovery-20261026",
     "head": "feat/work-m708-battle-destroyed-swarm-20261128",
-    "headSha": "40ca5d0be319564a2ea2818f4a621a3d76470ef1",
-    "changedFiles": 6,
-    "additions": 765,
-    "deletions": 41
+    "headSha": "7005cfce4df82bf3358991ade6ae3c0ccb6a4ed4",
+    "focusedChecks": "green",
+    "engineValidation": "failed on M707-owned tests",
+    "mergeable": "reconciliation-pending"
   },
   "production": {
     "merge": false,
@@ -75,7 +78,7 @@
     "M696 continua ativo com falha na suíte focada; seus arquivos reservados não foram tocados.",
     "O gateway Discord live não foi executado; sem deploy ou backup de produção."
   ],
-  "nextTask": "Aguardar CI do PR #628 e revisar os checks obrigatórios; depois iniciar a próxima família independente no mesmo ciclo, sem tocar arquivos reservados por M696/M707.",
+  "nextTask": "Aguardar handoff M707 para os testes de regressão; continuar M709 independente. Não promover PR nem produção até CI ampla adequada.",
   "nextWindow": "2026-11-28T22:30:00-03:00",
   "releasedToAuxiliary": []
 }
