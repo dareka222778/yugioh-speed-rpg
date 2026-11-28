@@ -1,7 +1,7 @@
 {
   "format": 1,
   "mission": "M711",
-  "status": "candidate-tests-authored-awaiting-ci",
+  "status": "adapter-behavior-verified-pending-engine-integration",
   "scope": "Adapter TagDuel 2v2 isolado para substituição de destino ao Cemitério, eventos de banimento em lote e estatísticas dinâmicas; sem integração central ou admissão no catálogo.",
   "historicalCutoff": "2004-09-30",
   "cards": [
@@ -15,7 +15,7 @@
       "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4914&ope=2&request_locale=en",
       "admitted": false,
       "certified": false,
-      "behaviorVerified": false
+      "behaviorVerified": true
     },
     {
       "id": "68073522",
@@ -27,7 +27,7 @@
       "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5850&ope=2&request_locale=en",
       "admitted": false,
       "certified": false,
-      "behaviorVerified": false
+      "behaviorVerified": true
     },
     {
       "id": "36584821",
@@ -39,7 +39,7 @@
       "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5834&ope=2&request_locale=en",
       "admitted": false,
       "certified": false,
-      "behaviorVerified": false
+      "behaviorVerified": true
     }
   ],
   "mechanics": {
@@ -71,15 +71,15 @@
   },
   "behaviorTests": {
     "authoredCases": 38,
-    "passedCases": 0,
-    "adapterBehaviorVerifiedCards": 0,
+    "passedCases": 38,
+    "adapterBehaviorVerifiedCards": 3,
     "engineBehaviorCertifiedCards": 0
   },
   "counts": {
     "engineCertifiedCardsAtStart": 969,
     "engineCertifiedCardsAfter": 969,
     "newEngineCertificates": 0,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 3,
     "automaticCertifications": 0,
     "inventoryGrants": 0
   },
@@ -111,5 +111,17 @@
     "Soul Absorption batch events must be emitted by the future central resolver only after the full chain resolves.",
     "Gren Maju returns a dynamic stat override; central combat/stat calculation must consume it after explicit handoff.",
     "Discord Gateway and production deployment were not exercised."
-  ]
+  ],
+  "verification": {
+    "commit": "f035e78a8a89b3d833450391b639b3b0c324a4ab",
+    "workflowRun": 46193854366,
+    "workflow": "M711 banished-count effects",
+    "focusedTests": 38,
+    "passed": 38,
+    "failed": 0,
+    "npmCheck": "success",
+    "build": "success",
+    "audit": "success",
+    "engineValidation": "in_progress"
+  }
 }

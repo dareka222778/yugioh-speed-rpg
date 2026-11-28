@@ -51,8 +51,9 @@ if(evidence.status==='candidate-tests-authored-awaiting-ci'){
  assert.ok(evidence.cards.every(card=>card.behaviorVerified===false));
 }else{
  assert.equal(evidence.behaviorTests.passedCases,scenarios);
- assert.equal(evidence.behaviorTests.adapterBehaviorVerifiedCards,2);
- assert.equal(evidence.counts.adapterBehaviorVerifiedCards,2);
+ assert.ok(evidence.verification&&evidence.verification.focusedTests===scenarios&&evidence.verification.passed===scenarios&&evidence.verification.failed===0);
+ assert.equal(evidence.behaviorTests.adapterBehaviorVerifiedCards,3);
+ assert.equal(evidence.counts.adapterBehaviorVerifiedCards,3);
  assert.ok(evidence.cards.every(card=>card.behaviorVerified===true));
 }
 for(const key of ['centralFilesModified','catalogModified','certificationsModified','commandsModified','sqliteModified','playerDataModified','inventoryGranted','productionTouched','discordLive'])
