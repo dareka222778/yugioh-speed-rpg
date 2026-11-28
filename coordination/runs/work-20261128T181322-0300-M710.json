@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "runId": "work-20261128T181322-0300-M710",
+  "mission": "M710",
+  "priority": "P1",
+  "status": "reserved-and-implementing",
+  "startedAt": "2026-11-28T18:13:22-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "minimumEffectiveWorkMinutes": 60,
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "35b24bfdd086718a54460b1d8527067a900336f0",
+  "branch": "feat/work-m710-cobraman-sakuzy-private-reveal-20261128",
+  "branchBaseRef": "feat/work-m551-guardian-sphinx-mass-return-20261123",
+  "branchBaseHead": "9d742d3cd4ff0d85401891098d83d3d0f16b138b",
+  "branchHeadSha": null,
+  "conditionalHeadUpdate": true,
+  "reservedFiles": [
+    "src/flipCycleTagAdapter.ts",
+    "src/cobramanSakuzyTagAdapter.ts",
+    "tests/cobramanSakuzyTagAdapter.test.cjs",
+    "docs/evidence/m710-cobraman-sakuzy-flip-reveal.json",
+    "scripts/audit-cobraman-sakuzy-m710.cjs",
+    ".github/workflows/m710-cobraman-sakuzy-flip-reveal.yml"
+  ],
+  "scope": "Adapter TagDuel 2v2 isolado para Cobraman Sakuzy (75109441 / Konami CID 5429): auto-set na Main Phase com marcador persistente UID/epoch e revelação privada, no momento da resolução, de todas as Spell/Trap baixadas no lado adversário (incluindo Field Zone baixada). Sem resolver central, catálogo/certificações, comandos, SQLite, inventário concedido ou produção.",
+  "card": {
+    "name": "Cobraman Sakuzy",
+    "passcode": "75109441",
+    "konamiDatabaseId": 5429,
+    "attribute": "EARTH",
+    "level": 3,
+    "atk": 800,
+    "def": 1400,
+    "race": "Reptile",
+    "officialCardDatabase": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5429&request_locale=en",
+    "officialText": "You can flip this card into face-down Defense Position once per turn during your Main Phase. When this card is flipped face-up, look at all Set Spell and Trap Cards on your opponent's side of the field and then return them to their original position.",
+    "firstTCGPrinting": {
+      "date": "2003-07-18",
+      "set": "PGD-032",
+      "product": "Pharaonic Guardian"
+    }
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 3,
+    "newEngineCertified": 0,
+    "inventoryGranted": 0
+  },
+  "handoff": {
+    "pr": 17,
+    "commentId": 7245870901,
+    "status": "requested-awaiting-explicit-release",
+    "centralFiles": [
+      "src/monsterEffects.ts",
+      "src/duelEngineCurrent.ts",
+      "src/effectRegistry.ts",
+      "src/cardMetadata.ts",
+      "src/cardCertifications.ts",
+      "src/effectDefinitions.ts",
+      "src/releasedCardIds.ts"
+    ]
+  },
+  "blocksCompleted": [
+    "Verificados HEAD 35b24..., estado de coordenação, branches, PRs #627/#628/#503 e CI do branch compartilhado.",
+    "M707 foi liberado após confirmação do PR #627 e CI focada; sua regressão ampla continua bloqueada por três testes M696, sem tocar nos arquivos reservados.",
+    "Solicitado handoff cooperativo M710 no PR #17 (comentário 7245870901); aviso de branch empilhada no PR #503 (comentário 7245871241).",
+    "Confirmados no banco oficial Konami nome, atributos, estatísticas, texto e primeira impressão TCG de Cobraman Sakuzy; ID ausente do catálogo/certificações e sem PR/branch anterior."
+  ],
+  "tests": {
+    "focused": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "production": {
+    "pr": null,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false,
+    "deploymentApi": "not exposed by the available GitHub connector; no production claim"
+  }
+}
