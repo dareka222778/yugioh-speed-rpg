@@ -34,7 +34,7 @@
   ],
   "behaviorTests": {
     "suite": "tests/battleDamageDeckTagAdapter.test.cjs",
-    "authoredCases": 17,
+    "authoredCases": 18,
     "adapterBehaviorVerifiedCards": 2,
     "engineBehaviorCertifiedCards": 0,
     "execution": "pending-CI",
@@ -46,7 +46,8 @@
       "Nubian Guard: alvo deve ser Magia Contínua no Cemitério da própria equipe",
       "retorno ao topo do Deck do proprietário físico, inclusive parceiro inativo",
       "vínculos UID/epoch, fonte/alvo perdidos, negação e replay idempotente",
-      "mãos privadas invariantes, mão 7 preservada durante Battle Phase, Deck 20–30, Extra 5 e zonas 3+3"
+      "mãos privadas invariantes, mão 7 preservada durante Battle Phase, Deck 20–30, Extra 5 e zonas 3+3",
+      "gatilhos ativados continuam resolvendo se a fonte sair do campo após a ativação; negação da ativação e negação do efeito na cadeia são estados distintos"
     ]
   },
   "counts": {

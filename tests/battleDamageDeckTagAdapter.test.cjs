@@ -183,22 +183,23 @@ test('Vampire Lady resolves without moving a card when the declared type is abse
  assert.equal(result.status,'no-eligible-card');assertInventorySame(before,session.duel);
 });
 
-test('Vampire Lady does not resolve after its source leaves the field',()=>{
- const session=setup(),{source,event,plan}=prepareVampire(session,'vampire-source-lost','spell');
+test('Vampire Lady effect resolves even if its source leaves the field after activation',()=>{
+ const session=setup(),{source,event,plan}=prepareVampire(session,'vampire-source-leaves','spell');
+ const options=adapter.listVampireLadyDeckOptions(session,event.eventId,plan.opponentSeat);
  const index=session.duel.core.players[0].monsters.findIndex(card=>card.uid===source.uid);
  const [card]=session.duel.core.players[0].monsters.splice(index,1);
  session.duel.core.players[0].grave.push({uid:card.uid,id:card.id});
  synchronizeCardLifetimes(session.duel.core);
- adapter.listVampireLadyDeckOptions(session,event.eventId,plan.opponentSeat);
- assert.equal(adapter.resolveVampireLadyEffect(session,event.eventId).status,'source-lost');
+ assert.equal(adapter.resolveVampireLadyEffect(session,event.eventId,options[0].uid).status,'sent-to-grave');
 });
 
-test('Vampire Lady revalidates negation at resolution and makes replay idempotent',()=>{
- let negated=false;
- const session=setup(2,()=>negated),{event,plan}=prepareVampire(session,'vampire-negated','spell');
- adapter.listVampireLadyDeckOptions(session,event.eventId,plan.opponentSeat);
- negated=true;
- assert.equal(adapter.resolveVampireLadyEffect(session,event.eventId).status,'source-negated');
+test('Vampire Lady checks activation negation, effect negation and replay idempotence separately',()=>{
+ const blocked=setup(2,()=>true),source=deploy(blocked,0,fixture.vampire),defender=deploy(blocked,1,fixture.enemy);
+ assert.throws(()=>adapter.prepareVampireLadyEffect(blocked,battle(blocked,'vampire-negated-at-activation',source,defender),source.uid,'spell'),/efeito ativo/);
+ const negated=setup(),negatedPlan=prepareVampire(negated,'vampire-effect-negated','spell');
+ const beforeNegated=inventory(negated.duel);
+ assert.equal(adapter.resolveVampireLadyEffect(negated,negatedPlan.event.eventId,undefined,true).status,'effect-negated');
+ assertInventorySame(beforeNegated,negated.duel);
  const live=setup(),next=prepareVampire(live,'vampire-once','spell');
  const options=adapter.listVampireLadyDeckOptions(live,next.event.eventId,next.plan.opponentSeat);
  const before=inventory(live.duel),first=adapter.resolveVampireLadyEffect(live,next.event.eventId,options[0].uid);
@@ -255,11 +256,23 @@ test('Nubian Guard does not retarget a Continuous Spell that leaves the Graveyar
  assert.equal(adapter.resolveNubianGuardRecovery(session,event.eventId).status,'target-lost');
 });
 
-test('Nubian Guard revalidates source negation and replay without duplicating the return',()=>{
- let negated=false;
- const session=setup(2,()=>negated),{event}=prepareNubian(session,'nubian-negated',0);
- negated=true;
- assert.equal(adapter.resolveNubianGuardRecovery(session,event.eventId).status,'source-negated');
+test('Nubian Guard resolves after its source leaves the field because the trigger already activated',()=>{
+ const session=setup(),{event,source,target}=prepareNubian(session,'nubian-source-leaves',0);
+ const index=session.duel.core.players[0].monsters.findIndex(card=>card.uid===source.uid);
+ const [card]=session.duel.core.players[0].monsters.splice(index,1);
+ session.duel.core.players[0].grave.push({uid:card.uid,id:card.id});
+ synchronizeCardLifetimes(session.duel.core);
+ const result=adapter.resolveNubianGuardRecovery(session,event.eventId);
+ assert.equal(result.status,'returned-to-owner-deck-top');
+ assert.equal(session.duel.reserves['0'].deck[0].uid,target.uid);
+});
+test('Nubian Guard checks activation negation, effect negation and replay idempotence separately',()=>{
+ const blocked=setup(2,()=>true),blockedSource=deploy(blocked,0,fixture.nubian),blockedDefender=deploy(blocked,1,fixture.enemy);
+ const blockedTarget=moveToGrave(blocked,0,continuousSpellId);
+ assert.throws(()=>adapter.prepareNubianGuardRecovery(blocked,battle(blocked,'nubian-negated-at-activation',blockedSource,blockedDefender),blockedSource.uid,blockedTarget.uid),/efeito ativo/);
+ const negated=setup(),negatedPlan=prepareNubian(negated,'nubian-effect-negated',0),beforeNegated=inventory(negated.duel);
+ assert.equal(adapter.resolveNubianGuardRecovery(negated,negatedPlan.event.eventId,true).status,'effect-negated');
+ assertInventorySame(beforeNegated,negated.duel);
  const live=setup(),next=prepareNubian(live,'nubian-once',0),before=inventory(live.duel);
  const first=adapter.resolveNubianGuardRecovery(live,next.event.eventId);
  const replay=adapter.resolveNubianGuardRecovery(live,next.event.eventId);

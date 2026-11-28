@@ -151,8 +151,7 @@ export type VampireLadyPlan={
 };
 export type VampireLadyOption={uid:string;id:string;name:string};
 export type VampireLadyResult={
- eventId:string;sourceUid:string;status:'sent-to-grave'|'no-eligible-card'|'source-lost'|'source-control-changed'|
- 'source-inactive'|'source-negated'|'active-seat-changed'|'opponent-seat-changed'|'selected-card-lost'|'duplicate';
+ eventId:string;sourceUid:string;status:'sent-to-grave'|'no-eligible-card'|'effect-negated'|'active-seat-changed'|'opponent-seat-changed'|'selected-card-lost'|'duplicate';
  declaredKind:BattleDamageKind;opponentSeat:BattleDamageSeat;sentUid?:string;sentCardId?:string;
  replayed:boolean;originalStatus?:VampireLadyResult['status']
 };
@@ -161,8 +160,7 @@ export type NubianGuardPlan={
  ownerSeat:BattleDamageSeat;turn:number;sourceBinding:TargetBinding;targetBinding:TargetBinding;fingerprint:string
 };
 export type NubianGuardResult={
- eventId:string;sourceUid:string;targetSpellUid:string;status:'returned-to-owner-deck-top'|'source-lost'|
- 'source-control-changed'|'source-inactive'|'source-negated'|'active-seat-changed'|'target-lost'|'duplicate';
+ eventId:string;sourceUid:string;targetSpellUid:string;status:'returned-to-owner-deck-top'|'effect-negated'|'active-seat-changed'|'target-lost'|'duplicate';
  ownerSeat:BattleDamageSeat;replayed:boolean;originalStatus?:NubianGuardResult['status']
 };
 export type BattleDamageSession={
@@ -238,22 +236,18 @@ export function listVampireLadyDeckOptions(
 
 /** Sends the chosen card from the active opponent's private Deck to that team's shared Graveyard. */
 export function resolveVampireLadyEffect(
- session:BattleDamageSession,eventId:string,selectedUid?:string
+ session:BattleDamageSession,eventId:string,selectedUid?:string,effectNegated=false
 ):VampireLadyResult{
  assertSession(session);assertId(eventId,'Evento');
  const cached=session.vampireReceipts[eventId];
  if(cached)return {...cached.result,status:'duplicate',replayed:true,originalStatus:cached.result.status};
  const plan=session.pendingVampire[eventId];
  if(!plan)throw new Error('Vampire Lady não foi preparada.');
- if(!Object.hasOwn(session.vampireOptions,eventId))throw new Error('A escolha privada do oponente ainda não foi apresentada.');
- const options=session.vampireOptions[eventId];
+ if(!Object.hasOwn(session.vampireOptions,eventId)&&!effectNegated)throw new Error('A escolha privada do oponente ainda não foi apresentada.');
+ const options=session.vampireOptions[eventId]||[];
  const before=inventorySnapshot(session.duel),handsBefore=handSnapshot(session.duel);
- const source=findMonster(session.duel,plan.sourceUid);
  let status:VampireLadyResult['status']='sent-to-grave',sentUid:string|undefined,sentCardId:string|undefined;
- if(!source||!targetBindingValid(session.duel.core,plan.sourceBinding))status='source-lost';
- else if(source.team!==plan.team)status='source-control-changed';
- else if(!source.monster.faceUp)status='source-inactive';
- else if(session.isNegated(session.duel.core,plan.sourceUid))status='source-negated';
+ if(effectNegated)status='effect-negated';
  else if(session.duel.core.turn!==plan.turn||session.duel.core.phase!=='battle'||session.duel.cursor!==plan.activeSeat||
   session.duel.active[plan.team]!==plan.activeSeat||session.duel.core.current!==plan.team)status='active-seat-changed';
  else if(session.duel.active[plan.opponentTeam]!==plan.opponentSeat)status='opponent-seat-changed';
@@ -309,19 +303,15 @@ export function prepareNubianGuardRecovery(
  session.pendingNubian[event.eventId]=plan;
  assertSession(session);return structuredClone(plan);
 }
-export function resolveNubianGuardRecovery(session:BattleDamageSession,eventId:string):NubianGuardResult{
+export function resolveNubianGuardRecovery(session:BattleDamageSession,eventId:string,effectNegated=false):NubianGuardResult{
  assertSession(session);assertId(eventId,'Evento');
  const cached=session.nubianReceipts[eventId];
  if(cached)return {...cached.result,status:'duplicate',replayed:true,originalStatus:cached.result.status};
  const plan=session.pendingNubian[eventId];
  if(!plan)throw new Error('Recuperação de Nubian Guard não preparada.');
  const before=inventorySnapshot(session.duel),handsBefore=handSnapshot(session.duel);
- const source=findMonster(session.duel,plan.sourceUid);
  let status:NubianGuardResult['status']='returned-to-owner-deck-top';
- if(!source||!targetBindingValid(session.duel.core,plan.sourceBinding))status='source-lost';
- else if(source.team!==plan.team)status='source-control-changed';
- else if(!source.monster.faceUp)status='source-inactive';
- else if(session.isNegated(session.duel.core,plan.sourceUid))status='source-negated';
+ if(effectNegated)status='effect-negated';
  else if(session.duel.core.turn!==plan.turn||session.duel.core.phase!=='battle'||session.duel.cursor!==plan.activeSeat||
   session.duel.active[plan.team]!==plan.activeSeat||session.duel.core.current!==plan.team)status='active-seat-changed';
  else{
