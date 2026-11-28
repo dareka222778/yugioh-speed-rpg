@@ -2,12 +2,12 @@
   "runId": "work-20261128T125935-0300-M706",
   "mission": "M706",
   "priority": "P1",
-  "status": "ci-fix-4-awaiting",
+  "status": "adapter-verified-draft-pr-open",
   "branch": "feat/work-m706-battle-damage-deck-effects-20261128",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "startedAt": "2026-11-28T12:59:35-03:00",
   "endedAt": null,
-  "effectiveWorkMinutes": 0,
+  "effectiveWorkMinutes": 20,
   "minimumEffectiveWorkMinutes": 60,
   "sharedBaseHead": "7294afb297b18d45d68afe4e4a3ab9b601e21bf5",
   "branchBaseHead": "7294afb297b18d45d68afe4e4a3ab9b601e21bf5",
@@ -53,6 +53,7 @@
     "engineV9Certified": 969,
     "remainingTo1000": 31,
     "candidateCards": 2,
+    "adapterBehaviorVerified": 2,
     "newEngineCertified": 0,
     "inventoryGranted": 0
   },
@@ -91,25 +92,36 @@
     "coordination/runs/work-20261128T125935-0300-M706.json"
   ],
   "tests": {
-    "focused": "16/17 passed; hand fixture corrected; source-leaves semantics revised",
-    "typecheck": "passed",
-    "build": "passed",
-    "audit": "pending retry",
-    "fullRegression": "not run; known base failures in M696",
+    "focused": "PASS — 18/18 (workflow 46166635473; commit 516a1243f55e1bb52498c59f45e5d5d4534bbed6)",
+    "typecheck": "PASS — npm run check",
+    "build": "PASS — npm run build",
+    "audit": "PASS — two candidates absent from playable metadata/certifications; zero automatic certifications/inventory grants",
+    "cardBatchFastFeedback": "pending",
+    "engineValidation": "pending",
+    "fullRegression": "not run; base has known M696 failures",
     "discordLive": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 626,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/626",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "base": "feat/rea-engine-recovery-20261026"
+  },
   "production": {
     "merge": false,
     "deploy": false,
-    "backupVerified": false
+    "backupVerified": false,
+    "productionValidated": false
   },
   "blockers": [
-    "Integração central/certificação depende de transferência explícita no PR #17; nenhum arquivo central foi alterado.",
-    "CI integral do HEAD base apresenta falhas M696 em tests/ragingFlameSpriteTagAdapter.test.cjs; M706 ainda precisa de CI focada e regressão final.",
-    "Validação live do gateway Discord não executada."
+    "Integração/certificação central aguarda transferência cooperativa explícita no PR #17; nenhum arquivo central foi alterado.",
+    "Engine validation e Card batch fast feedback ainda estão em execução no commit M706; não mesclar enquanto não concluírem.",
+    "Gateway Discord live não foi executado; a entrega privada da escolha de Vampire Lady precisa ser integrada ao canal privado do assento adversário ativo."
   ],
-  "nextTask": "Aguardar CI focada; corrigir qualquer falha M706. Em seguida, abrir PR draft e preparar a próxima família de cartas em branch própria, sem tocar nos arquivos centrais.",
+  "nextTask": "M707 — Don Zaloog: dois modos pós-dano (descarte aleatório da mão física adversária ou envio das duas cartas do topo do Deck físico ao Cemitério). Branch própria, sem editar os caminhos centrais até handoff.",
   "nextWindow": "2026-11-28T17:30:00-03:00",
-  "releasedToAuxiliary": []
+  "releasedToAuxiliary": [],
+  "branchHeadSha": "516a1243f55e1bb52498c59f45e5d5d4534bbed6"
 }
