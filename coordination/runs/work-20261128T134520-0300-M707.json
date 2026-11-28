@@ -1,0 +1,61 @@
+{
+  "runId": "work-20261128T134520-0300-M707",
+  "mission": "M707",
+  "priority": "P1",
+  "status": "reserved-and-implementing",
+  "branch": "feat/work-m707-don-zaloog-battle-damage-20261128",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "startedAt": "2026-11-28T13:45:20-03:00",
+  "branchBaseHead": "7294afb297b18d45d68afe4e4a3ab9b601e21bf5",
+  "sharedBaseHead": "7294afb297b18d45d68afe4e4a3ab9b601e21bf5",
+  "conditionalHeadUpdate": true,
+  "scope": "Adapter TagDuel 2v2 isolado para Don Zaloog (76922029 / Konami CID 5426): após dano de batalha positivo, escolher um modo — descartar aleatoriamente uma carta da mão privada do assento adversário ativo ou enviar até duas cartas do topo do Deck físico desse assento ao Cemitério compartilhado. HMAC determinístico com segredo persistido, UIDs físicos, privacidade dos parceiros, replay idempotente e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, banco, inventário ou produção.",
+  "reservedFiles": [
+    "src/donZaloogBattleDamageTagAdapter.ts",
+    "tests/donZaloogBattleDamageTagAdapter.test.cjs",
+    "docs/evidence/m707-don-zaloog-battle-damage.json",
+    "scripts/audit-don-zaloog-battle-damage-m707.cjs",
+    ".github/workflows/m707-don-zaloog-battle-damage.yml",
+    "coordination/runs/work-20261128T134520-0300-M707.json"
+  ],
+  "blocksCompleted": [
+    "Verificado HEAD real da branch compartilhada: 7294afb297b18d45d68afe4e4a3ab9b601e21bf5; M706 continua isolado no PR #626 draft.",
+    "Sem reserva/PR/branch anterior para Don Zaloog (76922029); ausente de cardMetadata.ts e cardCertifications.ts no HEAD compartilhado.",
+    "Texto e primeira impressão TCG confirmados no banco oficial Konami: CID 5426; PGD-029, 2003-07-18."
+  ],
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "newEngineCertificates": 0,
+    "inventoryGrants": 0
+  },
+  "cards": [
+    {
+      "id": "76922029",
+      "konamiId": 5426,
+      "name": "Don Zaloog",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5426&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "discordLive": false
+  },
+  "pullRequest": null,
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "Integração/certificação central depende de handoff explícito no PR #17; nenhum arquivo central será alterado sem liberação.",
+    "O segredo HMAC deve vir do estado persistido/servidor, nunca do cliente; a integração central ainda precisa fornecer essa dependência."
+  ],
+  "nextTask": "Implementar adapter, 18+ cenários comportamentais, auditoria de não-admissão e workflow focado; depois revisar HEAD/coordenação e abrir PR draft.",
+  "effectiveWorkMinutes": 0
+}
