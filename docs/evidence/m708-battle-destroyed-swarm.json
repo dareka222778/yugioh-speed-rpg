@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "mission": "M708",
+  "status": "isolated-adapter-awaiting-ci",
+  "baseline": {
+    "sharedBaseHead": "96f6f66ade3fc14e876e59ec5cc0ec8390a217f0",
+    "engineV9Certified": 969,
+    "remainingTo1000": 31
+  },
+  "cards": [
+    {
+      "id": "22567609",
+      "konamiId": 4922,
+      "name": "Nimble Momonga",
+      "kind": "effect-monster",
+      "officialText": "If this card is destroyed by battle and sent to the GY: Gain 1000 LP, then you can Special Summon any number of Nimble Momonga from your Deck in face-down Defense Position.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4922&request_locale=en",
+      "firstTcgRelease": "2002-09-16",
+      "set": "MRL-086",
+      "admitted": false,
+      "certified": false
+    },
+    {
+      "id": "95178994",
+      "konamiId": 4921,
+      "name": "Giant Germ",
+      "kind": "effect-monster",
+      "officialText": "When this card is destroyed by battle and sent to the Graveyard: Inflict 500 damage to your opponent, then you can Special Summon any number of Giant Germs from your Deck in face-up Attack Position.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4921&request_locale=en",
+      "firstTcgRelease": "2002-09-16",
+      "set": "MRL-085",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "behaviorTests": {
+    "suite": "tests/battleDestroyedSwarmTagAdapter.test.cjs",
+    "authoredCases": 30,
+    "adapterBehaviorVerifiedCards": 0,
+    "engineBehaviorCertifiedCards": 0,
+    "execution": "pending-CI",
+    "coverage": [
+      "gatilho exige destruição em batalha e envio ao Cemitério compartilhado",
+      "ganho de 1000 LP compartilhado para Nimble Momonga",
+      "dano de 500 LP à equipe adversária para Giant Germ",
+      "seleção opcional de cópias do Deck físico ativo da equipe controladora",
+      "posições corretas: face-down Defense e face-up Attack",
+      "capacidade real de três Monster Zones, revalidação de seleção e ausência de retarget",
+      "embaralhamento HMAC persistido, replay idempotente e seed não exposto",
+      "UIDs físicos, mãos privadas, Decks dos parceiros, Field Zone e inventário conservados",
+      "Deck 20–30, mão 6 somente na End Phase, zonas 3+3 e Extra Deck 5"
+    ]
+  },
+  "counts": {
+    "baselineEngineV9Certified": 969,
+    "target": 1000,
+    "remaining": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertificates": 0,
+    "automaticCertifications": 0,
+    "inventoryGrants": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "end",
+    "inventoryGrants": false
+  },
+  "integration": {
+    "status": "pending-handoff",
+    "targetPR": 17,
+    "centralFilesModified": false,
+    "catalogModified": false,
+    "certificationsModified": false,
+    "discordCommandsModified": false,
+    "playerDataModified": false,
+    "productionTouched": false
+  },
+  "limits": [
+    "Adapter isolado: não altera resolver central, catálogo, certificações, comandos Discord, SQLite ou produção.",
+    "As duas cartas permanecem fora do catálogo jogável; nenhum certificado é criado por importação.",
+    "O adapter aplica a mudança de LP ao estado TagDuel, mas a integração central deve executar a checagem de vitória após a resolução da cadeia.",
+    "O gateway Discord live não foi executado."
+  ]
+}
