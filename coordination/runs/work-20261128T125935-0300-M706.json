@@ -2,7 +2,7 @@
   "runId": "work-20261128T125935-0300-M706",
   "mission": "M706",
   "priority": "P1",
-  "status": "ci-fix-2-awaiting",
+  "status": "ci-fix-3-awaiting",
   "branch": "feat/work-m706-battle-damage-deck-effects-20261128",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "startedAt": "2026-11-28T12:59:35-03:00",
@@ -77,7 +77,8 @@
     "Implementado adapter isolado para Vampire Lady e Nubian Guard com eventos de dano de batalha positivo, seleção privada do Deck do assento adversário ativo, GY compartilhado e retorno ao Deck do proprietário físico.",
     "Incluídos testes de privacidade, escolha inválida, cartas ausentes, alvo/source stale, negação, replay, conservação de inventário e invariantes 20–30/3+3/Extra 5/mão 6 apenas na End Phase.",
     "CI M706 #46166054283 confirmou npm ci, typecheck e build; a suíte não iniciou por erro sintático de aspas no nome de um teste. Corrigido o título e a validação de seleção para que fonte perdida/negada não exija escolha privada.",
-    "CI M706 #46166184995 detectou referência `selected` removida durante o ajuste da validação de escolha; restaurado o binding selecionado antes da checagem de UID/epoch."
+    "CI M706 #46166184995 detectou referência `selected` removida durante o ajuste da validação de escolha; restaurado o binding selecionado antes da checagem de UID/epoch.",
+    "CI M706 #46166263241: typecheck e build passaram; 16/17 cenários passaram. O único teste assumia mão inicial 5, mas o TagDuel fixture inicia com 4; o cenário foi tornado determinístico preenchendo a mão até 7 e mantendo monstros no Deck para a escolha."
   ],
   "changes": [
     "src/battleDamageDeckTagAdapter.ts",
@@ -88,11 +89,11 @@
     "coordination/runs/work-20261128T125935-0300-M706.json"
   ],
   "tests": {
-    "focused": "pending retry",
-    "typecheck": "failed once: missing selected binding; fix committed",
-    "build": "not run after typecheck failure",
-    "audit": "not run",
-    "fullRegression": "not run; known base failures in M696",
+    "focused": "16/17 passed; one fixture assumed initial hand size 5, corrected",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "pending retry",
+    "fullRegression": "not run; base has existing M696 failures",
     "discordLive": false
   },
   "pullRequest": null,

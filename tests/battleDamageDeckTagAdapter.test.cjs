@@ -207,13 +207,15 @@ test('Vampire Lady revalidates negation at resolution and makes replay idempoten
 });
 
 test('Vampire Lady does not discard a seven-card hand during the Battle Phase',()=>{
- const session=setup(),{event,plan}=prepareVampire(session,'vampire-hand-seven','spell');
- const opponent=session.duel.core.players[plan.opponentTeam],drawn=opponent.deck.shift();
- assert.ok(drawn);opponent.hand.push(drawn);synchronizeCardLifetimes(session.duel.core);
- assert.equal(opponent.hand.length,6);
- const extra=opponent.deck.shift();assert.ok(extra);opponent.hand.push(extra);
+ const session=setup(),{event,plan}=prepareVampire(session,'vampire-hand-seven','monster');
+ const opponent=session.duel.core.players[plan.opponentTeam];
+ while(opponent.hand.length<7){
+  const next=opponent.deck.shift();assert.ok(next);opponent.hand.push(next);
+ }
+ synchronizeCardLifetimes(session.duel.core);
  assert.equal(opponent.hand.length,7);
  const options=adapter.listVampireLadyDeckOptions(session,event.eventId,plan.opponentSeat);
+ assert.ok(options.length>0);
  const result=adapter.resolveVampireLadyEffect(session,event.eventId,options[0].uid);
  assert.equal(result.status,'sent-to-grave');assert.equal(opponent.hand.length,7);
 });

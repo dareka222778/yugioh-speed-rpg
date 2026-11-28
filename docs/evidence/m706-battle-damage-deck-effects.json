@@ -34,7 +34,7 @@
   ],
   "behaviorTests": {
     "suite": "tests/battleDamageDeckTagAdapter.test.cjs",
-    "authoredCases": 16,
+    "authoredCases": 17,
     "adapterBehaviorVerifiedCards": 2,
     "engineBehaviorCertifiedCards": 0,
     "execution": "pending-CI",
