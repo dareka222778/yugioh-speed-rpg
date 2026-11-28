@@ -262,15 +262,15 @@ test('self-set is rejected outside the controller Main Phase and for a face-down
   duel.core.phase='battle';
   assert.throws(()=>planCobramanSakuzySelfSet(duel,source.uid,lookup),/Fase Principal/);
   duel.core.phase='main';source.faceUp=false;
-  assert.throws(()=>planCobramanSakuzySelfSet(duel,source.uid,lookup),/face-up/);
+  assert.throws(()=>planCobramanSakuzySelfSet(duel,source.uid,lookup),/face para cima/);
   const opponentTurn=setup(1),opponentSource=putMonster(opponentTurn,0,0);
   assert.throws(()=>planCobramanSakuzySelfSet(opponentTurn,opponentSource.uid,lookup),/Fase Principal/);
 });
 test('a seven-card hand is not trimmed by the reveal; End Phase owns the hand-limit check',()=>{
   const duel=setup(),source=putMonster(duel);
   const held=holder(duel,0);
-  held.hand.push(take(duel,0,spellIds[4]));
-  held.hand.push(take(duel,0,trapIds[4]));
+  held.hand.push(held.deck.shift());
+  held.hand.push(held.deck.shift());
   assert.equal(held.hand.length,7);
   const plan=planCobramanSakuzyFlipFaceUp(duel,event(duel,source),source.uid,lookup);
   const result=resolveCobramanSakuzyFlipFaceUp(duel,plan);
