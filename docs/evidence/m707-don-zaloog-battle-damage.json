@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "mission": "M707",
+  "status": "isolated-adapter-only",
+  "baseline": {
+    "sharedBaseHead": "7294afb297b18d45d68afe4e4a3ab9b601e21bf5",
+    "engineV9Certified": 969,
+    "remainingTo1000": 31
+  },
+  "card": {
+    "id": "76922029",
+    "konamiId": 5426,
+    "name": "Don Zaloog",
+    "kind": "effect-monster",
+    "officialText": "When this card inflicts battle damage to your opponent: You can activate 1 of these effects: discard 1 random card from their hand; or send the top 2 cards of their Deck to the GY.",
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5426&ope=2&request_locale=en",
+    "firstTcgRelease": "2003-07-18",
+    "set": "PGD-029",
+    "admitted": false,
+    "certified": false,
+    "status": "adapter-tested-pending-engine-integration"
+  },
+  "behaviorTests": {
+    "suite": "tests/donZaloogBattleDamageTagAdapter.test.cjs",
+    "authoredCases": 18,
+    "adapterBehaviorVerifiedCards": 1,
+    "engineBehaviorCertifiedCards": 0,
+    "execution": "pending-CI",
+    "coverage": [
+      "gatilho somente após dano de batalha positivo",
+      "modo descarte aleatório usa somente a mão privada do assento adversário ativo",
+      "modo mill envia até duas cartas do topo do Deck físico ativo ao Cemitério compartilhado, em ordem",
+      "Deck com zero/uma carta e mão vazia não concedem cartas nem consomem RNG desnecessariamente",
+      "randomIndex usa DuelRandom HMAC persistido e server-private; seed nunca retorna ao cliente",
+      "gatilho já ativado resolve mesmo se a fonte sair do campo; negação na cadeia é explícita",
+      "replay idempotente, UIDs físicos, mãos/Decks de parceiros e invariantes 20–30/3+3/Extra 5/mão 6 End Phase"
+    ]
+  },
+  "counts": {
+    "baselineEngineV9Certified": 969,
+    "target": 1000,
+    "remaining": 31,
+    "adapterBehaviorVerifiedCards": 1,
+    "newEngineCertificates": 0,
+    "automaticCertifications": 0,
+    "inventoryGrants": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "end",
+    "inventoryGrants": false
+  },
+  "integration": {
+    "status": "pending-handoff",
+    "targetPR": 17,
+    "centralFilesModified": false,
+    "catalogModified": false,
+    "certificationsModified": false,
+    "discordCommandsModified": false,
+    "playerDataModified": false,
+    "productionTouched": false
+  },
+  "limits": [
+    "Adapter isolado: não altera resolver central, catálogo, certificações, comandos Discord, SQLite ou produção.",
+    "Don Zaloog permanece fora do catálogo jogável e não é certificado por importação.",
+    "O modo de descarte aleatório usa o fluxo DuelRandom já persistido em DuelState.random; a integração deve persistir o estado atualizado atomicamente junto com o movimento da carta.",
+    "O gateway Discord live não foi executado."
+  ]
+}
