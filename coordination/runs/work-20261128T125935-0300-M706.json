@@ -2,15 +2,15 @@
   "runId": "work-20261128T125935-0300-M706",
   "mission": "M706",
   "priority": "P1",
-  "status": "reserved-and-implementing",
+  "status": "implemented-awaiting-ci",
   "branch": "feat/work-m706-battle-damage-deck-effects-20261128",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "startedAt": "2026-11-28T12:59:35-03:00",
   "endedAt": null,
   "effectiveWorkMinutes": 0,
   "minimumEffectiveWorkMinutes": 60,
-  "sharedBaseHead": "0e79ea473368988024dc1d9ca12c1e34c418bf81",
-  "branchBaseHead": null,
+  "sharedBaseHead": "7294afb297b18d45d68afe4e4a3ab9b601e21bf5",
+  "branchBaseHead": "7294afb297b18d45d68afe4e4a3ab9b601e21bf5",
   "headSha": null,
   "conditionalHeadUpdate": true,
   "reservedFiles": [
@@ -73,17 +73,24 @@
     }
   },
   "blocksCompleted": [
-    "HEAD compartilhado verificado em 0e79ea473368988024dc1d9ca12c1e34c418bf81; comparação f88f97b..branch confirmou avanço de um commit e HEAD atual idêntico a 0e79ea.",
-    "IDs 26495087 e 51616747 ausentes de cardMetadata/cardCertifications e sem PR/branch específica encontrada; nenhuma reserva conflitante identificada.",
-    "Reserva P1 M706 preparada em seis caminhos exclusivos; escrita de coordenação protegida por compare-and-swap."
+    "Verificado HEAD real 7294afb297b18d45d68afe4e4a3ab9b601e21bf5 na branch compartilhada e na branch isolada M706; coordination/state.json estava defasado em 0e79ea.",
+    "Implementado adapter isolado para Vampire Lady e Nubian Guard com eventos de dano de batalha positivo, seleção privada do Deck do assento adversário ativo, GY compartilhado e retorno ao Deck do proprietário físico.",
+    "Incluídos testes de privacidade, escolha inválida, cartas ausentes, alvo/source stale, negação, replay, conservação de inventário e invariantes 20–30/3+3/Extra 5/mão 6 apenas na End Phase."
   ],
-  "changes": [],
+  "changes": [
+    "src/battleDamageDeckTagAdapter.ts",
+    "tests/battleDamageDeckTagAdapter.test.cjs",
+    "docs/evidence/m706-battle-damage-deck-effects.json",
+    "scripts/audit-battle-damage-deck-m706.cjs",
+    ".github/workflows/m706-battle-damage-deck.yml",
+    "coordination/runs/work-20261128T125935-0300-M706.json"
+  ],
   "tests": {
-    "focused": null,
-    "typecheck": null,
-    "build": null,
-    "audit": null,
-    "fullRegression": null,
+    "focused": "pending GitHub Actions",
+    "typecheck": "pending GitHub Actions",
+    "build": "pending GitHub Actions",
+    "audit": "pending GitHub Actions",
+    "fullRegression": "not run yet; base HEAD has pre-existing M696 failures",
     "discordLive": false
   },
   "pullRequest": null,
@@ -93,10 +100,11 @@
     "backupVerified": false
   },
   "blockers": [
-    "Integração central/certificação depende de transferência explícita; nenhum arquivo central será editado antes da liberação.",
-    "Validação live do gateway Discord ainda não executada."
+    "Integração central/certificação depende de transferência explícita no PR #17; nenhum arquivo central foi alterado.",
+    "CI integral do HEAD base apresenta falhas M696 em tests/ragingFlameSpriteTagAdapter.test.cjs; M706 ainda precisa de CI focada e regressão final.",
+    "Validação live do gateway Discord não executada."
   ],
-  "nextTask": "Implementar e testar os dois efeitos pós-dano de batalha, incluindo seleção privada do oponente, deck físico, Cemitério compartilhado, UID/epoch, replay e regras 20–30/3+3/Extra 5/mão 6 End Phase.",
+  "nextTask": "Aguardar CI focada; corrigir qualquer falha M706. Em seguida, abrir PR draft e preparar a próxima família de cartas em branch própria, sem tocar nos arquivos centrais.",
   "nextWindow": "2026-11-28T17:30:00-03:00",
   "releasedToAuxiliary": []
 }

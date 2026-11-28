@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "mission": "M706",
+  "status": "isolated-adapter-only",
+  "baseline": {
+    "sharedBaseHead": "7294afb297b18d45d68afe4e4a3ab9b601e21bf5",
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "source": "last shared coordination checkpoint; 2026-11-28"
+  },
+  "cards": [
+    {
+      "id": "26495087",
+      "konamiId": 5958,
+      "name": "Vampire Lady",
+      "kind": "effect-monster",
+      "officialSummary": "Após causar dano de batalha, declara Monstro/Magia/Armadilha; o oponente escolhe uma carta daquele tipo no próprio Deck e a envia ao Cemitério.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5958&request_locale=en",
+      "admitted": false,
+      "certified": false,
+      "status": "adapter-tested-pending-engine-integration"
+    },
+    {
+      "id": "51616747",
+      "konamiId": 6028,
+      "name": "Nubian Guard",
+      "kind": "effect-monster",
+      "officialSummary": "Após causar dano de batalha, pode escolher uma Magia Contínua no próprio Cemitério e colocá-la no topo do Deck.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6028&request_locale=en",
+      "admitted": false,
+      "certified": false,
+      "status": "adapter-tested-pending-engine-integration"
+    }
+  ],
+  "behaviorTests": {
+    "suite": "tests/battleDamageDeckTagAdapter.test.cjs",
+    "authoredCases": 16,
+    "adapterBehaviorVerifiedCards": 2,
+    "engineBehaviorCertifiedCards": 0,
+    "execution": "pending-CI",
+    "coverage": [
+      "Vampire Lady: gatilho somente após dano de batalha positivo",
+      "declaração de tipo e escolha privada restrita ao Deck do assento adversário ativo",
+      "envio do UID escolhido ao Cemitério compartilhado adversário sem revelar o Deck do parceiro",
+      "opção vazia quando não há carta do tipo declarado",
+      "Nubian Guard: alvo deve ser Magia Contínua no Cemitério da própria equipe",
+      "retorno ao topo do Deck do proprietário físico, inclusive parceiro inativo",
+      "vínculos UID/epoch, fonte/alvo perdidos, negação e replay idempotente",
+      "mãos privadas invariantes, mão 7 preservada durante Battle Phase, Deck 20–30, Extra 5 e zonas 3+3"
+    ]
+  },
+  "counts": {
+    "baselineEngineV9Certified": 969,
+    "target": 1000,
+    "remaining": 31,
+    "adapterBehaviorVerifiedCards": 2,
+    "newEngineCertificates": 0,
+    "automaticCertifications": 0,
+    "inventoryGrants": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "spellTrapZonesShared": true,
+    "handLimit": 6,
+    "handCheck": "end",
+    "inventoryGrants": false
+  },
+  "integration": {
+    "status": "pending-handoff",
+    "targetPR": 17,
+    "files": [
+      "src/monsterEffects.ts",
+      "src/duelEngineCurrent.ts",
+      "src/effectRegistry.ts",
+      "src/cardMetadata.ts",
+      "src/cardCertifications.ts"
+    ],
+    "centralFilesModified": false,
+    "catalogModified": false,
+    "certificationsModified": false,
+    "discordCommandsModified": false,
+    "playerDataModified": false,
+    "productionTouched": false
+  },
+  "limits": [
+    "Adapter isolado: não altera resolver central, metadata, catálogo, certificações, comandos Discord, SQLite ou produção.",
+    "As duas cartas permanecem fora do catálogo jogável e não são certificadas por importação.",
+    "A escolha de Vampire Lady é retornada somente ao assento adversário ativo; a camada Discord/servidor deve entregar essa lista por canal privado.",
+    "O envio de Vampire Lady para o Cemitério é público, mas o conteúdo dos Decks e as opções não são publicadas.",
+    "A integração central deve emitir o evento após o dano de batalha e respeitar a janela de resolução; gateway Discord ao vivo não foi executado."
+  ]
+}
