@@ -1,0 +1,51 @@
+name: M704 Standby and End Phase burn adapters
+on:
+  push:
+    branches:
+      - feat/work-m704-standby-endphase-burn-20261128
+    paths:
+      - 'src/standbyEndPhaseBurnTagAdapter.ts'
+      - 'tests/standbyEndPhaseBurnTagAdapter.test.cjs'
+      - 'docs/evidence/m704-standby-endphase-burn.json'
+      - 'scripts/audit-standby-endphase-burn-m704.cjs'
+      - '.github/workflows/m704-standby-endphase-burn.yml'
+  pull_request:
+    paths:
+      - 'src/standbyEndPhaseBurnTagAdapter.ts'
+      - 'tests/standbyEndPhaseBurnTagAdapter.test.cjs'
+      - 'docs/evidence/m704-standby-endphase-burn.json'
+      - 'scripts/audit-standby-endphase-burn-m704.cjs'
+      - '.github/workflows/m704-standby-endphase-burn.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  standby-endphase-burn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Certification integrity (must not auto-admit M704)
+        run: npm run check:cards
+      - name: Focused behavior suite
+        run: node --test tests/standbyEndPhaseBurnTagAdapter.test.cjs
+      - name: Classic Tag Duel rules and layout
+        run: npm run audit:tag-classic
+      - name: Classic Tag Duel session lifecycle
+        run: npm run audit:tag-classic-sessions
+      - name: Full regression suite
+        run: npm test
+      - name: Evidence and non-admission audit
+        if: always()
+        run: node scripts/audit-standby-endphase-burn-m704.cjs

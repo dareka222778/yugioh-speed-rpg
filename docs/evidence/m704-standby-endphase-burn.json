@@ -1,0 +1,85 @@
+{
+  "mission": "M704",
+  "runId": "work-20261128T085932-0300-M704",
+  "priority": "P1",
+  "branch": "feat/work-m704-standby-endphase-burn-20261128",
+  "baseBranch": "feat/rea-engine-recovery-20261026",
+  "baseHead": "35cb0d8762a2dcb988c760b00b5b82d64d670487",
+  "historicalCutoff": "2004-09-30",
+  "cards": [
+    {
+      "id": "45985838",
+      "name": "Solar Flare Dragon",
+      "konamiCid": 5974,
+      "type": "FIRE/Pyro Effect Monster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1000,
+      "firstReleaseOCG": "2003-11-20",
+      "firstReleaseTCG": "2004-06-01",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5974&request_locale=en",
+      "text": "While you control another Pyro-Type monster, this card cannot be attacked. During each of your End Phases: Inflict 500 damage to your opponent.",
+      "adapterBehavior": [
+        "End Phase trigger queues 500 damage for the opposing team once per physical turn and per face-up copy.",
+        "Cannot be attacked while another face-up Pyro monster is controlled on the same shared team field; the source itself is excluded.",
+        "Negation, source departure, control change, stale UID/epoch binding and replay are checked."
+      ]
+    },
+    {
+      "id": "52090844",
+      "name": "Bowganian",
+      "konamiCid": 5687,
+      "type": "DARK/Machine Effect Monster",
+      "level": 3,
+      "atk": 1300,
+      "def": 1000,
+      "firstReleaseOCG": "2003-04-24",
+      "firstReleaseTCG": "2004-03-01",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5687&request_locale=en",
+      "text": "Once per turn, during your Standby Phase: Inflict 600 damage to your opponent.",
+      "adapterBehavior": [
+        "Standby Phase trigger queues 600 damage for the opposing team once per physical turn and per face-up copy.",
+        "A second event for the same source/phase/turn is rejected as already used.",
+        "Negation, source departure, control change, stale UID/epoch binding and replay are checked."
+      ]
+    }
+  ],
+  "behaviorVerification": {
+    "adapterBehaviorVerifiedCards": 2,
+    "focusedTestCases": 22,
+    "engineCertifiedCards": 0,
+    "catalogAdmissions": 0,
+    "automaticCertifications": 0,
+    "testFile": "tests/standbyEndPhaseBurnTagAdapter.test.cjs"
+  },
+  "ownerRules": {
+    "mainDeckPerPhysicalSeat": "20-30",
+    "extraDeckPerPhysicalSeat": 5,
+    "monsterZonesPerTeam": 3,
+    "spellTrapZonesPerTeam": 3,
+    "fieldZone": "separate",
+    "handLimit": 6,
+    "handLimitTiming": "End Phase only; adapter does not discard during effect resolution",
+    "physicalOwnerUidPreserved": true,
+    "teamFieldAndLpShared": true,
+    "privateHandsAndDecksPreserved": true
+  },
+  "safety": {
+    "inventoryGranted": 0,
+    "playerDataChanged": false,
+    "centralResolverChanged": false,
+    "metadataChanged": false,
+    "certificationRegistryChanged": false,
+    "discordCommandsChanged": false,
+    "databaseChanged": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false,
+    "liveDiscordValidation": false
+  },
+  "integrationBoundary": "Adapter returns an idempotent damage instruction; the authoritative engine must apply LP changes and victory checks. Central event hooks and catalog admission require explicit handoff/review.",
+  "researchReferences": [
+    "https://ygoprodeck.com/card/solar-flare-dragon-3917",
+    "https://ygoprodeck.com/card/bowganian-4435"
+  ]
+}
