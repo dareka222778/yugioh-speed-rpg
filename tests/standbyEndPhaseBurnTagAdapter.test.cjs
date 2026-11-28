@@ -258,7 +258,7 @@ test('a negated Solar Flare Dragon can be attacked despite another Pyro',()=>{
 test('the adapter does not enforce the six-card hand limit before End Phase',()=>{
  const duel=base(),solar=addMonster(duel,0,0,solarPlaceholder);
  const held=holder(duel,0);
- for(const id of deck.filter(id=>id!==solarPlaceholder).slice(0,3))moveToHand(duel,0,id);
+ while(held.hand.length<7){const card=held.deck.shift();assert.ok(card,'Deck físico deve ter carta para o teste de mão 7.');held.hand.push(card);}
  assert.equal(held.hand.length,7);
  const captured=captureBurnPhaseEvent(duel,createBurnLedger(),phaseEvent(duel,'end','overflow-before-end'),lookupsFor());
  assert.equal(captured.scheduled,1);

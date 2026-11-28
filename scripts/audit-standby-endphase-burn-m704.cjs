@@ -27,7 +27,7 @@ for(const id of ids){
  assert.equal(certifications.includes(id),false,'Card unexpectedly certified: '+id);
  assert.ok(adapter.includes(id),'Adapter identity constant missing: '+id);
 }
-assert.equal((tests.match(/\\btest\\(/g)||[]).length,22,'Focused test count changed; update evidence deliberately.');
+assert.equal((tests.match(/\btest\(/g)||[]).length,22,'Focused test count changed; update evidence deliberately.');
 assert.ok(workflow.includes('npm run check'));
 assert.ok(workflow.includes('npm run build'));
 assert.ok(workflow.includes('npm test'));
