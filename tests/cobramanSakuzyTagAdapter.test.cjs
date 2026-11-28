@@ -304,3 +304,46 @@ test('reveal never grants inventory or changes private hands, Decks or Extra Dec
   assert.deepEqual(decks(result.state),beforeDecks);
   assert.deepEqual(result.state.core.players.map(player=>player.extra.map(card=>card.uid)),beforeExtra);
 });
+
+test('the original controller keeps a pending trigger after control changes before resolution',()=>{
+  const duel=setup(0),source=putMonster(duel,0,0);
+  const set=putBackrow(duel,1,1,trapIds[0],false);
+  const plan=planCobramanSakuzyFlipFaceUp(duel,event(duel,source),source.uid,lookup);
+  duel.core.players[0].monsters=duel.core.players[0].monsters.filter(monster=>monster.uid!==source.uid);
+  duel.core.players[1].monsters.push(source);
+  synchronizeCardLifetimes(duel.core);
+  const result=resolveCobramanSakuzyFlipFaceUp(duel,plan);
+  assert.equal(result.privateReveal.controllerTeam,0);
+  assert.equal(result.privateReveal.recipientSeat,duel.active[0]);
+  assert.deepEqual(result.privateReveal.cards.map(card=>card.uid),[set.uid]);
+});
+test('a reveal plan is rejected after its turn has advanced',()=>{
+  const duel=setup(),source=putMonster(duel);
+  const plan=planCobramanSakuzyFlipFaceUp(duel,event(duel,source),source.uid,lookup);
+  duel.core.turn++;
+  assert.throws(()=>resolveCobramanSakuzyFlipFaceUp(duel,plan),/obsoleto ou inválido/);
+});
+test('a face-up Field Spell is not included among Set cards',()=>{
+  const duel=setup(),source=putMonster(duel);
+  const field=putField(duel,1,1,spellIds[0],true);
+  const result=resolveCobramanSakuzyFlipFaceUp(duel,
+    planCobramanSakuzyFlipFaceUp(duel,event(duel,source),source.uid,lookup));
+  assert.equal(result.privateReveal.cards.some(card=>card.uid===field.uid),false);
+});
+test('a malformed physical owner in the Field Zone fails closed',()=>{
+  const duel=setup(),source=putMonster(duel);
+  const field=putField(duel,1,1,spellIds[0],false);
+  field.uid='not-a-physical-owner';
+  const plan=planCobramanSakuzyFlipFaceUp(duel,event(duel,source),source.uid,lookup);
+  assert.throws(()=>resolveCobramanSakuzyFlipFaceUp(duel,plan),/UID sem proprietário/);
+});
+test('the reveal is routed to the active physical teammate, not the inactive partner',()=>{
+  const duel=setup(2),source=putMonster(duel,0,0);
+  const set=putBackrow(duel,1,1,trapIds[0],false);
+  assert.equal(duel.active[0],2);
+  const plan=planCobramanSakuzyFlipFaceUp(duel,event(duel,source),source.uid,lookup);
+  const result=resolveCobramanSakuzyFlipFaceUp(duel,plan);
+  assert.equal(result.privateReveal.recipientSeat,2);
+  assert.notEqual(result.privateReveal.recipientSeat,0);
+  assert.deepEqual(result.privateReveal.cards.map(card=>card.uid),[set.uid]);
+});

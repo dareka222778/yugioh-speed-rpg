@@ -32,7 +32,7 @@
   },
   "tests": {
     "suite": "tests/cobramanSakuzyTagAdapter.test.cjs",
-    "authoredCases": 24,
+    "authoredCases": 29,
     "scenarios": [
       "official identity absent from playable metadata and certifications",
       "Flip Summon, battle flip and effect flip all trigger",
@@ -57,7 +57,12 @@
       "self-set rejects wrong phase, wrong team turn and face-down source",
       "seven-card hand is not trimmed before End Phase",
       "reveal preserves the 20-30 Deck, Extra Deck 5, 3+3 zones and separate Field Zone",
-      "reveal never grants inventory or changes private hands, Decks or Extra Decks"
+      "reveal never grants inventory or changes private hands, Decks or Extra Decks",
+      "the original controller retains a pending trigger after control changes before resolution",
+      "stale reveal plans are rejected after turn advances",
+      "face-up Field Spell is excluded from Set-card reveal",
+      "malformed physical owner in Field Zone fails closed",
+      "reveal is routed to the active physical teammate, not inactive partner"
     ]
   },
   "counts": {

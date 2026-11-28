@@ -14,6 +14,7 @@ assert.equal(registry.getPlayableCard(adapter.COBRAMAN_SAKUZY_ID),undefined);
 assert.equal(registry.engineCard(adapter.COBRAMAN_SAKUZY_ID),undefined);
 assert.equal(registry.getCardStatus(adapter.COBRAMAN_SAKUZY_ID),undefined);
 assert.equal(registry.enabledCardIds.includes(adapter.COBRAMAN_SAKUZY_ID),false);
+assert.equal(registry.enabledCardIds.length,evidence.counts.baselineEngineV9Certified);
 assert.equal(evidence.counts.baselineEngineV9Certified,969);
 assert.equal(evidence.counts.newEngineCertificates,0);
 assert.equal(evidence.counts.automaticCertifications,0);
