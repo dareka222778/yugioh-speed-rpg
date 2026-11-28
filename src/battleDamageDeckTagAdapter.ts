@@ -263,6 +263,7 @@ export function resolveVampireLadyEffect(
  }else{
   if(!selectedUid||!options.some(option=>option.uid===selectedUid))
    throw new Error('Selecione uma carta da lista privada do próprio Deck.');
+  const selected=options.find(option=>option.uid===selectedUid)!;
   const deck=session.duel.core.players[plan.opponentTeam].deck;
   const index=deck.findIndex(card=>card.uid===selectedUid);
   if(!selected||index<0||!targetBindingValid(session.duel.core,selected.binding))status='selected-card-lost';
