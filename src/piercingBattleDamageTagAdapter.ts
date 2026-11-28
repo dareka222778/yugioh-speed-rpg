@@ -222,7 +222,7 @@ export function prepareAfterDamageStep(
  if(Object.hasOwn(session.pending,event.eventId)||Object.hasOwn(session.receipts,event.eventId))
   throw new Error('Evento pós-batalha duplicado.');
  const sourceBinding=bindTarget(session.duel.core,event.attackerUid);
- if(!sourceBinding||sourceBinding.zone!=='monster')throw new Error('Vínculo físico do atacante ausente.');
+ if(!sourceBinding||sourceBinding.zone!=='monsters')throw new Error('Vínculo físico do atacante ausente.');
  const payload={eventId:event.eventId,attackerUid:event.attackerUid,definitionId:definition.id,effectKind:definition.effect as 'spear-dragon'|'mefist',
   attackerTeam:team,attackerSeat:event.attackerSeat,opponentSeat:session.duel.active[1-team] as PiercingSeat,
   turn:event.turn,damageToOpponent:event.damageToOpponent,sourceBinding};

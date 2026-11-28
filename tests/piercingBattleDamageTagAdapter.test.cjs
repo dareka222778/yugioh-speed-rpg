@@ -92,7 +92,7 @@ function combatScenario(attackerId,attackerTeam=0,options={}){
 }
 function oxScenario(raceId,options={}){
  const session=setup(),team=0,active=session.duel.active[team],partner=(active+2)%4;
- const ox=moveToField(session,team,partner,fixture.ox,'atk',options.oxFaceUp??true,0,0);
+ const ox=moveToField(session,team,partner,fixture.ox,options.oxFaceUp===false?'def':'atk',options.oxFaceUp??true,0,0);
  const attacker=moveToField(session,team,active,raceId,'atk',true,5000,0);
  const defender=moveToField(session,1,session.duel.active[1],fixture.warrior,'def',true,0,0);
  return {session,ox,attacker,defender,team};
@@ -216,7 +216,8 @@ test('A team battle-protection flag prevents piercing LP damage',()=>{
 test('The piercing calculation uses current battle ATK/DEF modifiers',()=>{
  const x=combatScenario(fixture.dric,0,{atkBoost:650,defBoost:125});
  const result=adapter.calculatePiercingDamage(x.session,x.attacker.uid,x.defender.uid);
- assert.equal(result.damage,Math.max(0,atk(x.attacker,x.session.duel.core)-def(x.defender,x.session.duel.core)));
+ const context={...x.session.duel.core,pending:{kind:'attack',actor:x.attackerTeam,card:x.attacker.uid,target:x.defender.uid,stage:'calculation'}};
+ assert.equal(result.damage,Math.max(0,atk(x.attacker,context)-def(x.defender,context)));
 });
 
 test('Spear Dragon changes to Defense Position at the end of the Damage Step even with zero damage',()=>{

@@ -27,7 +27,8 @@
     "Implementei efeito pós-Damage Step de Spear Dragon e descarte aleatório HMAC de Mefist apenas após dano real.",
     "Escrevi cenários focados para proteção de dano, mão física ativa, propriedade física, RNG, zonas e inventário.",
     "Nenhum arquivo central, catálogo, certificação, comando Discord, SQLite ou produção foi alterado.",
-    "Ajustei o conjunto M709 para 44 cenários, incluindo battleDamageGuard por atacante e prova de que a mão acima de seis não é automaticamente descartada durante a Battle Phase."
+    "Ajustei o conjunto M709 para 44 cenários, incluindo battleDamageGuard por atacante e prova de que a mão acima de seis não é automaticamente descartada durante a Battle Phase.",
+    "A primeira CI M709 (run 46188800092) detectou um único erro de tipo: TargetBinding usa a zona 'monsters'. Corrigi a zona e reforcei a fixture de Ox face-down e a comparação de ATK/DEF com o mesmo contexto de cálculo."
   ],
   "changes": [
     "src/piercingBattleDamageTagAdapter.ts",
@@ -45,8 +46,8 @@
     "inventoryGranted": 0
   },
   "tests": {
-    "focused": "pending GitHub Actions",
-    "typecheck": "pending GitHub Actions",
+    "focused": "pending rerun",
+    "typecheck": "first push run 46188800092 failed on TargetBinding zone literal; fix committed, rerun pending",
     "build": "pending GitHub Actions",
     "audit": "pending GitHub Actions",
     "fullRegression": "not run; active M696 Engine validation failure remains separate",
