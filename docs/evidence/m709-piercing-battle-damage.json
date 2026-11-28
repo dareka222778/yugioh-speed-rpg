@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "mission": "M709",
+  "status": "isolated-adapter-awaiting-ci",
+  "baseline": {
+    "sharedBaseHead": "191c60760770241830341c97641b6fca06c7aafb",
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "m708AdapterBehaviorVerifiedCards": 2
+  },
+  "cards": [
+    {
+      "id": "88369727",
+      "konamiId": 5334,
+      "name": "Spear Dragon",
+      "officialText": "If this card attacks a Defense Position monster, inflict piercing battle damage. If this card attacks, it is changed to Defense Position at the end of the Damage Step.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5334&ope=2&request_locale=en",
+      "firstTcgRelease": "2003-06-06",
+      "set": "LOD-035",
+      "admitted": false,
+      "certified": false
+    },
+    {
+      "id": "65240384",
+      "konamiId": 5887,
+      "name": "Dark Driceratops",
+      "officialText": "If this card attacks a Defense Position monster, inflict piercing battle damage.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5887&ope=2",
+      "firstTcgRelease": "2004-03-01",
+      "set": "IOC-073",
+      "admitted": false,
+      "certified": false
+    },
+    {
+      "id": "46820049",
+      "konamiId": 5771,
+      "name": "Mefist the Infernal General",
+      "officialText": "If this card attacks a Defense Position monster, inflict piercing battle damage. If this card inflicts battle damage to your opponent: Make your opponent discard 1 random card.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5771&ope=2&request_locale=en",
+      "firstTcgRelease": "2003-12-01",
+      "set": "DCR-066",
+      "admitted": false,
+      "certified": false
+    },
+    {
+      "id": "90846359",
+      "konamiId": 5884,
+      "name": "Enraged Battle Ox",
+      "officialText": "If your Beast, Beast-Warrior, or Winged Beast monster attacks a Defense Position monster, inflict piercing battle damage.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5884&ope=2&request_locale=en",
+      "firstTcgRelease": "2004-03-01",
+      "set": "IOC-070",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "behaviorTests": {
+    "suite": "tests/piercingBattleDamageTagAdapter.test.cjs",
+    "authoredCases": 32,
+    "adapterBehaviorVerifiedCards": 0,
+    "engineBehaviorCertifiedCards": 0,
+    "execution": "pending-CI",
+    "coverage": [
+      "piercing intrínseco de Spear Dragon, Dark Driceratops e Mefist",
+      "aura de Enraged Battle Ox para Beast/Beast-Warrior/Winged Beast, inclusive parceiro físico",
+      "ATK/DEF atuais e cálculo de diferença com modificadores de combate",
+      "prevenção de dano e proteção da equipe",
+      "mudança de Spear Dragon para Defesa no fim do Damage Step",
+      "descarte aleatório de Mefist apenas quando o core reporta dano de batalha real",
+      "mão física ativa do oponente, HMAC persistido, sem seed público e replay idempotente",
+      "Decks privados, UID/propriedade física, mão 6 na End Phase, zonas 3+3, Extra 5 e inventário sem concessões"
+    ]
+  },
+  "counts": {
+    "baselineEngineV9Certified": 969,
+    "target": 1000,
+    "remaining": 31,
+    "m708AdapterBehaviorVerifiedCards": 2,
+    "m709AdapterBehaviorVerifiedCards": 0,
+    "newEngineCertificates": 0,
+    "automaticCertifications": 0,
+    "inventoryGrants": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "end",
+    "inventoryGrants": false
+  },
+  "integration": {
+    "status": "pending-handoff",
+    "targetPR": 17,
+    "centralFilesModified": false,
+    "catalogModified": false,
+    "certificationsModified": false,
+    "discordCommandsModified": false,
+    "playerDataModified": false,
+    "productionTouched": false
+  },
+  "limits": [
+    "Adapter isolado: não altera resolver central, catálogo, certificações, comandos Discord, SQLite ou produção.",
+    "O cálculo retorna dano perfurante para o resolver central aplicar uma única vez; o adapter pós-Damage Step não altera LP.",
+    "As quatro cartas permanecem fora do catálogo jogável; nenhum certificado é criado por importação.",
+    "O gateway Discord live não foi executado."
+  ]
+}

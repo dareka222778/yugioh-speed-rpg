@@ -1,0 +1,28 @@
+name: M709 piercing battle family
+on:
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - src/piercingBattleDamageTagAdapter.ts
+      - tests/piercingBattleDamageTagAdapter.test.cjs
+      - docs/evidence/m709-piercing-battle-damage.json
+      - scripts/audit-piercing-battle-damage-m709.cjs
+      - .github/workflows/m709-piercing-battle-damage.yml
+  push:
+    branches:
+      - feat/work-m709-piercing-battle-family-20261128
+jobs:
+  piercing-battle-family:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/piercingBattleDamageTagAdapter.test.cjs
+      - run: node scripts/audit-piercing-battle-damage-m709.cjs
