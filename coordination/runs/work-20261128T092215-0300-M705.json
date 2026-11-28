@@ -2,16 +2,16 @@
   "runId": "work-20261128T092215-0300-M705",
   "mission": "M705",
   "priority": "P1",
-  "status": "reserved-and-implementing",
+  "status": "completed-blocked-by-M696-regression; draft PR #625 open; reservation released",
   "branch": "feat/work-m705-flip-control-theft-20261128",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "startedAt": "2026-11-28T09:22:15-03:00",
-  "endedAt": null,
-  "effectiveWorkMinutes": 0,
+  "endedAt": "2026-11-28T13:12:49-03:00",
+  "effectiveWorkMinutes": null,
   "minimumEffectiveWorkMinutes": 60,
   "sharedBaseHead": "f88f97b42d4daa5346dcae3d8bfdf3227fdb9e03",
   "branchBaseHead": "f88f97b42d4daa5346dcae3d8bfdf3227fdb9e03",
-  "headSha": null,
+  "headSha": "52a31d5655be93f6c5309af928320c24df0383d2",
   "conditionalHeadUpdate": true,
   "reservedFiles": [
     "src/flipControlTheftTagAdapter.ts",
@@ -73,27 +73,67 @@
   "blocksCompleted": [
     "HEAD compartilhado confirmado em f88f97b42d4daa5346dcae3d8bfdf3227fdb9e03; branch isolada criada a partir deste SHA.",
     "Jowls of Dark Demise e Shadow Tamer ausentes de cardMetadata.ts/cardCertifications.ts e sem PR/branch específica encontrada.",
-    "Reserva M705 P1 em cinco arquivos de implementação e um checkpoint; nenhuma reserva de terceiros alterada."
+    "Reserva M705 P1 em cinco arquivos de implementação e um checkpoint; nenhuma reserva de terceiros alterada.",
+    "Revisão do adapter e das 30 regressões focadas no branch M705.",
+    "CI real: npm ci, check, build, 30/30 testes focados, auditoria de evidência e audit:tag-classic aprovados.",
+    "Regressão completa: 7.412/7.415; três falhas em tests/ragingFlameSpriteTagAdapter.test.cjs, escopo reservado por M696.",
+    "Pedido de transferência cooperativa enviado ao PR #619 (comentário 7242014619); nenhum arquivo M696 alterado."
   ],
-  "changes": [],
+  "changes": [
+    "src/flipControlTheftTagAdapter.ts",
+    "tests/flipControlTheftTagAdapter.test.cjs",
+    "docs/evidence/m705-flip-control-theft.json",
+    "scripts/audit-flip-control-theft-m705.cjs",
+    ".github/workflows/m705-flip-control-theft.yml"
+  ],
   "tests": {
-    "focused": null,
-    "typecheck": null,
-    "build": null,
-    "fullRegression": null,
+    "focused": "30/30 passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "passed",
+    "tagClassicAudit": "passed",
+    "fullRegression": "7412/7415; 3 failures in M696 reserved tests",
     "discordLive": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 625,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/625",
+    "state": "open",
+    "draft": true,
+    "headSha": "52a31d5655be93f6c5309af928320c24df0383d2"
+  },
   "production": {
     "merge": false,
     "deploy": false,
     "backupVerified": false
   },
   "blockers": [
-    "Handoff explícito para resolver central/catálogo/certificação pendente.",
-    "Validação de gateway Discord ao vivo não executada."
+    "Regressão global bloqueada por três testes do escopo M696; transferência solicitada e aguardada.",
+    "Integração central/certificação depende de handoff explícito no PR #17.",
+    "Validação live do gateway Discord não executada."
   ],
-  "nextTask": "Implementar captura/resolução de FLIP control theft, lease até End Phase, direct-attack permission de Jowls, alvo Fiend face-up de Shadow Tamer, testes 2v2 e auditoria de não-admissão.",
-  "nextWindow": "2026-11-28T12:30:00-03:00",
-  "releasedToAuxiliary": []
+  "nextTask": "M706: implementar Vampire Lady + Nubian Guard, gatilhos pós-dano de batalha com escolha privada do Deck adversário e retorno de Magia Contínua ao Deck físico do proprietário.",
+  "nextWindow": "2026-11-28T17:30:00-03:00",
+  "releasedToAuxiliary": [
+    "src/flipControlTheftTagAdapter.ts",
+    "tests/flipControlTheftTagAdapter.test.cjs",
+    "docs/evidence/m705-flip-control-theft.json",
+    "scripts/audit-flip-control-theft-m705.cjs",
+    ".github/workflows/m705-flip-control-theft.yml",
+    "coordination/runs/work-20261128T092215-0300-M705.json",
+    "PR #625 (draft; revisão permitida, sem merge/deploy)"
+  ],
+  "branchHeadSha": "52a31d5655be93f6c5309af928320c24df0383d2",
+  "effectiveWorkMinutesTracked": false,
+  "pr": 625,
+  "prDraft": true,
+  "workflowRun": 46162155896,
+  "counts": {
+    "baselineEngineV9Certified": 969,
+    "adapterBehaviorVerifiedCards": 2,
+    "newEngineCertifiedCards": 0,
+    "automaticCertifications": 0,
+    "inventoryGrants": 0
+  },
+  "scopeReleasedToAuxiliary": "Adapter M705 e testes liberados para revisão/continuação em branch própria. Arquivos M696 permanecem reservados e intocados."
 }
