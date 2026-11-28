@@ -217,6 +217,13 @@ test('Mill-two leaves the seven-card hand unchanged during Battle Phase',()=>{
  assert.deepEqual(opponent.hand.map(card=>card.uid),before);
 });
 
+test('Mill-two does not consume the random stream because its order is deterministic',()=>{
+ const session=setup(),{event}=prepare(session,'mill-no-rng','mill-two');
+ const before=session.duel.core.random.counter;
+ const result=adapter.resolveDonZaloogEffect(session,event.eventId);
+ assert.equal(result.status,'milled');assert.equal(session.duel.core.random.counter,before);
+ assert.equal(result.randomCounterBefore,before);assert.equal(result.randomCounterAfter,before);
+});
 test('Replay is idempotent and does not advance the persisted random stream twice',()=>{
  const session=setup(),{event}=prepare(session,'replay-random','random-discard');
  const first=adapter.resolveDonZaloogEffect(session,event.eventId),counter=session.duel.core.random.counter;
