@@ -2,12 +2,12 @@
   "runId": "work-20261128T173356-0300-M708",
   "mission": "M708",
   "priority": "P1",
-  "status": "implementation-published-awaiting-ci",
+  "status": "adapter-behavior-verified-pr-open-draft",
   "branch": "feat/work-m708-battle-destroyed-swarm-20261128",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "startedAt": "2026-11-28T17:33:56-03:00",
   "endedAt": null,
-  "effectiveWorkMinutes": 0,
+  "effectiveWorkMinutes": 10,
   "minimumEffectiveWorkMinutes": 60,
   "sharedBaseHead": "96f6f66ade3fc14e876e59ec5cc0ec8390a217f0",
   "branchBaseHead": "04808ceaa9180abbf4af48d89903656a2d1ab0ce",
@@ -27,12 +27,13 @@
     "Implementei adapter isolado com seleção opcional de cópias, LP compartilhado, posição correta, limite real de 3 zonas, revalidação, shuffle HMAC e idempotência.",
     "Escrevi 30 cenários focados para destruição por batalha, Deck físico ativo, privacidade dos parceiros, posições, LP, zonas, mão 6 na End Phase, Extra 5, RNG e conservação de inventário.",
     "Adicionei auditoria que impede admissão/certificação automática e workflow focado de typecheck, build, testes e auditoria.",
-    "Nenhum arquivo central, catálogo, certificação, comando Discord, SQLite ou produção foi alterado."
+    "Nenhum arquivo central, catálogo, certificação, comando Discord, SQLite ou produção foi alterado.",
+    "CI focada de push 46187862243 passou no SHA 40ca5d0be319564a2ea2818f4a621a3d76470ef1: npm run check, build, 30/30 testes e auditoria verdes; auditoria confirmou 969 engine cards, 2 cartas verificadas apenas no adapter, 0 certificados novos e 0 inventário concedido."
   ],
   "baseline": {
     "engineV9Certified": 969,
     "remainingTo1000": 31,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
     "newEngineCertified": 0,
     "inventoryGranted": 0
   },
@@ -44,14 +45,26 @@
     ".github/workflows/m708-battle-destroyed-swarm.yml"
   ],
   "tests": {
-    "focused": "pending GitHub Actions",
-    "typecheck": "pending GitHub Actions",
-    "build": "pending GitHub Actions",
-    "audit": "pending GitHub Actions",
-    "fullRegression": "not run; shared Engine validation has an unrelated active M696 failure",
+    "focused": "30/30 passed in workflow 46187862243",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "passed; 969 engine-certified cards, 2 adapter-verified cards, 0 new engine certificates",
+    "fullRegression": "not run; shared Engine validation still has active M696 failure",
     "discordLive": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 628,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/628",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "base": "feat/rea-engine-recovery-20261026",
+    "head": "feat/work-m708-battle-destroyed-swarm-20261128",
+    "headSha": "40ca5d0be319564a2ea2818f4a621a3d76470ef1",
+    "changedFiles": 6,
+    "additions": 765,
+    "deletions": 41
+  },
   "production": {
     "merge": false,
     "deploy": false,
@@ -62,7 +75,7 @@
     "M696 continua ativo com falha na suíte focada; seus arquivos reservados não foram tocados.",
     "O gateway Discord live não foi executado; sem deploy ou backup de produção."
   ],
-  "nextTask": "Aguardar CI focada e revisar falhas; se verde, atualizar evidência para duas cartas com comportamento do adapter verificado (sem certificação engine). Depois escolher outra família independente ou aguardar handoff central.",
+  "nextTask": "Aguardar CI do PR #628 e revisar os checks obrigatórios; depois iniciar a próxima família independente no mesmo ciclo, sem tocar arquivos reservados por M696/M707.",
   "nextWindow": "2026-11-28T22:30:00-03:00",
   "releasedToAuxiliary": []
 }

@@ -1,7 +1,7 @@
 {
   "format": 1,
   "mission": "M708",
-  "status": "isolated-adapter-awaiting-ci",
+  "status": "adapter-behavior-verified-pending-engine-integration",
   "baseline": {
     "sharedBaseHead": "96f6f66ade3fc14e876e59ec5cc0ec8390a217f0",
     "engineV9Certified": 969,
@@ -36,9 +36,9 @@
   "behaviorTests": {
     "suite": "tests/battleDestroyedSwarmTagAdapter.test.cjs",
     "authoredCases": 30,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
     "engineBehaviorCertifiedCards": 0,
-    "execution": "pending-CI",
+    "execution": "passed-push-CI-46187862243",
     "coverage": [
       "gatilho exige destruição em batalha e envio ao Cemitério compartilhado",
       "ganho de 1000 LP compartilhado para Nimble Momonga",
@@ -55,7 +55,7 @@
     "baselineEngineV9Certified": 969,
     "target": 1000,
     "remaining": 31,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
     "newEngineCertificates": 0,
     "automaticCertifications": 0,
     "inventoryGrants": 0

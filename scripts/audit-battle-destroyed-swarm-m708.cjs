@@ -9,7 +9,7 @@ const tests=fs.readFileSync('tests/battleDestroyedSwarmTagAdapter.test.cjs','utf
 const metadata=fs.readFileSync('src/cardMetadata.ts','utf8');
 const certificates=fs.readFileSync('src/cardCertifications.ts','utf8');
 assert.equal(evidence.format,1);assert.equal(evidence.mission,'M708');
-assert.equal(evidence.status,'isolated-adapter-awaiting-ci');
+assert.equal(evidence.status,'adapter-behavior-verified-pending-engine-integration');
 for(const card of evidence.cards){
  assert.equal(card.admitted,false);assert.equal(card.certified,false);
  assert.equal(getPlayableCard(card.id),undefined);assert.equal(getDuelCard(card.id),undefined);
@@ -31,5 +31,5 @@ assert.equal(evidence.ownerRules.extraDeckMax,5);assert.equal(evidence.ownerRule
 assert.equal(evidence.ownerRules.spellTrapZones,3);assert.equal(evidence.ownerRules.handLimit,6);
 assert.equal(evidence.ownerRules.handCheck,'end');
 console.log(JSON.stringify({mission:'M708',candidateCards:2,scenarios,engineCatalogCards:engineCatalog.length,
- engineCertifiedCards:getEnabledCardIds().length,adapterBehaviorVerifiedCards:0,newEngineCertificates:0,
+ engineCertifiedCards:getEnabledCardIds().length,adapterBehaviorVerifiedCards:evidence.counts.adapterBehaviorVerifiedCards,newEngineCertificates:0,
  automaticCertifications:0,inventoryGrants:0},null,2));
