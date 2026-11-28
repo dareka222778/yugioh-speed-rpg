@@ -98,7 +98,7 @@ test('Random discard selects one card only from the active opponent physical han
  assert.equal(result.status,'random-discarded');assert.ok(result.discardedUid);
  assert.ok(session.duel.core.players[1].grave.some(card=>card.uid===result.discardedUid));
  assert.ok(!session.duel.core.players[1].hand.some(card=>card.uid===result.discardedUid));
- assert.equal(holder(session.duel,1).hand.length,beforeHands[plan.opponentSeat].length-1);
+ assert.equal(holder(session.duel,plan.opponentSeat).hand.length,beforeHands[plan.opponentSeat].length-1);
  assert.deepEqual(hands(session.duel)[(plan.opponentSeat+2)%4],beforeHands[(plan.opponentSeat+2)%4]);
  assert.deepEqual(decks(session.duel),beforeDecks);
  assert.ok(result.randomCounterAfter>counter);

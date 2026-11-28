@@ -2,7 +2,7 @@
   "runId": "work-20261128T134520-0300-M707",
   "mission": "M707",
   "priority": "P1",
-  "status": "implemented-awaiting-ci",
+  "status": "ci-fix-1-awaiting",
   "branch": "feat/work-m707-don-zaloog-battle-damage-20261128",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "startedAt": "2026-11-28T13:45:20-03:00",
@@ -22,7 +22,8 @@
     "Verificado HEAD real da branch compartilhada: 7294afb297b18d45d68afe4e4a3ab9b601e21bf5; M706 continua isolado no PR #626 draft.",
     "Sem reserva/PR/branch anterior para Don Zaloog (76922029); ausente de cardMetadata.ts e cardCertifications.ts no HEAD compartilhado.",
     "Texto e primeira impressão TCG confirmados no banco oficial Konami: CID 5426; PGD-029, 2003-07-18.",
-    "Confirmado que DuelState.random já contém fluxo HMAC-SHA256 persistido e server-private; adapter usa randomIndex/ assertDuelRandom, sem Math.random e sem novo segredo fora do estado."
+    "Confirmado que DuelState.random já contém fluxo HMAC-SHA256 persistido e server-private; adapter usa randomIndex/ assertDuelRandom, sem Math.random e sem novo segredo fora do estado.",
+    "CI M707 #46167278574: typecheck/build passaram; 16/17 testes passaram. A única falha era a asserção medindo a mão do assento 1 fixo em vez do assento adversário ativo (3); corrigida para usar plan.opponentSeat."
   ],
   "baseline": {
     "engineV9Certified": 969,
@@ -41,10 +42,10 @@
     }
   ],
   "tests": {
-    "typecheck": "pending GitHub Actions",
-    "build": "pending GitHub Actions",
-    "focused": "pending GitHub Actions",
-    "audit": "pending GitHub Actions",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "16/17 on first run; incorrect test seat assertion corrected",
+    "audit": "pending",
     "fullRegression": "not run",
     "discordLive": false
   },
