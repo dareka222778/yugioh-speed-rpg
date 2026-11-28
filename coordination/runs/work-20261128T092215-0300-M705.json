@@ -1,0 +1,99 @@
+{
+  "runId": "work-20261128T092215-0300-M705",
+  "mission": "M705",
+  "priority": "P1",
+  "status": "reserved-and-implementing",
+  "branch": "feat/work-m705-flip-control-theft-20261128",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "startedAt": "2026-11-28T09:22:15-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "minimumEffectiveWorkMinutes": 60,
+  "sharedBaseHead": "f88f97b42d4daa5346dcae3d8bfdf3227fdb9e03",
+  "branchBaseHead": "f88f97b42d4daa5346dcae3d8bfdf3227fdb9e03",
+  "headSha": null,
+  "conditionalHeadUpdate": true,
+  "reservedFiles": [
+    "src/flipControlTheftTagAdapter.ts",
+    "tests/flipControlTheftTagAdapter.test.cjs",
+    "docs/evidence/m705-flip-control-theft.json",
+    "scripts/audit-flip-control-theft-m705.cjs",
+    ".github/workflows/m705-flip-control-theft.yml",
+    "coordination/runs/work-20261128T092215-0300-M705.json"
+  ],
+  "scope": "Adapter TagDuel 2v2 isolado para Jowls of Dark Demise (05257687/CID 5035) e Shadow Tamer (37620434/CID 5325): FLIP de controle temporário, alvo Fiend face-up restrito em Shadow Tamer, permissão de ataque direto apenas para o alvo de Jowls neste turno, retorno ao controlador anterior na End Phase, preservação de UID/owner e idempotência. Sem integração central, metadata/certificação, inventário, comandos ou produção.",
+  "nonOverlap": [
+    "M704: Solar Flare Dragon/Bowganian burn; M703: hand disruption; M702: jar flips; M701: banishment; M700: graveyard transitions. Nenhuma reserva de terceiros será alterada."
+  ],
+  "research": {
+    "historicalCutoff": "2004-09-30",
+    "officialCards": [
+      {
+        "id": "05257687",
+        "name": "Jowls of Dark Demise",
+        "konamiCid": 5035,
+        "firstReleaseOCG": "2002-03-21",
+        "firstReleaseTCG": "2003-07-18",
+        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5035&request_locale=en",
+        "text": "FLIP: Target 1 monster your opponent controls; gain control of it until the End Phase, and if you do, it can attack your opponent directly this turn."
+      },
+      {
+        "id": "37620434",
+        "name": "Shadow Tamer",
+        "konamiCid": 5325,
+        "firstReleaseOCG": "2001-09-20",
+        "firstReleaseTCG": "2003-06-06",
+        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5325&request_locale=en",
+        "text": "This card is always treated as an Archfiend card. FLIP: Target 1 face-up Fiend-Type monster your opponent controls; take control of it until the End Phase."
+      }
+    ]
+  },
+  "baseline": {
+    "explicitCertificationKeys": 969,
+    "candidateCards": 2,
+    "newEngineCertified": 0,
+    "inventoryGranted": 0
+  },
+  "coordination": {
+    "stateBlobBefore": "59bf839aff12b391a560b36902dfb0340d81b4e5",
+    "headGuard": "f88f97b42d4daa5346dcae3d8bfdf3227fdb9e03",
+    "headGuardResult": "pending",
+    "handoffRequest": {
+      "pr": 17,
+      "status": "requested-awaiting-explicit-release",
+      "files": [
+        "src/duelEngineCurrent.ts",
+        "src/monsterEffects.ts",
+        "src/effectRegistry.ts",
+        "src/cardMetadata.ts",
+        "src/cardCertifications.ts"
+      ]
+    }
+  },
+  "blocksCompleted": [
+    "HEAD compartilhado confirmado em f88f97b42d4daa5346dcae3d8bfdf3227fdb9e03; branch isolada criada a partir deste SHA.",
+    "Jowls of Dark Demise e Shadow Tamer ausentes de cardMetadata.ts/cardCertifications.ts e sem PR/branch específica encontrada.",
+    "Reserva M705 P1 em cinco arquivos de implementação e um checkpoint; nenhuma reserva de terceiros alterada."
+  ],
+  "changes": [],
+  "tests": {
+    "focused": null,
+    "typecheck": null,
+    "build": null,
+    "fullRegression": null,
+    "discordLive": false
+  },
+  "pullRequest": null,
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "Handoff explícito para resolver central/catálogo/certificação pendente.",
+    "Validação de gateway Discord ao vivo não executada."
+  ],
+  "nextTask": "Implementar captura/resolução de FLIP control theft, lease até End Phase, direct-attack permission de Jowls, alvo Fiend face-up de Shadow Tamer, testes 2v2 e auditoria de não-admissão.",
+  "nextWindow": "2026-11-28T12:30:00-03:00",
+  "releasedToAuxiliary": []
+}
