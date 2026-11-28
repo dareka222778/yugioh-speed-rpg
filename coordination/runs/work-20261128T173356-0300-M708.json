@@ -1,0 +1,86 @@
+{
+  "runId": "work-20261128T173356-0300-M708",
+  "mission": "M708",
+  "priority": "P1",
+  "status": "reserved-and-implementing",
+  "branch": "feat/work-m708-battle-destroyed-swarm-20261128",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "startedAt": "2026-11-28T17:33:56-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "minimumEffectiveWorkMinutes": 60,
+  "sharedBaseHead": "96f6f66ade3fc14e876e59ec5cc0ec8390a217f0",
+  "branchBaseHead": null,
+  "headSha": null,
+  "conditionalHeadUpdate": true,
+  "reservedFiles": [
+    "src/battleDestroyedSwarmTagAdapter.ts",
+    "tests/battleDestroyedSwarmTagAdapter.test.cjs",
+    "docs/evidence/m708-battle-destroyed-swarm.json",
+    "scripts/audit-battle-destroyed-swarm-m708.cjs",
+    ".github/workflows/m708-battle-destroyed-swarm.yml",
+    "coordination/runs/work-20261128T173356-0300-M708.json"
+  ],
+  "scope": "Adapter TagDuel 2v2 isolado para Nimble Momonga (22567609/CID 4922) e Giant Germ (95178994/CID 4921): gatilho somente quando destruídos em batalha e enviados ao Cemitério; ganho de 1000 LP ou dano de 500 LP à equipe adversária; Invocação-Especial opcional de cópias do Deck físico do assento ativo da equipe controladora, até as zonas livres, em Defesa face-down ou Ataque face-up; embaralhamento HMAC persistido, UID/propriedade física, mãos privadas, replay idempotente e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, banco, inventário ou produção.",
+  "nonOverlap": [
+    "M707 permanece ativo no PR #627; nenhum arquivo reservado por M707 será alterado.",
+    "M696 permanece ativo e com falha na suíte focada; seus arquivos de adapter/teste/evidência/CI não serão alterados.",
+    "Nenhum arquivo central de resolver, catálogo, certificações, comandos, SQLite ou dados de jogadores será tocado sem handoff explícito."
+  ],
+  "research": {
+    "historicalCutoff": "2004-09-30",
+    "officialCards": [
+      {
+        "id": "22567609",
+        "name": "Nimble Momonga",
+        "konamiCid": 4922,
+        "firstTCGRelease": "2002-09-16 (MRL-086)",
+        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4922&request_locale=en",
+        "officialText": "If this card is destroyed by battle and sent to the GY: Gain 1000 LP, then you can Special Summon any number of Nimble Momonga from your Deck in face-down Defense Position."
+      },
+      {
+        "id": "95178994",
+        "name": "Giant Germ",
+        "konamiCid": 4921,
+        "firstTCGRelease": "2002-09-16 (MRL-085)",
+        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4921&request_locale=en",
+        "officialText": "When this card is destroyed by battle and sent to the Graveyard: Inflict 500 damage to your opponent, then you can Special Summon any number of Giant Germs from your Deck in face-up Attack Position."
+      }
+    ]
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertified": 0,
+    "inventoryGranted": 0
+  },
+  "blocksCompleted": [
+    "HEAD real da branch compartilhada verificado em 96f6f66ade3fc14e876e59ec5cc0ec8390a217f0; coordination/state.json estava atrasado em 7294afb297b18d45d68afe4e4a3ab9b601e21bf5.",
+    "PR #627/M707 permanece draft e com CI focada verde; Engine validation no commit PR falhou. M696 permanece reservado e não será tocado.",
+    "IDs 22567609 e 95178994 ausentes de cardMetadata/cardCertifications, sem PR aberto e sem reserva ativa; texto e impressão inicial confirmados na base oficial Konami.",
+    "Reserva M708 criada com compare-and-swap contra o HEAD compartilhado."
+  ],
+  "changes": [],
+  "tests": {
+    "focused": null,
+    "typecheck": null,
+    "build": null,
+    "audit": null,
+    "fullRegression": null,
+    "discordLive": false
+  },
+  "pullRequest": null,
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "Integração central/certificação depende de handoff explícito; escopo permanece adapter isolado.",
+    "Gateway Discord live e persistência SQLite não são exercitados por adapter isolado."
+  ],
+  "nextTask": "Implementar adapter reutilizável de gatilhos pós-destruição em batalha para Nimble Momonga e Giant Germ, com escolha opcional de cópias do Deck físico e limites de zona.",
+  "nextWindow": "2026-11-28T22:30:00-03:00",
+  "releasedToAuxiliary": []
+}
