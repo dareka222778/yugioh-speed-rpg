@@ -359,3 +359,19 @@ test('Cyber-Stein preserva mãos privadas, Decks e inventário de todos os assen
  assert.deepEqual(privateHands(session.duel),beforeHands);
  for(let seat=0;seat<4;seat++)assert.deepEqual(holder(session.duel,seat).deck.map(c=>c.uid).sort(),beforeDecks[seat]);
 });
+
+
+test('regras aceitam Deck Principal com 30 cartas',()=>{
+ const deck30=unique('monster',30);
+ assert.equal(deck30.length,30);
+ const players=[0,1,2,3].map(i=>({id:'p'+i,name:'P'+i,cards:[...deck30],extra:[...fusionIds]}));
+ const duel=createTagDuel(players,{classic:true,first:2,seed:'m728-deck-30'});
+ const session=adapter.createPaidSummonSession(duel,lookup);
+ assertPaidRules(session);
+});
+
+test('regra rejeita Deck Principal acima de 30 cartas',()=>{
+ const session=setup(),held=holder(session.duel,2),card=held.deck[0];
+ held.deck.push({...card,uid:'m2:overflow-main-deck'});
+ assert.throws(()=>assertPaidRules(session),/Deck Principal/);
+});
