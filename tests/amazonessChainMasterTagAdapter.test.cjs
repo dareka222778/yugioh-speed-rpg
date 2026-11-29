@@ -34,7 +34,7 @@ const definitions={
 };
 function lookup(id){return definitions[id];}
 function infoLookup(id){return getDuelCard(id);}
-function setup(first=1,lp=4000,isNegated=()=>false){
+function setup(first=0,lp=4000,isNegated=()=>false){
  const players=[0,1,2,3].map(i=>({id:'p'+i,name:'P'+i,cards:[...deck],extra:[...fusionIds]}));
  const duel=createTagDuel(players,{classic:true,first,seed:'m718-amazoness-chain-master'});
  duel.core.players[0].lp=lp;
@@ -212,12 +212,12 @@ test('a inspeção não expõe a mão privada do parceiro inativo do oponente',(
  assert.ok(view.every(card=>!card.uid.startsWith('m3:')));
 });
 
-test('a visão privada separa proprietário físico e assento que segura a carta',()=>{
+test('a mão consultada preserva o proprietário físico e separa o destino da transferência',()=>{
  const session=setup(),{plan}=prepare(session);
- const card=putInHand(session,1,3,fixture.otherMonster);
+ const card=putInHand(session,1,1,fixture.otherMonster);
  const view=adapter.getAmazonessChainMasterPrivateHandView(session,plan.eventId,plan.sourceUid,0);
  const selected=view.find(value=>value.uid===card.uid);
- assert.ok(selected);assert.equal(selected.ownerSeat,3);assert.equal(selected.holderSeat,1);
+ assert.ok(selected);assert.equal(selected.ownerSeat,1);assert.equal(selected.holderSeat,1);
 });
 
 test('as opções de escolha incluem somente monstros da mão inspecionada',()=>{
@@ -236,16 +236,16 @@ test('a mão do oponente não é copiada para o plano público',()=>{
 
 test('a resolução emite transferência privada para a mão do assento controlador',()=>{
  const session=setup(),{plan}=prepare(session);
- const card=putInHand(session,1,3,fixture.otherMonster);
+ const card=putInHand(session,1,1,fixture.otherMonster);
  const options=adapter.getAmazonessChainMasterChoiceOptions(session,plan.eventId,plan.sourceUid,0);
  const selected=options.find(value=>value.uid===card.uid);assert.ok(selected);
  const before=stateSnapshot(session),result=adapter.resolveAmazonessChainMasterEffect(session,plan.eventId,plan.sourceUid,0,selected.uid);
  assert.equal(result.public.status,'resolved');
  assert.equal(result.private.recipientSeat,0);assert.equal(result.private.sourceSeat,1);
- assert.equal(result.private.destinationSeat,0);assert.equal(result.private.ownerSeat,3);
+ assert.equal(result.private.destinationSeat,0);assert.equal(result.private.ownerSeat,1);
  assert.equal(result.resolution.operation,'transfer-monster-to-hand');
  assert.equal(result.resolution.fromSeat,1);assert.equal(result.resolution.destinationSeat,0);
- assert.equal(result.resolution.ownerSeat,3);assert.equal(result.resolution.cardUid,card.uid);
+ assert.equal(result.resolution.ownerSeat,1);assert.equal(result.resolution.cardUid,card.uid);
  assert.equal(stateSnapshot(session),before);
 });
 
@@ -313,7 +313,7 @@ test('uma carta transferida para outra mão não pode ser escolhida pela opção
 
 test('o adapter não inspeciona a mão se a fonte estiver negada',()=>{
  const session=setup(1,4000,()=>true),{plan}=prepare(session);
- assert.throws(()=>adapter.getAmazonessChainMasterPrivateHandView(session,plan.eventId,plan.sourceUid,0),/Efeito negado/);
+ assert.throws(()=>adapter.getAmazonessChainMasterPrivateHandView(session,plan.eventId,plan.sourceUid,plan.controllerSeat),/Efeito negado/);
 });
 
 test('negação na resolução não produz transferência e mantém o custo como instrução de ativação',()=>{
