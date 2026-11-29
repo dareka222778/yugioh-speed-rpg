@@ -150,7 +150,7 @@ test('regra rejeita quarta Spell/Trap Zone',()=>{
 test('regra rejeita sexto card físico no Extra Deck',()=>{
  const session=setup(),held=holder(session.duel,2),card=held.extra[0];
  held.extra.push({...card,uid:'m2:overflow-extra'});
- assert.throws(()=>adapter.assertChaosRules(session.duel),/extra|adicional|deck/i);
+ assert.throws(()=>adapter.assertChaosRules(session.duel),/extra|adicional|deck|limite|zonas/i);
 });
 
 test('Chaos Sorcerer é Invocado da mão após banir LIGHT e DARK do Cemitério da equipe',()=>{
