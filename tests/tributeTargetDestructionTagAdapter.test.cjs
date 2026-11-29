@@ -20,12 +20,12 @@ function unique(kind,count){
   seen.add(name);return true;
  }).slice(0,count);
 }
-const monsterIds=unique('monster',8),trapIds=unique('trap',6),baseSpellIds=unique('spell',6);
+const monsterIds=enabledCardIds.filter(id=>engineCard(id)?.kind==='monster'&&engineCard(id)?.monsterType==='normal'&&!engineCard(id)?.fusion).slice(0,8),trapIds=unique('trap',6),baseSpellIds=unique('spell',6);
 const fieldSpellId=enabledCardIds.find(id=>engineCard(id)?.field);
 const spellIds=fieldSpellId&&baseSpellIds.includes(fieldSpellId)
  ?baseSpellIds
  :fieldSpellId?[...baseSpellIds.slice(0,5),fieldSpellId]:baseSpellIds;
-assert.equal(monsterIds.length,8);assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);
+assert.equal(monsterIds.length,8);assert.ok(fieldSpellId);assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);
 const deck=[...monsterIds,...spellIds,...trapIds];
 assert.equal(deck.length,20);
 const fixtures={exiled:monsterIds[0],zaborg:monsterIds[1]};
@@ -192,9 +192,10 @@ scenario('um alvo que sai e retorna com o mesmo UID fica obsoleto por epoch',()=
 
 scenario('uma fonte Exiled Force negada não paga o custo',()=>{
  const {session,source}=exiledScenario();
- session.duel.core.players[0].backrow.push({...take(session,0,trapIds[0]),setTurn:session.duel.core.turn,faceUp:true});
- const result=adapter.prepareExiledForce(session,0,source.uid,'exiled-negated-source');
- assert.ok(result.costPaid);
+ const negatedAdapter=createTributeTargetDestructionAdapter(lookup,(_duel,uid)=>uid===source.uid);
+ assert.throws(()=>negatedAdapter.prepareExiledForce(session,0,source.uid,'exiled-negated-source'),/negado/);
+ assert.ok(session.duel.core.players[0].monsters.some(x=>x.uid===source.uid));
+ assert.equal(session.duel.core.players[0].grave.some(x=>x.uid===source.uid),false);
 });
 
 scenario('uma fonte Exiled Force face-down não pode ativar',()=>{
@@ -209,8 +210,7 @@ scenario('um participante que não está ativo não pode ativar Exiled Force',()
 
 scenario('sem outro monstro no campo, Exiled Force não paga o custo',()=>{
  const {session,source,target}=exiledScenario();
- session.duel.core.players[1].monsters=session.duel.core.players[1].monsters.filter(x=>x.uid!==target.uid);
- session.duel.reserves[3].deck.push(...[]);
+ moveMonsterToGrave(session,1,target.uid);
  assert.throws(()=>adapter.prepareExiledForce(session,0,source.uid,'exiled-no-target'),/sem outro monstro/);
  assert.ok(session.duel.core.players[0].monsters.some(x=>x.uid===source.uid));
 });
@@ -295,9 +295,8 @@ scenario('a negação da ativação de Zaborg preserva o alvo',()=>{
 
 scenario('Zaborg não pode ativar se o efeito do monstro está negado',()=>{
  const {session,source,event}=zaborgScenario();
- session.duel.core.players[0].backrow.push({...take(session,0,trapIds[0]),setTurn:session.duel.core.turn,faceUp:true});
- // A carta de fixture não possui metadado de negação contínua; a validação de negação é exercida pela política do resolver.
- assert.equal(adapter.prepareZaborgTributeSummon(session,event,'zaborg-not-negated').effect,'zaborg');
+ const negatedAdapter=createTributeTargetDestructionAdapter(lookup,(_duel,uid)=>uid===source.uid);
+ assert.throws(()=>negatedAdapter.prepareZaborgTributeSummon(session,event,'zaborg-negated-source'),/negado/);
 });
 
 scenario('o alvo de Zaborg que deixa o campo não é substituído',()=>{

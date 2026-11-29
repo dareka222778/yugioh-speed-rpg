@@ -36,7 +36,8 @@
     "Zaborg may target itself; either card can target a face-down monster.",
     "A source leaving after Zaborg activation does not cancel the already-activated effect.",
     "Physical owner seat is tracked separately from controller team; the shared team Graveyard receives cards according to physical ownership.",
-    "Resolution is idempotent and preserves hands and total physical inventory."
+    "Resolution is idempotent and preserves hands and total physical inventory.",
+    "Test fixtures inject the two effect identities onto enabled Normal Monsters; this verifies the isolated adapter contract only and does not admit either card to the engine."
   ],
   "ownerRules": {
     "mainDeck": "20–30 per physical seat",
@@ -58,7 +59,10 @@
     "productionTouched": false,
     "discordLive": false,
     "merge": false,
-    "deploy": false
+    "deploy": false,
+    "adapterBehaviorVerifiedCards": 2,
+    "engineCertifiedCards": 969,
+    "newEngineCertifications": 0
   },
   "testSuite": "tests/tributeTargetDestructionTagAdapter.test.cjs",
   "minimumScenarios": 24,

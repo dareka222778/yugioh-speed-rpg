@@ -152,7 +152,7 @@ function assertTargetStillValid(duel:TagDuel,plan:TributeDestructionPlan,selecte
  if(team!==planned.team)return null;
  return planned;
 }
-export function createTributeTargetDestructionAdapter(lookup:TributeDestructionLookup=defaultTributeDestructionLookup){
+export function createTributeTargetDestructionAdapter(lookup:TributeDestructionLookup=defaultTributeDestructionLookup,isNegated:(duel:TagDuel,sourceUid:string)=>boolean=(duel,uid)=>monsterEffectsNegated(duel.core,uid)){
  if(typeof lookup!=='function')throw new Error('Consulta de cartas inválida.');
  function createSession(duel:TagDuel):TributeDestructionSession{
   assertTagDuel(duel);assertTributeTargetDestructionRules(duel);
@@ -167,7 +167,7 @@ export function createTributeTargetDestructionAdapter(lookup:TributeDestructionL
   const duel=session.duel,team=validMainWindow(duel,actorSeat),source=findMonster(duel,team,sourceUid);
   if(!source||source.entityKind==='token'||!source.faceUp||lookup(source.id)?.effect!=='exiledForce')
    throw new Error('A fonte precisa ser Exiled Force face-up controlada pela equipe ativa.');
-  if(monsterEffectsNegated(duel.core,sourceUid))throw new Error('O efeito de Exiled Force está negado.');
+  if(isNegated(duel,sourceUid))throw new Error('O efeito de Exiled Force está negado.');
   const options=targetOptions(duel,sourceUid);
   if(!options.length)throw new Error('Exiled Force não pode ativar sem outro monstro-alvo no campo.');
   const sourceOwnerSeat=physicalSeat(sourceUid);
@@ -208,7 +208,7 @@ export function createTributeTargetDestructionAdapter(lookup:TributeDestructionL
    lookup(source.id)?.effect!=='zaborg'){
    throw new Error('A fonte não é Zaborg face-up recém-Invocado por Tributo.');
   }
-  if(monsterEffectsNegated(core,source.uid))throw new Error('O efeito de Zaborg está negado.');
+  if(isNegated(duel,source.uid))throw new Error('O efeito de Zaborg está negado.');
   const options=targetOptions(duel);
   if(!options.length)throw new Error('Zaborg não encontrou monstro-alvo no campo.');
   const sourceOwnerSeat=physicalSeat(source.uid);
