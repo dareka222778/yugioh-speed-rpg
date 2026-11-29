@@ -111,7 +111,9 @@ check('D.D. Warrior Lady tem identidade oficial e continua fora do catálogo eng
 });
 
 check('somente o evento posterior ao cálculo de dano pode preparar o efeito',()=>{
- const {session,source,event}=scenario();
+ const session=setup(),source=deployFromOwnerToTeam(session,2,0,fixture.source);
+ const defender=deployFromOwnerToTeam(session,3,1,fixture.enemy);
+ const event=eventFor(session,source,defender,'invalid-damage-step');
  assert.throws(()=>adapter.prepareDdWarriorLady(session,{...event,step:'damage'},source.uid),/após o cálculo de dano/);
  assert.throws(()=>adapter.prepareDdWarriorLady(session,{...event,damageCalculated:false},source.uid),/após o cálculo de dano/);
 });
@@ -129,12 +131,16 @@ check('a fonte também pode ser o defensor que foi atacado',()=>{
 });
 
 check('o assento ativo precisa corresponder à Battle Phase',()=>{
- const {session,source,event}=scenario();
+ const session=setup(),source=deployFromOwnerToTeam(session,2,0,fixture.source);
+ const defender=deployFromOwnerToTeam(session,3,1,fixture.enemy);
+ const event=eventFor(session,source,defender,'wrong-active-seat');
  assert.throws(()=>adapter.prepareDdWarriorLady(session,{...event,activeSeat:0},source.uid),/assento ativo/);
 });
 
 check('o turno do evento precisa ser o turno atual',()=>{
- const {session,source,event}=scenario();
+ const session=setup(),source=deployFromOwnerToTeam(session,2,0,fixture.source);
+ const defender=deployFromOwnerToTeam(session,3,1,fixture.enemy);
+ const event=eventFor(session,source,defender,'wrong-turn');
  assert.throws(()=>adapter.prepareDdWarriorLady(session,{...event,turn:event.turn+1},source.uid),/após o cálculo de dano/);
 });
 
