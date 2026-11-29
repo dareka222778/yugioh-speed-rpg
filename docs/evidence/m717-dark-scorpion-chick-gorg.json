@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "mission": "M717",
+  "status": "isolated-adapter-only",
+  "title": "Dark Scorpion - Chick the Yellow + Dark Scorpion - Gorg the Strong",
+  "releaseCutoff": "2004-09-30",
+  "cards": [
+    {
+      "id": "61587183",
+      "konamiCid": 5718,
+      "name": "Dark Scorpion - Chick the Yellow",
+      "kind": "monster",
+      "firstTCGRelease": "2003-12-01",
+      "firstOCGRelease": "2002-11-21",
+      "historicallyEligible": true,
+      "officialText": "When this card inflicts battle damage to your opponent: You can activate 1 of these effects. Target 1 card on the field; return that target to the hand. Look at the top card of their Deck, then place it on the top or bottom of the Deck.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5718&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    },
+    {
+      "id": "48768179",
+      "konamiCid": 5765,
+      "name": "Dark Scorpion - Gorg the Strong",
+      "kind": "monster",
+      "firstTCGRelease": "2003-12-01",
+      "firstOCGRelease": "2003-02-20",
+      "historicallyEligible": true,
+      "officialText": "When this card inflicts battle damage to your opponent, you can activate 1 of these effects: Target 1 monster your opponent controls; return that target to the top of the Deck. Send the top card of their Deck to the GY.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5765&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "scope": "Adapter isolado TagDuel 2v2 para os dois membros restantes da família Dark Scorpion. Chick: retorno de qualquer carta do campo ao proprietário físico, Fusion ao Extra, ou peek privado do topo do Deck físico adversário com escolha top/bottom. Gorg: retorno de monstro controlado pela equipe adversária ao Deck/Extra do proprietário físico, ou envio público do topo do Deck do assento que recebeu dano ao Cemitério compartilhado.",
+  "behaviorTests": {
+    "suite": "tests/darkScorpionChickGorgBattleDamageTagAdapter.test.cjs",
+    "authoredCases": 54,
+    "passedCases": 0,
+    "failedCases": 0,
+    "verifiedCards": 0,
+    "coverage": [
+      "dano de batalha positivo e delta de LP confirmado",
+      "identidade do assento físico ativo que recebeu dano",
+      "target binding sem retarget",
+      "retorno ao proprietário físico, incluindo parceiro inativo",
+      "Fusion retornada ao Extra Deck físico do dono",
+      "peek privado do topo e escolha top/bottom",
+      "privacidade de cartas Set e monstros face-down",
+      "mill público do topo do Deck",
+      "idempotência, negação, assento/fase alterados e Deck vazio",
+      "conservação de inventário e ausência de mutação antes do resolver central",
+      "regras 20–30, Extra 5, 3+3, Field Zone separada e mão 6 na End Phase"
+    ]
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "automaticCertifications": 0,
+    "inventoryGranted": 0,
+    "source": "Último checkpoint M715; a contagem engine-v9 será reconciliada com o relatório de milestone da CI."
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "invariants": {
+    "positiveBattleDamageOnly": true,
+    "lpDeltaConfirmed": true,
+    "physicalDamageRecipient": true,
+    "preservePhysicalUid": true,
+    "preserveOwnerSeat": true,
+    "privateDeckPeekToActiveSeat": true,
+    "hiddenTargetIdentityToOwnerOnly": true,
+    "fusionReturnsToExtra": true,
+    "targetBindingNoRetarget": true,
+    "noDeckMutationBeforeCentralResolution": true,
+    "noHandMutationBeforeCentralResolution": true,
+    "noGraveMutationBeforeCentralResolution": true,
+    "noLPMutation": true,
+    "noInventoryGrant": true,
+    "noRandomness": true
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "releasedCardIdsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "verification": {
+    "status": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "focusedTests": "pending",
+    "audit": "pending",
+    "workflowRun": null
+  },
+  "limits": [
+    "O adapter produz instruções de resolução; não move cartas. A integração no resolver central depende do handoff pendente.",
+    "Nenhuma das duas cartas foi adicionada ao catálogo, ao registry ou às certificações.",
+    "A validação Discord foi automatizada por suíte isolada; não houve sessão ao vivo.",
+    "Nenhum inventário, DP, XP ou carta foi concedido."
+  ],
+  "nextStep": "Aguardar CI verde, abrir/atualizar PR draft e transferir o branch isolado ao auxiliar; integrar somente após liberação do resolver central."
+}

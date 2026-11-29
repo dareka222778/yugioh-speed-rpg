@@ -1,0 +1,31 @@
+name: M717 Dark Scorpion Chick and Gorg
+on:
+  push:
+    branches:
+      - feat/work-m717-dark-scorpion-chick-gorg-20261128
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - src/darkScorpionChickGorgBattleDamageTagAdapter.ts
+      - tests/darkScorpionChickGorgBattleDamageTagAdapter.test.cjs
+      - docs/evidence/m717-dark-scorpion-chick-gorg.json
+      - scripts/audit-dark-scorpion-chick-gorg-m717.cjs
+      - .github/workflows/m717-dark-scorpion-chick-gorg.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/darkScorpionChickGorgBattleDamageTagAdapter.test.cjs
+      - run: node scripts/audit-dark-scorpion-chick-gorg-m717.cjs
