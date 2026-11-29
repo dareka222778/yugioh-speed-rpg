@@ -57,7 +57,7 @@
     "typecheck": "passed",
     "build": "passed",
     "audit": "passed",
-    "fullRegression": "running separately; non-blocking",
+    "fullRegression": "failed: 7400/7403; 3 failures isolated to tests/ragingFlameSpriteTagAdapter.test.cjs, outside M726 scope",
     "discordLive": false
   },
   "scope": {
@@ -82,7 +82,8 @@
   "limitations": [
     "Adapter isolado: os dois efeitos ainda não estão ligados aos hooks do resolver central nem ao catálogo de cartas.",
     "Os testes exercitam o contrato do adapter com fixtures físicas já habilitadas; não promovem os IDs ao catálogo nem às certificações engine-v9.",
-    "A validação ao vivo no gateway Discord e no host não foi executada."
+    "A validação ao vivo no gateway Discord e no host não foi executada.",
+    "A regressão completa executou 7.403 testes: 7.400 passaram e 3 falharam em tests/ragingFlameSpriteTagAdapter.test.cjs (IDs físicos indisponíveis e uma asserção de Extra Deck); esse adapter não pertence ao escopo M726 e não foi alterado."
   ],
   "verificationStatus": "focused-ci-passed"
 }
