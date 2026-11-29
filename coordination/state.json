@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "b462b0b18085f22afd9206b381c2aadab883d8c0",
+  "observedHead": "4bfe62486c3ed5e7d0ce0cdfeb11df957b947aa9",
   "updatedAt": "2026-11-29T13:30:36-03:00",
   "activeReservations": [
     {
@@ -1437,6 +1437,23 @@
         "coordination/runs/work-20261129T123000-0300-M724.json"
       ],
       "scope": "D.D. Warrior Lady (07572887): efeito opcional pós-cálculo de dano que instrui banir a fonte e o monstro adversário. Adapter isolado, UID/epoch, assento ativo, atacante/defensor, negação, decisão opcional, proprietário físico e regras do proprietário; sem integração central, catálogo/certificação, comandos, SQLite, dados de jogadores, inventário concedido ou produção."
+    },
+    {
+      "runId": "work-20261129T133000-0300-M725",
+      "mission": "M725",
+      "priority": "P1",
+      "branch": "feat/work-m725-dd-survivor-scout-plane-20261129",
+      "state": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "reservedFiles": [
+        "src/ddBanishReturnTagAdapter.ts",
+        "tests/ddBanishReturnTagAdapter.test.cjs",
+        "docs/evidence/m725-dd-banish-return.json",
+        "scripts/audit-dd-banish-return-m725.cjs",
+        ".github/workflows/m725-dd-banish-return.yml",
+        "coordination/runs/work-20261129T133000-0300-M725.json"
+      ],
+      "scope": "D.D. Survivor (48092532) e D.D. Scout Plane (03773196): gatilhos de End Phase que recuperam da Zona Banida a própria instância banida neste turno. Survivor exige banimento face-up enquanto estava na Monster Zone; Scout Plane exige apenas estar banido e ter sido banido neste turno. Adapter isolado, ownerSeat/ownerTeam, UID+epoch, janela explícita de End Phase, once-per-turn, zona de Monstros disponível, rotação 2v2 e conservação de inventário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção."
     }
   ],
   "handoffRequests": [
@@ -2019,9 +2036,9 @@
   },
   "nextExecution": {
     "scheduledAt": "2026-11-29T18:30:00-03:00",
-    "runId": "work-20261129T183000-0300-M725",
+    "runId": "work-20261129T183000-0300-M726",
     "branch": "feat/rea-engine-recovery-20261026",
-    "task": "Revalidar CI/PR M724 e M723; continuar expansão com família independente ou integrar somente após handoff explícito.",
+    "task": "Revalidar M724/M725, revisar PRs e avançar próxima família independente ou aguardar handoff central.",
     "status": "scheduled"
   },
   "currentWorkRun": {
@@ -2091,14 +2108,67 @@
     "latestCommit": "2f4fd4e9666537e7ac6a7a7d18b6c4d1db1c295f"
   },
   "preparedNextRun": {
-    "runId": "work-20261129T123000-0300-M724",
-    "mission": "M724",
-    "branch": "feat/rea-engine-recovery-20261026",
-    "status": "scheduled",
+    "runId": "work-20261129T133000-0300-M725",
+    "mission": "M725",
     "priority": "P1",
-    "sharedBaseHead": "39ae5ef2d30ea65075e625d2cdb55c71e06d914f",
-    "nextTask": "Revalidar M722 e handoff central, verificar CI/PR M723 e selecionar a próxima família independente sem sobrepor reservas ativas.",
-    "nextWindow": "2026-11-29T12:30:00-03:00"
+    "branch": "feat/work-m725-dd-survivor-scout-plane-20261129",
+    "sharedBaseHead": "4bfe62486c3ed5e7d0ce0cdfeb11df957b947aa9",
+    "branchBaseHead": "4bfe62486c3ed5e7d0ce0cdfeb11df957b947aa9",
+    "branchHeadSha": "4bfe62486c3ed5e7d0ce0cdfeb11df957b947aa9",
+    "status": "reserved-and-implementing",
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-11-29T13:30:36-03:00",
+    "endedAt": null,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
+    "reservedFiles": [
+      "src/ddBanishReturnTagAdapter.ts",
+      "tests/ddBanishReturnTagAdapter.test.cjs",
+      "docs/evidence/m725-dd-banish-return.json",
+      "scripts/audit-dd-banish-return-m725.cjs",
+      ".github/workflows/m725-dd-banish-return.yml",
+      "coordination/runs/work-20261129T133000-0300-M725.json"
+    ],
+    "scope": "D.D. Survivor (48092532) e D.D. Scout Plane (03773196): gatilhos de End Phase que recuperam da Zona Banida a própria instância banida neste turno. Survivor exige banimento face-up enquanto estava na Monster Zone; Scout Plane exige apenas estar banido e ter sido banido neste turno. Adapter isolado, ownerSeat/ownerTeam, UID+epoch, janela explícita de End Phase, once-per-turn, zona de Monstros disponível, rotação 2v2 e conservação de inventário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
+    "nextTask": "Implementar captura de eventos de banimento e resolução dos dois retornos de End Phase; testar condições distintas, cartas banidas em turno anterior, origem/face-up, zona cheia, dono físico, negação, replay, UID/epoch, hand 6 na End Phase e regras 3+3/Extra 5; CI focada.",
+    "nextWindow": "2026-11-29T18:30:00-03:00",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "integration": {
+      "adapterOnly": true,
+      "centralResolverModified": false,
+      "cardMetadataModified": false,
+      "cardCertificationsModified": false,
+      "commandsModified": false,
+      "sqliteModified": false,
+      "playerDataModified": false,
+      "productionTouched": false
+    },
+    "tests": {
+      "focused": "not started",
+      "typecheck": "pending",
+      "build": "pending",
+      "audit": "pending",
+      "fullRegression": "not run",
+      "discordLive": false
+    },
+    "production": {
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
+    },
+    "scopeReleasedToAuxiliary": [],
+    "handoff": "M722, M723, A724 e M724 seguem em arquivos próprios. Nenhum caminho reservado coincide com M725; integração central permanece condicionada a handoff explícito."
   },
   "workPrincipalRun": {
     "runId": "work-20261129T123000-0300-M724",
@@ -2496,6 +2566,69 @@
       "scopeReleasedToAuxiliary": [],
       "handoff": "M722, M723 e A724 continuam ativos em arquivos próprios. Nenhum caminho reservado coincide com este escopo; o adapter isolado não exige handoff. Integração central/certificação continua condicionada à liberação explícita no PR #17.",
       "latestCommit": "2f4fd4e9666537e7ac6a7a7d18b6c4d1db1c295f"
+    },
+    {
+      "runId": "work-20261129T133000-0300-M725",
+      "mission": "M725",
+      "priority": "P1",
+      "branch": "feat/work-m725-dd-survivor-scout-plane-20261129",
+      "sharedBaseHead": "4bfe62486c3ed5e7d0ce0cdfeb11df957b947aa9",
+      "branchBaseHead": "4bfe62486c3ed5e7d0ce0cdfeb11df957b947aa9",
+      "branchHeadSha": "4bfe62486c3ed5e7d0ce0cdfeb11df957b947aa9",
+      "status": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-29T13:30:36-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "reservedFiles": [
+        "src/ddBanishReturnTagAdapter.ts",
+        "tests/ddBanishReturnTagAdapter.test.cjs",
+        "docs/evidence/m725-dd-banish-return.json",
+        "scripts/audit-dd-banish-return-m725.cjs",
+        ".github/workflows/m725-dd-banish-return.yml",
+        "coordination/runs/work-20261129T133000-0300-M725.json"
+      ],
+      "scope": "D.D. Survivor (48092532) e D.D. Scout Plane (03773196): gatilhos de End Phase que recuperam da Zona Banida a própria instância banida neste turno. Survivor exige banimento face-up enquanto estava na Monster Zone; Scout Plane exige apenas estar banido e ter sido banido neste turno. Adapter isolado, ownerSeat/ownerTeam, UID+epoch, janela explícita de End Phase, once-per-turn, zona de Monstros disponível, rotação 2v2 e conservação de inventário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
+      "nextTask": "Implementar captura de eventos de banimento e resolução dos dois retornos de End Phase; testar condições distintas, cartas banidas em turno anterior, origem/face-up, zona cheia, dono físico, negação, replay, UID/epoch, hand 6 na End Phase e regras 3+3/Extra 5; CI focada.",
+      "nextWindow": "2026-11-29T18:30:00-03:00",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "integration": {
+        "adapterOnly": true,
+        "centralResolverModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false,
+        "productionTouched": false
+      },
+      "tests": {
+        "focused": "not started",
+        "typecheck": "pending",
+        "build": "pending",
+        "audit": "pending",
+        "fullRegression": "not run",
+        "discordLive": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "scopeReleasedToAuxiliary": [],
+      "handoff": "M722, M723, A724 e M724 seguem em arquivos próprios. Nenhum caminho reservado coincide com M725; integração central permanece condicionada a handoff explícito."
     }
   ],
   "parallelAuxiliaryRuns": [
