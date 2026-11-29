@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "mission": "M712",
+  "status": "candidate-tests-authored-awaiting-ci",
+  "card": {
+    "id": "90980792",
+    "name": "Dark Jeroid",
+    "konamiCid": 5499,
+    "firstTCGRelease": "2003-07-18",
+    "set": "PGD-056 / Pharaonic Guardian",
+    "officialText": "If this card is Summoned: Target 1 face-up monster on the field; it loses 800 ATK.",
+    "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5499&ope=2&request_locale=en"
+  },
+  "behavior": {
+    "trigger": "Normal, Flip or Special Summon of a face-up Dark Jeroid",
+    "target": "one face-up monster on either team's shared field; self-target allowed by the unqualified text",
+    "effect": "target-bound -800 ATK modifier while the target remains face-up",
+    "staleTarget": "no retargeting after the target leaves/changes field lifetime",
+    "negation": "source monster-effect negation and effect negation suppress resolution",
+    "immunity": "unaffected-by-monster-effects callback suppresses modifier"
+  },
+  "behaviorTests": {
+    "path": "tests/darkJeroidTagAdapter.test.cjs",
+    "authoredCases": 32,
+    "passedCases": 0,
+    "failedCases": 0,
+    "engineBehaviorCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "engineCertifiedAfter": 969,
+    "newEngineCertified": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "handLimit": 6,
+    "handCheck": "end",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "extraDeckMax": 5
+  },
+  "integrity": {
+    "physicalUidAndEpochBindings": true,
+    "teamControllerPreserved": true,
+    "idempotentEventReplay": true,
+    "inventoryGranted": 0,
+    "inventoryMutation": false,
+    "playerDataMutation": false
+  },
+  "admission": {
+    "playable": false,
+    "duelDefinition": false,
+    "enabled": false,
+    "engineCertified": false
+  },
+  "integration": {
+    "centralResolver": false,
+    "monsterEffectsRegistry": false,
+    "cardMetadata": false,
+    "cardCertifications": false,
+    "releasedCardIds": false,
+    "discordCommands": false,
+    "sqlite": false,
+    "production": false
+  },
+  "verification": {
+    "focusedTests": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "blockers": [
+    "Central handoff requested on PR #17 (comment 7248850604); no central files changed.",
+    "Shared Engine validation has an unrelated M696-reserved failure; this adapter does not alter or release M696 files."
+  ]
+}
