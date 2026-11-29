@@ -20,7 +20,7 @@ function unique(kind,count){
   seen.add(name);return true;
  }).slice(0,count);
 }
-const monsterIds=enabledCardIds.filter(id=>engineCard(id)?.kind==='monster'&&engineCard(id)?.monsterType==='normal'&&!engineCard(id)?.fusion).slice(0,8),trapIds=unique('trap',6),baseSpellIds=unique('spell',6);
+const monsterIds=unique('monster',1000).filter(id=>engineCard(id)?.monsterType==='normal').slice(0,8),trapIds=unique('trap',6),baseSpellIds=unique('spell',6);
 const fieldSpellId=enabledCardIds.find(id=>engineCard(id)?.field);
 const spellIds=fieldSpellId&&baseSpellIds.includes(fieldSpellId)
  ?baseSpellIds
