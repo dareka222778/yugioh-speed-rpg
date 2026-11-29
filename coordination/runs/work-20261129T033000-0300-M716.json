@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "runId": "work-20261129T033000-0300-M716",
+  "mission": "M716",
+  "priority": "P1",
+  "status": "queued-independent-after-M715-CI",
+  "preparedAt": "2026-11-28T23:12:45-03:00",
+  "startedAt": null,
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "28c33e9972ef28590c71aef321980994b3445cf4",
+  "branch": "feat/work-m716-dark-scorpion-battle-damage-20261128",
+  "branchBaseRef": "feat/rea-engine-recovery-20261026",
+  "branchBaseHead": null,
+  "branchHeadSha": null,
+  "conditionalHeadUpdate": true,
+  "reservedFiles": [
+    "src/darkScorpionBattleDamageTagAdapter.ts",
+    "tests/darkScorpionBattleDamageTagAdapter.test.cjs",
+    "docs/evidence/m716-dark-scorpion-battle-damage.json",
+    "scripts/audit-dark-scorpion-battle-damage-m716.cjs",
+    ".github/workflows/m716-dark-scorpion-battle-damage.yml",
+    "coordination/runs/work-20261129T033000-0300-M716.json"
+  ],
+  "scope": "Família Dark Scorpion em TagDuel 2v2: Cliff (dois modos opcionais: destruir S/T ou enviar topo 2 do Deck do oponente), Burglars (oponente escolhe 1 Magia do próprio Deck e envia ao Cemitério) e Meanae (buscar Dark Scorpion do Deck ou recuperar Dark Scorpion do Cemitério). O evento identifica o participante físico que recebeu dano, preserva UID/owner/seat, mantém escolhas privadas e valida zona/epoch; sem alterar Deck, mão, GY ou LP até a resolução central.",
+  "cards": [
+    {
+      "id": "06967870",
+      "konamiCid": 5662,
+      "name": "Dark Scorpion - Cliff the Trap Remover",
+      "firstTCGRelease": "2003-10-10",
+      "firstOCGRelease": "2002-09-19",
+      "officialText": "When this card inflicts battle damage to your opponent: You can activate 1 of these effects. Target 1 Spell/Trap on the field; destroy that target. Send the top 2 cards of their Deck to the GY.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5662&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    },
+    {
+      "id": "40933924",
+      "konamiCid": 5425,
+      "name": "Dark Scorpion Burglars",
+      "firstTCGRelease": "2003-07-18",
+      "firstOCGRelease": "2003-04-24",
+      "officialText": "When this card inflicts Battle Damage to your opponent: Your opponent sends 1 Spell Card from their Deck to the Graveyard.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5425&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    },
+    {
+      "id": "74153887",
+      "konamiCid": 5766,
+      "name": "Dark Scorpion - Meanae the Thorn",
+      "firstTCGRelease": "2003-12-01",
+      "firstOCGRelease": "2003-02-20",
+      "officialText": "When this card inflicts battle damage to your opponent, you can activate 1 of these effects: Add 1 'Dark Scorpion' card from your Deck to your hand. Target 1 'Dark Scorpion' card in your GY; add that target to your hand.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5766&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "inventoryGranted": 0
+  },
+  "handoff": {
+    "pr": 17,
+    "commentId": 7249196569,
+    "status": "requested-awaiting-explicit-release",
+    "centralFiles": []
+  },
+  "blocksCompleted": [
+    "Triagem histórica e de reservas: três cartas elegíveis antes de 2004-09-30, ausentes de metadata/certifications e sem reserva ativa.",
+    "Textos oficiais e datas TCG conferidos na base Konami."
+  ],
+  "changes": [],
+  "tests": {
+    "focused": "not started",
+    "typecheck": "not started",
+    "build": "not started",
+    "audit": "not started",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "M716 começa somente após o CI focado de M715 terminar; escopo independente e sem arquivos centrais.",
+    "Escolhas privadas e seleção do participante físico precisam de validação contra o modelo TagDuel antes de implementar.",
+    "Handoff central permanece pendente; integração não autorizada."
+  ],
+  "nextTask": "Após CI M715 verde, implementar eventos de battle-damage, escolha privada/target, preservação de dono físico e suíte de comportamento; abrir PR draft somente após audit.",
+  "nextWindow": "2026-11-29T03:30:00-03:00"
+}

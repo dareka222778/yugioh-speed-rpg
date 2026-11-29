@@ -3,7 +3,7 @@
   "runId": "work-20261128T225631-0300-M715",
   "mission": "M715",
   "priority": "P1",
-  "status": "reserved-and-implementing",
+  "status": "in-progress-awaiting-focused-ci",
   "startedAt": "2026-11-28T22:56:31-03:00",
   "endedAt": null,
   "effectiveWorkMinutes": 0,
@@ -13,8 +13,8 @@
   "sharedBaseHead": "831fb04094faf9b09391a5682eefc9b0bfbe1182",
   "branch": "feat/work-m715-battle-modifier-family-20261128",
   "branchBaseRef": "feat/rea-engine-recovery-20261026",
-  "branchBaseHead": null,
-  "branchHeadSha": null,
+  "branchBaseHead": "28c33e9972ef28590c71aef321980994b3445cf4",
+  "branchHeadSha": "be2e58ce0b92d09d08ff4996deac42f4ea5ed106",
   "conditionalHeadUpdate": true,
   "reservedFiles": [
     "src/battleModifierTagAdapter.ts",
@@ -89,14 +89,16 @@
     "HEAD remoto verificado: 831fb04094faf9b09391a5682eefc9b0bfbe1182; coordination/state.json estava em 42789a2cd2cb61cd07231590b2a65b8ad3558a8f e foi relido antes do CAS.",
     "PRs #630–#633 e checks reais revisados; M711 focused 38/38, M712/M713 regressão bloqueada por M696, M714 typecheck TS2367 em fase standby.",
     "Handoff cooperativo solicitado no PR #17 (comentário 7249196569); arquivos centrais continuam bloqueados.",
-    "Triagem cruzada com catálogo histórico, cardMetadata/cardCertifications e reservas: três IDs sem admissão/certificação nem reserva ativa; textos e datas confirmados na base oficial Konami."
+    "Triagem cruzada com catálogo histórico, cardMetadata/cardCertifications e reservas: três IDs sem admissão/certificação nem reserva ativa; textos e datas confirmados na base oficial Konami.",
+    "Implementados 5 arquivos isolados; commit inicial b656a1fc e correção de fixtures be2e58ce.",
+    "CI 46214566759: typecheck/build verdes; 40/43 focados; três falhas de fixture corrigidas e novo CI 46214725569 iniciado."
   ],
   "changes": [],
   "tests": {
-    "focused": "pending",
-    "typecheck": "pending",
-    "build": "pending",
-    "audit": "pending",
+    "typecheck": "passed (run 46214566759)",
+    "build": "passed (run 46214566759)",
+    "focused": "40/43 no primeiro run; 3 falhas de fixture corrigidas; run 46214725569 em andamento",
+    "audit": "skipped no primeiro run; aguardando foco verde",
     "fullRegression": "not run",
     "discordLive": false
   },
@@ -111,6 +113,24 @@
     "M696 mantém três falhas de regressão no HEAD compartilhado; M696 não será alterado.",
     "A API de deployments não está exposta pelo conector GitHub desta sessão; produção não pode ser confirmada por essa via."
   ],
-  "nextTask": "Implementar adapter isolado e suíte determinística para os três efeitos de batalha; auditar não-admissão; abrir PR draft após CI focada.",
-  "nextWindow": "2026-11-29T03:30:00-03:00"
+  "nextTask": "Concluir CI 46214725569; se 43/43 + audit verdes, atualizar evidência, abrir PR draft #M715; depois avançar para família Dark Scorpion M716.",
+  "nextWindow": "2026-11-29T03:30:00-03:00",
+  "lastCheckpoint": "Primeiro CI: npm run check e build passaram; 40/43 testes focados passaram. Três falhas eram fixtures inválidas (turno de Invocação inexistente, rotação de equipe simulada manualmente e snapshot público capturado antes de preparar Battle Phase). Fixtures corrigidas com stepTagDuel e first=1; segundo CI 46214725569 em andamento.",
+  "verification": {
+    "status": "in-progress",
+    "typecheck": "passed",
+    "build": "passed",
+    "focusedTests": "pending second run",
+    "audit": "pending",
+    "fullRegression": "not run"
+  },
+  "behaviorTests": {
+    "suite": "tests/battleModifierTagAdapter.test.cjs",
+    "authoredCases": 43,
+    "passedCases": 0,
+    "failedCases": 3,
+    "workflowRun": 46214725569,
+    "verifiedCards": 0
+  },
+  "lastUpdated": "2026-11-28T23:12:45-03:00"
 }
