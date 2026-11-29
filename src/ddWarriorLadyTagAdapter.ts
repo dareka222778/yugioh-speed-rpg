@@ -6,7 +6,7 @@ import {monsterEffectsNegated} from './continuousEffects';
 import {RULES_PROFILE,rulesFor} from './rulesProfile';
 import type {DuelState,Monster} from './duelEngine';
 
-export const DD_WARRIOR_LADY_ID='07563579';
+export const DD_WARRIOR_LADY_ID='07572887';
 export type DdWarriorLadyTeam=0|1;
 export type DdWarriorLadySeat=0|1|2|3;
 export type DdWarriorLadyDefinition={kind:'monster';effect:'dd-warrior-lady'};

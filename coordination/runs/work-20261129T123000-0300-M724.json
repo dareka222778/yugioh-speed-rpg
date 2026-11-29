@@ -21,7 +21,7 @@
     ".github/workflows/m724-dd-warrior-lady.yml",
     "coordination/runs/work-20261129T123000-0300-M724.json"
   ],
-  "scope": "D.D. Warrior Lady (07563579): efeito opcional pós-cálculo de dano que instrui banir a fonte e o monstro adversário. Adapter isolado, UID/epoch, assento ativo, atacante/defensor, negação, decisão opcional, proprietário físico e regras do proprietário; sem integração central, catálogo/certificação, comandos, SQLite, dados de jogadores, inventário concedido ou produção.",
+  "scope": "D.D. Warrior Lady (07572887): efeito opcional pós-cálculo de dano que instrui banir a fonte e o monstro adversário. Adapter isolado, UID/epoch, assento ativo, atacante/defensor, negação, decisão opcional, proprietário físico e regras do proprietário; sem integração central, catálogo/certificação, comandos, SQLite, dados de jogadores, inventário concedido ou produção.",
   "nextTask": "Concluir CI focada, auditoria, regressão geral e PR draft; depois aguardar handoff central para integração/certificação.",
   "nextWindow": "2026-11-29T18:30:00-03:00",
   "ownerRules": {

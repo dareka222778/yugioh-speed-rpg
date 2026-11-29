@@ -16,7 +16,7 @@ if(evidence.mission!=='M724'||evidence.passed!==true||evidence.scenarioCount<30|
 if(evidence.certifiedCardsBefore!==catalog.cards.length||evidence.certifiedCardsAfter!==catalog.cards.length||
  evidence.newCertifications!==0||evidence.inventoryGrants!==0||evidence.catalogRevision!==manifest.current)
  throw new Error('Contagem/certificação/inventário inesperados.');
-if(ids.has('07563579')||evidence.cardsAbsentFromEngineCatalog!==true)
+if(ids.has('07572887')||evidence.cardsAbsentFromEngineCatalog!==true)
  throw new Error('D.D. Warrior Lady foi admitida sem integração/certificação.');
 if(evidence.integratedIntoCentralResolver!==false||evidence.discordLiveValidated!==false||
  evidence.productionChanged!==false||evidence.inventoryConservedChecks<4)

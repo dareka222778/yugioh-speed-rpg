@@ -103,7 +103,7 @@ let scenarioCount=0,completed=0,inventoryChecks=0;
 function check(name,fn){scenarioCount++;test(name,()=>{fn();completed++;});}
 
 check('D.D. Warrior Lady tem identidade oficial e continua fora do catálogo engine-v9',()=>{
- assert.equal(adapter.DD_WARRIOR_LADY_ID,'07563579');
+ assert.equal(adapter.DD_WARRIOR_LADY_ID,'07572887');
  assert.equal(getDuelCard(adapter.DD_WARRIOR_LADY_ID),undefined);
  assert.equal(enabledCardIds.includes(adapter.DD_WARRIOR_LADY_ID),false);
  assert.ok(enabledCardIds.includes('37043180')); // D.D. Warrior já certificado.
