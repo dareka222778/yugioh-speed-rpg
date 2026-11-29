@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
-  "updatedAt": "2026-11-29T03:28:15-03:00",
+  "observedHead": "9e5e0fc10fca70faeb528c303307c44f94bd2179",
+  "updatedAt": "2026-11-29T04:12:06-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1325,6 +1325,27 @@
         "coordination/runs/work-20261129T032815-0300-M718.json"
       ],
       "scope": "Adapter TagDuel clássico 2v2 isolado para Amazoness Chain Master (29654737 / Konami CID 5291): gatilho quando destruída em batalha e enviada ao GY, custo compartilhado de 1500 LP, inspeção privada da mão do assento adversário ativo e escolha de um monstro para transferir à mão do assento controlador ativo. Preservar ownerSeat separado de holder/destinationSeat, UID/epoch, privacidade, idempotência e conservação de inventário. Sem resolver central, catálogo, certificações, comandos, SQLite, inventário ou produção."
+    },
+    {
+      "runId": "work-20261129T041206-0300-M720",
+      "mission": "M720",
+      "branch": "feat/work-m720-two-monster-tribute-lp-20261129",
+      "state": "reserved-and-implementing",
+      "priority": "P1",
+      "sharedBaseHead": "9e5e0fc10fca70faeb528c303307c44f94bd2179",
+      "sharedHeadAtReservation": "9e5e0fc10fca70faeb528c303307c44f94bd2179",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-29T04:12:06-03:00",
+      "preparedAt": "2026-11-29T04:12:06-03:00",
+      "reservedFiles": [
+        "src/twoMonsterTributeTagAdapter.ts",
+        "tests/twoMonsterTributeTagAdapter.test.cjs",
+        "docs/evidence/m720-two-monster-tribute.json",
+        "scripts/audit-two-monster-tribute-m720.cjs",
+        ".github/workflows/m720-two-monster-tribute.yml",
+        "coordination/runs/work-20261129T041206-0300-M720.json"
+      ],
+      "scope": "Adapter isolado TagDuel 2v2 para Amazoness Archer (91869203 / Konami CID 5195) e Hysteric Fairy (21297224 / Konami CID 5205): custo de dois Tributos no campo compartilhado, retorno ao Cemitério da equipe proprietária física, dano de 1200 ou recuperação de 1000 PV compartilhados. Fonte pode ser um dos Tributos; custo permanece pago se a ativação for negada; preservar assento físico, dono/controlador, UID, inventário e idempotência. Sem resolver central, catálogo, certificações, comandos, SQLite, inventário concedido ou produção."
     }
   ],
   "handoffRequests": [
@@ -2087,6 +2108,19 @@
       "conditionalHeadUpdate": true,
       "startedAt": "2026-11-29T03:28:15-03:00",
       "nextTask": "Implementar contrato privado de inspeção/transferência e testes de não-mutação; validar com CI focada, auditoria e depois reavaliar PRs #635/#636.",
+      "nextWindow": "2026-11-29T08:30:00-03:00"
+    }
+  ],
+  "parallelAuxiliaryRuns": [
+    {
+      "runId": "work-20261129T041206-0300-M720",
+      "mission": "M720",
+      "priority": "P1",
+      "branch": "feat/work-m720-two-monster-tribute-lp-20261129",
+      "sharedBaseHead": "9e5e0fc10fca70faeb528c303307c44f94bd2179",
+      "status": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "nextTask": "Implementar e testar o adapter compartilhado de dois Tributos para Archer/Hysteric Fairy.",
       "nextWindow": "2026-11-29T08:30:00-03:00"
     }
   ]
