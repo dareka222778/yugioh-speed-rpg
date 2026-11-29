@@ -257,7 +257,7 @@ export function executeChaosSummon(session:ChaosSession,event:ChaosSummonEvent):
   throw new Error('Fonte e custos devem ser três instâncias distintas.');
  if(event.position!==undefined&&event.position!=='atk'&&event.position!=='def')
   throw new Error('Posição de Invocação inválida.');
- const duel=session.duel,team=event.activeSeat%2,held=heldForSeat(duel,event.activeSeat);
+ const duel=session.duel,team=event.activeSeat%2 as ChaosTeam,held=heldForSeat(duel,event.activeSeat);
  const sourceIndex=held.hand.findIndex(card=>card.uid===event.sourceUid);
  if(sourceIndex<0||session.lookup(held.hand[sourceIndex].id)?.kind!=='monster'||
   getDuelCard(held.hand[sourceIndex].id)?.kind!=='monster')
@@ -313,7 +313,7 @@ export function activateChaosBanish(session:ChaosSession,event:ChaosBanishEvent)
  const previous=replay(session.receipts,event);if(previous)return previous;
  assertEventBase(session,event,'main');
  validId(event.sourceUid,'Fonte');validId(event.targetUid,'Alvo');
- const duel=session.duel,team=event.activeSeat%2,located=findMonster(duel,event.sourceUid);
+ const duel=session.duel,team=event.activeSeat%2 as ChaosTeam,located=findMonster(duel,event.sourceUid);
  if(!located||located.team!==team||!located.monster.faceUp)
   return record(session,event,{eventId:event.eventId,sourceUid:event.sourceUid,status:'source-lost',team,activeSeat:event.activeSeat,replayed:false});
  const effect=session.lookup(located.monster.id)?.effect;
@@ -386,7 +386,7 @@ export function executeBlackLusterSecondAttack(
  assertEventBase(session,event,'battle');
  validId(event.sourceUid,'Fonte');validId(event.defenderUid,'Defensor');
  if(!validTeam(event.defenderTeam))throw new Error('Equipe defensora inválida.');
- const duel=session.duel,team=event.activeSeat%2,located=findMonster(duel,event.sourceUid);
+ const duel=session.duel,team=event.activeSeat%2 as ChaosTeam,located=findMonster(duel,event.sourceUid);
  if(!located||located.team!==team||!located.monster.faceUp||located.monster.position!=='atk'||
   session.lookup(located.monster.id)?.effect!=='black-luster-soldier')
   return record(session,event,{eventId:event.eventId,sourceUid:event.sourceUid,status:'source-lost',team,activeSeat:event.activeSeat,replayed:false});
