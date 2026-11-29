@@ -64,7 +64,7 @@
     "authoredCases": 43,
     "passedCases": 43,
     "failedCases": 0,
-    "workflowRun": 46214725569,
+    "workflowRun": 46215019078,
     "verifiedCards": 3
   },
   "ownerRules": {
@@ -110,8 +110,8 @@
     "typecheck": "passed",
     "build": "passed",
     "focusedTests": "43/43 passed",
-    "audit": "pending",
-    "workflowRun": 46214725569,
+    "audit": "passed",
+    "workflowRun": 46215019078,
     "fullRegression": "not run"
   },
   "limitations": [
