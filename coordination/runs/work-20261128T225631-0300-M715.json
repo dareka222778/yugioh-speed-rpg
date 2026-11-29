@@ -3,9 +3,9 @@
   "runId": "work-20261128T225631-0300-M715",
   "mission": "M715",
   "priority": "P1",
-  "status": "in-progress-awaiting-focused-ci",
+  "status": "completed-isolated-adapter; PR #634 draft; focused 43/43, typecheck/build/audit passed; PR-level regression pending",
   "startedAt": "2026-11-28T22:56:31-03:00",
-  "endedAt": null,
+  "endedAt": "2026-11-28T23:16:55-03:00",
   "effectiveWorkMinutes": 0,
   "effectiveWorkMeasured": false,
   "minimumEffectiveWorkMinutes": 60,
@@ -14,7 +14,7 @@
   "branch": "feat/work-m715-battle-modifier-family-20261128",
   "branchBaseRef": "feat/rea-engine-recovery-20261026",
   "branchBaseHead": "28c33e9972ef28590c71aef321980994b3445cf4",
-  "branchHeadSha": "be2e58ce0b92d09d08ff4996deac42f4ea5ed106",
+  "branchHeadSha": "46872cdec821933e4c26aa56a61376d503d8ac2a",
   "conditionalHeadUpdate": true,
   "reservedFiles": [
     "src/battleModifierTagAdapter.ts",
@@ -67,7 +67,7 @@
   "baseline": {
     "engineV9Certified": 969,
     "remainingTo1000": 31,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 3,
     "newEngineCertified": 0,
     "inventoryGranted": 0
   },
@@ -95,14 +95,21 @@
   ],
   "changes": [],
   "tests": {
-    "typecheck": "passed (run 46214566759)",
-    "build": "passed (run 46214566759)",
-    "focused": "40/43 no primeiro run; 3 falhas de fixture corrigidas; run 46214725569 em andamento",
-    "audit": "skipped no primeiro run; aguardando foco verde",
-    "fullRegression": "not run",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "43/43 passed (workflow 46215019078)",
+    "audit": "passed (workflow 46215019078)",
+    "fullRegression": "PR #634 checks in progress; shared baseline has 3 M696-reserved failures",
     "discordLive": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 634,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/634",
+    "state": "open",
+    "draft": true,
+    "mergeable": true,
+    "headSha": "46872cdec821933e4c26aa56a61376d503d8ac2a"
+  },
   "production": {
     "merge": false,
     "deploy": false,
@@ -113,24 +120,35 @@
     "M696 mantém três falhas de regressão no HEAD compartilhado; M696 não será alterado.",
     "A API de deployments não está exposta pelo conector GitHub desta sessão; produção não pode ser confirmada por essa via."
   ],
-  "nextTask": "Concluir CI 46214725569; se 43/43 + audit verdes, atualizar evidência, abrir PR draft #M715; depois avançar para família Dark Scorpion M716.",
+  "nextTask": "M716: Dark Scorpion battle-damage trigger family; M715 stays draft pending complete PR CI/review.",
   "nextWindow": "2026-11-29T03:30:00-03:00",
-  "lastCheckpoint": "Primeiro CI: npm run check e build passaram; 40/43 testes focados passaram. Três falhas eram fixtures inválidas (turno de Invocação inexistente, rotação de equipe simulada manualmente e snapshot público capturado antes de preparar Battle Phase). Fixtures corrigidas com stepTagDuel e first=1; segundo CI 46214725569 em andamento.",
+  "lastCheckpoint": "CI 46215019078: npm run check, build, 43/43 testes e audit passaram; evidência atualizada com audit=passed. PR #634 draft aberto; verify verde, demais checks de PR ainda em andamento.",
   "verification": {
-    "status": "in-progress",
+    "status": "verified",
     "typecheck": "passed",
     "build": "passed",
-    "focusedTests": "pending second run",
-    "audit": "pending",
-    "fullRegression": "not run"
+    "focusedTests": "43/43 passed",
+    "audit": "passed",
+    "workflowRun": 46215019078,
+    "fullRegression": "pending PR checks"
   },
   "behaviorTests": {
     "suite": "tests/battleModifierTagAdapter.test.cjs",
     "authoredCases": 43,
-    "passedCases": 0,
-    "failedCases": 3,
-    "workflowRun": 46214725569,
-    "verifiedCards": 0
+    "passedCases": 43,
+    "failedCases": 0,
+    "workflowRun": 46215019078,
+    "verifiedCards": 3
   },
-  "lastUpdated": "2026-11-28T23:12:45-03:00"
+  "lastUpdated": "2026-11-28T23:12:45-03:00",
+  "observedElapsedMinutes": 20,
+  "scopeReleasedToAuxiliary": [
+    "src/battleModifierTagAdapter.ts",
+    "tests/battleModifierTagAdapter.test.cjs",
+    "docs/evidence/m715-battle-modifier-family.json",
+    "scripts/audit-battle-modifier-family-m715.cjs",
+    ".github/workflows/m715-battle-modifier-family.yml",
+    "coordination/runs/work-20261128T225631-0300-M715.json"
+  ],
+  "centralFilesReleased": []
 }

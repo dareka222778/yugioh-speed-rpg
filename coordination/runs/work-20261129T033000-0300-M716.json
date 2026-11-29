@@ -3,9 +3,9 @@
   "runId": "work-20261129T033000-0300-M716",
   "mission": "M716",
   "priority": "P1",
-  "status": "queued-independent-after-M715-CI",
+  "status": "reserved-and-implementing",
   "preparedAt": "2026-11-28T23:12:45-03:00",
-  "startedAt": null,
+  "startedAt": "2026-11-28T23:16:55-03:00",
   "endedAt": null,
   "effectiveWorkMinutes": 0,
   "effectiveWorkMeasured": false,
@@ -14,8 +14,8 @@
   "sharedBaseHead": "28c33e9972ef28590c71aef321980994b3445cf4",
   "branch": "feat/work-m716-dark-scorpion-battle-damage-20261128",
   "branchBaseRef": "feat/rea-engine-recovery-20261026",
-  "branchBaseHead": null,
-  "branchHeadSha": null,
+  "branchBaseHead": "8706a483dd847e33c62ce33928aaaea449fde2e7",
+  "branchHeadSha": "8706a483dd847e33c62ce33928aaaea449fde2e7",
   "conditionalHeadUpdate": true,
   "reservedFiles": [
     "src/darkScorpionBattleDamageTagAdapter.ts",
@@ -76,7 +76,8 @@
   },
   "blocksCompleted": [
     "Triagem histórica e de reservas: três cartas elegíveis antes de 2004-09-30, ausentes de metadata/certifications e sem reserva ativa.",
-    "Textos oficiais e datas TCG conferidos na base Konami."
+    "Textos oficiais e datas TCG conferidos na base Konami.",
+    "Reserva promovida de queued para active após M715 43/43 + audit pass."
   ],
   "changes": [],
   "tests": {
@@ -97,6 +98,7 @@
     "Escolhas privadas e seleção do participante físico precisam de validação contra o modelo TagDuel antes de implementar.",
     "Handoff central permanece pendente; integração não autorizada."
   ],
-  "nextTask": "Após CI M715 verde, implementar eventos de battle-damage, escolha privada/target, preservação de dono físico e suíte de comportamento; abrir PR draft somente após audit.",
-  "nextWindow": "2026-11-29T03:30:00-03:00"
+  "nextTask": "Implementar adapter de triggers de dano de batalha com escolha privada e preservação de dono/assento; suíte e audit.",
+  "nextWindow": "2026-11-29T03:30:00-03:00",
+  "lastCheckpoint": "M716 iniciou após M715 focused CI verde; três candidatos históricos (Cliff, Burglars, Meanae) sem admissão/certificação/reserva."
 }
