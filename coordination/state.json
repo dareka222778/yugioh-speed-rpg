@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
-  "updatedAt": "2026-11-29T19:00:04-03:00",
+  "observedHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+  "updatedAt": "2026-11-29T19:43:42-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1479,29 +1479,6 @@
       "updatedAt": "2026-11-29T14:43:31-03:00"
     },
     {
-      "runId": "work-20261129T183000-0300-M726",
-      "mission": "M726",
-      "branch": "feat/work-m726-relinquished-absorption-20261129",
-      "state": "reserved-and-implementing",
-      "priority": "P1",
-      "conditionalHeadUpdate": true,
-      "sharedBaseHead": "b97202a4cff6c24db9609ea71bf21ffd5d9c5a97",
-      "branchBaseHead": null,
-      "branchHeadSha": null,
-      "reservedFiles": [
-        "src/relinquishedTagAdapter.ts",
-        "tests/relinquishedTagAdapter.test.cjs",
-        "docs/evidence/m726-relinquished-absorption.json",
-        "scripts/audit-relinquished-m726.cjs",
-        ".github/workflows/m726-relinquished-absorption.yml",
-        "coordination/runs/work-20261129T183000-0300-M726.json"
-      ],
-      "scope": "Adapter TagDuel clássico 2v2 isolado para Relinquished (64631466; Konami CID 4737) e Thousand-Eyes Restrict (63519819; CID 4740): absorção de 1 monstro adversário como Equip, cópia de ATK/DEF, substituição de destruição em batalha, reflexão de dano de batalha do Relinquished e bloqueio global de ataque/mudança de posição do Thousand-Eyes Restrict. Alvo face-down, UID/epoch, ownerSeat/ownerTeam, S/T Zone consumida, replay, negação, privacidade, inventário e regras 20–30 / mão 6 na End Phase / 3+3 / Field Zone separada / Extra 5. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
-      "startedAt": "2026-11-29T18:32:52-03:00",
-      "nextTask": "Implementar o adapter de absorção para Relinquished/Thousand-Eyes Restrict, testes comportamentais, evidência Konami, auditoria de escopo e workflow focado; depois verificar CI e abrir PR draft somente com evidência real.",
-      "nextWindow": "2026-11-29T23:30:00-03:00"
-    },
-    {
       "runId": "work-20261129T190000-0300-M729",
       "mission": "M729",
       "branch": "feat/work-m729-chaos-envoy-20261129",
@@ -1525,6 +1502,33 @@
       "scope": "Chaos Sorcerer (09596126) e Black Luster Soldier - Envoy of the Beginning (72989439): procedimento LIGHT+DARK no GY compartilhado, banimento com target binding e diferença de alvo face-up, bloqueio de ataque, opção de segundo ataque BLS. Adapter TagDuel 2v2 isolado; sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, inventário concedido ou produção.",
       "startedAt": "2026-11-29T19:00:04-03:00",
       "updatedAt": "2026-11-29T19:00:04-03:00"
+    },
+    {
+      "runId": "work-20261129T194342-0300-M731",
+      "mission": "M731",
+      "priority": "P1",
+      "branch": "feat/work-m731-legendary-fisherman-20261129",
+      "state": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "sharedBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+      "branchBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+      "branchHeadSha": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+      "reservedFiles": [
+        "src/legendaryFishermanTagAdapter.ts",
+        "tests/legendaryFishermanTagAdapter.test.cjs",
+        "docs/evidence/m731-legendary-fisherman.json",
+        "scripts/audit-legendary-fisherman-m731.cjs",
+        ".github/workflows/m731-legendary-fisherman.yml",
+        "coordination/runs/work-20261129T194342-0300-M731.json"
+      ],
+      "cardIds": [
+        "03643300"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para The Legendary Fisherman (03643300; Konami CID 5069): enquanto Umi estiver face-up em qualquer Field Zone, o Fisherman face-up e não negado é imune a efeitos de Spell e não pode ser alvo de ataques; não bloqueia ataques diretos quando não há outro monstro elegível. Reconhecer A Legendary Ocean somente se a identidade de regras do catálogo confirmar alias Umi; sem mutação de estado, privacidade, inventário ou dados. Sem resolver central, catálogo/certificações, comandos, SQLite ou produção.",
+      "startedAt": "2026-11-29T19:43:42-03:00",
+      "nextTask": "Implementar o adapter e suíte determinística para Umi/A Legendary Ocean, negação, alvo de ataque, fallback de ataque direto, face-down, Spell vs Trap/Monster, ambas equipes, snapshots privados/inventário e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5.",
+      "nextWindow": "2026-11-29T23:30:00-03:00",
+      "handoff": "Nenhum conflito com M729/M727: arquivos e card ID 03643300 não aparecem nas reservas ativas. Integração central e certificação continuam condicionadas ao handoff explícito do PR #17."
     }
   ],
   "handoffRequests": [
@@ -35076,40 +35080,51 @@
     "M724 encerrado como adapter isolado: PR #639 draft; focused CI verde (34 cenários), regressão geral falha em 3 testes M696; nenhuma integração/produção. Reserva M724 liberada, sem tocar reservas de terceiros.",
     "M728 reservado P1 em branch própria para The Tricky e Cyber-Stein; pedido de handoff central no PR #17, aguardando liberação explícita.",
     "2026-11-29 14:43 - M728 branch própria criada a partir de 2ffaa5c5a5bf96a7fc6ffb5afdfc0ac7adfc6631; adapter/testes/evidência/auditoria/workflow commitados até 6792c39494827f30cfb5bc573c2202a4448b6bea; CI focada em execução.",
-    "2026-11-29 18:32 - M726 reservado P1 para Relinquished/Thousand-Eyes Restrict em branch própria; M728 segue ativo, handoff central solicitado no PR #17 (comentário 7263166091), sem liberação. HEAD compartilhado observado em b97202a4cff6c24db9609ea71bf21ffd5d9c5a97."
+    "2026-11-29 18:32 - M726 reservado P1 para Relinquished/Thousand-Eyes Restrict em branch própria; M728 segue ativo, handoff central solicitado no PR #17 (comentário 7263166091), sem liberação. HEAD compartilhado observado em b97202a4cff6c24db9609ea71bf21ffd5d9c5a97.",
+    "M726 liberou somente seus seis arquivos; PR #643 draft, focused 18/18 verde, regressão geral ainda falha em três testes Raging Flame Sprite fora do escopo. M731 reservado para The Legendary Fisherman, card ID 03643300 sem certificação nem reserva ativa."
   ],
   "lastWorkRun": {
-    "runId": "work-20261129T123000-0300-M724",
-    "mission": "M724",
-    "branch": "feat/work-m724-dd-warrior-lady-banish-20261129",
-    "branchHeadSha": "1f4704ee4614ff422d3f792301dd225379058eac",
-    "status": "adapter concluído; PR #639 draft; CI focada verde; regressão geral bloqueada por falhas M696; reserva liberada",
-    "endedAt": "2026-11-29T14:34:14-03:00",
-    "pullRequest": {
-      "number": 639,
-      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/639",
-      "state": "open",
-      "draft": true,
-      "mergeable": null
-    },
-    "tests": {
-      "focused": "success — 34 cenários (run 46286611627)",
-      "typecheck": "success",
-      "build": "success",
-      "audit": "success",
-      "fullRegression": "failure — 3 testes preexistentes em tests/ragingFlameSpriteTagAdapter.test.cjs (run 46286611598)",
-      "discordLive": false
-    },
-    "effectiveWorkMinutes": 7,
+    "runId": "work-20261129T183000-0300-M726",
+    "mission": "M726",
+    "priority": "P1",
+    "branch": "feat/work-m726-relinquished-absorption-20261129",
+    "sharedBaseHead": "b97202a4cff6c24db9609ea71bf21ffd5d9c5a97",
+    "branchBaseHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
+    "branchHeadSha": "f784d78f558862bb9a2d125f0c23f6cd503b1cbf",
+    "testedSha": "5f890fc545e4b801ba154d37839cd939fcecdcfa",
+    "status": "released-to-auxiliary; PR #643 draft open; focused CI 18/18 green; full regression 7400/7403 with 3 unrelated failures",
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-11-29T18:32:52-03:00",
+    "endedAt": "2026-11-29T19:43:42-03:00",
+    "effectiveWorkMinutes": 14,
     "effectiveWorkMeasured": true,
+    "pr": 643,
+    "prDraft": true,
+    "prMerged": false,
+    "focusedTests": "18/18 passed (run 46318896159)",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "passed",
+    "fullRegression": "failed 7400/7403; three failures in tests/ragingFlameSpriteTagAdapter.test.cjs, outside M726 scope",
+    "engineCertifiedCards": 969,
+    "adapterBehaviorVerifiedCards": 2,
+    "newEngineCertifiedCards": 0,
+    "inventoryGrants": 0,
+    "discordLive": false,
+    "productionTouched": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false,
     "scopeReleasedToAuxiliary": [
-      "src/ddWarriorLadyTagAdapter.ts",
-      "tests/ddWarriorLadyTagAdapter.test.cjs",
-      "docs/evidence/m724-dd-warrior-lady.json",
-      "scripts/audit-dd-warrior-lady-m724.cjs",
-      ".github/workflows/m724-dd-warrior-lady.yml",
-      "coordination/runs/work-20261129T123000-0300-M724.json"
-    ]
+      "src/relinquishedTagAdapter.ts",
+      "tests/relinquishedTagAdapter.test.cjs",
+      "docs/evidence/m726-relinquished-absorption.json",
+      "scripts/audit-relinquished-m726.cjs",
+      ".github/workflows/m726-relinquished-absorption.yml",
+      "coordination/runs/work-20261129T183000-0300-M726.json"
+    ],
+    "centralFilesReleased": [],
+    "nextTask": "M731: The Legendary Fisherman (03643300) Umi immunity/attack targeting adapter; isolated and independently reserved."
   },
   "nextExecution": {
     "scheduledAt": "2026-11-29T23:30:00-03:00",
@@ -35119,14 +35134,33 @@
     "status": "scheduled"
   },
   "currentWorkRun": {
-    "runId": "work-20261129T183000-0300-M726",
-    "mission": "M726",
-    "branch": "feat/work-m726-relinquished-absorption-20261129",
-    "status": "reserved-and-implementing",
+    "runId": "work-20261129T194342-0300-M731",
+    "mission": "M731",
     "priority": "P1",
-    "startedAt": "2026-11-29T18:32:52-03:00",
-    "nextTask": "Implementar o adapter de absorção para Relinquished/Thousand-Eyes Restrict, testes comportamentais, evidência Konami, auditoria de escopo e workflow focado; depois verificar CI e abrir PR draft somente com evidência real.",
-    "updatedAt": "2026-11-29T18:32:52-03:00"
+    "branch": "feat/work-m731-legendary-fisherman-20261129",
+    "state": "reserved-and-implementing",
+    "conditionalHeadUpdate": true,
+    "sharedBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+    "branchBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+    "branchHeadSha": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+    "reservedFiles": [
+      "src/legendaryFishermanTagAdapter.ts",
+      "tests/legendaryFishermanTagAdapter.test.cjs",
+      "docs/evidence/m731-legendary-fisherman.json",
+      "scripts/audit-legendary-fisherman-m731.cjs",
+      ".github/workflows/m731-legendary-fisherman.yml",
+      "coordination/runs/work-20261129T194342-0300-M731.json"
+    ],
+    "cardIds": [
+      "03643300"
+    ],
+    "scope": "Adapter TagDuel clássico 2v2 isolado para The Legendary Fisherman (03643300; Konami CID 5069): enquanto Umi estiver face-up em qualquer Field Zone, o Fisherman face-up e não negado é imune a efeitos de Spell e não pode ser alvo de ataques; não bloqueia ataques diretos quando não há outro monstro elegível. Reconhecer A Legendary Ocean somente se a identidade de regras do catálogo confirmar alias Umi; sem mutação de estado, privacidade, inventário ou dados. Sem resolver central, catálogo/certificações, comandos, SQLite ou produção.",
+    "startedAt": "2026-11-29T19:43:42-03:00",
+    "nextTask": "Implementar o adapter e suíte determinística para Umi/A Legendary Ocean, negação, alvo de ataque, fallback de ataque direto, face-down, Spell vs Trap/Monster, ambas equipes, snapshots privados/inventário e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5.",
+    "nextWindow": "2026-11-29T23:30:00-03:00",
+    "handoff": "Nenhum conflito com M729/M727: arquivos e card ID 03643300 não aparecem nas reservas ativas. Integração central e certificação continuam condicionadas ao handoff explícito do PR #17.",
+    "status": "reserved-and-implementing",
+    "updatedAt": "2026-11-29T19:43:42-03:00"
   },
   "preparedNextRun": {
     "runId": "work-20261129T233000-0300-M730",
@@ -35139,17 +35173,36 @@
     "status": "scheduled",
     "startedAt": null,
     "nextWindow": "2026-11-29T23:30:00-03:00",
-    "nextTask": "Revalidar CI de M726/M728 e falhas de regressão; integrar somente após handoff explícito e backup verificável."
+    "nextTask": "Revalidar CI de M726/M728 e falhas de regressão; revisar o adapter M731; integrar somente após handoff explícito e backup verificável."
   },
   "workPrincipalRun": {
-    "runId": "work-20261129T183000-0300-M726",
-    "mission": "M726",
-    "branch": "feat/work-m726-relinquished-absorption-20261129",
-    "status": "reserved-and-implementing",
+    "runId": "work-20261129T194342-0300-M731",
+    "mission": "M731",
     "priority": "P1",
-    "startedAt": "2026-11-29T18:32:52-03:00",
-    "nextTask": "Implementar o adapter de absorção para Relinquished/Thousand-Eyes Restrict, testes comportamentais, evidência Konami, auditoria de escopo e workflow focado; depois verificar CI e abrir PR draft somente com evidência real.",
-    "updatedAt": "2026-11-29T18:32:52-03:00"
+    "branch": "feat/work-m731-legendary-fisherman-20261129",
+    "state": "reserved-and-implementing",
+    "conditionalHeadUpdate": true,
+    "sharedBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+    "branchBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+    "branchHeadSha": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+    "reservedFiles": [
+      "src/legendaryFishermanTagAdapter.ts",
+      "tests/legendaryFishermanTagAdapter.test.cjs",
+      "docs/evidence/m731-legendary-fisherman.json",
+      "scripts/audit-legendary-fisherman-m731.cjs",
+      ".github/workflows/m731-legendary-fisherman.yml",
+      "coordination/runs/work-20261129T194342-0300-M731.json"
+    ],
+    "cardIds": [
+      "03643300"
+    ],
+    "scope": "Adapter TagDuel clássico 2v2 isolado para The Legendary Fisherman (03643300; Konami CID 5069): enquanto Umi estiver face-up em qualquer Field Zone, o Fisherman face-up e não negado é imune a efeitos de Spell e não pode ser alvo de ataques; não bloqueia ataques diretos quando não há outro monstro elegível. Reconhecer A Legendary Ocean somente se a identidade de regras do catálogo confirmar alias Umi; sem mutação de estado, privacidade, inventário ou dados. Sem resolver central, catálogo/certificações, comandos, SQLite ou produção.",
+    "startedAt": "2026-11-29T19:43:42-03:00",
+    "nextTask": "Implementar o adapter e suíte determinística para Umi/A Legendary Ocean, negação, alvo de ataque, fallback de ataque direto, face-down, Spell vs Trap/Monster, ambas equipes, snapshots privados/inventário e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5.",
+    "nextWindow": "2026-11-29T23:30:00-03:00",
+    "handoff": "Nenhum conflito com M729/M727: arquivos e card ID 03643300 não aparecem nas reservas ativas. Integração central e certificação continuam condicionadas ao handoff explícito do PR #17.",
+    "status": "reserved-and-implementing",
+    "updatedAt": "2026-11-29T19:43:42-03:00"
   },
   "workPrincipalRuns": [
     {
@@ -35584,14 +35637,33 @@
       "priority": "P1",
       "branch": "feat/work-m726-relinquished-absorption-20261129",
       "sharedBaseHead": "b97202a4cff6c24db9609ea71bf21ffd5d9c5a97",
-      "branchBaseHead": null,
-      "branchHeadSha": null,
-      "status": "reserved-and-implementing",
+      "branchBaseHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
+      "branchHeadSha": "f784d78f558862bb9a2d125f0c23f6cd503b1cbf",
+      "testedSha": "5f890fc545e4b801ba154d37839cd939fcecdcfa",
+      "status": "released-to-auxiliary; PR #643 draft open; focused CI 18/18 green; full regression 7400/7403 with 3 unrelated failures",
       "conditionalHeadUpdate": true,
       "startedAt": "2026-11-29T18:32:52-03:00",
-      "nextTask": "Implementar o adapter de absorção para Relinquished/Thousand-Eyes Restrict, testes comportamentais, evidência Konami, auditoria de escopo e workflow focado; depois verificar CI e abrir PR draft somente com evidência real.",
-      "nextWindow": "2026-11-29T23:30:00-03:00",
-      "reservedFiles": [
+      "endedAt": "2026-11-29T19:43:42-03:00",
+      "effectiveWorkMinutes": 14,
+      "effectiveWorkMeasured": true,
+      "pr": 643,
+      "prDraft": true,
+      "prMerged": false,
+      "focusedTests": "18/18 passed (run 46318896159)",
+      "typecheck": "passed",
+      "build": "passed",
+      "audit": "passed",
+      "fullRegression": "failed 7400/7403; three failures in tests/ragingFlameSpriteTagAdapter.test.cjs, outside M726 scope",
+      "engineCertifiedCards": 969,
+      "adapterBehaviorVerifiedCards": 2,
+      "newEngineCertifiedCards": 0,
+      "inventoryGrants": 0,
+      "discordLive": false,
+      "productionTouched": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false,
+      "scopeReleasedToAuxiliary": [
         "src/relinquishedTagAdapter.ts",
         "tests/relinquishedTagAdapter.test.cjs",
         "docs/evidence/m726-relinquished-absorption.json",
@@ -35599,11 +35671,36 @@
         ".github/workflows/m726-relinquished-absorption.yml",
         "coordination/runs/work-20261129T183000-0300-M726.json"
       ],
-      "scope": "Adapter TagDuel clássico 2v2 isolado para Relinquished (64631466; Konami CID 4737) e Thousand-Eyes Restrict (63519819; CID 4740): absorção de 1 monstro adversário como Equip, cópia de ATK/DEF, substituição de destruição em batalha, reflexão de dano de batalha do Relinquished e bloqueio global de ataque/mudança de posição do Thousand-Eyes Restrict. Alvo face-down, UID/epoch, ownerSeat/ownerTeam, S/T Zone consumida, replay, negação, privacidade, inventário e regras 20–30 / mão 6 na End Phase / 3+3 / Field Zone separada / Extra 5. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
-      "effectiveWorkMinutes": 0,
-      "effectiveWorkMeasured": false,
-      "minimumEffectiveWorkMinutes": 60,
-      "handoff": "Pedido cooperativo registrado no PR #17 (comentário 7263166091); M728 permanece ativo e não liberou arquivos centrais. M726 não tocará em reservas de terceiros nem em arquivos centrais."
+      "centralFilesReleased": [],
+      "nextTask": "M731: The Legendary Fisherman (03643300) Umi immunity/attack targeting adapter; isolated and independently reserved."
+    },
+    {
+      "runId": "work-20261129T194342-0300-M731",
+      "mission": "M731",
+      "priority": "P1",
+      "branch": "feat/work-m731-legendary-fisherman-20261129",
+      "state": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "sharedBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+      "branchBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+      "branchHeadSha": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+      "reservedFiles": [
+        "src/legendaryFishermanTagAdapter.ts",
+        "tests/legendaryFishermanTagAdapter.test.cjs",
+        "docs/evidence/m731-legendary-fisherman.json",
+        "scripts/audit-legendary-fisherman-m731.cjs",
+        ".github/workflows/m731-legendary-fisherman.yml",
+        "coordination/runs/work-20261129T194342-0300-M731.json"
+      ],
+      "cardIds": [
+        "03643300"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para The Legendary Fisherman (03643300; Konami CID 5069): enquanto Umi estiver face-up em qualquer Field Zone, o Fisherman face-up e não negado é imune a efeitos de Spell e não pode ser alvo de ataques; não bloqueia ataques diretos quando não há outro monstro elegível. Reconhecer A Legendary Ocean somente se a identidade de regras do catálogo confirmar alias Umi; sem mutação de estado, privacidade, inventário ou dados. Sem resolver central, catálogo/certificações, comandos, SQLite ou produção.",
+      "startedAt": "2026-11-29T19:43:42-03:00",
+      "nextTask": "Implementar o adapter e suíte determinística para Umi/A Legendary Ocean, negação, alvo de ataque, fallback de ataque direto, face-down, Spell vs Trap/Monster, ambas equipes, snapshots privados/inventário e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5.",
+      "nextWindow": "2026-11-29T23:30:00-03:00",
+      "handoff": "Nenhum conflito com M729/M727: arquivos e card ID 03643300 não aparecem nas reservas ativas. Integração central e certificação continuam condicionadas ao handoff explícito do PR #17.",
+      "status": "reserved-and-implementing"
     }
   ],
   "parallelAuxiliaryRuns": [
