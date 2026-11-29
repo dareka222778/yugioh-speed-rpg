@@ -83,6 +83,12 @@ function beginTributeSummon(session,source,actorSeat=session.duel.active[0],even
  assertTagDuel(session.duel);
  return {eventId,sequence:1,turn:core.turn,actorSeat,sourceUid:source.uid,sourceBinding,phaseType:'tribute-summon',summonType:'tribute'};
 }
+function clearSummonWindow(session){
+ const core=session.duel.core;
+ core.pending={kind:'none'};core.phase='main';core.priority=core.current;
+ core.chain=[];core.choice=undefined;core.passes=0;
+ assertTagDuel(session.duel);
+}
 function moveMonsterToGrave(session,team,uid){
  const player=session.duel.core.players[team],index=player.monsters.findIndex(card=>card.uid===uid);
  assert.ok(index>=0);
@@ -258,6 +264,7 @@ scenario('Zaborg destrói o alvo e preserva a identidade no Cemitério do propri
  const {session,source,target,event}=zaborgScenario({targetSeat:3,targetOwnerTeam:1});
  const before=inventory(session.duel),beforeHands=hands(session);
  const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-destroy');
+ clearSummonWindow(session);
  const result=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid);
  assert.equal(result.status,'destroyed');assert.equal(result.targetOwnerSeat,3);
  assert.ok(session.duel.core.players[1].grave.some(x=>x.uid===target.uid&&x.id===target.id));
@@ -267,6 +274,7 @@ scenario('Zaborg destrói o alvo e preserva a identidade no Cemitério do propri
 scenario('Zaborg pode destruir um monstro face-down',()=>{
  const {session,source,target,event}=zaborgScenario({targetFaceUp:false});
  const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-facedown');
+ clearSummonWindow(session);
  assert.equal(adapter.resolveTargetedDestruction(session,plan.activationId,target.uid).status,'destroyed');
 });
 
@@ -274,12 +282,14 @@ scenario('Zaborg pode escolher a si próprio como alvo',()=>{
  const {session,source,event}=zaborgScenario();
  const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-self-target');
  assert.ok(plan.targetOptions.some(x=>x.uid===source.uid));
+ clearSummonWindow(session);
  assert.equal(adapter.resolveTargetedDestruction(session,plan.activationId,source.uid).status,'destroyed');
 });
 
 scenario('Zaborg continua resolvendo depois que a fonte deixa o campo',()=>{
  const {session,source,target,event}=zaborgScenario();
  const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-source-leaves');
+ clearSummonWindow(session);
  moveMonsterToGrave(session,0,source.uid);
  const result=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid);
  assert.equal(result.status,'destroyed');
@@ -288,6 +298,7 @@ scenario('Zaborg continua resolvendo depois que a fonte deixa o campo',()=>{
 scenario('a negação da ativação de Zaborg preserva o alvo',()=>{
  const {session,source,target,event}=zaborgScenario();
  const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-negated');
+ clearSummonWindow(session);
  const result=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid,true);
  assert.equal(result.status,'activation-negated');
  assert.ok(session.duel.core.players[1].monsters.some(x=>x.uid===target.uid));
@@ -302,6 +313,7 @@ scenario('Zaborg não pode ativar se o efeito do monstro está negado',()=>{
 scenario('o alvo de Zaborg que deixa o campo não é substituído',()=>{
  const {session,source,target,event}=zaborgScenario();
  const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-no-retarget');
+ clearSummonWindow(session);
  moveMonsterToGrave(session,1,target.uid);
  const other=deploy(session,1,monsterIds[3],3);
  assert.equal(adapter.resolveTargetedDestruction(session,plan.activationId,target.uid).status,'target-lost');
@@ -311,6 +323,7 @@ scenario('o alvo de Zaborg que deixa o campo não é substituído',()=>{
 scenario('um alvo de Zaborg que sai e retorna com o mesmo UID fica obsoleto',()=>{
  const {session,source,target,event}=zaborgScenario();
  const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-target-epoch');
+ clearSummonWindow(session);
  reenterMonster(session,1,target.uid);
  assert.equal(adapter.resolveTargetedDestruction(session,plan.activationId,target.uid).status,'target-lost');
 });
