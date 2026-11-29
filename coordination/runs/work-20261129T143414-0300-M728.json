@@ -5,9 +5,9 @@
   "branch": "feat/work-m728-paid-summon-procedures-20261129",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedBaseHead": "63fa0737fea5de5feb62852306fc88b78db8f7cf",
-  "branchBaseHead": null,
-  "branchHeadSha": null,
-  "status": "reserved-and-implementing",
+  "branchBaseHead": "2ffaa5c5a5bf96a7fc6ffb5afdfc0ac7adfc6631",
+  "branchHeadSha": "18086211f75c419fd42a71367500e54084eb0290",
+  "status": "implementation-committed; focused CI pending",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-29T14:34:14-03:00",
   "endedAt": null,
@@ -54,7 +54,7 @@
     "typecheck": "pending",
     "build": "pending",
     "audit": "pending",
-    "fullRegression": "not run",
+    "fullRegression": "pending",
     "discordLive": false
   },
   "integration": {
@@ -80,5 +80,13 @@
   },
   "pullRequest": null,
   "scopeReleasedToAuxiliary": [],
-  "handoff": "Pedido cooperativo publicado no PR #17 (comentário 7259794027) para liberação futura dos arquivos centrais; sem resposta/liberação até o início deste bloco."
+  "handoff": "Pedido cooperativo publicado no PR #17 (comentário 7259794027) para liberação futura dos arquivos centrais; sem resposta/liberação até o início deste bloco.",
+  "updatedAt": "2026-11-29T14:34:14-03:00",
+  "blocksCompleted": [
+    "Auditoria do HEAD compartilhado e das reservas/PRs reais",
+    "Pedido de handoff central registrado no PR #17 (comentário 7259794027); nenhuma liberação recebida",
+    "Adapter isolado implementado para The Tricky e Cyber-Stein",
+    "Suíte de 32 cenários cobrindo custos, negação, rotação, privacidade, idempotência, inventário e limites 20–30/Extra 5/zonas 3+3",
+    "Auditoria de escopo e workflow CI dedicados adicionados"
+  ]
 }
