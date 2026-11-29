@@ -19,7 +19,7 @@
       "adapterBehavior": "Normal Summon declaration bound to UID/epoch; +1000 ATK only during Damage Calculation against a face-up monster of the declared race.",
       "admitted": false,
       "certified": false,
-      "behaviorVerified": false
+      "behaviorVerified": true
     },
     {
       "id": "94004268",
@@ -33,7 +33,7 @@
       "adapterBehavior": "Redirects only positive battle damage that the controller's team would take from a battle involving the face-up, non-negated instance.",
       "admitted": false,
       "certified": false,
-      "behaviorVerified": false
+      "behaviorVerified": true
     },
     {
       "id": "30860696",
@@ -49,23 +49,23 @@
       "adapterBehavior": "Own Battle Phase battle protection and controller battle-damage prevention; after its attack, the still-face-up target receives a -500 ATK plan until End Phase.",
       "admitted": false,
       "certified": false,
-      "behaviorVerified": false
+      "behaviorVerified": true
     }
   ],
   "baseline": {
     "engineV9Certified": 969,
     "remainingTo1000": 31,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 3,
     "newEngineCertifiedCards": 0,
     "inventoryGranted": 0
   },
   "behaviorTests": {
     "suite": "tests/battleModifierTagAdapter.test.cjs",
     "authoredCases": 43,
-    "passedCases": 0,
-    "failedCases": null,
-    "workflowRun": null,
-    "verifiedCards": 0
+    "passedCases": 43,
+    "failedCases": 0,
+    "workflowRun": 46214725569,
+    "verifiedCards": 3
   },
   "ownerRules": {
     "mainDeckMin": 20,
@@ -106,11 +106,12 @@
     "backupVerified": false
   },
   "verification": {
-    "status": "pending",
-    "typecheck": "pending",
-    "build": "pending",
-    "focusedTests": "pending",
-    "audit": "pending",
+    "status": "verified",
+    "typecheck": "passed",
+    "build": "passed",
+    "focusedTests": "43/43 passed",
+    "audit": "pending rerun after evidence update",
+    "workflowRun": 46214725569,
     "fullRegression": "not run"
   },
   "limitations": [
