@@ -1,0 +1,62 @@
+{
+  "runId": "work-20261129T123000-0300-M724",
+  "mission": "M724",
+  "priority": "P1",
+  "branch": "feat/work-m724-dd-warrior-lady-banish-20261129",
+  "sharedBaseHead": "b462b0b18085f22afd9206b381c2aadab883d8c0",
+  "branchBaseHead": "b462b0b18085f22afd9206b381c2aadab883d8c0",
+  "branchHeadSha": null,
+  "status": "implementing",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-29T13:30:36-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "reservedFiles": [
+    "src/ddWarriorLadyTagAdapter.ts",
+    "tests/ddWarriorLadyTagAdapter.test.cjs",
+    "docs/evidence/m724-dd-warrior-lady.json",
+    "scripts/audit-dd-warrior-lady-m724.cjs",
+    ".github/workflows/m724-dd-warrior-lady.yml",
+    "coordination/runs/work-20261129T123000-0300-M724.json"
+  ],
+  "scope": "D.D. Warrior Lady (07572887): efeito opcional pós-cálculo de dano que instrui banir a fonte e o monstro adversário. Adapter isolado, UID/epoch, assento ativo, atacante/defensor, negação, decisão opcional, proprietário físico e regras do proprietário; sem integração central, catálogo/certificação, comandos, SQLite, dados de jogadores, inventário concedido ou produção.",
+  "nextTask": "Concluir CI focada, auditoria, regressão geral e PR draft; depois aguardar handoff central para integração/certificação.",
+  "nextWindow": "2026-11-29T18:30:00-03:00",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "tests": {
+    "focused": "not run",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "scopeReleasedToAuxiliary": [],
+  "handoff": "M722, M723 e A724 seguem em escopos próprios. Nenhum arquivo reservado foi tocado; integração central segue condicionada à liberação explícita no PR #17."
+}

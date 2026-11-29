@@ -1,0 +1,28 @@
+{
+  "mission": "M724",
+  "card": "D.D. Warrior Lady",
+  "cardId": "07572887",
+  "effect": "Optional post-damage-calculation trigger: banish this card and the opposing monster it battled.",
+  "scope": "Isolated TagDuel adapter; no engine resolver/catalogue/commands/database/player data changes.",
+  "expectedBehaviorScenarios": 30,
+  "engineCertifiedCardsBefore": 969,
+  "engineCertifiedCardsAfter": 969,
+  "newEngineCertifications": 0,
+  "adapterBehaviorVerifiedCards": 1,
+  "inventoryGrants": 0,
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "discordLive": false,
+  "productionChanged": false,
+  "merge": false,
+  "deploy": false,
+  "backupVerified": false
+}
