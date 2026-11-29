@@ -209,19 +209,19 @@ test('a source that turns face-down before resolution becomes stale',()=>{
 
 test('a target that turns face-up before resolution is no longer a Set card',()=>{
  const {session,source,target,event}=scenario(),prepared=adapter.prepareWdjatPeek(session,event);
- target.faceUp=true;
+ adapter.listWdjatSetOptions(session,prepared.plan.triggerId);target.faceUp=true;
  assert.equal(adapter.resolveWdjatPeek(session,prepared.plan.triggerId,target.uid).status,'stale-target');
 });
 
 test('a target that leaves the field before resolution is stale and is not retargeted',()=>{
  const {session,source,target,event}=scenario(),prepared=adapter.prepareWdjatPeek(session,event);
- moveToGrave(session,1,'backrow',target);
+ adapter.listWdjatSetOptions(session,prepared.plan.triggerId);moveToGrave(session,1,'backrow',target);
  assert.equal(adapter.resolveWdjatPeek(session,prepared.plan.triggerId,target.uid).status,'stale-target');
 });
 
 test('a target that leaves and returns with the same UID has a new lifetime',()=>{
  const {session,source,target,event}=scenario(),prepared=adapter.prepareWdjatPeek(session,event);
- const moved=moveToGrave(session,1,'backrow',target);
+ adapter.listWdjatSetOptions(session,prepared.plan.triggerId);const moved=moveToGrave(session,1,'backrow',target);
  session.duel.core.players[1].backrow.push(moved);synchronizeCardLifetimes(session.duel.core);
  assert.equal(adapter.resolveWdjatPeek(session,prepared.plan.triggerId,target.uid).status,'stale-target');
 });
@@ -288,6 +288,7 @@ test('a Standby Phase event must not claim a Normal Summon',()=>{
 test('if no Set card exists, resolution returns no-target without revealing anything',()=>{
  const session=setup(),source=addMonster(session,0,0,fixture.source);
  const event=eventFor(session,source),prepared=adapter.prepareWdjatPeek(session,event);
+ adapter.listWdjatSetOptions(session,prepared.plan.triggerId);
  const result=adapter.resolveWdjatPeek(session,prepared.plan.triggerId,'m1:missing');
  assert.equal(result.status,'no-target');assert.equal(result.privateReveal,undefined);
 });
