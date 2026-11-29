@@ -3,9 +3,9 @@
   "runId": "work-20261128T183137-0300-M711",
   "mission": "M711",
   "priority": "P1",
-  "status": "reserved-and-implementing",
+  "status": "completed-isolated-adapter; PR #630 draft; focused CI 38/38 passed; full regression blocked by M696",
   "startedAt": "2026-11-28T18:31:37-03:00",
-  "endedAt": null,
+  "endedAt": "2026-11-28T18:54:41-03:00",
   "effectiveWorkMinutes": 0,
   "minimumEffectiveWorkMinutes": 60,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
@@ -13,7 +13,7 @@
   "branch": "feat/work-m711-banished-count-20261128",
   "branchBaseRef": "feat/rea-engine-recovery-20261026",
   "branchBaseHead": "f720655d2dfa02ed9255ec4ac3eb6c2983d2dfec",
-  "branchHeadSha": null,
+  "branchHeadSha": "4e7c8faaf6824ab2b30165139fc6605b2eb87a44",
   "conditionalHeadUpdate": true,
   "reservedFiles": [
     "src/banishedCountEffectsTagAdapter.ts",
@@ -48,7 +48,7 @@
   "baseline": {
     "engineV9Certified": 969,
     "remainingTo1000": 31,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 3,
     "newEngineCertified": 0,
     "inventoryGranted": 0
   },
@@ -73,25 +73,48 @@
   ],
   "changes": [],
   "tests": {
-    "focused": "pending",
-    "typecheck": "pending",
-    "build": "pending",
-    "audit": "pending",
-    "fullRegression": "not run",
+    "focused": "38/38 passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "passed",
+    "fullRegression": "7420/7423; 3 M696-reserved failures",
     "discordLive": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 630,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/630",
+    "state": "open",
+    "draft": true,
+    "mergeable": true
+  },
   "production": {
     "merge": false,
     "deploy": false,
     "backupVerified": false
   },
   "blockers": [
-    "Handoff central pendente; não editar resolver/catalog/certificações.",
-    "Engine validation no HEAD compartilhado falha em testes reservados pelo M696; M696 não será tocado.",
-    "Discord live/SQLite não acessíveis no adapter isolado."
+    "Handoff central pendente no PR #17; nenhum arquivo central liberado.",
+    "A validação ampla continua bloqueada por três falhas em arquivos reservados por M696."
   ],
-  "nextTask": "Implementar evento agregado de banimento, ganho de LP por cópia de Soul Absorption e stats dinâmicos de Gren Maju; testar 2v2, idempotência, ownership e invariantes.",
-  "nextWindow": "2026-11-28T22:30:00-03:00",
-  "releasedToAuxiliary": []
+  "nextTask": "M715: adapter isolado da família battle-modifier; integração central somente após handoff explícito.",
+  "nextWindow": "2026-11-28T22:56:31-03:00",
+  "releasedToAuxiliary": [],
+  "effectiveWorkMeasured": false,
+  "observedElapsedMinutes": 23,
+  "pr": 630,
+  "prDraft": true,
+  "focusedTests": "38/38 passed (workflow run 46193854366)",
+  "typecheck": "passed",
+  "build": "passed",
+  "audit": "passed",
+  "fullRegression": "failed: 3 unrelated M696 tests in tests/ragingFlameSpriteTagAdapter.test.cjs (2 physical-fixture card shortages; 1 sixth Extra Deck rejection absent); no M711 focused failure",
+  "scopeReleasedToAuxiliary": [
+    "src/banishedCountEffectsTagAdapter.ts",
+    "tests/banishedCountEffectsTagAdapter.test.cjs",
+    "docs/evidence/m711-banished-count-effects.json",
+    "scripts/audit-banished-count-effects-m711.cjs",
+    ".github/workflows/m711-banished-count-effects.yml",
+    "coordination/runs/work-20261128T183137-0300-M711.json"
+  ],
+  "centralFilesReleased": []
 }
