@@ -6,10 +6,10 @@
   "branch": "feat/work-m731-legendary-fisherman-20261129",
   "sharedBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
   "branchBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
-  "branchHeadSha": null,
+  "branchHeadSha": "2ec570ee86afccab088f7d2b276fe91ebd712532",
   "startedAt": "2026-11-29T19:43:42-03:00",
   "sessionStartedAt": "2026-11-29T19:43:42-03:00",
-  "status": "focused CI passed 15/15; repository regression running separately",
+  "status": "focused CI passed 15/15; PR #644 draft open; repository regression pending",
   "reservedFiles": [
     "src/legendaryFishermanTagAdapter.ts",
     "tests/legendaryFishermanTagAdapter.test.cjs",
@@ -58,11 +58,20 @@
     "Implementação read-only de imunidade a Spell e proteção de alvo de ataque condicionadas a Umi face-up e negação do próprio Fisherman.",
     "Preservação do ataque direto: a seleção remove somente o Fisherman protegido e mantém os demais alvos.",
     "Suíte comportamental para Umi em ambas as equipes, Umi face-down, Fisherman face-down/negado, Spell vs Trap/Monster, alias de nome, Field Zone, inventário, mãos privadas e limites.",
-    "CI focada M731 verde no commit 8320b1b: typecheck, build, 15/15 cenários e auditoria de escopo passaram."
+    "CI focada M731 verde no commit 8320b1b: typecheck, build, 15/15 cenários e auditoria de escopo passaram.",
+    "PR draft #644 aberto após CI focada 15/15 verde; mergeable true, sem merge."
   ],
   "nextTask": "Executar CI focada; corrigir qualquer falha; verificar PR/CI/HEAD; somente então abrir PR draft e liberar escopo ao auxiliar.",
   "nextWindow": "2026-11-29T23:30:00-03:00",
   "effectiveWorkMinutes": 0,
   "effectiveWorkMeasured": false,
-  "updatedAt": "2026-11-29T19:52:00-03:00"
+  "updatedAt": "2026-11-29T19:51:00-03:00",
+  "testedSha": "8320b1b436db9ba06c48671ebdbcd6af532cc548",
+  "pullRequest": {
+    "number": 644,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/644",
+    "draft": true,
+    "merged": false,
+    "mergeable": true
+  }
 }
