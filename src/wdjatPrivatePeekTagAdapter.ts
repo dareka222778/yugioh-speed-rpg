@@ -40,7 +40,7 @@ type LocatedMonster={team:WdjatTeam;monster:Monster};
 type LocatedSetCard={team:WdjatTeam;zone:'monsters'|'backrow'|'field';card:CardRef&{faceUp?:boolean;position?:string}};
 type EventReceipt={fingerprint:string;triggerId?:string};
 type ResolutionReceipt={fingerprint:string;result:WdjatResolution};
-type CardInfo={kind?:string;name?:string;englishName?:string};
+type CardInfo={kind?:string;name?:string;englishName?:string;fusion?:unknown};
 
 const definitions:Readonly<Record<string,WdjatDefinition>>={
  [WDJAT_ID]:{id:WDJAT_ID,name:'A Man with Wdjat',kind:'monster',effect:'wdjat-private-peek'}
@@ -50,7 +50,7 @@ export function defaultWdjatLookup(id:string):WdjatDefinition|undefined{return d
 export type WdjatSession={
  duel:TagDuel;lookup:WdjatLookup;isNegated:WdjatNegationCheck;lastSequence:number;
  pending:Record<string,WdjatPlan>;events:Record<string,EventReceipt>;
- receipts:Record<string,ResolutionReceipt>;usedStandby:Record<string,true>
+ receipts:Record<string,ResolutionReceipt>;usedStandby:Record<string,true>;optionsByTrigger:Record<string,WdjatSetOption[]>
 };
 
 function assertId(value:unknown,label:string):asserts value is string{
@@ -83,7 +83,7 @@ function assertRules(duel:TagDuel):void{
   const seat=physicalSeat(ref.uid),info=getDuelCard(ref.id) as CardInfo|undefined;
   if(duel.members[seat]?.team!==seat%2)throw new Error('UID físico não corresponde à equipe proprietária.');
   if(!info)throw new Error('Carta física fora do catálogo habilitado: '+ref.id);
-  if(extraUids.has(ref.uid))extra[seat]++;else main[seat]++;
+  if(extraUids.has(ref.uid)||info.fusion)extra[seat]++;else main[seat]++;
  }
  for(let seat=0;seat<4;seat++){
   if(main[seat]<20||main[seat]>30)throw new Error('Deck Principal físico fora de 20–30 no assento '+seat+'.');
@@ -128,7 +128,7 @@ function eventFingerprint(event:WdjatEvent):string{
 }
 function assertSession(session:WdjatSession):void{
  if(!session||!session.duel||typeof session.lookup!=='function'||typeof session.isNegated!=='function'||
-  !session.pending||!session.events||!session.receipts||!session.usedStandby||
+  !session.pending||!session.events||!session.receipts||!session.usedStandby||!session.optionsByTrigger||
   !Number.isSafeInteger(session.lastSequence)||session.lastSequence<0||
   Object.keys(session.pending).length>4096||Object.keys(session.events).length>4096||
   Object.keys(session.receipts).length>4096||Object.keys(session.usedStandby).length>4096){
@@ -180,7 +180,7 @@ export function createWdjatSession(
 ):WdjatSession{
  assertRules(input);
  const session:WdjatSession={duel:structuredClone(input),lookup,isNegated,lastSequence:0,
-  pending:{},events:{},receipts:{},usedStandby:{}};
+  pending:{},events:{},receipts:{},usedStandby:{},optionsByTrigger:{}};
  assertSession(session);return session;
 }
 
@@ -229,7 +229,7 @@ export function listWdjatSetOptions(session:WdjatSession,triggerId:string):Wdjat
  assertSession(session);assertId(triggerId,'Trigger Wdjat');
  const plan=session.pending[triggerId];
  if(!plan)throw new Error('Trigger Wdjat não foi preparado.');
- return structuredClone(setOptions(session,plan));
+ const options=setOptions(session,plan);session.optionsByTrigger[triggerId]=structuredClone(options);return structuredClone(options);
 }
 
 export function resolveWdjatPeek(
@@ -246,10 +246,13 @@ export function resolveWdjatPeek(
  else if(session.duel.core.turn!==plan.turn)status='stale-turn';
  else if(!sourceMatches(session,plan))status='stale-source';
  else{
-  const option=setOptions(session,plan).find(item=>item.uid===targetUid);
+  const options=Object.hasOwn(session.optionsByTrigger,triggerId)
+   ?session.optionsByTrigger[triggerId]:setOptions(session,plan);
+  const option=options.find(item=>item.uid===targetUid);
   const located=findSetCard(session.duel,(1-plan.sourceTeam) as WdjatTeam,targetUid);
   const current=bindTarget(session.duel.core,targetUid);
-  if(!option||!located||!current||current.zone!==option.zone||current.epoch!==option.binding.epoch)status='stale-target';
+  if(options.length===0)status='no-target';
+  else if(!option||!located||!current||current.zone!==option.zone||current.epoch!==option.binding.epoch)status='stale-target';
   else{
    const info=getDuelCard(located.card.id) as CardInfo|undefined;
    if(!info)status='stale-target';
@@ -260,7 +263,7 @@ export function resolveWdjatPeek(
   }
  }
  if(status==='resolved'&&!privateReveal)status='no-target';
- delete session.pending[triggerId];
+ delete session.pending[triggerId];delete session.optionsByTrigger[triggerId];
  const result:WdjatResolution={eventId:plan.eventId,triggerId,sourceUid:plan.sourceUid,status,
   ...(privateReveal?{privateReveal}:{}),replayed:false};
  session.receipts[triggerId]={fingerprint:plan.fingerprint,result};
