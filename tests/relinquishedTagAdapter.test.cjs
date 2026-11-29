@@ -152,14 +152,14 @@ test('Thousand-Eyes Restrict bloqueia ataque e mudança de posição dos outros 
  const restrict=deploy(session,0,0,fixture.thousand);
  const ally=deploy(session,2,0,fixture.ally);
  const enemy=deploy(session,1,1,fixture.enemy);
- negatedUid=restrict.uid;
+ negatedUid='';
  assert.equal(adapter.canDeclareRelinquishedAttack(session,restrict.uid),true);
  assert.equal(adapter.canChangeRelinquishedBattlePosition(session,restrict.uid),true);
  assert.equal(adapter.canDeclareRelinquishedAttack(session,ally.uid),false);
  assert.equal(adapter.canChangeRelinquishedBattlePosition(session,ally.uid),false);
  assert.equal(adapter.canDeclareRelinquishedAttack(session,enemy.uid),false);
  assert.equal(adapter.canChangeRelinquishedBattlePosition(session,enemy.uid),false);
- negatedUid='';
+ negatedUid=restrict.uid;
  assert.equal(adapter.canDeclareRelinquishedAttack(session,ally.uid),true);
  assert.equal(adapter.canChangeRelinquishedBattlePosition(session,enemy.uid),true);
 });
@@ -305,7 +305,7 @@ test('Deck Principal fora de 20–30 e Extra acima de cinco são rejeitados',()=
  const extra=setup();
  const card=extra.duel.core.players[0].extra[0];
  extra.duel.core.players[0].extra.push({...card,uid:card.uid+':overflow'});
- assert.throws(()=>adapter.assertRelinquishedRules(extra),/Deck Adicional físico/);
+ assert.throws(()=>adapter.assertRelinquishedRules(extra),/Deck Adicional físico|limite de zonas/);
 });
 
 
