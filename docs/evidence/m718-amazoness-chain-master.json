@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "mission": "M718",
+  "status": "isolated-adapter-only",
+  "title": "Amazoness Chain Master — private hand inspection and transfer",
+  "releaseCutoff": "2004-09-30",
+  "cards": [
+    {
+      "id": "29654737",
+      "konamiCid": 5291,
+      "name": "Amazoness Chain Master",
+      "kind": "monster",
+      "firstOCGRelease": "2001-07-31",
+      "firstTCGRelease": "2005-05-28",
+      "historicalEligibilityBasis": "OCG",
+      "historicallyEligible": true,
+      "officialText": "When this card is destroyed by battle and sent to the GY: You can pay 1500 LP; look at your opponent's hand, then add 1 monster from their hand to your hand.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5291&ope=2&request_locale=en",
+      "releaseEvidenceSource": "https://ygoprodeck.com/card/2512",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "scope": "Adapter isolado para TagDuel clássico 2v2. O gatilho exige destruição por batalha e envio ao Cemitério compartilhado da equipe proprietária. O custo de 1500 LP é emitido como instrução de ativação para o resolver central, sem mutação local. A inspeção revela a mão somente ao assento físico ativo da equipe controladora; a escolha é limitada a monstros na mão do assento adversário ativo. A resolução entrega instrução privada de transferência, preservando ownerSeat separado do assento que segura a carta e do destino.",
+  "behaviorTests": {
+    "suite": "tests/amazonessChainMasterTagAdapter.test.cjs",
+    "authoredCases": 43,
+    "passedCases": 0,
+    "failedCases": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "engineBehaviorCertifiedCards": 0,
+    "execution": "pending-CI",
+    "coverage": [
+      "destruição por batalha + envio ao Cemitério; não exige dano de batalha positivo",
+      "assentos ativos e rotação 2v2 nos turnos de ambas as equipes",
+      "custo compartilhado de 1500 LP e rejeição de saldo insuficiente",
+      "inspeção privada da mão integral apenas pelo assento controlador ativo",
+      "oponente físico ativo escolhido sem expor a mão do parceiro inativo",
+      "opções restritas a monstros e seleção privada sem identidade na projeção pública",
+      "ownerSeat, holderSeat e destinationSeat distintos",
+      "UID/epoch binding, stale choice, mudança de assento e replay idempotente",
+      "fonte pode deixar o GY após a ativação; negação não revela a mão",
+      "conservação de inventário, LP e ausência de mutação antes do resolver central",
+      "Deck 20–30, Extra 5, zonas 3+3, Field Zone separada e mão 6 na End Phase"
+    ]
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "automaticCertifications": 0,
+    "inventoryGrants": 0,
+    "source": "Último checkpoint M687/M716/M717; contagem será reconciliada com artifact/CI atual antes de qualquer certificado."
+  },
+  "counts": {
+    "engineCertified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "automaticCertifications": 0,
+    "inventoryGrants": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "invariants": {
+    "battleDestructionOnly": true,
+    "sentToGraveRequired": true,
+    "positiveBattleDamageNotRequired": true,
+    "lpCost1500": true,
+    "sharedTeamLP": true,
+    "lpMutationByAdapter": false,
+    "privateOpponentHandInspection": true,
+    "activeOpponentSeatOnly": true,
+    "controllerSeatOnly": true,
+    "ownerSeatDistinctFromHolderSeat": true,
+    "ownerSeatDistinctFromDestinationSeat": true,
+    "uidEpochBoundChoice": true,
+    "noMutationBeforeCentralResolution": true,
+    "idempotent": true,
+    "noInventoryGrant": true,
+    "publicResultOmitsSelectedCardIdentity": true
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "releasedCardIdsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false,
+    "productionTouched": false,
+    "handoffPR": 17,
+    "handoffStatus": "requested-awaiting-explicit-release"
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "verification": {
+    "status": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "focusedTests": "pending",
+    "audit": "pending",
+    "workflowRun": null
+  },
+  "limits": [
+    "O adapter produz plano e instrução de transferência; não move cartas nem paga LP.",
+    "A interpretação 2v2 inspeciona a mão do assento adversário ativo no evento; mão de equipe inteira requer decisão explícita do proprietário.",
+    "A carta permanece fora do catálogo habilitado e das certificações; nenhum aumento na contagem engine-v9.",
+    "Sem integração ao resolver, comandos/prompt privado Discord, SQLite, gateway live, merge ou deploy.",
+    "A data OCG de 2001-07-31 é registrada separadamente da primeira impressão TCG (2005-05-28); a elegibilidade histórica usa OCG."
+  ],
+  "nextStep": "Aguardar CI verde e handoff explícito do PR #17; integrar o plano de custo e transferência no resolver com projeção privada, adicionar cenários de engine e só então avaliar certificação explícita."
+}

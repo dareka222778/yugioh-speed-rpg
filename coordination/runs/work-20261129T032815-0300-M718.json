@@ -5,9 +5,9 @@
   "branch": "feat/work-m718-amazoness-chain-master-private-hand-20261129",
   "sharedBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
   "branchBaseRef": "feat/rea-engine-recovery-20261026",
-  "branchBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
+  "branchBaseHead": "9e5e0fc10fca70faeb528c303307c44f94bd2179",
   "branchHeadSha": null,
-  "status": "reserved-and-implementing",
+  "status": "implementation-in-progress",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-29T03:28:15-03:00",
   "endedAt": null,
@@ -47,7 +47,7 @@
   },
   "behaviorTests": {
     "suite": "tests/amazonessChainMasterTagAdapter.test.cjs",
-    "authoredCases": 0,
+    "authoredCases": 43,
     "passedCases": 0,
     "failedCases": 0,
     "verifiedCards": 0
@@ -99,15 +99,39 @@
     "M716 ativo com PR #635; handoff solicitado e ainda sem liberação. Nenhum arquivo reservado por M716 será tocado.",
     "M717 ativo com PR #636; branch isolada e caminhos próprios. Nenhum arquivo reservado por M717 será tocado.",
     "M687 PR #612 deferiu Amazoness Chain Master por privacidade; M718 isola o contrato de inspeção/transferência sem editar os arquivos M687.",
-    "PR #635 workflow focado e Engine validation falharam; Card batch fast feedback e Milestone 1000 passaram. PR #636 recém-aberto; CI ainda a verificar."
+    "PR #635 workflow focado e Engine validation falharam; Card batch fast feedback e Milestone 1000 passaram. PR #636 recém-aberto; CI ainda a verificar.",
+    "Implementado src/amazonessChainMasterTagAdapter.ts: gatilho battle/GY, custo LP como instrução, inspeção privada e escolha por assento físico, owner/holder/destination separados, binding UID/epoch e replay idempotente.",
+    "Criados 43 cenários em tests/amazonessChainMasterTagAdapter.test.cjs, incluindo turno de ambas as equipes, privacidade, stale choices, custo, regras 20–30/5/3+3 e ausência de mutação.",
+    "Criados docs/evidence/m718-amazoness-chain-master.json, scripts/audit-amazoness-chain-master-m718.cjs e workflow isolado .github/workflows/m718-amazoness-chain-master.yml."
   ],
-  "changes": [],
+  "changes": [
+    {
+      "path": "src/amazonessChainMasterTagAdapter.ts",
+      "change": "new isolated TagDuel adapter; no direct hand/GY/LP/inventory mutation"
+    },
+    {
+      "path": "tests/amazonessChainMasterTagAdapter.test.cjs",
+      "change": "43 focused behavioral scenarios"
+    },
+    {
+      "path": "docs/evidence/m718-amazoness-chain-master.json",
+      "change": "official card identity/release evidence, invariants, limits and counts"
+    },
+    {
+      "path": "scripts/audit-amazoness-chain-master-m718.cjs",
+      "change": "audit gate for no silent admission/certification or mutation"
+    },
+    {
+      "path": ".github/workflows/m718-amazoness-chain-master.yml",
+      "change": "Node 22 check/build/focused tests/audit on branch and PR"
+    }
+  ],
   "tests": {
-    "focused": "not started",
+    "focused": "pending-CI",
     "typecheck": "pending",
     "build": "pending",
     "audit": "pending",
-    "fullRegression": "not run",
+    "fullRegression": "not-run",
     "discordLive": false
   },
   "blockers": [
@@ -129,7 +153,7 @@
       "scope": "Integração futura do contrato de hand inspection/hand transfer do Amazoness Chain Master; M718 não tocará esses caminhos sem liberação explícita."
     }
   ],
-  "nextTask": "Implementar contrato privado de inspeção/transferência e testes de não-mutação; validar com CI focada, auditoria e depois reavaliar PRs #635/#636.",
+  "nextTask": "Executar CI M718, corrigir qualquer falha sem tocar nos caminhos reservados por M716/M717; abrir PR draft e solicitar handoff específico no PR #17.",
   "nextWindow": "2026-11-29T08:30:00-03:00",
   "pr": null,
   "scopeReleasedToAuxiliary": [],
