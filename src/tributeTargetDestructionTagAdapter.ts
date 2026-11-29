@@ -225,7 +225,11 @@ export function createTributeTargetDestructionAdapter(lookup:TributeDestructionL
  function resolveTargetedDestruction(session:TributeDestructionSession,activationId:string,selectedUid:string,activationNegated=false):TributeDestructionResolution{
   assertSession(session);
   const previous=session.resolved[activationId];
-  if(previous)return {...structuredClone(previous),status:'duplicate',originalStatus:previous.status,replayed:true};
+  if(previous){
+   const originalStatus=previous.status==='duplicate'?previous.originalStatus:previous.status;
+   if(!originalStatus)throw new Error('Recibo de resolução duplicada sem status original.');
+   return {...structuredClone(previous),status:'duplicate',originalStatus,replayed:true};
+  }
   const plan=session.pending[activationId];
   if(!plan||typeof selectedUid!=='string'||!selectedUid||
    !plan.targetOptions.some(target=>target.uid===selectedUid)||typeof activationNegated!=='boolean'){
