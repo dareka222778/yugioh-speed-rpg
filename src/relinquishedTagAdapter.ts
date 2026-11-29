@@ -377,13 +377,27 @@ export function resolveRelinquishedAbsorption(
  const source=findMonster(session.duel,pending.sourceUid),target=findMonster(session.duel,pending.targetUid);
  let value:RelinquishedResult;
  if(options.activationNegated){
+  // An activation negated by the opponent does not consume this once-per-turn activation.
+  if(source&&source.monster.effectUsedTurn===pending.turn)delete source.monster.effectUsedTurn;
   value=result(eventId,'activation-negated',{effect:pending.effect,sourceUid:pending.sourceUid,targetUid:pending.targetUid});
  }else if(options.effectNegated||source&&session.isNegated(session.duel.core,source.monster.uid)){
   value=result(eventId,'effect-negated',{effect:pending.effect,sourceUid:pending.sourceUid,targetUid:pending.targetUid});
- }else if(!source||!targetBindingValid(session.duel.core,pending.sourceBinding)){
-  value=result(eventId,'source-lost',{effect:pending.effect,sourceUid:pending.sourceUid,targetUid:pending.targetUid});
  }else if(!target||!targetBindingValid(session.duel.core,pending.targetBinding)){
   value=result(eventId,'target-lost',{effect:pending.effect,sourceUid:pending.sourceUid,targetUid:pending.targetUid});
+ }else if(!source||!targetBindingValid(session.duel.core,pending.sourceBinding)||!source.monster.faceUp){
+  // If the equip source leaves the field or is turned face-down before resolution,
+  // the targeted monster is sent to its physical owner's Graveyard instead of being equipped.
+  const ownerSeat=physicalSeat(target.monster.uid);
+  const targetOwnerTeam=ownerTeam(session.duel,ownerSeat);
+  const targetId=target.monster.id;
+  target.player.monsters.splice(target.index,1);
+  session.duel.core.players[targetOwnerTeam].grave.push(cardRef(target.monster));
+  synchronizeCardLifetimes(session.duel.core);
+  assertTagDuel(session.duel);
+  value=result(eventId,'source-lost',{
+   effect:pending.effect,sourceUid:pending.sourceUid,targetUid:pending.targetUid,
+   targetId,ownerSeat,ownerTeam:targetOwnerTeam
+  });
  }else if(source.team!==pending.sourceTeam||target.team===pending.sourceTeam){
   value=result(eventId,'invalid-target',{effect:pending.effect,sourceUid:pending.sourceUid,targetUid:pending.targetUid});
  }else if(target.monster.entityKind==='token'){

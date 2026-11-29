@@ -215,6 +215,8 @@ test('alvo face-down é revelado como Equip e contribui 0/0',()=>{
  assert.equal(result.targetRevealed,true);
  assert.equal(result.atkAfter,0);
  assert.equal(result.defAfter,0);
+ assert.equal(target.faceUp,false,'o alvo equipado permanece face-down');
+ assert.equal(session.equipped[0].faceDownAtActivation,true);
 });
 
 test('negação na resolução não equipa o alvo e não altera as zonas privadas',()=>{
@@ -304,4 +306,49 @@ test('Deck Principal fora de 20–30 e Extra acima de cinco são rejeitados',()=
  const card=extra.duel.core.players[0].extra[0];
  extra.duel.core.players[0].extra.push({...card,uid:card.uid+':overflow'});
  assert.throws(()=>adapter.assertRelinquishedRules(extra),/Deck Adicional físico/);
+});
+
+
+test('negação da ativação libera a tentativa uma vez por turno',()=>{
+ const session=setup();
+ const source=deploy(session,0,0,fixture.relinquished);
+ const firstTarget=deploy(session,1,1,fixture.enemy);
+ const secondTarget=deploy(session,3,1,monsterIds[4]);
+ assert.equal(declare(session,source,firstTarget,'m726-activation-negated',1).status,'pending');
+ assert.equal(resolve(session,'m726-activation-negated',{activationNegated:true}).status,'activation-negated');
+ assert.equal(source.effectUsedTurn,undefined);
+ assert.equal(declare(session,source,secondTarget,'m726-activation-retry',2).status,'pending');
+});
+
+test('fonte removida antes da resolução envia o alvo ao Cemitério do dono físico',()=>{
+ const session=setup();
+ const source=deploy(session,0,0,fixture.relinquished);
+ const target=deploy(session,1,1,fixture.enemy);
+ const before=inventory(session);
+ assert.equal(declare(session,source,target,'m726-source-left',1).status,'pending');
+ const sourceIndex=session.duel.core.players[0].monsters.findIndex(m=>m.uid===source.uid);
+ session.duel.core.players[0].monsters.splice(sourceIndex,1);
+ session.duel.core.players[0].grave.push({uid:source.uid,id:source.id});
+ synchronizeCardLifetimes(session.duel.core);
+ const result=resolve(session,'m726-source-left');
+ assert.equal(result.status,'source-lost');
+ assert.equal(session.duel.core.players[1].monsters.some(m=>m.uid===target.uid),false);
+ assert.equal(session.duel.core.players[1].grave.some(c=>c.uid===target.uid),true);
+ assert.equal(result.ownerSeat,1);
+ assert.equal(result.ownerTeam,1);
+ assert.deepEqual(inventory(session),before);
+});
+
+test('fonte virada face-down antes da resolução não recebe Equip e envia o alvo ao Cemitério',()=>{
+ const session=setup();
+ const source=deploy(session,0,0,fixture.relinquished);
+ const target=deploy(session,1,1,fixture.enemy);
+ assert.equal(declare(session,source,target,'m726-source-facedown',1).status,'pending');
+ source.faceUp=false;
+ synchronizeCardLifetimes(session.duel.core);
+ const result=resolve(session,'m726-source-facedown');
+ assert.equal(result.status,'source-lost');
+ assert.equal(source.faceUp,false);
+ assert.equal(session.duel.core.players[1].monsters.some(m=>m.uid===target.uid),false);
+ assert.equal(session.duel.core.players[1].grave.some(c=>c.uid===target.uid),true);
 });
