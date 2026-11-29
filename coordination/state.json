@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "7e1a582cb4152c774e1d78f52ef9782ce296cda4",
-  "updatedAt": "2026-11-29T09:32:04-03:00",
+  "observedHead": "7576a20835c9ade9e3c1584aea169eab58d37894",
+  "updatedAt": "2026-11-29T13:30:36-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1420,6 +1420,23 @@
         "coordination/runs/work-20261129T093204-0300-A724.json"
       ],
       "scope": "Dark Necrofear (31829185 / Konami CID 5222; primeira impressão TCG 2003-03-01): invocação especial da mão por banimento de 3 Fiends do Cemitério compartilhado da equipe; gatilho obrigatório na End Phase somente se destruído na Monster Zone por carta da equipe adversária e enviado ao GY no mesmo turno; alvo face-up adversário vinculado por UID/epoch; equipagem na S/T Zone e mudança de controle, com proprietário físico e controle restaurados quando a equipagem termina. Adapter isolado, testes comportamentais, auditoria e CI. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção."
+    },
+    {
+      "runId": "work-20261129T123000-0300-M724",
+      "mission": "M724",
+      "priority": "P1",
+      "branch": "feat/work-m724-dd-warrior-lady-banish-20261129",
+      "state": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "reservedFiles": [
+        "src/ddWarriorLadyTagAdapter.ts",
+        "tests/ddWarriorLadyTagAdapter.test.cjs",
+        "docs/evidence/m724-dd-warrior-lady.json",
+        "scripts/audit-dd-warrior-lady-m724.cjs",
+        ".github/workflows/m724-dd-warrior-lady.yml",
+        "coordination/runs/work-20261129T123000-0300-M724.json"
+      ],
+      "scope": "D.D. Warrior Lady (07563579 / Konami CID 7762): adapter TagDuel clássico 2v2 para o efeito opcional pós-cálculo de dano que bane a própria instância e o monstro adversário; captura attacker/defender sem assumir que a fonte atacou, valida janela/turno/assentos, UID+epoch, negação, escolha opcional, propriedade física e roteamento à Zona Banida da equipe proprietária. D.D. Warrior (37043180) e D.D. Assailant (70074904) já constam do catálogo e dos testes anteriores, portanto não serão duplicados. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões de inventário ou produção."
     }
   ],
   "handoffRequests": [
@@ -2001,38 +2018,76 @@
     "nextWindow": "2026-11-28T23:16:55-03:00"
   },
   "nextExecution": {
-    "scheduledAt": "2026-11-29T12:30:00-03:00",
-    "runId": "work-20261129T123000-0300-M724",
+    "scheduledAt": "2026-11-29T18:30:00-03:00",
+    "runId": "work-20261129T183000-0300-M725",
     "branch": "feat/rea-engine-recovery-20261026",
-    "task": "Revalidar M722/handoff, revisar PR/CI M723 e avançar próxima família independente.",
+    "task": "Revalidar CI/PR M724 e M723; continuar expansão com família independente ou integrar somente após handoff explícito.",
     "status": "scheduled"
   },
   "currentWorkRun": {
-    "runId": "work-20261129T090222-0300-M723",
-    "mission": "M723",
+    "runId": "work-20261129T123000-0300-M724",
+    "mission": "M724",
     "priority": "P1",
-    "branch": "feat/work-m723-nobleman-banish-reveal-20261129",
-    "sharedBaseHead": "39ae5ef2d30ea65075e625d2cdb55c71e06d914f",
-    "branchBaseHead": null,
-    "branchHeadSha": null,
+    "branch": "feat/work-m724-dd-warrior-lady-banish-20261129",
+    "sharedBaseHead": "7576a20835c9ade9e3c1584aea169eab58d37894",
+    "branchBaseHead": "7576a20835c9ade9e3c1584aea169eab58d37894",
+    "branchHeadSha": "7576a20835c9ade9e3c1584aea169eab58d37894",
     "status": "reserved-and-implementing",
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-29T09:02:22-03:00",
-    "nextTask": "Implementar Nobleman of Crossout e Nobleman of Extermination em adapter TagDuel isolado; testar alvo face-down, Flip/Trap, decks privados dos quatro assentos, banimento por proprietário físico, shuffle HMAC, negação, UID/epoch e invariantes do proprietário; abrir PR draft após CI focada verde.",
-    "nextWindow": "2026-11-29T12:30:00-03:00",
-    "reservedFiles": [
-      "src/noblemanTagAdapter.ts",
-      "tests/noblemanTagAdapter.test.cjs",
-      "docs/evidence/m723-nobleman-banish-reveal.json",
-      "scripts/audit-nobleman-m723.cjs",
-      ".github/workflows/m723-nobleman-banish-reveal.yml",
-      "coordination/runs/work-20261129T090222-0300-M723.json"
-    ],
-    "scope": "Família Nobleman: Nobleman of Crossout (71044499 / Konami CID 4963) e Nobleman of Extermination (17449108 / Konami CID 4964). Alvos face-down vinculados por UID/epoch; destruir e banir somente se a destruição resolver; revelar os Main Decks dos quatro assentos e banir cópias homônimas quando o alvo for Flip monster (Crossout) ou Trap (Extermination), com shuffle HMAC persistido e ownerSeat/ownerTeam preservados. Adapter isolado, sem catálogo/certificações, resolver central, comandos, SQLite, dados de jogadores ou produção.",
+    "startedAt": "2026-11-29T13:30:36-03:00",
+    "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
-    "handoff": "M722 permanece ativo em arquivos próprios; nenhum caminho M722 será alterado. Handoff central solicitado no PR #17 (comentário 7255601879); integração/certificação aguardará liberação explícita."
+    "reservedFiles": [
+      "src/ddWarriorLadyTagAdapter.ts",
+      "tests/ddWarriorLadyTagAdapter.test.cjs",
+      "docs/evidence/m724-dd-warrior-lady.json",
+      "scripts/audit-dd-warrior-lady-m724.cjs",
+      ".github/workflows/m724-dd-warrior-lady.yml",
+      "coordination/runs/work-20261129T123000-0300-M724.json"
+    ],
+    "scope": "D.D. Warrior Lady (07563579 / Konami CID 7762): adapter TagDuel clássico 2v2 para o efeito opcional pós-cálculo de dano que bane a própria instância e o monstro adversário; captura attacker/defender sem assumir que a fonte atacou, valida janela/turno/assentos, UID+epoch, negação, escolha opcional, propriedade física e roteamento à Zona Banida da equipe proprietária. D.D. Warrior (37043180) e D.D. Assailant (70074904) já constam do catálogo e dos testes anteriores, portanto não serão duplicados. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões de inventário ou produção.",
+    "nextTask": "Implementar adapter D.D. Warrior Lady isolado; cobrir atacante e defensor, escolha opcional, negação, battle step, UID/epoch, rotação 2v2, dono físico, tokens, inventário e invariantes Deck 20–30, mão 6 na End Phase, zonas 3+3 e Extra 5; executar CI focada e regressão.",
+    "nextWindow": "2026-11-29T18:30:00-03:00",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "integration": {
+      "adapterOnly": true,
+      "centralResolverModified": false,
+      "monsterEffectsModified": false,
+      "effectRegistryModified": false,
+      "cardMetadataModified": false,
+      "cardCertificationsModified": false,
+      "commandsModified": false,
+      "sqliteModified": false,
+      "playerDataModified": false,
+      "productionTouched": false
+    },
+    "tests": {
+      "focused": "not started",
+      "typecheck": "pending",
+      "build": "pending",
+      "audit": "pending",
+      "fullRegression": "not run",
+      "discordLive": false
+    },
+    "production": {
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
+    },
+    "scopeReleasedToAuxiliary": [],
+    "handoff": "M722, M723 e A724 continuam ativos em arquivos próprios. Nenhum caminho reservado coincide com este escopo; o adapter isolado não exige handoff. Integração central/certificação continua condicionada à liberação explícita no PR #17."
   },
   "preparedNextRun": {
     "runId": "work-20261129T123000-0300-M724",
@@ -2045,31 +2100,69 @@
     "nextWindow": "2026-11-29T12:30:00-03:00"
   },
   "workPrincipalRun": {
-    "runId": "work-20261129T090222-0300-M723",
-    "mission": "M723",
+    "runId": "work-20261129T123000-0300-M724",
+    "mission": "M724",
     "priority": "P1",
-    "branch": "feat/work-m723-nobleman-banish-reveal-20261129",
-    "sharedBaseHead": "39ae5ef2d30ea65075e625d2cdb55c71e06d914f",
-    "branchBaseHead": null,
-    "branchHeadSha": null,
+    "branch": "feat/work-m724-dd-warrior-lady-banish-20261129",
+    "sharedBaseHead": "7576a20835c9ade9e3c1584aea169eab58d37894",
+    "branchBaseHead": "7576a20835c9ade9e3c1584aea169eab58d37894",
+    "branchHeadSha": "7576a20835c9ade9e3c1584aea169eab58d37894",
     "status": "reserved-and-implementing",
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-29T09:02:22-03:00",
-    "nextTask": "Implementar Nobleman of Crossout e Nobleman of Extermination em adapter TagDuel isolado; testar alvo face-down, Flip/Trap, decks privados dos quatro assentos, banimento por proprietário físico, shuffle HMAC, negação, UID/epoch e invariantes do proprietário; abrir PR draft após CI focada verde.",
-    "nextWindow": "2026-11-29T12:30:00-03:00",
-    "reservedFiles": [
-      "src/noblemanTagAdapter.ts",
-      "tests/noblemanTagAdapter.test.cjs",
-      "docs/evidence/m723-nobleman-banish-reveal.json",
-      "scripts/audit-nobleman-m723.cjs",
-      ".github/workflows/m723-nobleman-banish-reveal.yml",
-      "coordination/runs/work-20261129T090222-0300-M723.json"
-    ],
-    "scope": "Família Nobleman: Nobleman of Crossout (71044499 / Konami CID 4963) e Nobleman of Extermination (17449108 / Konami CID 4964). Alvos face-down vinculados por UID/epoch; destruir e banir somente se a destruição resolver; revelar os Main Decks dos quatro assentos e banir cópias homônimas quando o alvo for Flip monster (Crossout) ou Trap (Extermination), com shuffle HMAC persistido e ownerSeat/ownerTeam preservados. Adapter isolado, sem catálogo/certificações, resolver central, comandos, SQLite, dados de jogadores ou produção.",
+    "startedAt": "2026-11-29T13:30:36-03:00",
+    "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
-    "handoff": "M722 permanece ativo em arquivos próprios; nenhum caminho M722 será alterado. Handoff central solicitado no PR #17 (comentário 7255601879); integração/certificação aguardará liberação explícita."
+    "reservedFiles": [
+      "src/ddWarriorLadyTagAdapter.ts",
+      "tests/ddWarriorLadyTagAdapter.test.cjs",
+      "docs/evidence/m724-dd-warrior-lady.json",
+      "scripts/audit-dd-warrior-lady-m724.cjs",
+      ".github/workflows/m724-dd-warrior-lady.yml",
+      "coordination/runs/work-20261129T123000-0300-M724.json"
+    ],
+    "scope": "D.D. Warrior Lady (07563579 / Konami CID 7762): adapter TagDuel clássico 2v2 para o efeito opcional pós-cálculo de dano que bane a própria instância e o monstro adversário; captura attacker/defender sem assumir que a fonte atacou, valida janela/turno/assentos, UID+epoch, negação, escolha opcional, propriedade física e roteamento à Zona Banida da equipe proprietária. D.D. Warrior (37043180) e D.D. Assailant (70074904) já constam do catálogo e dos testes anteriores, portanto não serão duplicados. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões de inventário ou produção.",
+    "nextTask": "Implementar adapter D.D. Warrior Lady isolado; cobrir atacante e defensor, escolha opcional, negação, battle step, UID/epoch, rotação 2v2, dono físico, tokens, inventário e invariantes Deck 20–30, mão 6 na End Phase, zonas 3+3 e Extra 5; executar CI focada e regressão.",
+    "nextWindow": "2026-11-29T18:30:00-03:00",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "integration": {
+      "adapterOnly": true,
+      "centralResolverModified": false,
+      "monsterEffectsModified": false,
+      "effectRegistryModified": false,
+      "cardMetadataModified": false,
+      "cardCertificationsModified": false,
+      "commandsModified": false,
+      "sqliteModified": false,
+      "playerDataModified": false,
+      "productionTouched": false
+    },
+    "tests": {
+      "focused": "not started",
+      "typecheck": "pending",
+      "build": "pending",
+      "audit": "pending",
+      "fullRegression": "not run",
+      "discordLive": false
+    },
+    "production": {
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
+    },
+    "scopeReleasedToAuxiliary": [],
+    "handoff": "M722, M723 e A724 continuam ativos em arquivos próprios. Nenhum caminho reservado coincide com este escopo; o adapter isolado não exige handoff. Integração central/certificação continua condicionada à liberação explícita no PR #17."
   },
   "workPrincipalRuns": [
     {
@@ -2335,6 +2428,71 @@
       "effectiveWorkMeasured": false,
       "minimumEffectiveWorkMinutes": 60,
       "handoff": "M722 permanece ativo em arquivos próprios; nenhum caminho M722 será alterado. Handoff central solicitado no PR #17 (comentário 7255601879); integração/certificação aguardará liberação explícita."
+    },
+    {
+      "runId": "work-20261129T123000-0300-M724",
+      "mission": "M724",
+      "priority": "P1",
+      "branch": "feat/work-m724-dd-warrior-lady-banish-20261129",
+      "sharedBaseHead": "7576a20835c9ade9e3c1584aea169eab58d37894",
+      "branchBaseHead": "7576a20835c9ade9e3c1584aea169eab58d37894",
+      "branchHeadSha": "7576a20835c9ade9e3c1584aea169eab58d37894",
+      "status": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-29T13:30:36-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "reservedFiles": [
+        "src/ddWarriorLadyTagAdapter.ts",
+        "tests/ddWarriorLadyTagAdapter.test.cjs",
+        "docs/evidence/m724-dd-warrior-lady.json",
+        "scripts/audit-dd-warrior-lady-m724.cjs",
+        ".github/workflows/m724-dd-warrior-lady.yml",
+        "coordination/runs/work-20261129T123000-0300-M724.json"
+      ],
+      "scope": "D.D. Warrior Lady (07563579 / Konami CID 7762): adapter TagDuel clássico 2v2 para o efeito opcional pós-cálculo de dano que bane a própria instância e o monstro adversário; captura attacker/defender sem assumir que a fonte atacou, valida janela/turno/assentos, UID+epoch, negação, escolha opcional, propriedade física e roteamento à Zona Banida da equipe proprietária. D.D. Warrior (37043180) e D.D. Assailant (70074904) já constam do catálogo e dos testes anteriores, portanto não serão duplicados. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões de inventário ou produção.",
+      "nextTask": "Implementar adapter D.D. Warrior Lady isolado; cobrir atacante e defensor, escolha opcional, negação, battle step, UID/epoch, rotação 2v2, dono físico, tokens, inventário e invariantes Deck 20–30, mão 6 na End Phase, zonas 3+3 e Extra 5; executar CI focada e regressão.",
+      "nextWindow": "2026-11-29T18:30:00-03:00",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "integration": {
+        "adapterOnly": true,
+        "centralResolverModified": false,
+        "monsterEffectsModified": false,
+        "effectRegistryModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false,
+        "productionTouched": false
+      },
+      "tests": {
+        "focused": "not started",
+        "typecheck": "pending",
+        "build": "pending",
+        "audit": "pending",
+        "fullRegression": "not run",
+        "discordLive": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "scopeReleasedToAuxiliary": [],
+      "handoff": "M722, M723 e A724 continuam ativos em arquivos próprios. Nenhum caminho reservado coincide com este escopo; o adapter isolado não exige handoff. Integração central/certificação continua condicionada à liberação explícita no PR #17."
     }
   ],
   "parallelAuxiliaryRuns": [
