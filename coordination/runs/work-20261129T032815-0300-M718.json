@@ -1,0 +1,137 @@
+{
+  "runId": "work-20261129T032815-0300-M718",
+  "mission": "M718",
+  "priority": "P1",
+  "branch": "feat/work-m718-amazoness-chain-master-private-hand-20261129",
+  "sharedBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
+  "branchBaseRef": "feat/rea-engine-recovery-20261026",
+  "branchBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
+  "branchHeadSha": null,
+  "status": "reserved-and-implementing",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-29T03:28:15-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "reservedFiles": [
+    "src/amazonessChainMasterTagAdapter.ts",
+    "tests/amazonessChainMasterTagAdapter.test.cjs",
+    "docs/evidence/m718-amazoness-chain-master.json",
+    "scripts/audit-amazoness-chain-master-m718.cjs",
+    ".github/workflows/m718-amazoness-chain-master.yml",
+    "coordination/runs/work-20261129T032815-0300-M718.json"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Amazoness Chain Master (29654737 / Konami CID 5291): gatilho quando destruída em batalha e enviada ao GY, custo compartilhado de 1500 LP, inspeção privada da mão do assento adversário ativo e escolha de um monstro para transferir à mão do assento controlador ativo. Preservar ownerSeat separado de holder/destinationSeat, UID/epoch, privacidade, idempotência e conservação de inventário. Sem resolver central, catálogo, certificações, comandos, SQLite, inventário ou produção.",
+  "cards": [
+    {
+      "id": "29654737",
+      "konamiCid": 5291,
+      "name": "Amazoness Chain Master",
+      "firstOCGRelease": "2001-07-31",
+      "firstTCGRelease": "2005-05-28",
+      "historicallyEligible": true,
+      "officialText": "When this card is destroyed by battle and sent to the GY: You can pay 1500 LP; look at your opponent's hand, then add 1 monster from their hand to your hand.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5291&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "inventoryGranted": 0,
+    "source": "M716/M717 checkpoint; revalidate via current CI/milestone artifact."
+  },
+  "behaviorTests": {
+    "suite": "tests/amazonessChainMasterTagAdapter.test.cjs",
+    "authoredCases": 0,
+    "passedCases": 0,
+    "failedCases": 0,
+    "verifiedCards": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "invariants": {
+    "battleDestructionOnly": true,
+    "sentToGraveRequired": true,
+    "lpCost1500": true,
+    "sharedTeamLP": true,
+    "privateOpponentHandInspection": true,
+    "activeOpponentSeatOnly": true,
+    "ownerSeatDistinctFromHolderSeat": true,
+    "uidEpochBoundChoice": true,
+    "noMutationBeforeCentralResolution": true,
+    "idempotent": true,
+    "noInventoryGrant": true
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false,
+    "productionTouched": false,
+    "handoff": "pending-explicit-release-on-PR-17"
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blocksCompleted": [
+    "Coordination/state.json e último checkpoint lidos; branch compartilhada real confirmada em da46f32247101928e9398b8cfa8954f94f114cc3.",
+    "M716 ativo com PR #635; handoff solicitado e ainda sem liberação. Nenhum arquivo reservado por M716 será tocado.",
+    "M717 ativo com PR #636; branch isolada e caminhos próprios. Nenhum arquivo reservado por M717 será tocado.",
+    "M687 PR #612 deferiu Amazoness Chain Master por privacidade; M718 isola o contrato de inspeção/transferência sem editar os arquivos M687.",
+    "PR #635 workflow focado e Engine validation falharam; Card batch fast feedback e Milestone 1000 passaram. PR #636 recém-aberto; CI ainda a verificar."
+  ],
+  "changes": [],
+  "tests": {
+    "focused": "not started",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "blockers": [
+    "Handoff dos arquivos centrais permanece pendente no PR #17; sem integração/certificação.",
+    "A semântica 2v2 limita a inspeção à mão do assento adversário ativo no evento; interpretação de mão de equipe precisa de ruling do proprietário antes de ampliar.",
+    "PR #635 tem CI focada/Engine validation falhos; arquivos M716 permanecem reservados."
+  ],
+  "handoffRequests": [
+    {
+      "pr": 17,
+      "status": "requested-awaiting-explicit-release",
+      "files": [
+        "src/duelEngineCurrent.ts",
+        "src/monsterEffects.ts",
+        "src/effectRegistry.ts",
+        "src/cardMetadata.ts",
+        "src/cardCertifications.ts"
+      ],
+      "scope": "Integração futura do contrato de hand inspection/hand transfer do Amazoness Chain Master; M718 não tocará esses caminhos sem liberação explícita."
+    }
+  ],
+  "nextTask": "Implementar contrato privado de inspeção/transferência e testes de não-mutação; validar com CI focada, auditoria e depois reavaliar PRs #635/#636.",
+  "nextWindow": "2026-11-29T08:30:00-03:00",
+  "pr": null,
+  "scopeReleasedToAuxiliary": [],
+  "updatedAt": "2026-11-29T03:28:15-03:00"
+}

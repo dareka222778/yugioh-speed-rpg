@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "bc8d3bb69d0e1a63c4218010de9d4e7b6c31009a",
-  "updatedAt": "2026-11-28T23:59:38-03:00",
+  "observedHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
+  "updatedAt": "2026-11-29T03:28:15-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1304,6 +1304,27 @@
         "status": "requested-awaiting-explicit-release",
         "files": []
       }
+    },
+    {
+      "runId": "work-20261129T032815-0300-M718",
+      "mission": "M718",
+      "branch": "feat/work-m718-amazoness-chain-master-private-hand-20261129",
+      "state": "reserved-and-implementing",
+      "priority": "P1",
+      "sharedBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
+      "sharedHeadAtReservation": "da46f32247101928e9398b8cfa8954f94f114cc3",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-29T03:28:15-03:00",
+      "preparedAt": "2026-11-29T03:28:15-03:00",
+      "reservedFiles": [
+        "src/amazonessChainMasterTagAdapter.ts",
+        "tests/amazonessChainMasterTagAdapter.test.cjs",
+        "docs/evidence/m718-amazoness-chain-master.json",
+        "scripts/audit-amazoness-chain-master-m718.cjs",
+        ".github/workflows/m718-amazoness-chain-master.yml",
+        "coordination/runs/work-20261129T032815-0300-M718.json"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Amazoness Chain Master (29654737 / Konami CID 5291): gatilho quando destruída em batalha e enviada ao GY, custo compartilhado de 1500 LP, inspeção privada da mão do assento adversário ativo e escolha de um monstro para transferir à mão do assento controlador ativo. Preservar ownerSeat separado de holder/destinationSeat, UID/epoch, privacidade, idempotência e conservação de inventário. Sem resolver central, catálogo, certificações, comandos, SQLite, inventário ou produção."
     }
   ],
   "handoffRequests": [
@@ -1838,87 +1859,51 @@
     "nextWindow": "2026-11-28T23:16:55-03:00"
   },
   "nextExecution": {
-    "scheduledAt": "2026-11-29T03:30:00-03:00",
-    "runId": "work-20261129T033000-0300-M718",
+    "scheduledAt": "2026-11-29T08:30:00-03:00",
+    "runId": "work-20261129T083000-0300-M719",
     "branch": "feat/rea-engine-recovery-20261026",
-    "task": "Revalidar PR #635 (M716) e M717 CI, conferir handoff central e selecionar a próxima família independente.",
+    "task": "Revalidar PRs #635/#636, handoff central e escolher próxima família independente.",
     "status": "scheduled"
   },
   "currentWorkRun": {
-    "runId": "work-20261128T235938-0300-M717",
-    "mission": "M717",
+    "runId": "work-20261129T032815-0300-M718",
+    "mission": "M718",
     "priority": "P1",
-    "branch": "feat/work-m717-dark-scorpion-chick-gorg-20261128",
-    "sharedBaseHead": "bc8d3bb69d0e1a63c4218010de9d4e7b6c31009a",
-    "branchBaseHead": null,
+    "branch": "feat/work-m718-amazoness-chain-master-private-hand-20261129",
+    "sharedBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
+    "branchBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
     "branchHeadSha": null,
     "status": "reserved-and-implementing",
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-28T23:59:38-03:00",
-    "nextTask": "Implementar adapter Chick/Gorg com escolhas privadas, target binding, roteamento por proprietário físico e suíte comportamental.",
-    "nextWindow": "2026-11-29T03:30:00-03:00"
+    "startedAt": "2026-11-29T03:28:15-03:00",
+    "nextTask": "Implementar contrato privado de inspeção/transferência e testes de não-mutação; validar com CI focada, auditoria e depois reavaliar PRs #635/#636.",
+    "nextWindow": "2026-11-29T08:30:00-03:00"
   },
   "preparedNextRun": {
-    "runId": "work-20261129T033000-0300-M718",
-    "mission": "M718",
+    "runId": "work-20261129T083000-0300-M719",
+    "mission": "M719",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
     "priority": "P1",
-    "sharedBaseHead": "bc8d3bb69d0e1a63c4218010de9d4e7b6c31009a",
-    "nextTask": "Revalidar PR #635 (M716) e M717 CI, conferir handoff central e selecionar a próxima família independente.",
-    "nextWindow": "2026-11-29T03:30:00-03:00"
+    "sharedBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
+    "nextTask": "Revalidar PRs #635/#636, handoff central e escolher próxima família independente.",
+    "nextWindow": "2026-11-29T08:30:00-03:00"
   },
   "workPrincipalRun": {
-    "runId": "work-20261128T235938-0300-M717",
-    "mission": "M717",
+    "runId": "work-20261129T032815-0300-M718",
+    "mission": "M718",
     "priority": "P1",
-    "branch": "feat/work-m717-dark-scorpion-chick-gorg-20261128",
-    "sharedBaseHead": "bc8d3bb69d0e1a63c4218010de9d4e7b6c31009a",
-    "branchBaseHead": null,
+    "branch": "feat/work-m718-amazoness-chain-master-private-hand-20261129",
+    "sharedBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
+    "branchBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
     "branchHeadSha": null,
     "status": "reserved-and-implementing",
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-28T23:59:38-03:00",
-    "nextTask": "Implementar adapter Chick/Gorg com escolhas privadas, target binding, roteamento por proprietário físico e suíte comportamental.",
-    "nextWindow": "2026-11-29T03:30:00-03:00"
+    "startedAt": "2026-11-29T03:28:15-03:00",
+    "nextTask": "Implementar contrato privado de inspeção/transferência e testes de não-mutação; validar com CI focada, auditoria e depois reavaliar PRs #635/#636.",
+    "nextWindow": "2026-11-29T08:30:00-03:00"
   },
   "workPrincipalRuns": [
-    {
-      "runId": "work-20261128T085932-0300-M704",
-      "mission": "M704",
-      "priority": "P1",
-      "branch": "feat/work-m704-standby-endphase-burn-20261128",
-      "sharedBaseHead": "35cb0d8762a2dcb988c760b00b5b82d64d670487",
-      "status": "reserved-and-implementing",
-      "conditionalHeadUpdate": true,
-      "nextTask": "Implementar o adapter de gatilhos Standby/End Phase, proteção de ataque Solar Flare, testes determinísticos de 2v2 e auditoria de não-admissão.",
-      "nextWindow": "2026-11-28T12:30:00-03:00"
-    },
-    {
-      "runId": "work-20261128T092215-0300-M705",
-      "mission": "M705",
-      "priority": "P1",
-      "branch": "feat/work-m705-flip-control-theft-20261128",
-      "sharedBaseHead": "f88f97b42d4daa5346dcae3d8bfdf3227fdb9e03",
-      "status": "completed-blocked-by-M696-regression; PR #625 draft",
-      "conditionalHeadUpdate": true,
-      "branchHeadSha": "52a31d5655be93f6c5309af928320c24df0383d2",
-      "pr": 625
-    },
-    {
-      "runId": "work-20261128T125935-0300-M706",
-      "mission": "M706",
-      "priority": "P1",
-      "branch": "feat/work-m706-battle-damage-deck-effects-20261128",
-      "sharedBaseHead": "0e79ea473368988024dc1d9ca12c1e34c418bf81",
-      "status": "completed-isolated-adapter; PR #626 draft; focused CI 18/18",
-      "conditionalHeadUpdate": true,
-      "branchHeadSha": "9f5bc93bc4da5b99803c09608b9ca12261011405",
-      "pr": 626,
-      "engineCertifiedCards": 969,
-      "adapterBehaviorVerifiedCards": 2,
-      "newEngineCertifiedCards": 0
-    },
     {
       "runId": "work-20261128T134520-0300-M707",
       "mission": "M707",
@@ -2089,6 +2074,20 @@
       "startedAt": "2026-11-28T23:59:38-03:00",
       "nextTask": "Implementar adapter Chick/Gorg com escolhas privadas, target binding, roteamento por proprietário físico e suíte comportamental.",
       "nextWindow": "2026-11-29T03:30:00-03:00"
+    },
+    {
+      "runId": "work-20261129T032815-0300-M718",
+      "mission": "M718",
+      "priority": "P1",
+      "branch": "feat/work-m718-amazoness-chain-master-private-hand-20261129",
+      "sharedBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
+      "branchBaseHead": "da46f32247101928e9398b8cfa8954f94f114cc3",
+      "branchHeadSha": null,
+      "status": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-29T03:28:15-03:00",
+      "nextTask": "Implementar contrato privado de inspeção/transferência e testes de não-mutação; validar com CI focada, auditoria e depois reavaliar PRs #635/#636.",
+      "nextWindow": "2026-11-29T08:30:00-03:00"
     }
   ]
 }
