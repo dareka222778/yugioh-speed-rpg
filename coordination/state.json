@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "2ffaa5c5a5bf96a7fc6ffb5afdfc0ac7adfc6631",
-  "updatedAt": "2026-11-29T14:43:31-03:00",
+  "observedHead": "b97202a4cff6c24db9609ea71bf21ffd5d9c5a97",
+  "updatedAt": "2026-11-29T18:32:52-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1477,6 +1477,29 @@
       "nextTask": "Revisar typecheck/build/suíte focada/auditoria; em paralelo preparar a próxima família sem tocar reservas ativas.",
       "nextWindow": "2026-11-29T18:30:00-03:00",
       "updatedAt": "2026-11-29T14:43:31-03:00"
+    },
+    {
+      "runId": "work-20261129T183000-0300-M726",
+      "mission": "M726",
+      "branch": "feat/work-m726-relinquished-absorption-20261129",
+      "state": "reserved-and-implementing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "sharedBaseHead": "b97202a4cff6c24db9609ea71bf21ffd5d9c5a97",
+      "branchBaseHead": null,
+      "branchHeadSha": null,
+      "reservedFiles": [
+        "src/relinquishedTagAdapter.ts",
+        "tests/relinquishedTagAdapter.test.cjs",
+        "docs/evidence/m726-relinquished-absorption.json",
+        "scripts/audit-relinquished-m726.cjs",
+        ".github/workflows/m726-relinquished-absorption.yml",
+        "coordination/runs/work-20261129T183000-0300-M726.json"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Relinquished (64631466; Konami CID 4737) e Thousand-Eyes Restrict (63519819; CID 4740): absorção de 1 monstro adversário como Equip, cópia de ATK/DEF, substituição de destruição em batalha, reflexão de dano de batalha do Relinquished e bloqueio global de ataque/mudança de posição do Thousand-Eyes Restrict. Alvo face-down, UID/epoch, ownerSeat/ownerTeam, S/T Zone consumida, replay, negação, privacidade, inventário e regras 20–30 / mão 6 na End Phase / 3+3 / Field Zone separada / Extra 5. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
+      "startedAt": "2026-11-29T18:32:52-03:00",
+      "nextTask": "Implementar o adapter de absorção para Relinquished/Thousand-Eyes Restrict, testes comportamentais, evidência Konami, auditoria de escopo e workflow focado; depois verificar CI e abrir PR draft somente com evidência real.",
+      "nextWindow": "2026-11-29T23:30:00-03:00"
     }
   ],
   "handoffRequests": [
@@ -2031,6 +2054,24 @@
       ],
       "status": "awaiting-explicit-owner-release",
       "scope": "integração futura apenas; adapter M728 permanece isolado"
+    },
+    {
+      "runId": "work-20261129T183000-0300-M726",
+      "mission": "M726",
+      "targetPR": 17,
+      "commentId": 7263166091,
+      "status": "requested-awaiting-explicit-release",
+      "requestedAt": "2026-11-29T18:32:52-03:00",
+      "files": [
+        "src/duelEngineCurrent.ts",
+        "src/monsterEffects.ts",
+        "src/effectRegistry.ts",
+        "src/cardMetadata.ts",
+        "src/cardCertifications.ts",
+        "src/effectDefinitions.ts",
+        "src/releasedCardIds.ts"
+      ],
+      "reason": "Integração futura da família Relinquished/Thousand-Eyes Restrict; nenhum arquivo central será alterado antes de liberação explícita, checkpoint e backup verificável."
     }
   ],
   "notes": [
@@ -35009,7 +35050,8 @@
     "2026-11-29 14:34 - HEAD real da branch compartilhada verificado em 63fa0737fea5de5feb62852306fc88b78db8f7cf; coordination/state.json estava defasado em 91b71b7328a8d890a7572535c240e668d90742a3.",
     "M724 encerrado como adapter isolado: PR #639 draft; focused CI verde (34 cenários), regressão geral falha em 3 testes M696; nenhuma integração/produção. Reserva M724 liberada, sem tocar reservas de terceiros.",
     "M728 reservado P1 em branch própria para The Tricky e Cyber-Stein; pedido de handoff central no PR #17, aguardando liberação explícita.",
-    "2026-11-29 14:43 - M728 branch própria criada a partir de 2ffaa5c5a5bf96a7fc6ffb5afdfc0ac7adfc6631; adapter/testes/evidência/auditoria/workflow commitados até 6792c39494827f30cfb5bc573c2202a4448b6bea; CI focada em execução."
+    "2026-11-29 14:43 - M728 branch própria criada a partir de 2ffaa5c5a5bf96a7fc6ffb5afdfc0ac7adfc6631; adapter/testes/evidência/auditoria/workflow commitados até 6792c39494827f30cfb5bc573c2202a4448b6bea; CI focada em execução.",
+    "2026-11-29 18:32 - M726 reservado P1 para Relinquished/Thousand-Eyes Restrict em branch própria; M728 segue ativo, handoff central solicitado no PR #17 (comentário 7263166091), sem liberação. HEAD compartilhado observado em b97202a4cff6c24db9609ea71bf21ffd5d9c5a97."
   ],
   "lastWorkRun": {
     "runId": "work-20261129T123000-0300-M724",
@@ -35045,96 +35087,44 @@
     ]
   },
   "nextExecution": {
-    "scheduledAt": "2026-11-29T18:30:00-03:00",
-    "runId": "work-20261129T183000-0300-M726",
+    "scheduledAt": "2026-11-29T23:30:00-03:00",
+    "runId": "work-20261129T233000-0300-M730",
     "branch": "feat/rea-engine-recovery-20261026",
-    "task": "Retomar M728 após CI; revalidar PRs #639/#640, handoff central e próxima família independente.",
+    "task": "Revalidar CI de M726/M728 e falhas de regressão; integrar somente após handoff explícito e backup verificável.",
     "status": "scheduled"
   },
   "currentWorkRun": {
-    "runId": "work-20261129T143414-0300-M728",
-    "mission": "M728",
-    "branch": "feat/work-m728-paid-summon-procedures-20261129",
-    "status": "focused-ci-running",
+    "runId": "work-20261129T183000-0300-M726",
+    "mission": "M726",
+    "branch": "feat/work-m726-relinquished-absorption-20261129",
+    "status": "reserved-and-implementing",
     "priority": "P1",
-    "startedAt": "2026-11-29T14:34:14-03:00",
-    "nextTask": "Revisar typecheck/build/suíte focada/auditoria; em paralelo preparar a próxima família sem tocar reservas ativas.",
-    "branchHeadSha": "6792c39494827f30cfb5bc573c2202a4448b6bea",
-    "updatedAt": "2026-11-29T14:43:31-03:00"
+    "startedAt": "2026-11-29T18:32:52-03:00",
+    "nextTask": "Implementar o adapter de absorção para Relinquished/Thousand-Eyes Restrict, testes comportamentais, evidência Konami, auditoria de escopo e workflow focado; depois verificar CI e abrir PR draft somente com evidência real.",
+    "updatedAt": "2026-11-29T18:32:52-03:00"
   },
   "preparedNextRun": {
-    "runId": "work-20261129T133000-0300-M725",
-    "mission": "M725",
+    "runId": "work-20261129T233000-0300-M730",
+    "mission": "M730",
     "priority": "P1",
-    "branch": "feat/work-m725-dd-survivor-scout-plane-20261129",
-    "sharedBaseHead": "4bfe62486c3ed5e7d0ce0cdfeb11df957b947aa9",
-    "branchBaseHead": "4bfe62486c3ed5e7d0ce0cdfeb11df957b947aa9",
-    "branchHeadSha": "4bfe62486c3ed5e7d0ce0cdfeb11df957b947aa9",
-    "status": "reserved-and-implementing",
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-29T13:30:36-03:00",
-    "endedAt": null,
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": false,
-    "minimumEffectiveWorkMinutes": 60,
-    "reservedFiles": [
-      "src/ddBanishReturnTagAdapter.ts",
-      "tests/ddBanishReturnTagAdapter.test.cjs",
-      "docs/evidence/m725-dd-banish-return.json",
-      "scripts/audit-dd-banish-return-m725.cjs",
-      ".github/workflows/m725-dd-banish-return.yml",
-      "coordination/runs/work-20261129T133000-0300-M725.json"
-    ],
-    "scope": "D.D. Survivor (48092532) e D.D. Scout Plane (03773196): gatilhos de End Phase que recuperam da Zona Banida a própria instância banida neste turno. Survivor exige banimento face-up enquanto estava na Monster Zone; Scout Plane exige apenas estar banido e ter sido banido neste turno. Adapter isolado, ownerSeat/ownerTeam, UID+epoch, janela explícita de End Phase, once-per-turn, zona de Monstros disponível, rotação 2v2 e conservação de inventário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
-    "nextTask": "Implementar captura de eventos de banimento e resolução dos dois retornos de End Phase; testar condições distintas, cartas banidas em turno anterior, origem/face-up, zona cheia, dono físico, negação, replay, UID/epoch, hand 6 na End Phase e regras 3+3/Extra 5; CI focada.",
-    "nextWindow": "2026-11-29T18:30:00-03:00",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
-    "integration": {
-      "adapterOnly": true,
-      "centralResolverModified": false,
-      "cardMetadataModified": false,
-      "cardCertificationsModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false,
-      "productionTouched": false
-    },
-    "tests": {
-      "focused": "not started",
-      "typecheck": "pending",
-      "build": "pending",
-      "audit": "pending",
-      "fullRegression": "not run",
-      "discordLive": false
-    },
-    "production": {
-      "discordLive": false,
-      "merge": false,
-      "deploy": false,
-      "backupVerified": false
-    },
-    "scopeReleasedToAuxiliary": [],
-    "handoff": "M722, M723, A724 e M724 seguem em arquivos próprios. Nenhum caminho reservado coincide com M725; integração central permanece condicionada a handoff explícito."
+    "branch": "feat/rea-engine-recovery-20261026",
+    "sharedBaseHead": null,
+    "branchBaseHead": null,
+    "branchHeadSha": null,
+    "status": "scheduled",
+    "startedAt": null,
+    "nextWindow": "2026-11-29T23:30:00-03:00",
+    "nextTask": "Revalidar CI de M726/M728 e falhas de regressão; integrar somente após handoff explícito e backup verificável."
   },
   "workPrincipalRun": {
-    "runId": "work-20261129T143414-0300-M728",
-    "mission": "M728",
-    "branch": "feat/work-m728-paid-summon-procedures-20261129",
-    "status": "focused-ci-running",
+    "runId": "work-20261129T183000-0300-M726",
+    "mission": "M726",
+    "branch": "feat/work-m726-relinquished-absorption-20261129",
+    "status": "reserved-and-implementing",
     "priority": "P1",
-    "startedAt": "2026-11-29T14:34:14-03:00",
-    "nextTask": "Revisar typecheck/build/suíte focada/auditoria; em paralelo preparar a próxima família sem tocar reservas ativas.",
-    "branchHeadSha": "6792c39494827f30cfb5bc573c2202a4448b6bea",
-    "updatedAt": "2026-11-29T14:43:31-03:00"
+    "startedAt": "2026-11-29T18:32:52-03:00",
+    "nextTask": "Implementar o adapter de absorção para Relinquished/Thousand-Eyes Restrict, testes comportamentais, evidência Konami, auditoria de escopo e workflow focado; depois verificar CI e abrir PR draft somente com evidência real.",
+    "updatedAt": "2026-11-29T18:32:52-03:00"
   },
   "workPrincipalRuns": [
     {
@@ -35562,6 +35552,33 @@
         ".github/workflows/m724-dd-warrior-lady.yml",
         "coordination/runs/work-20261129T123000-0300-M724.json"
       ]
+    },
+    {
+      "runId": "work-20261129T183000-0300-M726",
+      "mission": "M726",
+      "priority": "P1",
+      "branch": "feat/work-m726-relinquished-absorption-20261129",
+      "sharedBaseHead": "b97202a4cff6c24db9609ea71bf21ffd5d9c5a97",
+      "branchBaseHead": null,
+      "branchHeadSha": null,
+      "status": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-29T18:32:52-03:00",
+      "nextTask": "Implementar o adapter de absorção para Relinquished/Thousand-Eyes Restrict, testes comportamentais, evidência Konami, auditoria de escopo e workflow focado; depois verificar CI e abrir PR draft somente com evidência real.",
+      "nextWindow": "2026-11-29T23:30:00-03:00",
+      "reservedFiles": [
+        "src/relinquishedTagAdapter.ts",
+        "tests/relinquishedTagAdapter.test.cjs",
+        "docs/evidence/m726-relinquished-absorption.json",
+        "scripts/audit-relinquished-m726.cjs",
+        ".github/workflows/m726-relinquished-absorption.yml",
+        "coordination/runs/work-20261129T183000-0300-M726.json"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Relinquished (64631466; Konami CID 4737) e Thousand-Eyes Restrict (63519819; CID 4740): absorção de 1 monstro adversário como Equip, cópia de ATK/DEF, substituição de destruição em batalha, reflexão de dano de batalha do Relinquished e bloqueio global de ataque/mudança de posição do Thousand-Eyes Restrict. Alvo face-down, UID/epoch, ownerSeat/ownerTeam, S/T Zone consumida, replay, negação, privacidade, inventário e regras 20–30 / mão 6 na End Phase / 3+3 / Field Zone separada / Extra 5. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "handoff": "Pedido cooperativo registrado no PR #17 (comentário 7263166091); M728 permanece ativo e não liberou arquivos centrais. M726 não tocará em reservas de terceiros nem em arquivos centrais."
     }
   ],
   "parallelAuxiliaryRuns": [
