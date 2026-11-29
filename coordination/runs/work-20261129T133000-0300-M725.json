@@ -1,0 +1,62 @@
+{
+  "runId": "work-20261129T133000-0300-M725",
+  "mission": "M725",
+  "priority": "P1",
+  "branch": "feat/work-m725-dd-survivor-scout-plane-20261129",
+  "sharedBaseHead": "31bbf37a4a5034a8440ea34e5b2f4cf7b702b4cc",
+  "branchBaseHead": "31bbf37a4a5034a8440ea34e5b2f4cf7b702b4cc",
+  "branchHeadSha": null,
+  "status": "implementing",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-29T13:30:36-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "reservedFiles": [
+    "src/ddBanishReturnTagAdapter.ts",
+    "tests/ddBanishReturnTagAdapter.test.cjs",
+    "docs/evidence/m725-dd-banish-return.json",
+    "scripts/audit-dd-banish-return-m725.cjs",
+    ".github/workflows/m725-dd-banish-return.yml",
+    "coordination/runs/work-20261129T133000-0300-M725.json"
+  ],
+  "scope": "D.D. Survivor (48092532) e D.D. Scout Plane (03773196): retorno da Zona Banida na End Phase do mesmo turno; Survivor exige banimento face-up na Monster Zone, Scout Plane aceita banimento de outras zonas. Adapter isolado com ownerSeat/ownerTeam, UID/epoch, once-per-turn, negação, zona disponível e invariantes do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
+  "nextTask": "Validar CI focada, corrigir falhas, abrir PR draft somente após evidência e revisar regressão geral.",
+  "nextWindow": "2026-11-29T18:30:00-03:00",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "tests": {
+    "focused": "not run",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "scopeReleasedToAuxiliary": [],
+  "handoff": "M722, M723, A724 e M724 seguem em arquivos próprios. Nenhum caminho reservado foi tocado; integração central aguarda handoff explícito."
+}

@@ -1,0 +1,36 @@
+{
+  "mission": "M725",
+  "cards": [
+    {
+      "name": "D.D. Survivor",
+      "id": "48092532"
+    },
+    {
+      "name": "D.D. Scout Plane",
+      "id": "03773196"
+    }
+  ],
+  "effect": "End Phase return from the banished zone if banished this turn; Survivor additionally requires face-up field banishment.",
+  "scope": "Isolated TagDuel adapter; no engine resolver/catalogue/commands/database/player data changes.",
+  "expectedBehaviorScenarios": 30,
+  "engineCertifiedCardsBefore": 969,
+  "engineCertifiedCardsAfter": 969,
+  "newEngineCertifications": 0,
+  "adapterBehaviorVerifiedCards": 2,
+  "inventoryGrants": 0,
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "discordLive": false,
+  "productionChanged": false,
+  "merge": false,
+  "deploy": false,
+  "backupVerified": false
+}

@@ -1,0 +1,46 @@
+name: M725 D.D. banished return adapters
+on:
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - src/ddBanishReturnTagAdapter.ts
+      - tests/ddBanishReturnTagAdapter.test.cjs
+      - docs/evidence/m725-dd-banish-return.json
+      - scripts/audit-dd-banish-return-m725.cjs
+      - .github/workflows/m725-dd-banish-return.yml
+  push:
+    branches: [feat/work-m725-dd-survivor-scout-plane-20261129]
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/ddBanishReturnTagAdapter.test.cjs
+      - run: node scripts/audit-dd-banish-return-m725.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m725-dd-banish-return-evidence
+          path: artifacts/m725-dd-banish-return-results.json
+          if-no-files-found: ignore
+          retention-days: 14
+  repository-regression:
+    needs: focused
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run audit:tag-classic
