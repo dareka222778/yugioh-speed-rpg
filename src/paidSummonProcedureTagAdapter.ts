@@ -90,6 +90,7 @@ export function assertPaidSummonRules(duel:TagDuel):void{
  for(const player of duel.core.players){
   if(player.monsters.length>3)throw new Error('Mais de três Monster Zones na equipe.');
   if(player.backrow.length>3)throw new Error('Mais de três Spell/Trap Zones na equipe.');
+  if(player.field&&getDuelCard(player.field.id)?.kind!=='spell')throw new Error('A Field Zone aceita somente Magias.');
   for(const card of player.extra??[])extraUids.add(card.uid);
  }
  for(const held of Object.values(duel.reserves))for(const card of held.extra??[])extraUids.add(card.uid);
