@@ -1,0 +1,50 @@
+name: M728 paid Special Summon procedures
+on:
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - src/paidSummonProcedureTagAdapter.ts
+      - tests/paidSummonProcedureTagAdapter.test.cjs
+      - docs/evidence/m728-paid-summon-procedures.json
+      - scripts/audit-paid-summon-procedures-m728.cjs
+      - .github/workflows/m728-paid-summon-procedures.yml
+      - coordination/runs/work-20261129T143414-0300-M728.json
+  push:
+    branches: [feat/work-m728-paid-summon-procedures-20261129]
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: git fetch origin feat/rea-engine-recovery-20261026:refs/remotes/origin/feat/rea-engine-recovery-20261026
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/paidSummonProcedureTagAdapter.test.cjs
+      - run: node scripts/audit-paid-summon-procedures-m728.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m728-paid-summon-procedures-evidence
+          path: artifacts/m728-paid-summon-procedures-audit.json
+          if-no-files-found: ignore
+          retention-days: 14
+  repository-regression:
+    needs: focused
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run audit:tag-classic
