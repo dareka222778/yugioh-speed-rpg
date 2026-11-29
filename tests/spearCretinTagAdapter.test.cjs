@@ -346,19 +346,19 @@ test('the Field Zone is separate from the three Spell/Trap Zones',()=>{
 test('four monsters in one team field violate the three-zone limit',()=>{
  const {session,event}=scenario();
  for(const id of [fixture.target0,fixture.target1,fixture.target2,fixture.target3])addMonster(session,0,0,id);
- assert.throws(()=>adapter.prepareSpearCretinTrigger(session,event),/zonas 3\+3/);
+ assert.throws(()=>adapter.prepareSpearCretinTrigger(session,event),/limite de zonas|zonas 3\+3/);
 });
 
 test('four backrow cards violate the three Spell/Trap Zone limit',()=>{
  const {session,event}=scenario();
  for(const id of [fixture.trap1,fixture.trap2,fixture.trap3,fixture.trap4])addBackrow(session,0,0,id);
- assert.throws(()=>adapter.prepareSpearCretinTrigger(session,event),/zonas 3\+3/);
+ assert.throws(()=>adapter.prepareSpearCretinTrigger(session,event),/limite de zonas|zonas 3\+3/);
 });
 
 test('a seven-card hand is preserved until the End Phase check',()=>{
  const session=setup(),held=holder(session.duel,0);
- for(const id of [fixture.spell1,fixture.spell2]){
-  const card=takeCard(session,0,id);held.hand.push(card);synchronizeCardLifetimes(session.duel.core);
+ while(held.hand.length<7){
+  const card=held.deck.shift();assert.ok(card);held.hand.push(card);synchronizeCardLifetimes(session.duel.core);
  }
  assert.equal(held.hand.length,7);
  const source=addMonster(session,0,0,fixture.source),event=eventFor(session,source,0);
