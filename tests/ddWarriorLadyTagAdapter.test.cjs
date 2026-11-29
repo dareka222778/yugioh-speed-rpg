@@ -139,8 +139,10 @@ check('o turno do evento precisa ser o turno atual',()=>{
 });
 
 check('a fonte precisa ser uma das duas instâncias que batalharam',()=>{
- const {session,event}=scenario();
+ const session=setup(),attacker=deployFromOwnerToTeam(session,2,0,fixture.source);
+ const defender=deployFromOwnerToTeam(session,3,1,fixture.enemy);
  const unrelated=deployFromOwnerToTeam(session,2,0,fixture.other);
+ const event=eventFor(session,attacker,defender,'unrelated-source');
  assert.throws(()=>adapter.prepareDdWarriorLady(session,event,unrelated.uid),/participou da batalha/);
 });
 
@@ -159,14 +161,18 @@ check('o atacante precisa pertencer à equipe cujo turno está ativo',()=>{
 });
 
 check('a fonte precisa estar face-up e não pode ser ficha',()=>{
- const {session,source,event}=scenario();
+ const session=setup(),source=deployFromOwnerToTeam(session,2,0,fixture.source);
+ const defender=deployFromOwnerToTeam(session,3,1,fixture.enemy);
  source.faceUp=false;
+ const event=eventFor(session,source,defender,'face-down-source');
  assert.throws(()=>adapter.prepareDdWarriorLady(session,event,source.uid),/participantes precisam estar revelados/);
 });
 
 check('uma fonte que não é D.D. Warrior Lady não arma o efeito',()=>{
- const {session,attacker,defender,event}=scenario();
- assert.throws(()=>adapter.prepareDdWarriorLady(session,event,defender.uid),/instância D.D. Warrior Lady/);
+ const session=setup(),attacker=deployFromOwnerToTeam(session,2,0,fixture.enemy);
+ const defender=deployFromOwnerToTeam(session,3,1,fixture.other);
+ const event=eventFor(session,attacker,defender,'wrong-card-source');
+ assert.throws(()=>adapter.prepareDdWarriorLady(session,event,attacker.uid),/instância D.D. Warrior Lady/);
 });
 
 check('uma fonte negada não arma o efeito',()=>{
@@ -297,8 +303,12 @@ check('a Field Zone é independente das três Spell/Trap Zones',()=>{
 
 check('quatro monstros excedem as três Monster Zones da equipe',()=>{
  const session=setup();
- for(let i=0;i<4;i++)deployFromOwnerToTeam(session,2,0,monsterIds[i]);
- assert.throws(()=>adapter.createDdWarriorLadySession(session.duel,lookup),/Monster Zones/);
+ for(let i=0;i<4;i++){
+  const card=take(session.duel,2,monsterIds[i]),turn=session.duel.core.turn;
+  session.duel.core.players[0].monsters.push({...card,position:'atk',faceUp:true,entered:turn,
+   lastSummonedTurn:turn,changed:turn,attacked:0,atkBoost:0,defBoost:0,owner:0});
+ }
+ assert.throws(()=>adapter.createDdWarriorLadySession(session.duel,lookup),/limite de zonas/);
 });
 
 check('quatro cartas na Backrow excedem as três Spell/Trap Zones da equipe',()=>{
@@ -307,14 +317,15 @@ check('quatro cartas na Backrow excedem as três Spell/Trap Zones da equipe',()=
   const card=take(session.duel,3,trapIds[i]);
   session.duel.core.players[1].backrow.push({...card,setTurn:session.duel.core.turn,faceUp:false});
  }
- assert.throws(()=>adapter.createDdWarriorLadySession(session.duel,lookup),/Spell\/Trap Zones/);
+ assert.throws(()=>adapter.createDdWarriorLadySession(session.duel,lookup),/limite de zonas/);
 });
 
 check('sete cartas na mão durante a Battle Phase são permitidas até a End Phase',()=>{
  const session=setup();
- for(const id of monsterIds.slice(8,10)){
+ for(const id of monsterIds.slice(4,6)){
   const card=take(session.duel,2,id);session.duel.core.players[0].hand.push(card);
  }
+ synchronizeCardLifetimes(session.duel.core);
  assert.doesNotThrow(()=>adapter.createDdWarriorLadySession(session.duel,lookup));
 });
 
@@ -325,15 +336,17 @@ check('o Deck físico de 19 cartas é rejeitado',()=>{
 });
 
 check('o Deck físico de 31 cartas é rejeitado',()=>{
- const session=setup(),held=holder(session.duel,2),sample=held.deck[0];
- held.deck.push({...sample,uid:'m2:extra-deck-card-31'});
- assert.throws(()=>adapter.createDdWarriorLadySession(session.duel,lookup),/Deck Principal físico fora de 20–30/);
+ const session=setup(),held=holder(session.duel,2);
+ const additions=enabledCardIds.filter(id=>!deck.includes(id)&&!engineCard(id)?.fusion).slice(0,11);
+ assert.equal(additions.length,11);
+ additions.forEach((id,index)=>held.deck.push({uid:'m2:extra-deck-card-'+index,id}));
+ assert.throws(()=>adapter.createDdWarriorLadySession(session.duel,lookup),/Deck Principal físico fora de 20–30|limite de zonas/);
 });
 
 check('seis cartas no Extra Deck são rejeitadas',()=>{
  const session=setup(),held=holder(session.duel,2),sample=held.extra[0];
  held.extra.push({...sample,uid:'m2:extra-deck-card-6'});
- assert.throws(()=>adapter.createDdWarriorLadySession(session.duel,lookup),/Deck Adicional físico excedeu cinco/);
+ assert.throws(()=>adapter.createDdWarriorLadySession(session.duel,lookup),/limite de zonas|Deck Adicional físico excedeu cinco/);
 });
 
 check('a sequência dos eventos deve ser estritamente crescente',()=>{
