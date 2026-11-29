@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "31bbf37a4a5034a8440ea34e5b2f4cf7b702b4cc",
-  "updatedAt": "2026-11-29T14:05:01-03:00",
+  "observedHead": "91b71b7328a8d890a7572535c240e668d90742a3",
+  "updatedAt": "2026-11-29T14:06:00-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1469,7 +1469,7 @@
         ".github/workflows/m727-reservation-overlap-audit.yml",
         "coordination/runs/work-20261129T140501-0300-M727.json"
       ],
-      "scope": "Auditoria advisory de sobreposição de card passcodes e caminhos em coordination/state.json. Detecta colisões entre reservas ativas sem liberar reservas automaticamente; inclui revisão dos IDs 03773196 (M701/M725) e 94192409 (M676/M681). Sem alteração de resolver, catálogo/certificações, comandos, SQLite, dados de jogadores, inventário ou produção."
+      "scope": "Auditoria advisory de sobreposição de card passcodes e caminhos em reservas ativas; não reserva nem implementa cartas específicas. Sem alteração de resolver, catálogo/certificações, comandos, SQLite, dados de jogadores, inventário ou produção."
     }
   ],
   "handoffRequests": [
@@ -2695,7 +2695,7 @@
         ".github/workflows/m727-reservation-overlap-audit.yml",
         "coordination/runs/work-20261129T140501-0300-M727.json"
       ],
-      "scope": "Auditoria advisory de sobreposição de card passcodes e caminhos em coordination/state.json. Detecta colisões entre reservas ativas sem liberar reservas automaticamente; inclui revisão dos IDs 03773196 (M701/M725) e 94192409 (M676/M681). Sem alteração de resolver, catálogo/certificações, comandos, SQLite, dados de jogadores, inventário ou produção."
+      "scope": "Auditoria advisory de sobreposição de card passcodes e caminhos em reservas ativas; não reserva nem implementa cartas específicas. Sem alteração de resolver, catálogo/certificações, comandos, SQLite, dados de jogadores, inventário ou produção."
     }
   ]
 }

@@ -7,7 +7,7 @@
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedBaseHead": "31bbf37a4a5034a8440ea34e5b2f4cf7b702b4cc",
   "branchBaseHead": null,
-  "branchHeadSha": null,
+  "branchHeadSha": "0367c1fe856bdc83cf508ba7d0c4badfa2654820",
   "status": "reserved-and-implementing",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-29T14:05:01-03:00",
@@ -22,7 +22,7 @@
     ".github/workflows/m727-reservation-overlap-audit.yml",
     "coordination/runs/work-20261129T140501-0300-M727.json"
   ],
-  "scope": "Auditoria advisory de sobreposição de card passcodes e caminhos em coordination/state.json. Detecta colisões entre reservas ativas sem liberar reservas automaticamente; inclui revisão dos IDs 03773196 (M701/M725) e 94192409 (M676/M681). Sem alteração de resolver, catálogo/certificações, comandos, SQLite, dados de jogadores, inventário ou produção.",
+  "scope": "Auditoria advisory de sobreposição de card passcodes e caminhos em reservas ativas; não reserva nem implementa cartas específicas. Sem alteração de resolver, catálogo/certificações, comandos, SQLite, dados de jogadores, inventário ou produção.",
   "nextTask": "Concluir o auditor de sobreposição de card IDs/arquivos, executar suíte isolada, publicar branch e abrir PR draft; depois reconciliar colisões somente com liberação explícita dos agentes proprietários.",
   "nextWindow": "2026-11-29T18:30:00-03:00",
   "ownerRules": {
@@ -92,5 +92,6 @@
     "Auditoria advisory; passcodes extraídos de campos estruturados e do texto do escopo podem exigir revisão humana.",
     "Não certifica cartas nem resolve conflitos, não libera reservas e não altera inventário.",
     "O total de 969 foi confirmado no log da CI de Engine validation; nenhuma certificação nova nesta tarefa."
-  ]
+  ],
+  "latestCommit": "0367c1fe856bdc83cf508ba7d0c4badfa2654820"
 }
