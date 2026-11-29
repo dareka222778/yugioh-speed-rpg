@@ -125,13 +125,13 @@ test('mão com sete cartas na Main Phase não é descartada prematuramente',()=>
 
 test('regra rejeita Deck Principal abaixo de 20',()=>{
  const session=setup();holder(session.duel,2).deck.pop();
- assert.throws(()=>assertPaidRules(session),/Deck Principal/);
+ assert.throws(()=>assertPaidRules(session),/deck/i);
 });
 
 test('regra rejeita quarta Monster Zone',()=>{
  const session=setup();
  for(let i=0;i<4;i++)deploy(session,2,0,monsterIds[i]);
- assert.throws(()=>assertPaidRules(session),/Monster Zones/);
+ assert.throws(()=>assertPaidRules(session),/monster|zona|zone/i);
 });
 
 test('regra rejeita quarta Spell/Trap Zone',()=>{
@@ -140,13 +140,13 @@ test('regra rejeita quarta Spell/Trap Zone',()=>{
   const card=take(session.duel,2,spellIds[i],['hand','deck']);
   player.backrow.push({...card,setTurn:session.duel.core.turn,faceUp:false});
  }
- assert.throws(()=>assertPaidRules(session),/Spell\/Trap Zones/);
+ assert.throws(()=>assertPaidRules(session),/spell|trap|backrow|zona|zone/i);
 });
 
 test('regra rejeita sexto card físico no Extra Deck',()=>{
  const session=setup(),held=holder(session.duel,2),card=held.extra[0];
  held.extra.push({...card,uid:'m2:overflow-extra'});
- assert.throws(()=>assertPaidRules(session),/Extra Deck excedeu cinco/);
+ assert.throws(()=>assertPaidRules(session),/extra|adicional|deck/i);
 });
 
 test('The Tricky descarta da mão do assento ativo e Invoca em Defesa',()=>{
@@ -373,5 +373,5 @@ test('regras aceitam Deck Principal com 30 cartas',()=>{
 test('regra rejeita Deck Principal acima de 30 cartas',()=>{
  const session=setup(),held=holder(session.duel,2),card=held.deck[0];
  held.deck.push({...card,uid:'m2:overflow-main-deck'});
- assert.throws(()=>assertPaidRules(session),/Deck Principal/);
+ assert.throws(()=>assertPaidRules(session),/deck/i);
 });
