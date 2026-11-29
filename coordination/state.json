@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "63fa0737fea5de5feb62852306fc88b78db8f7cf",
-  "updatedAt": "2026-11-29T14:34:14-03:00",
+  "observedHead": "2ffaa5c5a5bf96a7fc6ffb5afdfc0ac7adfc6631",
+  "updatedAt": "2026-11-29T14:43:31-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1458,12 +1458,12 @@
       "runId": "work-20261129T143414-0300-M728",
       "mission": "M728",
       "branch": "feat/work-m728-paid-summon-procedures-20261129",
-      "state": "reserved-and-implementing",
+      "state": "focused-ci-running",
       "priority": "P1",
       "conditionalHeadUpdate": true,
       "sharedBaseHead": "63fa0737fea5de5feb62852306fc88b78db8f7cf",
-      "branchBaseHead": null,
-      "branchHeadSha": null,
+      "branchBaseHead": "2ffaa5c5a5bf96a7fc6ffb5afdfc0ac7adfc6631",
+      "branchHeadSha": "6792c39494827f30cfb5bc573c2202a4448b6bea",
       "reservedFiles": [
         "src/paidSummonProcedureTagAdapter.ts",
         "tests/paidSummonProcedureTagAdapter.test.cjs",
@@ -1474,8 +1474,9 @@
       ],
       "scope": "Adapter TagDuel clássico 2v2 isolado para The Tricky (14778250; OCG 2004-05-01) e Cyber-Stein (69015963; OCG 1999-12-01): procedimento de Invocação-Especial por descarte; efeito de pagar 5000 LP e Invocar Fusão do Extra Deck privado do assento ativo; negação após custo, rotação, UID/epoch, idempotência, limites de zona, deck/Extra, mãos privadas e conservação de inventário. Sem integração central, catálogo/certificações, comandos, SQLite, dados de jogadores, concessão de inventário ou produção.",
       "startedAt": "2026-11-29T14:34:14-03:00",
-      "nextTask": "Implementar adapter e suíte comportamental, auditoria de escopo/IDs e workflow focado; executar CI e abrir PR draft somente após validação focada.",
-      "nextWindow": "2026-11-29T18:30:00-03:00"
+      "nextTask": "Revisar typecheck/build/suíte focada/auditoria; em paralelo preparar a próxima família sem tocar reservas ativas.",
+      "nextWindow": "2026-11-29T18:30:00-03:00",
+      "updatedAt": "2026-11-29T14:43:31-03:00"
     }
   ],
   "handoffRequests": [
@@ -35007,7 +35008,8 @@
     ".",
     "2026-11-29 14:34 - HEAD real da branch compartilhada verificado em 63fa0737fea5de5feb62852306fc88b78db8f7cf; coordination/state.json estava defasado em 91b71b7328a8d890a7572535c240e668d90742a3.",
     "M724 encerrado como adapter isolado: PR #639 draft; focused CI verde (34 cenários), regressão geral falha em 3 testes M696; nenhuma integração/produção. Reserva M724 liberada, sem tocar reservas de terceiros.",
-    "M728 reservado P1 em branch própria para The Tricky e Cyber-Stein; pedido de handoff central no PR #17, aguardando liberação explícita."
+    "M728 reservado P1 em branch própria para The Tricky e Cyber-Stein; pedido de handoff central no PR #17, aguardando liberação explícita.",
+    "2026-11-29 14:43 - M728 branch própria criada a partir de 2ffaa5c5a5bf96a7fc6ffb5afdfc0ac7adfc6631; adapter/testes/evidência/auditoria/workflow commitados até 6792c39494827f30cfb5bc573c2202a4448b6bea; CI focada em execução."
   ],
   "lastWorkRun": {
     "runId": "work-20261129T123000-0300-M724",
@@ -35053,10 +35055,12 @@
     "runId": "work-20261129T143414-0300-M728",
     "mission": "M728",
     "branch": "feat/work-m728-paid-summon-procedures-20261129",
-    "status": "reserved-and-implementing",
+    "status": "focused-ci-running",
     "priority": "P1",
     "startedAt": "2026-11-29T14:34:14-03:00",
-    "nextTask": "Implementar adapter e suíte comportamental, auditoria de escopo/IDs e workflow focado; executar CI e abrir PR draft somente após validação focada."
+    "nextTask": "Revisar typecheck/build/suíte focada/auditoria; em paralelo preparar a próxima família sem tocar reservas ativas.",
+    "branchHeadSha": "6792c39494827f30cfb5bc573c2202a4448b6bea",
+    "updatedAt": "2026-11-29T14:43:31-03:00"
   },
   "preparedNextRun": {
     "runId": "work-20261129T133000-0300-M725",
@@ -35125,10 +35129,12 @@
     "runId": "work-20261129T143414-0300-M728",
     "mission": "M728",
     "branch": "feat/work-m728-paid-summon-procedures-20261129",
-    "status": "reserved-and-implementing",
+    "status": "focused-ci-running",
     "priority": "P1",
     "startedAt": "2026-11-29T14:34:14-03:00",
-    "nextTask": "Implementar adapter e suíte comportamental, auditoria de escopo/IDs e workflow focado; executar CI e abrir PR draft somente após validação focada."
+    "nextTask": "Revisar typecheck/build/suíte focada/auditoria; em paralelo preparar a próxima família sem tocar reservas ativas.",
+    "branchHeadSha": "6792c39494827f30cfb5bc573c2202a4448b6bea",
+    "updatedAt": "2026-11-29T14:43:31-03:00"
   },
   "workPrincipalRuns": [
     {
