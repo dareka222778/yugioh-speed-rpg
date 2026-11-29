@@ -90,3 +90,15 @@ test('keeps one PR with repeated passcode mentions as a single owner', () => {
   ]);
   assert.equal(overlaps.length, 0);
 });
+
+test('combines reservation and PR findings in one advisory report', () => {
+  const report = auditReservations([], {
+    pullRequests: [
+      { number: 1, title: 'Card 11111111', body: '', headRefName: 'feat/one' },
+      { number: 2, title: 'Card 11111111', body: '', headRefName: 'feat/two' },
+    ],
+  });
+  assert.equal(report.status, 'review-required');
+  assert.equal(report.totals.pullRequestCardOverlaps, 1);
+  assert.equal(report.pullRequestOverlaps[0].cardId, '11111111');
+});

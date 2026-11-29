@@ -7,7 +7,7 @@
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedBaseHead": "31bbf37a4a5034a8440ea34e5b2f4cf7b702b4cc",
   "branchBaseHead": null,
-  "branchHeadSha": "5f8f2da8a703fb3f17f8075471aefd59542954b7",
+  "branchHeadSha": "eefcd7702a60dbbff05f6178edbf1813aa0cc23a",
   "status": "expanded-audit-committed; ci-rerun-pending",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-29T14:05:01-03:00",
@@ -53,9 +53,9 @@
     "inventoryGrants": 0
   },
   "tests": {
-    "nodeTest": "9/9 passed locally on Node 22",
+    "nodeTest": "10/10 passed locally on Node 22",
     "cliFixture": "2 active-reservation overlaps + 1 open-PR overlap; strict exit 1 verified",
-    "workflow": "initial run 46288155059 success; expanded PR-aware workflow rerun pending",
+    "workflow": "reservation-only run 46288155059 success; PR-aware rerun pending",
     "discordLive": false
   },
   "pullRequest": {
@@ -112,5 +112,5 @@
     "Não certifica cartas nem resolve conflitos, não libera reservas e não altera inventário.",
     "O total de 969 foi confirmado no log da CI de Engine validation; nenhuma certificação nova nesta tarefa."
   ],
-  "latestCommit": "5f8f2da8a703fb3f17f8075471aefd59542954b7"
+  "latestCommit": "eefcd7702a60dbbff05f6178edbf1813aa0cc23a"
 }

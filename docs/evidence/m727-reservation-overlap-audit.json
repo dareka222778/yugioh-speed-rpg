@@ -40,8 +40,8 @@
   },
   "verification": {
     "localNodeTest": {
-      "tests": 9,
-      "pass": 9,
+      "tests": 10,
+      "pass": 10,
       "fail": 0,
       "command": "node --test tests/reservationOverlapAudit.test.cjs"
     },
@@ -51,7 +51,7 @@
       "strictModeExitCode": 1,
       "verified": true
     },
-    "workflow": "initial reservation-only workflow 46288155059 succeeded; PR-aware workflow rerun pending"
+    "workflow": "reservation-only run 46288155059 succeeded; PR-aware workflow rerun pending on new head"
   },
   "engineV9": {
     "certifiedBaseline": 969,
@@ -68,6 +68,7 @@
     "O relatório extrai IDs de oito dígitos do escopo e de campos estruturados; colisões exigem revisão humana.",
     "A auditoria não distingue, por si só, carta principal de carta mencionada como dependência; não libera reservas.",
     "Nenhuma integração central ou certificação foi executada.",
+    "A varredura de PRs é baseada em passcodes de oito dígitos em título/corpo e é advisory; referências a cartas auxiliares podem gerar falsos positivos.",
     "A varredura de PRs é baseada em passcodes de oito dígitos em título/corpo e é advisory; referências a cartas auxiliares podem gerar falsos positivos."
   ],
   "observedOpenPullRequestOverlaps": [
