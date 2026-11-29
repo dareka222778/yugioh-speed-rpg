@@ -9,7 +9,7 @@
   "branchHeadSha": "2ec570ee86afccab088f7d2b276fe91ebd712532",
   "startedAt": "2026-11-29T19:43:42-03:00",
   "sessionStartedAt": "2026-11-29T19:43:42-03:00",
-  "status": "focused CI passed 15/15; PR #644 draft open; repository regression pending",
+  "status": "expanded M731 rules/tests committed; focused CI pending",
   "reservedFiles": [
     "src/legendaryFishermanTagAdapter.ts",
     "tests/legendaryFishermanTagAdapter.test.cjs",
@@ -23,18 +23,18 @@
   ],
   "scope": "Adapter TagDuel clássico 2v2 isolado para The Legendary Fisherman (03643300; Konami CID 5069): enquanto Umi estiver face-up em qualquer Field Zone, o Fisherman face-up e não negado é imune a efeitos de Spell e não pode ser alvo de ataques; não bloqueia ataques diretos quando não há outro monstro elegível. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
   "tests": {
-    "focused": "passed 15/15 (run 46319954582)",
-    "typecheck": "passed",
-    "build": "passed",
-    "audit": "passed",
+    "focused": "previous 15/15 passed; expanded suite pending",
+    "typecheck": "previous passed; rerun pending",
+    "build": "previous passed; rerun pending",
+    "audit": "previous passed; rerun pending",
     "fullRegression": "in progress; non-blocking",
     "discordLive": false
   },
   "counts": {
     "engineCertifiedCards": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 1,
-    "scenarioCount": 15,
+    "adapterBehaviorVerifiedCards": 0,
+    "scenarioCount": 18,
     "inventoryGrants": 0
   },
   "ownerRules": {
@@ -59,13 +59,14 @@
     "Preservação do ataque direto: a seleção remove somente o Fisherman protegido e mantém os demais alvos.",
     "Suíte comportamental para Umi em ambas as equipes, Umi face-down, Fisherman face-down/negado, Spell vs Trap/Monster, alias de nome, Field Zone, inventário, mãos privadas e limites.",
     "CI focada M731 verde no commit 8320b1b: typecheck, build, 15/15 cenários e auditoria de escopo passaram.",
-    "PR draft #644 aberto após CI focada 15/15 verde; mergeable true, sem merge."
+    "PR draft #644 aberto após CI focada 15/15 verde; mergeable true, sem merge.",
+    "Ampliação M731: encerramento dinâmico da proteção ao remover Umi, validação de Field Zone somente para Magias de Campo e limites de Deck/Extra verificados com fixtures sem conceder inventário."
   ],
   "nextTask": "Executar CI focada; corrigir qualquer falha; verificar PR/CI/HEAD; somente então abrir PR draft e liberar escopo ao auxiliar.",
   "nextWindow": "2026-11-29T23:30:00-03:00",
   "effectiveWorkMinutes": 0,
   "effectiveWorkMeasured": false,
-  "updatedAt": "2026-11-29T19:51:00-03:00",
+  "updatedAt": "2026-11-29T19:53:30-03:00",
   "testedSha": "8320b1b436db9ba06c48671ebdbcd6af532cc548",
   "pullRequest": {
     "number": 644,

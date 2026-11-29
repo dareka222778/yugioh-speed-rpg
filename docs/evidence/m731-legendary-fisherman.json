@@ -29,7 +29,7 @@
     "engineCertifiedCards": 969,
     "newEngineCertifiedCards": 0,
     "adapterBehaviorVerifiedCards": 1,
-    "scenarioCount": 15,
+    "scenarioCount": 18,
     "inventoryGrants": 0
   },
   "ownerRules": {
@@ -43,11 +43,11 @@
     "handCheck": "End Phase"
   },
   "tests": {
-    "focused": "passed: 15/15 scenarios (run 46319954582)",
-    "typecheck": "passed",
-    "build": "passed",
-    "audit": "passed",
-    "fullRegression": "running separately; non-blocking",
+    "focused": "pending expanded focused CI",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "previous run in progress; non-blocking",
     "discordLive": false
   },
   "scope": {
@@ -74,5 +74,5 @@
     "A Legendary Ocean é reconhecida por meio do helper de identidade de regras somente quando o catálogo declara explicitamente alwaysTreatedAs=Umi; o teste valida esse contrato de identidade, mas a carta não é admitida neste branch.",
     "Não houve validação ao vivo no gateway Discord/host, merge ou deploy."
   ],
-  "verificationStatus": "focused-ci-passed"
+  "verificationStatus": "expanded-focused-ci-pending"
 }

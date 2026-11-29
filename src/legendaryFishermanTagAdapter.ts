@@ -93,8 +93,11 @@ export function assertLegendaryFishermanRules(session:LegendaryFishermanSession)
   const player=duel.core.players[team];
   if(player.monsters.length>rules.monsterZones)throw new Error('Mais de três Monster Zones na equipe.');
   if(player.backrow.length>rules.spellTrapZones)throw new Error('Mais de três Spell/Trap Zones na equipe.');
-  if(player.field&&getDuelCard(player.field.id)?.kind!=='spell')
-   throw new Error('A Field Zone é separada da backrow e aceita somente Magias.');
+  if(player.field){
+   const fieldInfo=getDuelCard(player.field.id);
+   if(fieldInfo?.kind!=='spell'||fieldInfo.field!==true)
+    throw new Error('A Field Zone é separada da backrow e aceita somente Magias de Campo.');
+  }
  }
  // A mão só é limitada quando o host fecha a End Phase; não truncar nem descartar aqui.
 }

@@ -227,3 +227,39 @@ test('Deck Principal 20–30 e Extra 5 são invariantes; sem concessão de carta
  assert.doesNotThrow(()=>adapter.assertLegendaryFishermanRules(session));
  assert.equal(inventory(session).length,100);
 });
+
+
+test('remover Umi do campo encerra imediatamente a proteção sem perder a carta',()=>{
+ const session=setup();
+ setUmi(session,0,true);
+ const fisherman=deploy(session,0,0,fixture.fisherman);
+ const field=session.duel.core.players[0].field;
+ assert.equal(adapter.isLegendaryFishermanProtected(session,fisherman.uid),true);
+ session.duel.core.players[0].field=undefined;
+ session.duel.core.players[0].grave.push(field);
+ synchronizeCardLifetimes(session.duel.core);
+ assert.equal(adapter.isLegendaryFishermanProtected(session,fisherman.uid),false);
+ assert.equal(adapter.canBeAffectedBySpellEffect(session,fisherman.uid),true);
+ assert.equal(inventory(session).length,100);
+});
+
+test('Field Zone rejeita uma Magia normal e permanece separada da backrow',()=>{
+ const session=setup();
+ const held=holder(session.duel,0);
+ const normalSpell=take(session.duel,0,spellIds[0],['hand','deck']);
+ session.duel.core.players[0].field={...normalSpell,faceUp:true,setTurn:session.duel.core.turn};
+ assert.throws(()=>adapter.assertLegendaryFishermanRules(session),/Estado do duelo inválido|Magias de Campo/);
+});
+
+test('Deck Principal abaixo de 20 e Extra Deck acima de cinco são rejeitados',()=>{
+ const session=setup();
+ const held=holder(session.duel,0);
+ const removed=held.deck.pop();
+ assert.throws(()=>adapter.assertLegendaryFishermanRules(session),/Estado do duelo inválido|Deck Principal físico fora de 20–30/);
+ held.deck.push(removed);
+ const duplicate={...held.extra[0],uid:'m0:extra-overflow-m731'};
+ held.extra.push(duplicate);
+ assert.throws(()=>adapter.assertLegendaryFishermanRules(session),/Estado do duelo inválido|Deck Adicional físico excedeu cinco|copias/);
+ held.extra.pop();
+ assert.doesNotThrow(()=>adapter.assertLegendaryFishermanRules(session));
+});
