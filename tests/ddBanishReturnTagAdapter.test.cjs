@@ -44,19 +44,46 @@ function take(duel,seat,id){
  }
  throw new Error('Fixture card not found: '+seat+'/'+id);
 }
+function takeFromZone(duel,seat,id,zone){
+ const held=holder(duel,seat);
+ if(zone==='hand'){
+  let index=held.hand.findIndex(card=>card.id===id);
+  if(index<0){
+   const deckIndex=held.deck.findIndex(card=>card.id===id);
+   if(deckIndex<0)throw new Error('Fixture card not found for hand: '+id);
+   held.hand.push(held.deck.splice(deckIndex,1)[0]);index=held.hand.length-1;
+  }
+  return held.hand.splice(index,1)[0];
+ }
+ if(zone==='deck'){
+  let index=held.deck.findIndex(card=>card.id===id);
+  if(index<0){
+   const handIndex=held.hand.findIndex(card=>card.id===id);
+   if(handIndex<0)throw new Error('Fixture card not found for deck: '+id);
+   held.deck.push(held.hand.splice(handIndex,1)[0]);index=held.deck.length-1;
+  }
+  return held.deck.splice(index,1)[0];
+ }
+ throw new Error('Unsupported fixture origin: '+zone);
+}
 function moveToBanish(session,ownerSeat,cardId,fromZone='hand',wasFaceUpOnField=false,eventId='m725-banish',sequence=1){
  const ownerTeam=ownerSeat%2;
  let card;
  if(fromZone==='monsters'){
-  const taken=take(session.duel,ownerSeat,cardId),turn=session.duel.core.turn;
+  const taken=takeFromZone(session.duel,ownerSeat,cardId,'hand'),turn=session.duel.core.turn;
   const monster={...taken,position:'atk',faceUp:wasFaceUpOnField,entered:turn,lastSummonedTurn:turn,
    changed:turn,attacked:0,atkBoost:0,defBoost:0,owner:ownerTeam};
   session.duel.core.players[ownerTeam].monsters.push(monster);synchronizeCardLifetimes(session.duel.core);
   const index=session.duel.core.players[ownerTeam].monsters.findIndex(item=>item.uid===monster.uid);
   const [removed]=session.duel.core.players[ownerTeam].monsters.splice(index,1);
   card={uid:removed.uid,id:removed.id};
+ }else if(fromZone==='grave'){
+  const taken=takeFromZone(session.duel,ownerSeat,cardId,'deck');
+  session.duel.core.players[ownerTeam].grave.push(taken);synchronizeCardLifetimes(session.duel.core);
+  const index=session.duel.core.players[ownerTeam].grave.findIndex(item=>item.uid===taken.uid);
+  card=session.duel.core.players[ownerTeam].grave.splice(index,1)[0];
  }else{
-  card=take(session.duel,ownerSeat,cardId);
+  card=takeFromZone(session.duel,ownerSeat,cardId,fromZone);
  }
  session.duel.core.players[ownerTeam].banished.push(card);
  synchronizeCardLifetimes(session.duel.core);
@@ -141,6 +168,13 @@ check('D.D. Scout Plane pode retornar se foi banido do Deck',()=>{
  assert.equal(plans.length,1);assert.equal(plans[0].cardUid,record.card.uid);
 });
 
+check('D.D. Scout Plane não exige que estivesse face-up no campo ao ser banido',()=>{
+ const session=setup(),record=moveToBanish(session,2,fixture.scout,'monsters',false,'scout-facedown');
+ assert.equal(record.recorded.eligible,true);
+ const plans=adapter.prepareDdEndPhaseReturns(session,endPhase(session,'scout-facedown-end'));
+ assert.equal(plans.length,1);
+});
+
 check('D.D. Scout Plane pode retornar se foi banido do Cemitério',()=>{
  const session=setup(),record=moveToBanish(session,2,fixture.scout,'grave',false,'scout-grave');
  const plans=adapter.prepareDdEndPhaseReturns(session,endPhase(session,'scout-grave-end'));
@@ -156,16 +190,10 @@ check('ambas as cartas exigem que continuem na Zona Banida na End Phase',()=>{
 
 check('uma carta banida no turno anterior não retorna neste turno',()=>{
  const session=setup(),record=moveToBanish(session,2,fixture.scout,'hand',false,'scout-old-turn');
+ session.banishedRecords[record.card.uid].turn=1;
  session.duel.core.turn=2;
- const oldEvent={...record.event,turn:1,eventId:'scout-recorded-last-turn'};
- // The historical event is accepted only when it is recorded before advancing the turn.
- const fresh=setup();
- const old=moveToBanish(fresh,2,fixture.scout,'hand',false,'scout-historical');
- fresh.duel.core.turn=2;
- fresh.banishedRecords[old.card.uid].turn=1;
- const plans=adapter.prepareDdEndPhaseReturns(fresh,endPhase(fresh,'old-turn-end'));
+ const plans=adapter.prepareDdEndPhaseReturns(session,endPhase(session,'old-turn-end'));
  assert.equal(plans.length,0);
- assert.ok(oldEvent.turn<fresh.duel.core.turn);
 });
 
 check('o retorno só pode ser preparado na janela explícita da End Phase',()=>{
@@ -274,7 +302,7 @@ check('a carta de outro assento é roteada pelo UID físico e não pelo controla
 check('o limite de mão 6 não é aplicado antes da End Phase nem alterado pelo adapter',()=>{
  const session=setup(),record=moveToBanish(session,2,fixture.scout,'hand',false,'scout-hand-limit');
  const held=holder(session.duel,2);
- for(const id of monsterIds.slice(4,6))held.hand.push(take(session.duel,2,id));
+ for(let i=0;i<2;i++)held.hand.push(held.deck.splice(0,1)[0]);
  synchronizeCardLifetimes(session.duel.core);
  const event=endPhase(session,'scout-hand-limit-end'),before=snapshot(session.duel);
  const plans=adapter.prepareDdEndPhaseReturns(session,event);
@@ -317,9 +345,9 @@ check('o Deck físico de 19 cartas é rejeitado',()=>{
 });
 
 check('a sequência de banimentos deve ser estritamente crescente',()=>{
- const session=setup(),record=moveToBanish(session,2,fixture.scout,'hand',false,'scout-sequence',2);
- const second=moveToBanish(session,2,fixture.survivor,'hand',false,'survivor-sequence',1);
- assert.throws(()=>adapter.recordDdBanishedCard(session,second.event),/Evento físico de banimento inválido/);
+ const session=setup();
+ moveToBanish(session,2,fixture.scout,'hand',false,'scout-sequence',2);
+ assert.throws(()=>moveToBanish(session,2,fixture.survivor,'hand',false,'survivor-sequence',1),/Evento físico de banimento inválido/);
 });
 
 check('a sessão JSON restaurada mantém planos e recibos idempotentes',()=>{

@@ -155,8 +155,16 @@ export function createDdBanishReturnSession(
 export function recordDdBanishedCard(
  session:DdBanishReturnSession,event:DdBanishedEvent
 ):{status:'recorded'|'ignored'|'duplicate';eligible:boolean;ownerSeat?:DdReturnSeat;ownerTeam?:DdReturnTeam}{
- assertSession(session);validId(event?.eventId,'Evento de banimento');validId(event?.cardUid,'UID banido');
- validId(event?.cardId,'ID da carta');
+ assertSession(session);
+ if(!event||typeof event!=='object')throw new Error('Evento físico de banimento inválido.');
+ validId(event.eventId,'Evento de banimento');validId(event.cardUid,'UID banido');validId(event.cardId,'ID da carta');
+ const eventFingerprint=hash([event.eventId,event.sequence,event.turn,event.cardUid,event.cardId,
+  event.fromZone,event.wasFaceUpOnField,event.binding?.epoch]);
+ const cached=session.banishEventFingerprints[event.eventId];
+ if(cached){
+  if(cached!==eventFingerprint)throw new Error('Replay divergente do evento de banimento D.D.');
+  return {status:'duplicate',eligible:!!session.banishedRecords[event.cardUid]?.eligible};
+ }
  if(!Number.isSafeInteger(event.sequence)||event.sequence<1||event.sequence<=session.lastBanishSequence||
   !Number.isSafeInteger(event.turn)||event.turn<1||event.turn>session.duel.core.turn||
   !['monsters','hand','deck','grave','backrow','field','extra'].includes(event.fromZone)||
@@ -166,13 +174,6 @@ export function recordDdBanishedCard(
  }
  if(event.fromZone!=='monsters'&&event.wasFaceUpOnField)
   throw new Error('Somente uma carta banida da Monster Zone pode registrar face-up no campo.');
- const eventFingerprint=hash([event.eventId,event.sequence,event.turn,event.cardUid,event.cardId,
-  event.fromZone,event.wasFaceUpOnField,event.binding.epoch]);
- const cached=session.banishEventFingerprints[event.eventId];
- if(cached){
-  if(cached!==eventFingerprint)throw new Error('Replay divergente do evento de banimento D.D.');
-  return {status:'duplicate',eligible:!!session.banishedRecords[event.cardUid]?.eligible};
- }
  const definition=session.lookup(event.cardId);
  if(!definition){session.lastBanishSequence=event.sequence;session.banishEventFingerprints[event.eventId]=eventFingerprint;return {status:'ignored',eligible:false};}
  const ownerSeat=physicalSeat(event.cardUid),ownerTeam=(ownerSeat%2) as DdReturnTeam;
@@ -212,12 +213,15 @@ function assertEndPhaseEvent(session:DdBanishReturnSession,event:DdEndPhaseEvent
 export function prepareDdEndPhaseReturns(
  session:DdBanishReturnSession,event:DdEndPhaseEvent
 ):DdReturnPlan[]{
- assertSession(session);assertEndPhaseEvent(session,event);
+ assertSession(session);
+ if(!event||typeof event!=='object')throw new Error('Janela de End Phase inválida.');
+ validId(event.eventId,'Evento de End Phase');
  const eventFingerprint=hash(event),existing=session.endPhaseEvents[event.eventId];
  if(existing){
   if(existing.fingerprint!==eventFingerprint)throw new Error('Evento de End Phase D.D. reutilizado com payload diferente.');
   return structuredClone(existing.plans);
  }
+ assertEndPhaseEvent(session,event);
  const plans:DdReturnPlan[]=[];
  for(const record of Object.values(session.banishedRecords)){
   if(!record.eligible||record.turn!==event.turn||session.usedThisTurn[record.cardUid]===event.turn)continue;
