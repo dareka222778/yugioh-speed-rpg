@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "mission": "M716",
+  "runId": "work-20261129T033000-0300-M716",
+  "branch": "feat/work-m716-dark-scorpion-battle-damage-20261128",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "bc8d3bb69d0e1a63c4218010de9d4e7b6c31009a",
+  "scope": "Adapter isolado apenas para Dark Scorpion - Meanae the Thorn. Cliff e Burglars já estão implementados no PR #575 (M633), aberto em draft e com CI verde; seus arquivos não serão duplicados nem alterados.",
+  "historicalCutoff": "2004-09-30",
+  "cards": [
+    {
+      "id": "74153887",
+      "konamiCid": 5766,
+      "name": "Dark Scorpion - Meanae the Thorn",
+      "firstTCGRelease": "2003-12-01",
+      "firstOCGRelease": "2003-02-20",
+      "historicallyEligible": true,
+      "officialText": "When this card inflicts battle damage to your opponent, you can activate 1 of these effects: Add 1 'Dark Scorpion' card from your Deck to your hand. Target 1 'Dark Scorpion' card in your GY; add that target to your hand.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5766&ope=2&request_locale=en",
+      "adapterBehavior": "Após dano de batalha positivo e efetivamente aplicado, permite escolher entre pesquisar apenas o Deck privado do assento controlador ou recuperar uma carta Dark Scorpion do Cemitério compartilhado da equipe. A instrução preserva ownerSeat e registra separadamente destinationSeat; escolhas são vinculadas por UID/epoch.",
+      "admitted": false,
+      "certified": false,
+      "behaviorVerified": false
+    }
+  ],
+  "relatedWork": {
+    "existingPR": 575,
+    "existingBranch": "feat/work-m633-dark-scorpion-battle-damage-20261125",
+    "existingHeadSha": "100ab768c0de3b37e06530107c42984aff784739",
+    "existingCards": ["40933924", "06967870"],
+    "existingCi": {
+      "focusedWorkflow": 45720886677,
+      "focusedConclusion": "success",
+      "engineValidationWorkflow": 45720886815,
+      "engineValidationConclusion": "success"
+    },
+    "handoffCommentId": 7249560109,
+    "handoffStatus": "requested-awaiting-response"
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "automaticCertifications": 0,
+    "inventoryGranted": 0
+  },
+  "behaviorTests": {
+    "suite": "tests/darkScorpionMeanaeBattleDamageTagAdapter.test.cjs",
+    "authoredCases": 36,
+    "passedCases": 0,
+    "failedCases": 0,
+    "verifiedCards": 0,
+    "workflowRun": null
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "handLimit": 6,
+    "handCheck": "End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "extraDeckMax": 5
+  },
+  "invariants": {
+    "preservePhysicalUid": true,
+    "preserveOwnerSeat": true,
+    "preserveDamageRecipientSeat": true,
+    "preservePrivateHands": true,
+    "preservePrivateDecks": true,
+    "preserveSharedTeamGrave": true,
+    "preserveLP": true,
+    "preservePublicState": true,
+    "noInventoryGrant": true,
+    "noRandomness": true,
+    "noMutationBeforeCentralResolution": true,
+    "idempotentReceipts": true,
+    "targetEpochBinding": true
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "releasedCardIdsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "verification": {
+    "status": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "focusedTests": "pending",
+    "audit": "pending",
+    "workflowRun": null,
+    "fullRegression": "not run"
+  },
+  "limitations": [
+    "O resolver central ainda precisa emitir o evento com delta real de LP, damageApplied, sourceWasFaceUp e damageToSeat físico.",
+    "O resolver central ainda precisa aplicar a movimentação da carta escolhida para a mão do assento ativo.",
+    "A UI/Discord ainda precisa mostrar opções do Deck somente ao assento físico ativo e opções do Cemitério compartilhado ao controlador.",
+    "O adapter não move cartas, não altera LP, não revela Deck privado, não altera estado público e não executa comandos Discord.",
+    "Meanae continua fora do catálogo jogável e sem certificação engine-v9.",
+    "Discord live, SQLite e produção não foram acessados."
+  ],
+  "blockers": [
+    "PR #575 (M633) já implementa Cliff e Burglars; M716 não altera seus arquivos. Handoff solicitado no comentário 7249560109.",
+    "Handoff dos arquivos centrais solicitado no PR #17 (comentário 7249483302); aguardar checkpoint, backup verificável e liberação explícita.",
+    "A regressão ampla no HEAD compartilhado falha em três cenários preexistentes reservados pelo M696; M716 não altera os arquivos reservados."
+  ]
+}
