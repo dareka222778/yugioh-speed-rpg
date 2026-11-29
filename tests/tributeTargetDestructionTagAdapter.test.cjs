@@ -394,7 +394,7 @@ scenario('quatro cartas na Backrow excedem as três Spell/Trap Zones',()=>{
   const card=take(session,1,trapIds[i]);
   session.duel.core.players[1].backrow.push({...card,setTurn:session.duel.core.turn,faceUp:false});
  }
- assert.throws(()=>adapter.createSession(session.duel),/três Spell\/Trap Zones/);
+ assert.throws(()=>adapter.createSession(session.duel),/limite de zonas/);
 });
 
 scenario('a sessão restaurada por JSON preserva a ativação e seu recibo idempotente',()=>{
@@ -435,8 +435,8 @@ scenario('Mobius pode selecionar uma única Armadilha baixada',()=>{
 scenario('Mobius rejeita zero, três alvos e monstros como alvo',()=>{
  const {session,source,backrow1,backrow2,field,event}=mobiusScenario();
  const monster=deploy(session,1,monsterIds[3],3);
- assert.throws(()=>adapter.prepareMobiusTributeSummon(session,event,'mobius-zero',[]),/seleção de alvos inválidos/);
- assert.throws(()=>adapter.prepareMobiusTributeSummon(session,event,'mobius-three',[backrow1.uid,backrow2.uid,field.uid]),/seleção de alvos inválidos/);
+ assert.throws(()=>adapter.prepareMobiusTributeSummon(session,event,'mobius-zero',[]),/seleção de alvos inválida/);
+ assert.throws(()=>adapter.prepareMobiusTributeSummon(session,event,'mobius-three',[backrow1.uid,backrow2.uid,field.uid]),/seleção de alvos inválida/);
  assert.throws(()=>adapter.prepareMobiusTributeSummon(session,event,'mobius-monster',[monster.uid]),/Spell\/Trap/);
 });
 scenario('Mobius resolve um alvo sobrevivente quando o outro sai do campo',()=>{
