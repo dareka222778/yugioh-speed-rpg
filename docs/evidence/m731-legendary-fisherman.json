@@ -43,11 +43,11 @@
     "handCheck": "End Phase"
   },
   "tests": {
-    "focused": "pending focused CI",
-    "typecheck": "pending",
-    "build": "pending",
-    "audit": "pending",
-    "fullRegression": "not run",
+    "focused": "passed: 15/15 scenarios (workflow 46319954582)",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "passed",
+    "fullRegression": "running separately; non-blocking",
     "discordLive": false
   },
   "scope": {
@@ -73,5 +73,6 @@
     "Adapter isolado: The Legendary Fisherman ainda não está admitido no catálogo nem certificado no engine-v9.",
     "A Legendary Ocean é reconhecida por meio do helper de identidade de regras somente quando o catálogo declara explicitamente alwaysTreatedAs=Umi; o teste valida esse contrato de identidade, mas a carta não é admitida neste branch.",
     "Não houve validação ao vivo no gateway Discord/host, merge ou deploy."
-  ]
+  ],
+  "verificationStatus": "focused-ci-passed"
 }

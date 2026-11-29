@@ -9,7 +9,7 @@
   "branchHeadSha": null,
   "startedAt": "2026-11-29T19:43:42-03:00",
   "sessionStartedAt": "2026-11-29T19:43:42-03:00",
-  "status": "implementation committed; focused CI pending",
+  "status": "focused CI passed 15/15; repository regression running separately",
   "reservedFiles": [
     "src/legendaryFishermanTagAdapter.ts",
     "tests/legendaryFishermanTagAdapter.test.cjs",
@@ -23,17 +23,17 @@
   ],
   "scope": "Adapter TagDuel clássico 2v2 isolado para The Legendary Fisherman (03643300; Konami CID 5069): enquanto Umi estiver face-up em qualquer Field Zone, o Fisherman face-up e não negado é imune a efeitos de Spell e não pode ser alvo de ataques; não bloqueia ataques diretos quando não há outro monstro elegível. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
   "tests": {
-    "focused": "pending",
-    "typecheck": "pending",
-    "build": "pending",
-    "audit": "pending",
-    "fullRegression": "not run",
+    "focused": "passed 15/15 (run 46319954582)",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "passed",
+    "fullRegression": "in progress; non-blocking",
     "discordLive": false
   },
   "counts": {
     "engineCertifiedCards": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 1,
     "scenarioCount": 15,
     "inventoryGrants": 0
   },
@@ -57,11 +57,12 @@
     "Verificação do HEAD compartilhado e confirmação de que 03643300 não consta em cardCertifications/cardMetadata/effectDefinitions/releasedCardIds nem nas reservas ativas.",
     "Implementação read-only de imunidade a Spell e proteção de alvo de ataque condicionadas a Umi face-up e negação do próprio Fisherman.",
     "Preservação do ataque direto: a seleção remove somente o Fisherman protegido e mantém os demais alvos.",
-    "Suíte comportamental para Umi em ambas as equipes, Umi face-down, Fisherman face-down/negado, Spell vs Trap/Monster, alias de nome, Field Zone, inventário, mãos privadas e limites."
+    "Suíte comportamental para Umi em ambas as equipes, Umi face-down, Fisherman face-down/negado, Spell vs Trap/Monster, alias de nome, Field Zone, inventário, mãos privadas e limites.",
+    "CI focada M731 verde no commit 8320b1b: typecheck, build, 15/15 cenários e auditoria de escopo passaram."
   ],
   "nextTask": "Executar CI focada; corrigir qualquer falha; verificar PR/CI/HEAD; somente então abrir PR draft e liberar escopo ao auxiliar.",
   "nextWindow": "2026-11-29T23:30:00-03:00",
   "effectiveWorkMinutes": 0,
   "effectiveWorkMeasured": false,
-  "updatedAt": "2026-11-29T19:43:42-03:00"
+  "updatedAt": "2026-11-29T19:52:00-03:00"
 }
