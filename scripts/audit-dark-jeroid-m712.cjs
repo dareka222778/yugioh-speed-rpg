@@ -65,7 +65,14 @@ const authoredCases=(tests.match(/\btest\(/g)||[]).length;
 assert.equal(authoredCases,evidence.behaviorTests.authoredCases);
 assert.equal(authoredCases,32,'expected behavior scenario count changed');
 assert.equal(evidence.behaviorTests.engineBehaviorCertifiedCards,0);
-assert.equal(evidence.behaviorTests.adapterBehaviorVerifiedCards,0);
+const adapterVerified=evidence.status==='adapter-behavior-verified-pending-engine-integration';
+assert.equal(evidence.behaviorTests.adapterBehaviorVerifiedCards,adapterVerified?1:0);
+assert.equal(evidence.behaviorTests.passedCases,adapterVerified?32:0);
+assert.equal(evidence.behaviorTests.failedCases,0);
+assert.equal(evidence.verification.focusedTests,adapterVerified?'passed-32/32':'pending');
+assert.equal(evidence.verification.typecheck,adapterVerified?'passed':'pending');
+assert.equal(evidence.verification.build,adapterVerified?'passed':'pending');
+assert.equal(evidence.verification.audit,adapterVerified?'passed':'pending');
 console.log(JSON.stringify({
  mission:'M712',card:id,engineV9Certified:engineCatalog.length,
  authoredBehaviorScenarios:authoredCases,engineCertifiedDelta:0,inventoryGranted:0,
