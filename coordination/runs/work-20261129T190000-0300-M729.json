@@ -6,8 +6,8 @@
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedBaseHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
   "branchBaseHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
-  "branchHeadSha": null,
-  "status": "reserved-and-implementing",
+  "branchHeadSha": "04c5341c7a87a642554e4446d6d8061f59711f8d",
+  "status": "fix committed; focused CI rerun pending",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-29T19:00:04-03:00",
   "endedAt": null,
@@ -23,7 +23,7 @@
     "coordination/runs/work-20261129T190000-0300-M729.json"
   ],
   "scope": "Adapter TagDuel clássico 2v2 isolado para Chaos Sorcerer (09596126/CID 5833) e Black Luster Soldier - Envoy of the Beginning (72989439/CID 5835): procedimento LIGHT+DARK do Cemitério compartilhado, banimento de monstro face-up com target binding, bloqueio de ataque, negação de ativação/efeito e segunda declaração consecutiva do BLS. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessão de inventário ou produção.",
-  "nextTask": "Rerun CI focused after attack-counter invariant fix; inspect all 43 tests, audit and full repository regression; then reconcile PR.",
+  "nextTask": "Re-run focused CI on 04c5341; confirm all 43 tests and audit; run full repository regression and capture any pre-existing failures; then update run record and release only M729 reservations.",
   "nextWindow": "2026-11-29T23:30:00-03:00",
   "ownerRules": {
     "mainDeckMin": 20,
@@ -52,9 +52,9 @@
     }
   ],
   "tests": {
-    "focused": "first run: 39/43 passed; 4 failed due attackCount=0 invariant; fix committed, rerun pending",
-    "typecheck": "success on commit aa8ce3a",
-    "build": "success on commit aa8ce3a",
+    "focused": "previous commit: 39/43 passed; 4 failed due invalid attackCount=0; corrected by resetting attacked=0 and deleting attackCount; rerun pending",
+    "typecheck": "success on aa8ce3a",
+    "build": "success on aa8ce3a",
     "audit": "not run",
     "fullRegression": "not run",
     "discordLive": false
@@ -83,7 +83,13 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 642,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/642",
+    "state": "open",
+    "draft": true,
+    "mergeable": true
+  },
   "scopeReleasedToAuxiliary": [],
   "handoff": "M726 e M728 continuam ativos em branches/arquivos próprios. Não há sobreposição com os seis caminhos reservados M729. Integração central/certificação não será tentada sem handoff explícito e backup verificável.",
   "blocksCompleted": [
@@ -93,6 +99,8 @@
     "Adapter inicial e 41 cenários focados preparados; execução CI ainda pendente",
     "Correção de ownership do Cemitério compartilhado e atualização da suíte para 42 cenários",
     "Correção da diferença de alvo face-up entre Chaos Sorcerer e BLS; segundo ataque usa o contrato accepted; teste adicional de alvo face-down do BLS",
-    "CI identificou quatro invariantes de contador de ataque; correção para reset de attacked/attackCount sem violar duelIntegrity"
-  ]
+    "CI identificou quatro invariantes de contador de ataque; correção para reset de attacked/attackCount sem violar duelIntegrity",
+    "Leitura dos logs de CI; corrigido contador de ataques para respeitar duelIntegrity (attacked=0 e attackCount removido); nova revisão pendente"
+  ],
+  "implementationCommitSha": "04c5341c7a87a642554e4446d6d8061f59711f8d"
 }
