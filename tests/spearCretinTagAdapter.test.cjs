@@ -361,7 +361,7 @@ test('a seven-card hand is preserved until the End Phase check',()=>{
   const card=held.deck.shift();assert.ok(card);held.hand.push(card);synchronizeCardLifetimes(session.duel.core);
  }
  assert.equal(held.hand.length,7);
- const source=addMonster(session,0,0,fixture.source),event=eventFor(session,source,0);
+ const source=addMonster(session,2,0,fixture.source),event=eventFor(session,source,2);
  const prepared=adapter.prepareSpearCretinTrigger(session,event);
  assert.equal(prepared.status,'prepared');assert.equal(held.hand.length,7);
 });
