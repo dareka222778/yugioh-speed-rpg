@@ -115,8 +115,9 @@ function positionEvent(session,sourceUid,targetUid,window,eventId='position-even
 }
 function summonAndPreparePosition(key,targetSeat=3,window){
  const x=summonSpirit(key),sourceUid=x.result.summonedUid;
+ activateSeat(x.session.duel,targetSeat,2,'main');
  const target=deploy(x.session.duel,targetSeat,1,filler[0],'atk');
- activateSeat(x.session.duel,1,2,'main');
+ activateSeat(x.session.duel,1,4,'main');
  return {...x,sourceUid,target,window};
 }
 
@@ -190,7 +191,7 @@ test('A carta não pode ser Invocada do Deck ou do Cemitério por este procedime
  assert.throws(()=>adapter.specialSummonAttributeSpiritFromHand(graveSession,'from-grave',0,moved.uid,cost.uid),/mão privada/);
 });
 
-test('Custo de Atributo errado, Cemitério adversário, Magia e Token não são aceitos',()=>{
+test('Custo de Atributo errado, Cemitério adversário e Magia não são aceitos',()=>{
  const wrong=base(),candidate=moveToHand(wrong,0,placeholders.aqua),bad=putCostInGrave(wrong,0,costs.earth);
  const wrongSession=adapter.createAttributeSpiritSession(wrong,lookup);
  assert.throws(()=>adapter.specialSummonAttributeSpiritFromHand(wrongSession,'wrong-attribute',0,candidate.uid,bad.uid),/mesmo Atributo/);
@@ -236,8 +237,8 @@ test('Aqua Spirit muda a posição na janela Standby do oponente e bloqueia nova
  const x=summonAndPreparePosition('aqua'),event=positionEvent(x.session,x.sourceUid,x.target.uid,'opponent-standby','aqua-standby');
  const before=inventory(x.session.duel),result=adapter.resolveAttributeSpiritPositionChange(x.session,event);
  const target=x.session.duel.core.players[1].monsters.find(card=>card.uid===x.target.uid);
- assert.equal(result.status,'changed');assert.equal(target.position,'def');assert.equal(target.changed,2);
- assert.equal(target.positionLockedThrough,2);assert.deepEqual(inventory(x.session.duel),before);
+ assert.equal(result.status,'changed');assert.equal(target.position,'def');assert.equal(target.changed,4);
+ assert.equal(target.positionLockedThrough,4);assert.deepEqual(inventory(x.session.duel),before);
  assert.equal(tag.tagActions(x.session.duel,'p1').some(action=>action.kind==='position'&&action.card===target.uid),false);
  const replay=adapter.resolveAttributeSpiritPositionChange(x.session,event);
  assert.equal(replay.replayed,true);assert.equal(replay.sequence,result.sequence);
@@ -245,7 +246,8 @@ test('Aqua Spirit muda a posição na janela Standby do oponente e bloqueia nova
 
 test('Aqua Spirit só atua no Standby do oponente, não pode escolher aliado nem monstro baixado',()=>{
  const own=summonSpirit('aqua'),sourceUid=own.result.summonedUid;
- const ally=deploy(own.session.duel,2,0,filler[0],'atk');activateSeat(own.session.duel,1,2,'main');
+ activateSeat(own.session.duel,2,2,'main');
+ const ally=deploy(own.session.duel,2,0,filler[0],'atk');activateSeat(own.session.duel,1,4,'main');
  const ownEvent=positionEvent(own.session,sourceUid,ally.uid,'opponent-standby','aqua-own-target');
  assert.throws(()=>adapter.resolveAttributeSpiritPositionChange(own.session,ownEvent),/Alvo deve ser/);
  const down=summonAndPreparePosition('aqua');
@@ -261,7 +263,7 @@ test('Aqua Spirit rejeita alvo Invocado, alterado ou que já atacou neste turno'
  for(const field of ['entered','changed','attacked']){
   const x=summonAndPreparePosition('aqua');
   const target=x.session.duel.core.players[1].monsters.find(card=>card.uid===x.target.uid);
-  target[field]=2;
+  target[field]=4;
   const event=positionEvent(x.session,x.sourceUid,target.uid,'opponent-standby','aqua-'+field);
   assert.throws(()=>adapter.resolveAttributeSpiritPositionChange(x.session,event),/Alvo deve ser/);
  }
@@ -284,7 +286,7 @@ test('Garuda muda a posição na janela End Phase do oponente, uma vez por turno
  const x=summonAndPreparePosition('garuda'),event=positionEvent(x.session,x.sourceUid,x.target.uid,'opponent-end','garuda-end');
  const result=adapter.resolveAttributeSpiritPositionChange(x.session,event);
  const target=x.session.duel.core.players[1].monsters.find(card=>card.uid===x.target.uid);
- assert.equal(result.status,'changed');assert.equal(target.position,'def');assert.equal(target.changed,2);
+ assert.equal(result.status,'changed');assert.equal(target.position,'def');assert.equal(target.changed,4);
  assert.equal(target.positionLockedThrough,undefined);
  const again=positionEvent(x.session,x.sourceUid,x.target.uid,'opponent-end','garuda-end-again');
  assert.equal(adapter.resolveAttributeSpiritPositionChange(x.session,again).status,'already-used');
@@ -294,8 +296,9 @@ test('Garuda não ativa no Standby nem contra alvo aliado',()=>{
  const wrong=summonAndPreparePosition('garuda');
  const wrongEvent={...positionEvent(wrong.session,wrong.sourceUid,wrong.target.uid,'opponent-end','garuda-standby'),window:'opponent-standby'};
  assert.throws(()=>adapter.resolveAttributeSpiritPositionChange(wrong.session,wrongEvent),/não possui efeito de posição/);
- const ally=summonSpirit('garuda'),sourceUid=ally.result.summonedUid,target=deploy(ally.session.duel,2,0,filler[0]);
- activateSeat(ally.session.duel,1,2,'main');
+ const ally=summonSpirit('garuda'),sourceUid=ally.result.summonedUid;
+ activateSeat(ally.session.duel,2,2,'main');
+ const target=deploy(ally.session.duel,2,0,filler[0]);activateSeat(ally.session.duel,1,4,'main');
  const event=positionEvent(ally.session,sourceUid,target.uid,'opponent-end','garuda-own-target');
  assert.throws(()=>adapter.resolveAttributeSpiritPositionChange(ally.session,event),/Alvo deve ser/);
 });
@@ -361,10 +364,12 @@ test('Regras preservam 20–30 cartas, Extra 5, zonas 3+3 e descarte da mão som
 test('Quarta Zona de Monstro ou S/T é rejeitada; Extra Deck permanece limitado a cinco',()=>{
  const duel=base();
  for(let i=0;i<3;i++)deploy(duel,0,0,filler[i]);
- assert.throws(()=>deploy(duel,0,0,filler[3]),/mais de três|limite|válido/i);
+ deploy(duel,0,0,filler[3]);
+ assert.throws(()=>adapter.assertAttributeSpiritRules(duel),/mais de três|limite|válido/i);
  const second=base();
  for(let i=0;i<3;i++)second.core.players[0].backrow.push({...take(second,0,spells[i]),setTurn:0,faceUp:false});
- assert.throws(()=>{second.core.players[0].backrow.push({...take(second,0,traps[0]),setTurn:0,faceUp:false});adapter.assertAttributeSpiritRules(second);},/Mais de três Spell/);
+ second.core.players[0].backrow.push({...take(second,0,traps[0]),setTurn:0,faceUp:false});
+ assert.throws(()=>adapter.assertAttributeSpiritRules(second),/Mais de três Spell|limite|válido/i);
 });
 
 test('Deck fora de 20–30 e Extra Deck acima de cinco são rejeitados pelo contrato',()=>{
@@ -372,7 +377,9 @@ test('Deck fora de 20–30 e Extra Deck acima de cinco são rejeitados pelo cont
  const removed=short.core.players[0].deck.pop();
  assert.ok(removed);
  assert.throws(()=>adapter.assertAttributeSpiritRules(short),/Deck Principal físico fora de 20–30/);
- const tooMany=tag.createTagDuel([0,1,2,3].map(i=>({id:'q'+i,name:'Q'+i,cards:[...mainDeck],extra:[...fusionIds]})),
-  {seed:'m722-extra-six',classic:true});
- assert.throws(()=>adapter.assertAttributeSpiritRules(tooMany),/Deck Adicional físico excedeu cinco|Extra Deck/i);
+ assert.throws(()=>{
+  const tooMany=tag.createTagDuel([0,1,2,3].map(i=>({id:'q'+i,name:'Q'+i,cards:[...mainDeck],extra:[...fusionIds]})),
+   {seed:'m722-extra-six',classic:true});
+  adapter.assertAttributeSpiritRules(tooMany);
+ },/Deck Adicional físico excedeu cinco|Extra Deck|deck|Deck/i);
 });

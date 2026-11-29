@@ -5,6 +5,7 @@ import {RULES_PROFILE,rulesFor} from './rulesProfile';
 import {getDuelCard} from './effectRegistry';
 import {bindTarget,synchronizeCardLifetimes,targetBindingValid,type TargetBinding} from './cardLifetime';
 import {monsterEffectsNegated} from './continuousEffects';
+import {atk as duelAtk} from './duelEngine';
 
 export const AQUA_SPIRIT_ID='40916023';
 export const AQUA_SPIRIT_KONAMI_CID=5253;
@@ -240,6 +241,7 @@ export function specialSummonAttributeSpiritFromHand(
  const privateZones=holder(input,seat),handIndex=privateZones.hand.findIndex(card=>card.uid===candidateUid);
  if(handIndex<0||ownerSeatOfUid(input,candidateUid)!==seat)throw new Error('O Attribute Spirit deve estar na mão privada do assento ativo.');
  const candidate=privateZones.hand[handIndex],definition=session.lookup(candidate.id);
+ if(candidate.entityKind==='token')throw new Error('Token não pode ser candidato Attribute Spirit.');
  if(!definition)throw new Error('Carta candidata não pertence à família Attribute Spirit.');
  const candidateInfo=getDuelCard(candidate.id);
  if(candidateInfo&&(candidateInfo.kind!=='monster'||candidateInfo.fusion||candidateInfo.attribute!==definition.attribute)){
@@ -364,11 +366,11 @@ export function effectiveAttributeSpiritAtk(session:AttributeSpiritSession,uid:s
  assertAttributeSpiritRules(session.duel);
  const found=findMonster(session.duel,uid);
  if(!found)throw new Error('Attribute Spirit não está no Campo.');
- const base=getDuelCard(found.monster.id)?.atk;
+ const base=duelAtk(found.monster,session.duel.core);
  if(!Number.isSafeInteger(base))throw new Error('ATK base do Attribute Spirit indisponível.');
- if(!found.monster.faceUp||session.isNegated(session.duel,uid)||session.duel.core.phase!=='battle')return Math.max(0,Number(base)+found.monster.atkBoost);
+ if(!found.monster.faceUp||session.isNegated(session.duel,uid)||session.duel.core.phase!=='battle')return Math.max(0,base);
  const definition=session.lookup(found.monster.id);
  const opponentBattle=definition?.effect==='rock-opponent-battle-boost'&&session.duel.core.current!==found.team;
  const ownBattle=definition?.effect==='flames-own-battle-boost'&&session.duel.core.current===found.team;
- return Math.max(0,Number(base)+found.monster.atkBoost+(opponentBattle||ownBattle?300:0));
+ return Math.max(0,base+(opponentBattle||ownBattle?300:0));
 }
