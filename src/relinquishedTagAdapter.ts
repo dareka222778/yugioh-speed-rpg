@@ -173,7 +173,7 @@ function activeEquip(session:RelinquishedSession,sourceUid:string):EquippedMonst
 function currentStats(duel:DuelState,monster:Monster,stat:'atk'|'def'):number{
  if(!monster.faceUp)return 0;
  const info=getDuelCard(monster.id);
- const base=stat==='atk'?info?.atk??0:info?.defense??0;
+ const base=stat==='atk'?(info?.atk??0):(info?.defense??0);
  const boost=stat==='atk'?monster.atkBoost:monster.defBoost;
  return base+boost+continuousModifier(duel,monster,stat);
 }
@@ -301,6 +301,7 @@ export function declareRelinquishedAbsorption(
  if(!isSeat(event.activeSeat)||!Number.isSafeInteger(event.turn)||event.turn<1||
   typeof event.sourceUid!=='string'||typeof event.targetUid!=='string'||event.sourceUid===event.targetUid)
   throw new Error('Evento de absorção inválido.');
+ if(Object.keys(session.processed).length>=4096)throw new Error('Limite de recibos M726 excedido.');
  const fp=fingerprint(event),previous=session.processed[event.eventId];
  if(previous){
   if(previous.declarationFingerprint!==fp)throw new Error('ID de evento reutilizado com conteúdo diferente.');
@@ -379,9 +380,9 @@ export function resolveRelinquishedAbsorption(
   value=result(eventId,'activation-negated',{effect:pending.effect,sourceUid:pending.sourceUid,targetUid:pending.targetUid});
  }else if(options.effectNegated||source&&session.isNegated(session.duel.core,source.monster.uid)){
   value=result(eventId,'effect-negated',{effect:pending.effect,sourceUid:pending.sourceUid,targetUid:pending.targetUid});
- }else if(!source||!target||!targetBindingValid(session.duel.core,pending.sourceBinding)){
+ }else if(!source||!targetBindingValid(session.duel.core,pending.sourceBinding)){
   value=result(eventId,'source-lost',{effect:pending.effect,sourceUid:pending.sourceUid,targetUid:pending.targetUid});
- }else if(!targetBindingValid(session.duel.core,pending.targetBinding)){
+ }else if(!target||!targetBindingValid(session.duel.core,pending.targetBinding)){
   value=result(eventId,'target-lost',{effect:pending.effect,sourceUid:pending.sourceUid,targetUid:pending.targetUid});
  }else if(source.team!==pending.sourceTeam||target.team===pending.sourceTeam){
   value=result(eventId,'invalid-target',{effect:pending.effect,sourceUid:pending.sourceUid,targetUid:pending.targetUid});
@@ -439,7 +440,8 @@ export function releaseRelinquishedEquip(
  session:RelinquishedSession,event:RelinquishedReleaseEvent
 ):RelinquishedResult{
  assertSession(session);validText(event.eventId,'ID do evento');validText(event.sourceUid,'UID da fonte');
- if(!Number.isSafeInteger(event.turn)||event.turn<1)throw new Error('Turno de liberação inválido.');
+ if(!Number.isSafeInteger(event.turn)||event.turn<1||!['grave','banished'].includes(event.destination)||
+  !['source-left','target-removed'].includes(event.cause))throw new Error('Turno/destino de liberação inválido.');
  const fp=fingerprint(event),previous=session.processed[event.eventId];
  if(previous){
   if(previous.declarationFingerprint!==fp)throw new Error('ID de liberação reutilizado com conteúdo diferente.');
@@ -482,19 +484,31 @@ export function resolveRelinquishedBattle(
  nextSequence(session,event.sequence);
  if(event.turn!==session.duel.core.turn)throw new Error('Batalha fora do turno corrente.');
  const entry=activeEquip(session,event.sourceUid),source=findMonster(session.duel,event.sourceUid);
- if(!entry)return result(event.eventId,'no-equip',{sourceUid:event.sourceUid});
- if(!source)return result(event.eventId,'source-lost-before-battle',{sourceUid:event.sourceUid,targetUid:entry.targetUid});
- if(source.team!==entry.sourceTeam)return result(event.eventId,'controller-changed',{sourceUid:event.sourceUid,targetUid:entry.targetUid});
+ if(!entry){
+  const value=result(event.eventId,'no-equip',{sourceUid:event.sourceUid});
+  session.processed[event.eventId]={declarationFingerprint:fp,resolutionFingerprint:fp,result:value};
+  session.lastSequence=event.sequence;return value;
+ }
+ if(!source){
+  const value=result(event.eventId,'source-lost-before-battle',{sourceUid:event.sourceUid,targetUid:entry.targetUid});
+  session.processed[event.eventId]={declarationFingerprint:fp,resolutionFingerprint:fp,result:value};
+  session.lastSequence=event.sequence;return value;
+ }
+ if(source.team!==entry.sourceTeam){
+  const value=result(event.eventId,'controller-changed',{sourceUid:event.sourceUid,targetUid:entry.targetUid});
+  session.processed[event.eventId]={declarationFingerprint:fp,resolutionFingerprint:fp,result:value};
+  session.lastSequence=event.sequence;return value;
+ }
  const beforeInventory=inventorySnapshot(session),beforePrivate=privateSnapshot(session.duel);
- const effectActive=!session.isNegated(session.duel.core,event.sourceUid);
+ const effectActive=source.monster.faceUp&&!session.isNegated(session.duel.core,event.sourceUid);
  let reflectedDamage=0;
  const opponentTeam=(1-entry.sourceTeam) as RelinquishedTeam;
  if(effectActive&&entry.effect==='relinquished'&&event.damageToController>0){
   const opponent=session.duel.core.players[opponentTeam];
-  const before=opponent.lp;opponent.lp=Math.max(0,before-event.damageToController);
-  reflectedDamage=before-opponent.lp;
+  opponent.lp=Math.max(0,opponent.lp-event.damageToController);
+  reflectedDamage=event.damageToController;
  }
- let sourceSurvived=false;
+ let sourceSurvived=!event.sourceWouldBeDestroyed;
  if(event.sourceWouldBeDestroyed){
   releaseEntry(session,entry,'grave');
   sourceSurvived=effectActive;
