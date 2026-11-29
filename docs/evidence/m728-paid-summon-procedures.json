@@ -1,0 +1,83 @@
+{
+  "mission": "M728",
+  "runId": "work-20261129T143414-0300-M728",
+  "branch": "feat/work-m728-paid-summon-procedures-20261129",
+  "status": "pending-focused-ci",
+  "cards": [
+    {
+      "id": "14778250",
+      "name": "The Tricky",
+      "ocgRelease": "2004-05-01",
+      "effect": "You can Special Summon this card (from your hand) by discarding 1 card.",
+      "behaviors": [
+        "discard from active physical seat hand",
+        "special summon in ATK or DEF",
+        "discard remains paid if summon is negated",
+        "no partner-hand access",
+        "idempotent event replay"
+      ],
+      "source": "https://ftp.yugipedia.com/wiki/The_Tricky"
+    },
+    {
+      "id": "69015963",
+      "name": "Cyber-Stein",
+      "ocgRelease": "1999-12-01",
+      "effect": "You can pay 5000 LP; Special Summon 1 Fusion Monster from your Extra Deck in Attack Position.",
+      "behaviors": [
+        "5000 LP cost",
+        "active seat's private Extra Deck only",
+        "Fusion-only summon in ATK",
+        "negation after cost keeps LP paid",
+        "source can belong to inactive teammate",
+        "zero LP ends duel without summon"
+      ],
+      "source": "https://ftp.yugipedia.com/wiki/Cyber_Stein",
+      "textNote": "Uses the pre-errata text; a transient OCG database text update reported on 2026-10-30 was reverted."
+    }
+  ],
+  "rules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "scenarioCount": 32,
+  "tests": {
+    "focused": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "scope": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false,
+    "discordLive": false
+  },
+  "limitations": [
+    "A execução do adapter não equivale à certificação no resolver central.",
+    "O catálogo/certificações e a distribuição permanecem inalterados.",
+    "A validação Discord ao vivo depende de integração central e credenciais/ambiente autorizados."
+  ]
+}
