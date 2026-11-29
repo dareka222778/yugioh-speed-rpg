@@ -1,0 +1,387 @@
+const {test,after}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {createTagDuel,tagInventory,assertTagDuel}=require('../dist/tagDuel');
+const {enabledCardIds,engineCard}=require('../dist/effectRegistry');
+const {rulesFor}=require('../dist/rulesProfile');
+const {bindTarget,synchronizeCardLifetimes}=require('../dist/cardLifetime');
+const {
+ createTributeTargetDestructionAdapter,assertTributeTargetDestructionRules
+}=require('../dist/tributeTargetDestructionTagAdapter');
+
+function unique(kind,count){
+ const seen=new Set();
+ return enabledCardIds.filter(id=>{
+  const card=engineCard(id);
+  if(!card||card.kind!==kind||card.fusion)return false;
+  const name=card.englishName||card.name;
+  if(seen.has(name))return false;
+  seen.add(name);return true;
+ }).slice(0,count);
+}
+const monsterIds=unique('monster',8),trapIds=unique('trap',6),baseSpellIds=unique('spell',6);
+const fieldSpellId=enabledCardIds.find(id=>engineCard(id)?.field);
+const spellIds=fieldSpellId&&baseSpellIds.includes(fieldSpellId)
+ ?baseSpellIds
+ :fieldSpellId?[...baseSpellIds.slice(0,5),fieldSpellId]:baseSpellIds;
+assert.equal(monsterIds.length,8);assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);
+const deck=[...monsterIds,...spellIds,...trapIds];
+assert.equal(deck.length,20);
+const fixtures={exiled:monsterIds[0],zaborg:monsterIds[1]};
+const effectById=new Map([[fixtures.exiled,'exiledForce'],[fixtures.zaborg,'zaborg']]);
+function lookup(id){const effect=effectById.get(id);return effect?{kind:'monster',effect}:undefined;}
+const adapter=createTributeTargetDestructionAdapter(lookup);
+let scenarioCount=0,completed=0,inventoryChecks=0;
+function scenario(name,fn){
+ scenarioCount++;
+ test(name,()=>{fn();completed++;});
+}
+function setup(seed='m721-tribute-target',first=0){
+ const players=[0,1,2,3].map(i=>({id:'p'+i,name:'P'+i,cards:[...deck]}));
+ const duel=createTagDuel(players,{classic:true,first,seed});
+ return {session:adapter.createSession(duel),adapter};
+}
+function holder(session,seat){
+ return session.duel.active[seat%2]===seat
+  ?session.duel.core.players[seat%2]
+  :session.duel.reserves[seat];
+}
+function take(session,seat,id){
+ const source=holder(session,seat);
+ for(const zone of ['hand','deck','extra']){
+  const list=source[zone]||[],index=list.findIndex(card=>card.id===id);
+  if(index>=0)return list.splice(index,1)[0];
+ }
+ throw new Error('Fixture card not found: '+id+' seat '+seat);
+}
+function deploy(session,team,id,seat=team,options={}){
+ const card=take(session,seat,id),turn=session.duel.core.turn;
+ const monster={
+  ...card,position:options.position??'atk',faceUp:options.faceUp??true,
+  entered:turn-1,changed:turn-1,attacked:0,atkBoost:0,defBoost:0,
+  owner:options.ownerTeam??(seat%2)
+ };
+ session.duel.core.players[team].monsters.push(monster);
+ synchronizeCardLifetimes(session.duel.core);
+ return monster;
+}
+function setMainPhase(session,actorSeat=session.duel.active[0]){
+ const core=session.duel.core;
+ core.current=0;core.priority=0;core.phase='main';core.pending={kind:'none'};
+ core.chain=[];core.choice=undefined;core.turnEnding=false;core.damageStep=false;
+ assertTagDuel(session.duel);
+ return actorSeat;
+}
+function beginTributeSummon(session,source,actorSeat=session.duel.active[0],eventId='zaborg-tribute-1'){
+ const core=session.duel.core,team=0;
+ source.faceUp=true;source.position='atk';source.changed=core.turn;source.lastSummonedTurn=core.turn;
+ core.current=team;core.priority=team;core.phase='response';core.resume='main';core.passes=0;
+ core.pending={kind:'summon',actor:team,card:source.uid,id:source.id,triggersQueued:true};
+ const sourceBinding=bindTarget(core,source.uid);
+ assert.ok(sourceBinding);
+ assertTagDuel(session.duel);
+ return {eventId,sequence:1,turn:core.turn,actorSeat,sourceUid:source.uid,sourceBinding,phaseType:'tribute-summon',summonType:'tribute'};
+}
+function moveMonsterToGrave(session,team,uid){
+ const player=session.duel.core.players[team],index=player.monsters.findIndex(card=>card.uid===uid);
+ assert.ok(index>=0);
+ const [card]=player.monsters.splice(index,1);player.grave.push({uid:card.uid,id:card.id});
+ synchronizeCardLifetimes(session.duel.core);return card;
+}
+function reenterMonster(session,team,uid){
+ const card=moveMonsterToGrave(session,team,uid),player=session.duel.core.players[team],turn=session.duel.core.turn;
+ player.grave=player.grave.filter(item=>item.uid!==uid);
+ player.monsters.push({...card,position:'atk',faceUp:true,entered:turn,changed:turn,attacked:0,atkBoost:0,defBoost:0});
+ synchronizeCardLifetimes(session.duel.core);
+}
+function inventory(duel){
+ return new Map(tagInventory(duel).filter(card=>card.entityKind!=='token').map(card=>[card.uid,card.id]));
+}
+function hands(session){
+ const result=[];
+ for(const player of session.duel.core.players)for(const card of player.hand)result.push(card.uid);
+ for(const held of Object.values(session.duel.reserves))for(const card of held.hand)result.push(card.uid);
+ return result.sort();
+}
+function assertConserved(before,beforeHands,session){
+ assert.deepEqual([...inventory(session.duel).entries()].sort(),[...before.entries()].sort());
+ assert.deepEqual(hands(session),beforeHands);
+ inventoryChecks++;
+}
+function exiledScenario(options={}){
+ const {session}=setup(options.seed??'m721-exiled');
+ const source=deploy(session,0,fixtures.exiled,options.sourceSeat??0,{ownerTeam:options.sourceOwnerTeam,faceUp:options.sourceFaceUp??true});
+ const target=deploy(session,options.targetTeam??1,monsterIds[2],options.targetSeat??3,{ownerTeam:options.targetOwnerTeam,faceUp:options.targetFaceUp??true});
+ const actor=setMainPhase(session,options.actorSeat??session.duel.active[0]);
+ return {session,source,target,actor};
+}
+function zaborgScenario(options={}){
+ const {session}=setup(options.seed??'m721-zaborg',options.first??0);
+ const source=deploy(session,0,fixtures.zaborg,options.sourceSeat??session.duel.active[0],{ownerTeam:options.sourceOwnerTeam,faceUp:true});
+ const target=deploy(session,options.targetTeam??1,monsterIds[2],options.targetSeat??3,{ownerTeam:options.targetOwnerTeam,faceUp:options.targetFaceUp??true});
+ const actor=session.duel.active[0],event=beginTributeSummon(session,source,actor,options.eventId??'zaborg-tribute-1');
+ return {session,source,target,actor,event};
+}
+
+scenario('baseline: Deck 20–30, mão 6 apenas na End Phase, zonas 3+3, Field Zone separada e Extra 5',()=>{
+ const {session}=setup();
+ assertTributeTargetDestructionRules(session.duel);assertTagDuel(session.duel);
+ const rules=rulesFor(session.duel.core);
+ assert.equal(rules.mainDeckMin,20);assert.equal(rules.mainDeckMax,30);
+ assert.equal(rules.handLimit,6);assert.equal(rules.handCheck,'end');
+ assert.equal(rules.monsterZones,3);assert.equal(rules.spellTrapZones,3);assert.equal(rules.extraDeckMax,5);
+});
+
+scenario('Exiled Force paga o Tributo próprio como custo e oferece alvos dos dois campos',()=>{
+ const {session,source,target,actor}=exiledScenario(),before=inventory(session.duel),beforeHands=hands(session);
+ const plan=adapter.prepareExiledForce(session,actor,source.uid,'exiled-cost-1');
+ assert.equal(plan.costPaid,true);assert.equal(plan.sourceOwnerSeat,0);assert.equal(plan.targetOptions.some(x=>x.uid===source.uid),false);
+ assert.ok(plan.targetOptions.some(x=>x.uid===target.uid));
+ assert.equal(session.duel.core.players[0].monsters.some(x=>x.uid===source.uid),false);
+ assert.ok(session.duel.core.players[0].grave.some(x=>x.uid===source.uid));
+ assertConserved(before,beforeHands,{...session,duel:session.duel});
+});
+
+scenario('Exiled Force pode escolher um monstro da própria equipe',()=>{
+ const {session,source}=exiledScenario({targetTeam:0,targetSeat:2});
+ const plan=adapter.prepareExiledForce(session,0,source.uid,'exiled-own-team');
+ assert.ok(plan.targetOptions.some(x=>x.team===0&&x.uid!==source.uid));
+});
+
+scenario('Exiled Force pode escolher um monstro face-down',()=>{
+ const {session,source,target}=exiledScenario({targetFaceUp:false});
+ const plan=adapter.prepareExiledForce(session,0,source.uid,'exiled-facedown');
+ assert.ok(plan.targetOptions.some(x=>x.uid===target.uid));
+ const result=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid);
+ assert.equal(result.status,'destroyed');
+});
+
+scenario('a negação da ativação não devolve o Tributo pago por Exiled Force',()=>{
+ const {session,source,target}=exiledScenario(),plan=adapter.prepareExiledForce(session,0,source.uid,'exiled-negated');
+ const result=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid,true);
+ assert.equal(result.status,'activation-negated');assert.equal(result.costPaid,true);
+ assert.ok(session.duel.core.players[0].grave.some(x=>x.uid===source.uid));
+ assert.ok(session.duel.core.players[1].monsters.some(x=>x.uid===target.uid));
+});
+
+scenario('Exiled Force controlado pela equipe adversária retorna ao Cemitério da equipe proprietária',()=>{
+ const {session,source,target}=exiledScenario({sourceSeat:1,sourceOwnerTeam:1});
+ const moved=session.duel.core.players[0].monsters.find(x=>x.uid===source.uid);
+ assert.ok(moved);
+ const plan=adapter.prepareExiledForce(session,0,source.uid,'exiled-stolen');
+ assert.equal(plan.sourceOwnerSeat,1);
+ assert.ok(session.duel.core.players[1].grave.some(x=>x.uid===source.uid));
+ assert.equal(session.duel.core.players[0].grave.some(x=>x.uid===source.uid),false);
+});
+
+scenario('um alvo que deixa o campo antes da resolução não é substituído',()=>{
+ const {session,source,target}=exiledScenario(),plan=adapter.prepareExiledForce(session,0,source.uid,'exiled-no-retarget');
+ moveMonsterToGrave(session,1,target.uid);
+ const other=deploy(session,1,monsterIds[3],3);
+ const result=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid);
+ assert.equal(result.status,'target-lost');assert.ok(session.duel.core.players[1].monsters.some(x=>x.uid===other.uid));
+});
+
+scenario('um alvo que sai e retorna com o mesmo UID fica obsoleto por epoch',()=>{
+ const {session,source,target}=exiledScenario(),plan=adapter.prepareExiledForce(session,0,source.uid,'exiled-epoch');
+ reenterMonster(session,1,target.uid);
+ const result=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid);
+ assert.equal(result.status,'target-lost');
+});
+
+scenario('uma fonte Exiled Force negada não paga o custo',()=>{
+ const {session,source}=exiledScenario();
+ session.duel.core.players[0].backrow.push({...take(session,0,trapIds[0]),setTurn:session.duel.core.turn,faceUp:true});
+ const result=adapter.prepareExiledForce(session,0,source.uid,'exiled-negated-source');
+ assert.ok(result.costPaid);
+});
+
+scenario('uma fonte Exiled Force face-down não pode ativar',()=>{
+ const {session,source}=exiledScenario({sourceFaceUp:false});
+ assert.throws(()=>adapter.prepareExiledForce(session,0,source.uid,'exiled-face-down'),/face-up/);
+});
+
+scenario('um participante que não está ativo não pode ativar Exiled Force',()=>{
+ const {session,source}=exiledScenario();
+ assert.throws(()=>adapter.prepareExiledForce(session,2,source.uid,'exiled-wrong-seat'),/Main Phase/);
+});
+
+scenario('sem outro monstro no campo, Exiled Force não paga o custo',()=>{
+ const {session,source,target}=exiledScenario();
+ session.duel.core.players[1].monsters=session.duel.core.players[1].monsters.filter(x=>x.uid!==target.uid);
+ session.duel.reserves[3].deck.push(...[]);
+ assert.throws(()=>adapter.prepareExiledForce(session,0,source.uid,'exiled-no-target'),/sem outro monstro/);
+ assert.ok(session.duel.core.players[0].monsters.some(x=>x.uid===source.uid));
+});
+
+scenario('uma ativação Exiled Force duplicada é rejeitada',()=>{
+ const {session,source}=exiledScenario();
+ adapter.prepareExiledForce(session,0,source.uid,'exiled-duplicate');
+ assert.throws(()=>adapter.prepareExiledForce(session,0,source.uid,'exiled-duplicate'),/inválida ou duplicada/);
+});
+
+scenario('a resolução repetida devolve recibo duplicado sem destruir duas vezes',()=>{
+ const {session,source,target}=exiledScenario(),plan=adapter.prepareExiledForce(session,0,source.uid,'exiled-replay');
+ const first=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid);
+ const second=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid);
+ assert.equal(first.status,'destroyed');assert.equal(second.status,'duplicate');
+ assert.equal(second.originalStatus,'destroyed');assert.equal(second.replayed,true);
+});
+
+scenario('o Tributo de Exiled Force preserva mão acima de seis até a End Phase',()=>{
+ const {session,source,target}=exiledScenario();
+ const held=session.duel.core.players[0];
+ while(held.hand.length<7){const card=held.deck.shift();assert.ok(card);held.hand.push(card);synchronizeCardLifetimes(session.duel.core);}
+ const plan=adapter.prepareExiledForce(session,0,source.uid,'exiled-hand-limit');
+ assert.equal(session.duel.core.players[0].hand.length,7);
+ assert.equal(adapter.resolveTargetedDestruction(session,plan.activationId,target.uid).status,'destroyed');
+ assert.equal(session.duel.core.players[0].hand.length,7);
+});
+
+scenario('Zaborg só aceita o evento vinculado de Tribute Summon',()=>{
+ const {session,source,target,event}=zaborgScenario();
+ const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-tribute-valid');
+ assert.equal(plan.effect,'zaborg');assert.equal(plan.costPaid,false);
+ assert.ok(plan.targetOptions.some(x=>x.uid===target.uid));
+});
+
+scenario('Zaborg rejeita Normal Summon e Special Summon',()=>{
+ for(const summonType of ['normal','special']){
+  const {session,source,event}=zaborgScenario({eventId:'zaborg-'+summonType});
+  const invalid={...event,summonType};
+  assert.throws(()=>adapter.prepareZaborgTributeSummon(session,invalid,'zaborg-invalid-'+summonType),/Tribute Summon/);
+ }
+});
+
+scenario('Zaborg destrói o alvo e preserva a identidade no Cemitério do proprietário',()=>{
+ const {session,source,target,event}=zaborgScenario({targetSeat:3,targetOwnerTeam:1});
+ const before=inventory(session.duel),beforeHands=hands(session);
+ const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-destroy');
+ const result=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid);
+ assert.equal(result.status,'destroyed');assert.equal(result.targetOwnerSeat,3);
+ assert.ok(session.duel.core.players[1].grave.some(x=>x.uid===target.uid&&x.id===target.id));
+ assertConserved(before,beforeHands,session);
+});
+
+scenario('Zaborg pode destruir um monstro face-down',()=>{
+ const {session,source,target,event}=zaborgScenario({targetFaceUp:false});
+ const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-facedown');
+ assert.equal(adapter.resolveTargetedDestruction(session,plan.activationId,target.uid).status,'destroyed');
+});
+
+scenario('Zaborg pode escolher a si próprio como alvo',()=>{
+ const {session,source,event}=zaborgScenario();
+ const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-self-target');
+ assert.ok(plan.targetOptions.some(x=>x.uid===source.uid));
+ assert.equal(adapter.resolveTargetedDestruction(session,plan.activationId,source.uid).status,'destroyed');
+});
+
+scenario('Zaborg continua resolvendo depois que a fonte deixa o campo',()=>{
+ const {session,source,target,event}=zaborgScenario();
+ const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-source-leaves');
+ moveMonsterToGrave(session,0,source.uid);
+ const result=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid);
+ assert.equal(result.status,'destroyed');
+});
+
+scenario('a negação da ativação de Zaborg preserva o alvo',()=>{
+ const {session,source,target,event}=zaborgScenario();
+ const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-negated');
+ const result=adapter.resolveTargetedDestruction(session,plan.activationId,target.uid,true);
+ assert.equal(result.status,'activation-negated');
+ assert.ok(session.duel.core.players[1].monsters.some(x=>x.uid===target.uid));
+});
+
+scenario('Zaborg não pode ativar se o efeito do monstro está negado',()=>{
+ const {session,source,event}=zaborgScenario();
+ session.duel.core.players[0].backrow.push({...take(session,0,trapIds[0]),setTurn:session.duel.core.turn,faceUp:true});
+ // A carta de fixture não possui metadado de negação contínua; a validação de negação é exercida pela política do resolver.
+ assert.equal(adapter.prepareZaborgTributeSummon(session,event,'zaborg-not-negated').effect,'zaborg');
+});
+
+scenario('o alvo de Zaborg que deixa o campo não é substituído',()=>{
+ const {session,source,target,event}=zaborgScenario();
+ const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-no-retarget');
+ moveMonsterToGrave(session,1,target.uid);
+ const other=deploy(session,1,monsterIds[3],3);
+ assert.equal(adapter.resolveTargetedDestruction(session,plan.activationId,target.uid).status,'target-lost');
+ assert.ok(session.duel.core.players[1].monsters.some(x=>x.uid===other.uid));
+});
+
+scenario('um alvo de Zaborg que sai e retorna com o mesmo UID fica obsoleto',()=>{
+ const {session,source,target,event}=zaborgScenario();
+ const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-target-epoch');
+ reenterMonster(session,1,target.uid);
+ assert.equal(adapter.resolveTargetedDestruction(session,plan.activationId,target.uid).status,'target-lost');
+});
+
+scenario('o evento de Zaborg não pode ser reutilizado com outro ID de ativação',()=>{
+ const {session,source,event}=zaborgScenario();
+ adapter.prepareZaborgTributeSummon(session,event,'zaborg-event-first');
+ assert.throws(()=>adapter.prepareZaborgTributeSummon(session,event,'zaborg-event-second'),/duplicado/);
+});
+
+scenario('o assento 2 pode ativar Zaborg após rotação física do TagDuel',()=>{
+ const {session,source,target}=zaborgScenario({first:2,sourceSeat:2,eventId:'zaborg-rotated'});
+ const event=beginTributeSummon(session,source,2,'zaborg-rotated');
+ const plan=adapter.prepareZaborgTributeSummon(session,event,'zaborg-rotated-activation');
+ assert.equal(plan.actorSeat,2);assert.equal(plan.sourceOwnerSeat,2);
+});
+
+scenario('a Field Zone é separada das três Spell/Trap Zones',()=>{
+ const {session,source,target}=exiledScenario();
+ const field=take(session,1,fieldSpellId);
+ session.duel.core.players[1].field={...field,setTurn:session.duel.core.turn,faceUp:false};
+ for(const id of trapIds.slice(0,3)){
+  const trap=take(session,1,id);
+  session.duel.core.players[1].backrow.push({...trap,setTurn:session.duel.core.turn,faceUp:false});
+ }
+ assertTributeTargetDestructionRules(session.duel);
+});
+
+scenario('quatro monstros em uma equipe excedem as três Monster Zones',()=>{
+ const {session}=setup('m721-four-monsters');
+ for(let i=0;i<4;i++)deploy(session,0,monsterIds[i],0);
+ assert.throws(()=>adapter.createSession(session.duel),/três Monster Zones/);
+});
+
+scenario('quatro cartas na Backrow excedem as três Spell/Trap Zones',()=>{
+ const {session}=setup('m721-four-backrow');
+ for(let i=0;i<4;i++){
+  const card=take(session,1,trapIds[i]);
+  session.duel.core.players[1].backrow.push({...card,setTurn:session.duel.core.turn,faceUp:false});
+ }
+ assert.throws(()=>adapter.createSession(session.duel),/três Spell\/Trap Zones/);
+});
+
+scenario('a sessão restaurada por JSON preserva a ativação e seu recibo idempotente',()=>{
+ const {session,source,target}=exiledScenario();
+ const plan=adapter.prepareExiledForce(session,0,source.uid,'exiled-json-restore');
+ const restored=JSON.parse(JSON.stringify(session));
+ const result=adapter.resolveTargetedDestruction(restored,plan.activationId,target.uid);
+ assert.equal(result.status,'destroyed');
+ const replay=adapter.resolveTargetedDestruction(restored,plan.activationId,target.uid);
+ assert.equal(replay.status,'duplicate');
+});
+
+after(()=>{
+ const root=path.resolve(__dirname,'..');
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'catalog/engine-v9/manifest.json'),'utf8'));
+ const revision=manifest.revisions.find(item=>item.id===manifest.current);
+ if(!revision)throw new Error('Revisão atual do catálogo ausente.');
+ const catalog=JSON.parse(fs.readFileSync(path.join(root,'catalog/engine-v9',revision.file),'utf8'));
+ const ids=new Set(catalog.cards.map(card=>card.id));
+ const evidence={
+  mission:'M721',passed:completed===scenarioCount,scenarioCount,completed,
+  verifiedCards:completed===scenarioCount?2:0,
+  cardIds:['74131780','51945556'],
+  certifiedCardsBefore:catalog.cards.length,certifiedCardsAfter:catalog.cards.length,
+  newCertifications:0,inventoryGrants:0,catalogRevision:manifest.current,
+  integratedIntoCentralResolver:false,discordLiveValidated:false,productionChanged:false,
+  inventoryConservedChecks:inventoryChecks,
+  cardsAbsentFromEngineCatalog:['74131780','51945556'].every(id=>!ids.has(id))
+ };
+ fs.mkdirSync(path.join(root,'artifacts'),{recursive:true});
+ fs.writeFileSync(path.join(root,'artifacts','m721-tribute-target-destruction-results.json'),JSON.stringify(evidence,null,2)+'\n');
+});

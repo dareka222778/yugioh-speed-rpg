@@ -1,0 +1,69 @@
+{
+  "mission": "M721",
+  "scope": "Adapter isolado de destruição direcionada por Tributo para TagDuel clássico 2v2.",
+  "cards": [
+    {
+      "id": "74131780",
+      "name": "Exiled Force",
+      "konamiCid": 5323,
+      "firstTCGRelease": "2003-06-06",
+      "eligibleBeforeCutoff": "2004-09-30",
+      "effect": "Tribute this card as activation cost; target one monster on the field; destroy that target.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5323&ope=2&request_locale=en"
+    },
+    {
+      "id": "51945556",
+      "name": "Zaborg the Thunder Monarch",
+      "konamiCid": 5965,
+      "firstOCGRelease": "2003-11-20",
+      "firstTCGRelease": "2004-06-01",
+      "eligibleBeforeCutoff": "2004-09-30",
+      "effect": "When Tribute Summoned, target one monster on the field and destroy it.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5965&ope=2&request_locale=en"
+    }
+  ],
+  "baseline": {
+    "engineVersion": "engine-v9",
+    "certifiedCards": 969,
+    "remainingTo1000": 31,
+    "catalogRevision": "3af4ee461ba728be019de373b6c9652c3a7fd21b94fd475aac6af22b5127ca99"
+  },
+  "behavioralContract": [
+    "Exiled Force pays its own Tribute as cost before target selection; activation negation does not refund it.",
+    "Exiled Force cannot activate without another monster remaining on the field after its cost.",
+    "Zaborg requires a verified Tribute Summon event for the active physical seat.",
+    "Both effects bind the chosen monster by UID and zone epoch; a departed/re-entered target is not retargeted.",
+    "Zaborg may target itself; either card can target a face-down monster.",
+    "A source leaving after Zaborg activation does not cancel the already-activated effect.",
+    "Physical owner seat is tracked separately from controller team; the shared team Graveyard receives cards according to physical ownership.",
+    "Resolution is idempotent and preserves hands and total physical inventory."
+  ],
+  "ownerRules": {
+    "mainDeck": "20–30 per physical seat",
+    "handLimit": 6,
+    "handCheck": "End Phase only",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZone": "separate",
+    "extraDeckMax": 5
+  },
+  "safety": {
+    "centralResolverModified": false,
+    "catalogModified": false,
+    "certificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false,
+    "inventoryGrants": 0,
+    "productionTouched": false,
+    "discordLive": false,
+    "merge": false,
+    "deploy": false
+  },
+  "testSuite": "tests/tributeTargetDestructionTagAdapter.test.cjs",
+  "minimumScenarios": 24,
+  "sources": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5323&ope=2&request_locale=en",
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5965&ope=2&request_locale=en"
+  ]
+}
