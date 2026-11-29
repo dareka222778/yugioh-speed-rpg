@@ -1,0 +1,97 @@
+{
+  "runId": "work-20261129T190000-0300-M729",
+  "mission": "M729",
+  "priority": "P1",
+  "branch": "feat/work-m729-chaos-envoy-20261129",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
+  "branchBaseHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
+  "branchHeadSha": null,
+  "status": "reserved-and-implementing",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-29T19:00:04-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "reservedFiles": [
+    "src/chaosEnvoyTagAdapter.ts",
+    "tests/chaosEnvoyTagAdapter.test.cjs",
+    "docs/evidence/m729-chaos-envoy.json",
+    "scripts/audit-chaos-envoy-m729.cjs",
+    ".github/workflows/m729-chaos-envoy.yml",
+    "coordination/runs/work-20261129T190000-0300-M729.json"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Chaos Sorcerer (09596126/CID 5833) e Black Luster Soldier - Envoy of the Beginning (72989439/CID 5835): procedimento LIGHT+DARK do Cemitério compartilhado, banimento de monstro face-up com target binding, bloqueio de ataque, negação de ativação/efeito e segunda declaração consecutiva do BLS. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessão de inventário ou produção.",
+  "nextTask": "Executar CI focada e regressão; corrigir falhas do adapter; revisar semântica de target binding, custo compartilhado, proprietário físico e ataque extra; abrir PR draft após CI focada verde. Integrar somente após handoff explícito.",
+  "nextWindow": "2026-11-29T23:30:00-03:00",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "cardScope": [
+    {
+      "name": "Chaos Sorcerer",
+      "id": "09596126",
+      "konamiCid": 5833,
+      "tcgDate": "2004-03-01",
+      "ocgDate": "2003-04-24"
+    },
+    {
+      "name": "Black Luster Soldier - Envoy of the Beginning",
+      "id": "72989439",
+      "konamiCid": 5835,
+      "tcgDate": "2004-03-01",
+      "ocgDate": "2003-04-24"
+    }
+  ],
+  "tests": {
+    "focused": "not run",
+    "typecheck": "not run",
+    "build": "not run",
+    "audit": "not run",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "scenarioCount": 43,
+    "inventoryGrants": 0
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "scopeReleasedToAuxiliary": [],
+  "handoff": "M726 e M728 continuam ativos em branches/arquivos próprios. Não há sobreposição com os seis caminhos reservados M729. Integração central/certificação não será tentada sem handoff explícito e backup verificável.",
+  "blocksCompleted": [
+    "Leitura do checkpoint/coordenação e auditoria do HEAD, branches, PRs e CI reais",
+    "Verificação de 969 certificados; IDs 09596126 e 72989439 ausentes da certificação e sem reserva concorrente",
+    "Criação da branch isolada e reserva M729",
+    "Adapter inicial e 41 cenários focados preparados; execução CI ainda pendente",
+    "Correção de ownership do Cemitério compartilhado e atualização da suíte para 42 cenários",
+    "Correção da diferença de alvo face-up entre Chaos Sorcerer e BLS; segundo ataque usa o contrato accepted; teste adicional de alvo face-down do BLS"
+  ]
+}
