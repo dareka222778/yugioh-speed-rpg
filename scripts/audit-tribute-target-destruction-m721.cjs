@@ -10,7 +10,7 @@ const revision=manifest.revisions.find(item=>item.id===manifest.current);
 if(!revision)throw new Error('Revisão atual do catálogo ausente.');
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'catalog/engine-v9',revision.file),'utf8'));
 const ids=new Set(catalog.cards.map(card=>card.id));
-if(evidence.mission!=='M721'||evidence.passed!==true||evidence.scenarioCount<24||
+if(evidence.mission!=='M721'||evidence.passed!==true||evidence.scenarioCount<48||
  evidence.completed!==evidence.scenarioCount||evidence.verifiedCards!==3)
  throw new Error('A suíte M721 não passou integralmente.');
 if(evidence.certifiedCardsBefore!==969||evidence.certifiedCardsAfter!==catalog.cards.length||

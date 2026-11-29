@@ -78,8 +78,8 @@
     "engineCertifiedCards": 969,
     "newEngineCertifications": 0
   },
-  "testSuite": "tests/tributeTargetDestructionTagAdapter.test.cjs (45 scenarios authored; CI result pending)",
-  "minimumScenarios": 36,
+  "testSuite": "tests/tributeTargetDestructionTagAdapter.test.cjs (48 cenários comportamentais)",
+  "minimumScenarios": 48,
   "sources": [
     "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5323&ope=2&request_locale=en",
     "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5965&ope=2&request_locale=en",
