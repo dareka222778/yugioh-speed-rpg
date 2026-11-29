@@ -4,15 +4,16 @@ import {assertTagDuel,tagInventory,type TagDuel} from './tagDuel';
 import type {Monster} from './duelEngine';
 import {monsterEffectsNegated} from './continuousEffects';
 import {sendMonsterToGrave} from './monsterExit';
-import {bindTarget,targetBindingValid,type TargetBinding} from './cardLifetime';
+import {bindTarget,targetBindingValid,synchronizeCardLifetimes,type TargetBinding} from './cardLifetime';
 
 export const EXILED_FORCE_ID='74131780';
 export const ZABORG_THE_THUNDER_MONARCH_ID='51945556';
-export type TributeDestructionEffect='exiledForce'|'zaborg';
+export const MOBIUS_THE_FROST_MONARCH_ID='04929256';
+export type TributeDestructionEffect='exiledForce'|'zaborg'|'mobius';
 export type TributeDestructionTeam=0|1;
 export type TributeDestructionSeat=0|1|2|3;
 export type TributeDestructionTarget={
- uid:string;team:TributeDestructionTeam;ownerSeat:TributeDestructionSeat;binding:TargetBinding;
+ uid:string;team:TributeDestructionTeam;ownerSeat:TributeDestructionSeat;zone:'monster'|'backrow'|'field';binding:TargetBinding;
 };
 export type TributeDestructionCardInfo={kind:'monster';effect:TributeDestructionEffect};
 export type TributeDestructionLookup=(id:string)=>TributeDestructionCardInfo|undefined;
@@ -25,7 +26,7 @@ export type TributeDestructionPlan={
  activationId:string;effect:TributeDestructionEffect;sourceUid:string;
  sourceOwnerSeat:TributeDestructionSeat;actorSeat:TributeDestructionSeat;
  controllerTeam:TributeDestructionTeam;turn:number;targetOptions:TributeDestructionTarget[];
- costPaid:boolean;eventId?:string;sequence?:number;
+ costPaid:boolean;eventId?:string;sequence?:number;selectedTargets?:string[];
 };
 export type TributeDestructionResolution={
  activationId:string;effect:TributeDestructionEffect;sourceUid:string;
@@ -35,14 +36,21 @@ export type TributeDestructionResolution={
  status:'destroyed'|'target-lost'|'activation-negated'|'duplicate';
  originalStatus?:'destroyed'|'target-lost'|'activation-negated';replayed?:true;
 };
+export type MobiusResolution={
+ activationId:string;effect:'mobius';sourceUid:string;sourceOwnerSeat:TributeDestructionSeat;
+ controllerTeam:TributeDestructionTeam;turn:number;costPaid:false;selectedTargets:string[];
+ destroyedUids:string[];lostUids:string[];status:'destroyed'|'partial'|'target-lost'|'activation-negated'|'duplicate';
+ originalStatus?:'destroyed'|'partial'|'target-lost'|'activation-negated';replayed?:true;
+};
 export type TributeDestructionSession={
  duel:TagDuel;pending:Record<string,TributeDestructionPlan>;
- resolved:Record<string,TributeDestructionResolution>;
+ resolved:Record<string,TributeDestructionResolution>;mobiusResolved:Record<string,MobiusResolution>;
  eventReceipts:Record<string,string>;
 };
 export const defaultTributeDestructionLookup:TributeDestructionLookup=(id)=>{
  if(id===EXILED_FORCE_ID)return {kind:'monster',effect:'exiledForce'};
  if(id===ZABORG_THE_THUNDER_MONARCH_ID)return {kind:'monster',effect:'zaborg'};
+ if(id===MOBIUS_THE_FROST_MONARCH_ID)return {kind:'monster',effect:'mobius'};
  return undefined;
 };
 function validTeam(value:unknown):value is TributeDestructionTeam{return value===0||value===1;}
@@ -113,8 +121,8 @@ export function assertTributeTargetDestructionRules(duel:TagDuel):void{
  // A Field Zone é independente das três Spell/Trap Zones.
 }
 function assertSession(session:TributeDestructionSession):void{
- if(!session||!session.duel||!session.pending||!session.resolved||!session.eventReceipts||
-  typeof session.pending!=='object'||typeof session.resolved!=='object'||typeof session.eventReceipts!=='object'){
+ if(!session||!session.duel||!session.pending||!session.resolved||!session.mobiusResolved||!session.eventReceipts||
+  typeof session.pending!=='object'||typeof session.resolved!=='object'||typeof session.mobiusResolved!=='object'||typeof session.eventReceipts!=='object'){
   throw new Error('Sessão de destruição por Tributo inválida.');
  }
  assertTagDuel(session.duel);
@@ -130,10 +138,61 @@ function targetOptions(duel:TagDuel,excludeUid?:string):TributeDestructionTarget
    if(monster.uid===excludeUid)continue;
    const ownerSeat=physicalSeat(monster.uid),binding=bindTarget(duel.core,monster.uid);
    if(ownerSeat===null||!binding||binding.zone!=='monsters')throw new Error('Alvo sem identidade física ou binding válido.');
-   result.push({uid:monster.uid,team:teamIndex as TributeDestructionTeam,ownerSeat,binding});
+   result.push({uid:monster.uid,team:teamIndex as TributeDestructionTeam,ownerSeat,zone:'monster',binding});
   }
  });
  return result;
+}
+function backrowTargetOptions(duel:TagDuel):TributeDestructionTarget[]{
+ const result:TributeDestructionTarget[]=[];
+ duel.core.players.forEach((player,teamIndex)=>{
+  for(const card of player.backrow){
+   const ownerSeat=physicalSeat(card.uid),binding=bindTarget(duel.core,card.uid);
+   if(ownerSeat===null||!binding||binding.zone!=='backrow')throw new Error('Alvo de Backrow sem identidade física ou binding válido.');
+   result.push({uid:card.uid,team:teamIndex as TributeDestructionTeam,ownerSeat,zone:'backrow',binding});
+  }
+  if(player.field){
+   const card=player.field,ownerSeat=physicalSeat(card.uid),binding=bindTarget(duel.core,card.uid);
+   if(ownerSeat===null||!binding||binding.zone!=='field')throw new Error('Alvo de Field Zone sem identidade física ou binding válido.');
+   result.push({uid:card.uid,team:teamIndex as TributeDestructionTeam,ownerSeat,zone:'field',binding});
+  }
+ });
+ return result;
+}
+function locateBackrowTarget(duel:TagDuel,team:TributeDestructionTeam,uid:string):'backrow'|'field'|null{
+ const player=duel.core.players[team];
+ if(player.backrow.some(card=>card.uid===uid))return 'backrow';
+ if(player.field?.uid===uid)return 'field';
+ return null;
+}
+function mobiusTargetStillValid(duel:TagDuel,plan:TributeDestructionPlan,uid:string):TributeDestructionTarget|null{
+ const planned=plan.targetOptions.find(target=>target.uid===uid);
+ if(!planned||(planned.zone!=='backrow'&&planned.zone!=='field')||
+  planned.binding.zone!==planned.zone||!targetBindingValid(duel.core,planned.binding))return null;
+ const team=duel.core.players.findIndex(player=>player.backrow.some(card=>card.uid===uid)||player.field?.uid===uid);
+ if(team!==planned.team||locateBackrowTarget(duel,planned.team,uid)!==planned.zone)return null;
+ return planned;
+}
+function sendSpellTrapToPhysicalOwnerGrave(duel:TagDuel,uid:string):boolean{
+ for(const player of duel.core.players){
+  const index=player.backrow.findIndex(card=>card.uid===uid);
+  if(index>=0){
+   const [card]=player.backrow.splice(index,1),ownerSeat=physicalSeat(card.uid);
+   if(ownerSeat===null)throw new Error('Carta Spell/Trap sem proprietário físico.');
+   duel.core.players[ownerSeat%2].grave.push({uid:card.uid,id:card.id});
+   synchronizeCardLifetimes(duel.core);
+   return true;
+  }
+  if(player.field?.uid===uid){
+   const card=player.field;player.field=null;
+   const ownerSeat=physicalSeat(card.uid);
+   if(ownerSeat===null)throw new Error('Carta de Campo sem proprietário físico.');
+   duel.core.players[ownerSeat%2].grave.push({uid:card.uid,id:card.id});
+   synchronizeCardLifetimes(duel.core);
+   return true;
+  }
+ }
+ return false;
 }
 function validMainWindow(duel:TagDuel,actorSeat:number):TributeDestructionTeam{
  const team=duel.core.current;
@@ -147,7 +206,7 @@ function validMainWindow(duel:TagDuel,actorSeat:number):TributeDestructionTeam{
 }
 function assertTargetStillValid(duel:TagDuel,plan:TributeDestructionPlan,selectedUid:string):TributeDestructionTarget|null{
  const planned=plan.targetOptions.find(target=>target.uid===selectedUid);
- if(!planned||!targetBindingValid(duel.core,planned.binding))return null;
+ if(!planned||planned.zone!=='monster'||planned.binding.zone!=='monsters'||!targetBindingValid(duel.core,planned.binding))return null;
  const team=duel.core.players.findIndex(player=>player.monsters.some(monster=>monster.uid===selectedUid));
  if(team!==planned.team)return null;
  return planned;
@@ -156,12 +215,12 @@ export function createTributeTargetDestructionAdapter(lookup:TributeDestructionL
  if(typeof lookup!=='function')throw new Error('Consulta de cartas inválida.');
  function createSession(duel:TagDuel):TributeDestructionSession{
   assertTagDuel(duel);assertTributeTargetDestructionRules(duel);
-  return {duel:structuredClone(duel),pending:{},resolved:{},eventReceipts:{}};
+  return {duel:structuredClone(duel),pending:{},resolved:{},mobiusResolved:{},eventReceipts:{}};
  }
  function prepareExiledForce(session:TributeDestructionSession,actorSeat:number,sourceUid:string,activationId:string):TributeDestructionPlan{
   assertSession(session);
   if(!validId(activationId)||typeof sourceUid!=='string'||!sourceUid||
-   Object.hasOwn(session.pending,activationId)||Object.hasOwn(session.resolved,activationId)){
+   Object.hasOwn(session.pending,activationId)||Object.hasOwn(session.resolved,activationId)||Object.hasOwn(session.mobiusResolved,activationId)){
    throw new Error('Ativação de Exiled Force inválida ou duplicada.');
   }
   const duel=session.duel,team=validMainWindow(duel,actorSeat),source=findMonster(duel,team,sourceUid);
@@ -189,7 +248,7 @@ export function createTributeTargetDestructionAdapter(lookup:TributeDestructionL
   if(!event||!validId(event.eventId)||!validId(activationId)||!Number.isSafeInteger(event.sequence)||event.sequence<1||
    !Number.isInteger(event.turn)||!Number.isInteger(event.actorSeat)||event.actorSeat<0||event.actorSeat>3||
    typeof event.sourceUid!=='string'||!event.sourceUid||
-   Object.hasOwn(session.pending,activationId)||Object.hasOwn(session.resolved,activationId)||
+   Object.hasOwn(session.pending,activationId)||Object.hasOwn(session.resolved,activationId)||Object.hasOwn(session.mobiusResolved,activationId)||
    Object.hasOwn(session.eventReceipts,event.eventId)){
    throw new Error('Evento de Tribute Summon inválido ou duplicado.');
   }
@@ -231,7 +290,7 @@ export function createTributeTargetDestructionAdapter(lookup:TributeDestructionL
    return {...structuredClone(previous),status:'duplicate',originalStatus,replayed:true};
   }
   const plan=session.pending[activationId];
-  if(!plan||typeof selectedUid!=='string'||!selectedUid||
+  if(!plan||plan.effect==='mobius'||typeof selectedUid!=='string'||!selectedUid||
    !plan.targetOptions.some(target=>target.uid===selectedUid)||typeof activationNegated!=='boolean'){
    throw new Error('A resolução exige uma ativação pendente e um alvo anunciado.');
   }
@@ -253,5 +312,79 @@ export function createTributeTargetDestructionAdapter(lookup:TributeDestructionL
   assertSession(session);
   return structuredClone(result);
  }
- return {createSession,prepareExiledForce,prepareZaborgTributeSummon,resolveTargetedDestruction};
+ function prepareMobiusTributeSummon(session:TributeDestructionSession,event:TributeSummonEvent,activationId:string,selectedUids:string[]):TributeDestructionPlan{
+  assertSession(session);
+  if(!event||!validId(event.eventId)||!validId(activationId)||!Number.isSafeInteger(event.sequence)||event.sequence<1||
+   !Number.isInteger(event.turn)||!Number.isInteger(event.actorSeat)||event.actorSeat<0||event.actorSeat>3||
+   typeof event.sourceUid!=='string'||!event.sourceUid||!Array.isArray(selectedUids)||
+   selectedUids.length<1||selectedUids.length>2||new Set(selectedUids).size!==selectedUids.length||
+   Object.hasOwn(session.pending,activationId)||Object.hasOwn(session.resolved,activationId)||
+   Object.hasOwn(session.mobiusResolved,activationId)||Object.hasOwn(session.eventReceipts,event.eventId)){
+   throw new Error('Evento de Mobius ou seleção de alvos inválidos.');
+  }
+  const duel=session.duel,core=duel.core,pending=core.pending;
+  if((core.phase!=='response'&&core.phase!=='choice')||pending.kind!=='summon'||!pending.triggersQueued||
+   core.turnEnding||core.damageStep||!validTeam(pending.actor)||core.current!==pending.actor||
+   duel.active[pending.actor]!==event.actorSeat||pending.card!==event.sourceUid||
+   event.turn!==core.turn||event.phaseType!=='tribute-summon'||event.summonType!=='tribute'||
+   event.sourceBinding?.uid!==event.sourceUid||event.sourceBinding.zone!=='monsters'||
+   !targetBindingValid(core,event.sourceBinding)){
+   throw new Error('O evento não representa um Tribute Summon ativo e vinculado.');
+  }
+  const team=pending.actor as TributeDestructionTeam,source=findMonster(duel,team,event.sourceUid);
+  if(!source||source.entityKind==='token'||!source.faceUp||source.id!==pending.id||
+   source.lastSummonedTurn!==core.turn||source.changed!==core.turn||
+   lookup(source.id)?.effect!=='mobius'){
+   throw new Error('A fonte não é Mobius face-up recém-Invocado por Tributo.');
+  }
+  if(isNegated(duel,source.uid))throw new Error('O efeito de Mobius está negado.');
+  const options=backrowTargetOptions(duel);
+  const selected=selectedUids.map(uid=>options.find(target=>target.uid===uid));
+  if(selected.some(target=>!target))throw new Error('Mobius só pode selecionar Spell/Trap ou Field Zone anunciadas.');
+  const sourceOwnerSeat=physicalSeat(source.uid);
+  if(sourceOwnerSeat===null)throw new Error('UID físico de Mobius inválido.');
+  const plan:TributeDestructionPlan={
+   activationId,effect:'mobius',sourceUid:source.uid,sourceOwnerSeat,actorSeat:event.actorSeat,
+   controllerTeam:team,turn:core.turn,targetOptions:options,costPaid:false,
+   eventId:event.eventId,sequence:event.sequence,selectedTargets:[...selectedUids]
+  };
+  session.pending[activationId]=structuredClone(plan);
+  session.eventReceipts[event.eventId]=activationId;
+  return structuredClone(plan);
+ }
+ function resolveMobius(session:TributeDestructionSession,activationId:string,activationNegated=false):MobiusResolution{
+  assertSession(session);
+  const previous=session.mobiusResolved[activationId];
+  if(previous){
+   const originalStatus=previous.status==='duplicate'?previous.originalStatus:previous.status;
+   if(!originalStatus)throw new Error('Recibo Mobius duplicado sem status original.');
+   return {...structuredClone(previous),status:'duplicate',originalStatus,replayed:true};
+  }
+  if(Object.hasOwn(session.resolved,activationId))throw new Error('ID de ativação já foi usado por outra família.');
+  const plan=session.pending[activationId];
+  if(!plan||plan.effect!=='mobius'||!plan.selectedTargets||typeof activationNegated!=='boolean')
+   throw new Error('A resolução Mobius exige uma ativação pendente.');
+  const working=structuredClone(session.duel),before=inventorySnapshot(working),handsBefore=handSnapshot(working);
+  const destroyedUids:string[]=[],lostUids:string[]=[];
+  if(!activationNegated){
+   for(const uid of plan.selectedTargets){
+    const target=mobiusTargetStillValid(working,plan,uid);
+    if(target&&sendSpellTrapToPhysicalOwnerGrave(working,uid))destroyedUids.push(uid);
+    else lostUids.push(uid);
+   }
+  }
+  const status:MobiusResolution['status']=activationNegated?'activation-negated':
+   destroyedUids.length===plan.selectedTargets.length?'destroyed':
+   destroyedUids.length>0?'partial':'target-lost';
+  const result:MobiusResolution={
+   activationId,effect:'mobius',sourceUid:plan.sourceUid,sourceOwnerSeat:plan.sourceOwnerSeat,
+   controllerTeam:plan.controllerTeam,turn:plan.turn,costPaid:false,selectedTargets:[...plan.selectedTargets],
+   destroyedUids,lostUids,status
+  };
+  session.duel=working;delete session.pending[activationId];session.mobiusResolved[activationId]=structuredClone(result);
+  assertSameInventory(before,session.duel);assertHandsUnchanged(handsBefore,session.duel);
+  assertSession(session);
+  return structuredClone(result);
+ }
+ return {createSession,prepareExiledForce,prepareZaborgTributeSummon,prepareMobiusTributeSummon,resolveTargetedDestruction,resolveMobius};
 }
