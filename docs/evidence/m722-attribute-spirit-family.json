@@ -1,0 +1,114 @@
+{
+  "mission": "M722",
+  "branch": "feat/work-m722-attribute-spirit-family-20261129",
+  "sharedBaseHead": "d2faa068b5c473c3a53ede93297782a0888b9e37",
+  "branchBaseHead": "39ae5ef2d30ea65075e625d2cdb55c71e06d914f",
+  "cards": [
+    {
+      "name": "Aqua Spirit",
+      "id": "40916023",
+      "konamiCid": 5253,
+      "attribute": "WATER",
+      "firstTcgRelease": "2003-03-01",
+      "set": "LON-068",
+      "historicallyEligible": true,
+      "admitted": false,
+      "certified": false,
+      "behaviorVerified": false,
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5253&ope=2&request_locale=en"
+    },
+    {
+      "name": "The Rock Spirit",
+      "id": "76305638",
+      "konamiCid": 5254,
+      "attribute": "EARTH",
+      "firstTcgRelease": "2003-03-01",
+      "set": "LON-069",
+      "historicallyEligible": true,
+      "admitted": false,
+      "certified": false,
+      "behaviorVerified": false,
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5254&ope=2&request_locale=en"
+    },
+    {
+      "name": "Garuda the Wind Spirit",
+      "id": "12800777",
+      "konamiCid": 5255,
+      "attribute": "WIND",
+      "firstTcgRelease": "2003-03-01",
+      "set": "LON-070",
+      "historicallyEligible": true,
+      "admitted": false,
+      "certified": false,
+      "behaviorVerified": false,
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5255&ope=2&request_locale=en"
+    },
+    {
+      "name": "Spirit of Flames",
+      "id": "13522325",
+      "konamiCid": 5252,
+      "attribute": "FIRE",
+      "firstTcgRelease": "2003-03-01",
+      "set": "LON-067",
+      "historicallyEligible": true,
+      "admitted": false,
+      "certified": false,
+      "behaviorVerified": false,
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5252&ope=2&request_locale=en"
+    }
+  ],
+  "behaviorTests": {
+    "authoredCases": 25,
+    "passedCases": 0,
+    "failedCases": 0,
+    "verifiedCards": 0,
+    "verificationStatus": "awaiting-ci"
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGranted": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "handLimit": 6,
+    "handCheck": "End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "extraDeckMax": 5,
+    "fieldZoneSeparate": true
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "duelEngineModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "releasedCardIdsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "verification": {
+    "status": "awaiting-ci",
+    "typecheck": "pending",
+    "build": "pending",
+    "focusedTests": "pending",
+    "audit": "pending",
+    "fullRegression": "blocked-by-existing-M696-failures"
+  },
+  "limitations": [
+    "Adapter isolado: os quatro IDs continuam fora do catálogo habilitado e não contam como certificações engine-v9.",
+    "As janelas Standby/End são recebidas por evento explícito do adapter; ainda não há hook no resolver central.",
+    "Sem validação de bot Discord ao vivo, merge, deploy ou backup de produção."
+  ],
+  "notes": "O procedimento de Special Summon usa a mão privada do assento ativo e o Cemitério compartilhado da equipe; o custo é banido sem concessão de cartas. Mudanças de posição validam UID/epoch e respeitam changed/attacked/lastSummonedTurn/positionLockedThrough."
+}
