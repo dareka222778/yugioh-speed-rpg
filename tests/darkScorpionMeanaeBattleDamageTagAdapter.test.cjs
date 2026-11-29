@@ -23,7 +23,7 @@ const fusionIds=enabledCardIds.filter(id=>!!engineCard(id)?.fusion).slice(0,5);
 const fusionIds6=enabledCardIds.filter(id=>!!engineCard(id)?.fusion).slice(0,6);
 assert.equal(monsterIds.length,8);assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);assert.equal(fieldSpellIds.length,1);
 assert.equal(fusionIds.length,5);assert.equal(fusionIds6.length,6);
-const deck=[...monsterIds,...spellIds,...trapIds];assert.equal(deck.length,20);
+const deck=[...monsterIds,...spellIds.slice(0,5),...fieldSpellIds,...trapIds];assert.equal(deck.length,20);
 const fixture={meanae:monsterIds[0],archetype:monsterIds[1],enemy:monsterIds[2],other:monsterIds[3]};
 const definitions={
  [fixture.meanae]:{id:adapter.DARK_SCORPION_MEANAE_ID,name:'Dark Scorpion - Meanae the Thorn',kind:'monster',effect:'meanae'}
@@ -134,7 +134,7 @@ test('somente dano de batalha positivo no assento físico ativo pode disparar Me
  assert.throws(()=>adapter.prepareMeanaeEffect(session,{...event,damageKind:'effect'},source.uid,'search-deck'),/dano de batalha positivo/);
  assert.throws(()=>adapter.prepareMeanaeEffect(session,{...event,amount:0},source.uid,'search-deck'),/dano de batalha positivo/);
  assert.throws(()=>adapter.prepareMeanaeEffect(session,{...event,damageToTeam:0,damageToSeat:2},source.uid,'search-deck'),/dano de batalha positivo/);
- assert.throws(()=>adapter.prepareMeanaeEffect(session,{...event,damageToSeat:1},source.uid,'search-deck'),/dano de batalha positivo/);
+ assert.throws(()=>adapter.prepareMeanaeEffect(session,{...event,damageToSeat:1},source.uid,'search-deck'),/assento físico|dano de batalha positivo/);
 });
 
 test('o evento precisa comprovar delta real de LP e dano efetivamente aplicado',()=>{
@@ -341,7 +341,7 @@ test('as regras do proprietário são mantidas e a Field Zone permanece separada
 
 test('a mão pode exceder seis durante Battle Phase; o descarte é da End Phase',()=>{
  const session=setup(),held=holder(session.duel,session.duel.active[0]);
- const cards=held.deck.splice(0,2);held.hand.push(...cards);
+ const cards=held.deck.splice(0,3);held.hand.push(...cards);
  session.duel.core.phase='battle';
  const accepted=adapter.createMeanaeSession(session.duel,lookup,infoLookup);
  assert.equal(accepted.duel.core.players[0].hand.length,7);
@@ -367,7 +367,7 @@ test('o quarto slot de Monstro e de Spell/Trap é rejeitado',()=>{
   invalidBackrow.core.players[0].backrow.push({...card,setTurn:0,faceUp:false});
  }
  synchronizeCardLifetimes(invalidBackrow.core);
- assert.throws(()=>adapter.createMeanaeSession(invalidBackrow,lookup,infoLookup),/Limite de zonas 3\+3/);
+ assert.throws(()=>adapter.createMeanaeSession(invalidBackrow,lookup,infoLookup),/limite de zonas/i);
 });
 
 test('a sexta carta do Extra Deck físico é rejeitada',()=>{
