@@ -1,0 +1,73 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {
+ getDuelCard,getPlayableCard,getCardStatus,getEnabledCardIds,engineCatalog
+}=require('../dist/effectRegistry');
+const root=path.resolve(__dirname,'..');
+const evidence=JSON.parse(fs.readFileSync(path.join(root,'docs/evidence/m712-dark-jeroid.json'),'utf8'));
+const adapter=fs.readFileSync(path.join(root,'src/darkJeroidTagAdapter.ts'),'utf8');
+const tests=fs.readFileSync(path.join(root,'tests/darkJeroidTagAdapter.test.cjs'),'utf8');
+const metadata=fs.readFileSync(path.join(root,'src/cardMetadata.ts'),'utf8');
+const certifications=fs.readFileSync(path.join(root,'src/cardCertifications.ts'),'utf8');
+const id='90980792';
+assert.equal(evidence.schemaVersion,1);
+assert.equal(evidence.mission,'M712');
+assert.ok(['candidate-tests-authored-awaiting-ci','adapter-behavior-verified-pending-engine-integration'].includes(evidence.status));
+assert.equal(evidence.card.id,id);
+assert.equal(evidence.card.konamiCid,5499);
+assert.equal(evidence.card.firstTCGRelease,'2003-07-18');
+assert.equal(evidence.card.set,'PGD-056 / Pharaonic Guardian');
+assert.match(evidence.card.officialText,/Summoned.*Target 1 face-up monster.*loses 800 ATK/);
+assert.match(evidence.card.officialSource,/db\.yugioh-card\.com/);
+assert.equal(getPlayableCard(id),undefined,'Dark Jeroid must remain unadmitted');
+assert.equal(getDuelCard(id),undefined,'Dark Jeroid must not enter duel inventory');
+assert.equal(getCardStatus(id),undefined,'Dark Jeroid must not acquire a certification status');
+assert.equal(getEnabledCardIds().includes(id),false);
+assert.equal(engineCatalog.length,evidence.baseline.engineV9Certified);
+assert.equal(engineCatalog.length,969,'baseline engine-v9 count changed; reconcile before claiming progress');
+assert.equal(evidence.baseline.engineCertifiedAfter,969);
+assert.equal(evidence.baseline.newEngineCertified,0);
+assert.equal(evidence.admission.playable,false);
+assert.equal(evidence.admission.duelDefinition,false);
+assert.equal(evidence.admission.enabled,false);
+assert.equal(evidence.admission.engineCertified,false);
+assert.equal(evidence.integration.centralResolver,false);
+assert.equal(evidence.integration.cardMetadata,false);
+assert.equal(evidence.integration.cardCertifications,false);
+assert.equal(evidence.integration.discordCommands,false);
+assert.equal(evidence.integration.sqlite,false);
+assert.equal(evidence.integration.production,false);
+assert.equal(evidence.integrity.inventoryGranted,0);
+assert.equal(evidence.integrity.inventoryMutation,false);
+assert.equal(evidence.ownerRules.mainDeckMin,20);
+assert.equal(evidence.ownerRules.mainDeckMax,30);
+assert.equal(evidence.ownerRules.handLimit,6);
+assert.equal(evidence.ownerRules.handCheck,'end');
+assert.equal(evidence.ownerRules.monsterZones,3);
+assert.equal(evidence.ownerRules.spellTrapZones,3);
+assert.equal(evidence.ownerRules.extraDeckMax,5);
+assert.ok(adapter.includes('DARK_JEROID_ID'));
+assert.ok(adapter.includes('prepareDarkJeroidSummon'));
+assert.ok(adapter.includes('resolveDarkJeroidSummon'));
+assert.ok(adapter.includes("duration:'while-face-up'"));
+assert.ok(adapter.includes('targetBinding'));
+assert.ok(adapter.includes('assertInventoryUnchanged'));
+assert.ok(adapter.includes('monsterEffectsNegated'));
+assert.ok(adapter.includes('canAffectMonster'));
+assert.ok(!adapter.includes('Math.random'));
+assert.ok(!adapter.includes('sqlite'));
+assert.ok(!adapter.includes('discord.js'));
+assert.ok(!metadata.includes(id),'central card metadata must remain unchanged');
+assert.ok(!certifications.includes('"'+id+'"'),'central certification registry must remain unchanged');
+const authoredCases=(tests.match(/\btest\(/g)||[]).length;
+assert.equal(authoredCases,evidence.behaviorTests.authoredCases);
+assert.equal(authoredCases,32,'expected behavior scenario count changed');
+assert.equal(evidence.behaviorTests.engineBehaviorCertifiedCards,0);
+assert.equal(evidence.behaviorTests.adapterBehaviorVerifiedCards,0);
+console.log(JSON.stringify({
+ mission:'M712',card:id,engineV9Certified:engineCatalog.length,
+ authoredBehaviorScenarios:authoredCases,engineCertifiedDelta:0,inventoryGranted:0,
+ admission:'blocked-pending-central-handoff',result:'evidence-integrity-ok'
+},null,2));
