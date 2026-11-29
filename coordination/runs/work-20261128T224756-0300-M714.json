@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "runId": "work-20261128T224756-0300-M714",
+  "mission": "M714",
+  "priority": "P1",
+  "status": "reserved-and-implementing",
+  "startedAt": "2026-11-28T22:47:56-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "minimumEffectiveWorkMinutes": 60,
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "42789a2cd2cb61cd07231590b2a65b8ad3558a8f",
+  "branch": "feat/work-m714-wdjat-private-set-peek-20261128",
+  "branchBaseRef": "feat/rea-engine-recovery-20261026",
+  "branchBaseHead": "42789a2cd2cb61cd07231590b2a65b8ad3558a8f",
+  "branchHeadSha": null,
+  "conditionalHeadUpdate": true,
+  "reservedFiles": [
+    "src/wdjatPrivatePeekTagAdapter.ts",
+    "tests/wdjatPrivatePeekTagAdapter.test.cjs",
+    "docs/evidence/m714-wdjat-private-peek.json",
+    "scripts/audit-wdjat-private-peek-m714.cjs",
+    ".github/workflows/m714-wdjat-private-peek.yml",
+    "coordination/runs/work-20261128T224756-0300-M714.json"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para A Man with Wdjat (51351302/CID 5518): após Normal Summon e em cada Standby Phase da equipe controladora, escolhe uma carta Set do campo adversário, consulta seu conteúdo em payload privado somente para o assento ativo e preserva integralmente posição face-down, zona, UID, controlador e estado público. Sem resolver central, catálogo/certificações, comandos/DM, SQLite, dados de jogadores, concessão de inventário ou produção.",
+  "research": {
+    "historicalCutoff": "2004-09-30",
+    "officialCards": [
+      {
+        "id": "51351302",
+        "name": "A Man with Wdjat",
+        "konamiCid": 5518,
+        "firstTCGRelease": "2003-07-18",
+        "set": "PGD-068 / Pharaonic Guardian",
+        "officialText": "When you Normal Summon this card, and during each of your Standby Phases, select 1 Set card on your opponent's side of the field. Pick it up and look at it, then return it to its original position.",
+        "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5518&ope=2&request_locale=en"
+      }
+    ]
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertified": 0,
+    "inventoryGranted": 0
+  },
+  "handoff": {
+    "pr": 17,
+    "commentId": 7249022182,
+    "status": "requested-awaiting-explicit-release",
+    "centralFiles": [
+      "src/duelEngineCurrent.ts",
+      "src/monsterEffects.ts",
+      "src/effectRegistry.ts",
+      "src/cardMetadata.ts",
+      "src/cardCertifications.ts",
+      "src/effectDefinitions.ts",
+      "src/releasedCardIds.ts"
+    ]
+  },
+  "blocksCompleted": [
+    "Coordination lida; M711/M712/M713 e reservas de terceiros preservadas.",
+    "HEAD compartilhado confirmado em 42789a2cd2cb61cd07231590b2a65b8ad3558a8f.",
+    "Branch M714 criada exatamente do HEAD compartilhado confirmado.",
+    "Pedido cooperativo de handoff publicado no PR #17 (comentário 7249022182); arquivos centrais continuam bloqueados.",
+    "A Man with Wdjat confirmado no banco oficial Konami (CID 5518; PGD-068, 2003-07-18); ID ausente das certificações explícitas e sem reserva ativa."
+  ],
+  "changes": [],
+  "tests": {
+    "focused": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "pullRequest": null,
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "Handoff central pendente; nenhum arquivo central, catálogo ou certificação será editado.",
+    "A informação revelada é privada por assento; o adapter não envia DM/Discord e aguarda integração com roteamento privado.",
+    "TagDuel mantém campos por equipe; o viewer é o assento ativo da equipe que controla o monstro."
+  ],
+  "nextTask": "Implementar peek privado de cartas Set (monstro ou S/T), com escolha na resolução, binding UID/epoch, restauração face-down e testes de privacidade.",
+  "nextWindow": "2026-11-29T03:30:00-03:00",
+  "releasedToAuxiliary": []
+}
