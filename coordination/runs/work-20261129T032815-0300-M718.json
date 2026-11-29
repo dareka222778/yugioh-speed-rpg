@@ -102,7 +102,8 @@
     "PR #635 workflow focado e Engine validation falharam; Card batch fast feedback e Milestone 1000 passaram. PR #636 recém-aberto; CI ainda a verificar.",
     "Implementado src/amazonessChainMasterTagAdapter.ts: gatilho battle/GY, custo LP como instrução, inspeção privada e escolha por assento físico, owner/holder/destination separados, binding UID/epoch e replay idempotente.",
     "Criados 43 cenários em tests/amazonessChainMasterTagAdapter.test.cjs, incluindo turno de ambas as equipes, privacidade, stale choices, custo, regras 20–30/5/3+3 e ausência de mutação.",
-    "Criados docs/evidence/m718-amazoness-chain-master.json, scripts/audit-amazoness-chain-master-m718.cjs e workflow isolado .github/workflows/m718-amazoness-chain-master.yml."
+    "Criados docs/evidence/m718-amazoness-chain-master.json, scripts/audit-amazoness-chain-master-m718.cjs e workflow isolado .github/workflows/m718-amazoness-chain-master.yml.",
+    "CI M718 primeira tentativa iniciou: Card batch fast feedback falhou em TypeScript TS2322 por widening do literal lpCost (number vs 1500); correção localizada preparada em novo commit. Nenhum teste comportamental foi executado nessa tentativa."
   ],
   "changes": [
     {
@@ -127,10 +128,10 @@
     }
   ],
   "tests": {
-    "focused": "pending-CI",
-    "typecheck": "pending",
-    "build": "pending",
-    "audit": "pending",
+    "focused": "not-reached",
+    "typecheck": "failed-first-attempt; fix prepared",
+    "build": "not-reached",
+    "audit": "not-reached",
     "fullRegression": "not-run",
     "discordLive": false
   },
@@ -153,9 +154,19 @@
       "scope": "Integração futura do contrato de hand inspection/hand transfer do Amazoness Chain Master; M718 não tocará esses caminhos sem liberação explícita."
     }
   ],
-  "nextTask": "Executar CI M718, corrigir qualquer falha sem tocar nos caminhos reservados por M716/M717; abrir PR draft e solicitar handoff específico no PR #17.",
+  "nextTask": "Publicar correção TS2322 e aguardar M718 workflow; depois corrigir falhas focadas/auditoria sem tocar arquivos centrais.",
   "nextWindow": "2026-11-29T08:30:00-03:00",
   "pr": null,
   "scopeReleasedToAuxiliary": [],
-  "updatedAt": "2026-11-29T03:28:15-03:00"
+  "updatedAt": "2026-11-29T03:28:15-03:00",
+  "ciAttempts": [
+    {
+      "runId": 46235296014,
+      "workflow": "Card batch fast feedback",
+      "conclusion": "failure",
+      "jobId": 141259866122,
+      "rootCause": "TS2322: lpCost literal widened to number",
+      "fix": "cast to literal 1500"
+    }
+  ]
 }

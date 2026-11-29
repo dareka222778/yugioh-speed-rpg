@@ -209,7 +209,7 @@ export function prepareAmazonessChainMasterEffect(
   throw new Error('LP compartilhado insuficiente para pagar 1500.');
  const payload={eventId:event.eventId,sourceUid,sourceOwnerSeat,controllerTeam,
   controllerSeat:event.controllerSeat,opponentSeat:event.opponentSeat,turnSeat:event.turnSeat,
-  turn:event.turn,lpCost:AMAZONESS_CHAIN_MASTER_LP_COST,lpTeam:controllerTeam,lpBefore,sourceBinding};
+  turn:event.turn,lpCost:AMAZONESS_CHAIN_MASTER_LP_COST as 1500,lpTeam:controllerTeam,lpBefore,sourceBinding};
  const key=eventKey(event.eventId,sourceUid),useKey=sourceUid+':'+event.turn;
  if(Object.hasOwn(session.pending,key)||Object.hasOwn(session.receipts,key)||Object.hasOwn(session.uses,useKey))
   throw new Error('Este gatilho de Amazoness Chain Master já foi preparado.');
