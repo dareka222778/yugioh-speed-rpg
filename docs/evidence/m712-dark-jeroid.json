@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mission": "M712",
-  "status": "candidate-tests-authored-awaiting-ci",
+  "status": "adapter-behavior-verified-pending-engine-integration",
   "card": {
     "id": "90980792",
     "name": "Dark Jeroid",
@@ -22,10 +22,10 @@
   "behaviorTests": {
     "path": "tests/darkJeroidTagAdapter.test.cjs",
     "authoredCases": 32,
-    "passedCases": 0,
+    "passedCases": 32,
     "failedCases": 0,
     "engineBehaviorCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0
+    "adapterBehaviorVerifiedCards": 1
   },
   "baseline": {
     "engineV9Certified": 969,
@@ -68,15 +68,18 @@
     "production": false
   },
   "verification": {
-    "focusedTests": "pending",
-    "typecheck": "pending",
-    "build": "pending",
-    "audit": "pending",
+    "focusedTests": "passed-32/32",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "passed",
     "fullRegression": "not-run",
-    "discordLive": false
+    "discordLive": false,
+    "ciRunId": 46212604734,
+    "branchHeadTested": "15954e2bc50762fb31e9b025418098a36e8e0ae6"
   },
   "blockers": [
-    "Central handoff requested on PR #17 (comment 7248850604); no central files changed.",
-    "Shared Engine validation has an unrelated M696-reserved failure; this adapter does not alter or release M696 files."
+    "Dedicated adapter CI passed (32/32, typecheck, build, evidence audit).",
+    "Central handoff requested on PR #17 (comment 7248850604); engine certification remains blocked until explicit release.",
+    "Full Engine validation and Card batch fast feedback are separate checks and were still in progress at this checkpoint."
   ]
 }
