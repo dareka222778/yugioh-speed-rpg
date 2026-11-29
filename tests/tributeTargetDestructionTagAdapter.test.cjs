@@ -28,8 +28,8 @@ const spellIds=fieldSpellId&&baseSpellIds.includes(fieldSpellId)
 assert.equal(monsterIds.length,8);assert.ok(fieldSpellId);assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);
 const deck=[...monsterIds,...spellIds,...trapIds];
 assert.equal(deck.length,20);
-const fixtures={exiled:monsterIds[0],zaborg:monsterIds[1]};
-const effectById=new Map([[fixtures.exiled,'exiledForce'],[fixtures.zaborg,'zaborg']]);
+const fixtures={exiled:monsterIds[0],zaborg:monsterIds[1],mobius:monsterIds[7]};
+const effectById=new Map([[fixtures.exiled,'exiledForce'],[fixtures.zaborg,'zaborg'],[fixtures.mobius,'mobius']]);
 function lookup(id){const effect=effectById.get(id);return effect?{kind:'monster',effect}:undefined;}
 const adapter=createTributeTargetDestructionAdapter(lookup);
 let scenarioCount=0,completed=0,inventoryChecks=0;
@@ -66,6 +66,14 @@ function deploy(session,team,id,seat=team,options={}){
  synchronizeCardLifetimes(session.duel.core);
  return monster;
 }
+function setBackrow(session,team,id,seat=team,faceUp=false){
+ const card=take(session,seat,id),placed={...card,setTurn:session.duel.core.turn,faceUp};
+ session.duel.core.players[team].backrow.push(placed);synchronizeCardLifetimes(session.duel.core);return placed;
+}
+function setField(session,team,id,seat=team,faceUp=false){
+ const card=take(session,seat,id),placed={...card,setTurn:session.duel.core.turn,faceUp};
+ session.duel.core.players[team].field=placed;synchronizeCardLifetimes(session.duel.core);return placed;
+}
 function setMainPhase(session,actorSeat=session.duel.active[0]){
  const core=session.duel.core;
  core.current=0;core.priority=0;core.phase='main';core.pending={kind:'none'};
@@ -101,6 +109,19 @@ function reenterMonster(session,team,uid){
  player.monsters.push({...card,position:'atk',faceUp:true,entered:turn,changed:turn,attacked:0,atkBoost:0,defBoost:0});
  synchronizeCardLifetimes(session.duel.core);
 }
+function moveBackrowToGrave(session,team,uid){
+ const player=session.duel.core.players[team],index=player.backrow.findIndex(card=>card.uid===uid);
+ assert.ok(index>=0);
+ const [card]=player.backrow.splice(index,1),ownerSeat=Number(/^m([0-3]):/.exec(card.uid)?.[1]);
+ assert.ok(Number.isInteger(ownerSeat));session.duel.core.players[ownerSeat%2].grave.push({uid:card.uid,id:card.id});
+ synchronizeCardLifetimes(session.duel.core);return card;
+}
+function reenterBackrow(session,team,uid){
+ const card=moveBackrowToGrave(session,team,uid),ownerSeat=Number(/^m([0-3]):/.exec(uid)?.[1]);
+ session.duel.core.players[ownerSeat%2].grave=session.duel.core.players[ownerSeat%2].grave.filter(item=>item.uid!==uid);
+ session.duel.core.players[team].backrow.push({...card,setTurn:session.duel.core.turn,faceUp:false});
+ synchronizeCardLifetimes(session.duel.core);
+}
 function inventory(duel){
  return new Map(tagInventory(duel).filter(card=>card.entityKind!=='token').map(card=>[card.uid,card.id]));
 }
@@ -128,6 +149,15 @@ function zaborgScenario(options={}){
  const target=deploy(session,options.targetTeam??1,monsterIds[2],options.targetSeat??3,{ownerTeam:options.targetOwnerTeam,faceUp:options.targetFaceUp??true});
  const actor=session.duel.active[0],event=beginTributeSummon(session,source,actor,options.eventId??'zaborg-tribute-1');
  return {session,source,target,actor,event};
+}
+function mobiusScenario(options={}){
+ const {session}=setup(options.seed??'m721-mobius',options.first??0);
+ const source=deploy(session,0,fixtures.mobius,options.sourceSeat??session.duel.active[0],{ownerTeam:options.sourceOwnerTeam,faceUp:true});
+ const backrow1=setBackrow(session,0,trapIds[0],options.backrow1Seat??1,false);
+ const backrow2=setBackrow(session,1,trapIds[1],options.backrow2Seat??3,false);
+ const field=setField(session,0,fieldSpellId,options.fieldSeat??2,false);
+ const actor=session.duel.active[0],event=beginTributeSummon(session,source,actor,options.eventId??'mobius-tribute-1');
+ return {session,source,backrow1,backrow2,field,actor,event};
 }
 
 scenario('baseline: Deck 20–30, mão 6 apenas na End Phase, zonas 3+3, Field Zone separada e Extra 5',()=>{
@@ -377,6 +407,109 @@ scenario('a sessão restaurada por JSON preserva a ativação e seu recibo idemp
  assert.equal(replay.status,'duplicate');
 });
 
+
+scenario('Mobius seleciona até duas Spell/Trap de ambas as equipes e da Field Zone',()=>{
+ const {session,source,backrow1,backrow2,field,event}=mobiusScenario();
+ const plan=adapter.prepareMobiusTributeSummon(session,event,'mobius-two',[backrow1.uid,field.uid]);
+ assert.equal(plan.effect,'mobius');assert.deepEqual(plan.selectedTargets,[backrow1.uid,field.uid]);
+ assert.ok(plan.targetOptions.some(x=>x.uid===backrow2.uid&&x.zone==='backrow'));
+ assert.ok(plan.targetOptions.some(x=>x.uid===field.uid&&x.zone==='field'));
+});
+scenario('Mobius destrói dois alvos e envia cada carta ao Cemitério da equipe proprietária',()=>{
+ const {session,source,backrow1,field,event}=mobiusScenario(),before=inventory(session.duel),beforeHands=hands(session);
+ const plan=adapter.prepareMobiusTributeSummon(session,event,'mobius-destroy-two',[backrow1.uid,field.uid]);
+ clearSummonWindow(session);
+ const result=adapter.resolveMobius(session,plan.activationId);
+ assert.equal(result.status,'destroyed');assert.equal(result.destroyedUids.length,2);
+ assert.ok(session.duel.core.players[1].grave.some(x=>x.uid===backrow1.uid));
+ assert.ok(session.duel.core.players[0].grave.some(x=>x.uid===field.uid));
+ assertConserved(before,beforeHands,session);
+});
+scenario('Mobius pode selecionar uma única Armadilha baixada',()=>{
+ const {session,source,backrow1,event}=mobiusScenario();
+ const plan=adapter.prepareMobiusTributeSummon(session,event,'mobius-one',[backrow1.uid]);
+ clearSummonWindow(session);
+ assert.equal(adapter.resolveMobius(session,plan.activationId).status,'destroyed');
+ assert.ok(session.duel.core.players[1].grave.some(x=>x.uid===backrow1.uid));
+});
+scenario('Mobius rejeita zero, três alvos e monstros como alvo',()=>{
+ const {session,source,backrow1,backrow2,field,event}=mobiusScenario();
+ const monster=deploy(session,1,monsterIds[3],3);
+ assert.throws(()=>adapter.prepareMobiusTributeSummon(session,event,'mobius-zero',[]),/seleção de alvos inválidos/);
+ assert.throws(()=>adapter.prepareMobiusTributeSummon(session,event,'mobius-three',[backrow1.uid,backrow2.uid,field.uid]),/seleção de alvos inválidos/);
+ assert.throws(()=>adapter.prepareMobiusTributeSummon(session,event,'mobius-monster',[monster.uid]),/Spell\/Trap/);
+});
+scenario('Mobius resolve um alvo sobrevivente quando o outro sai do campo',()=>{
+ const {session,source,backrow1,backrow2,event}=mobiusScenario();
+ const plan=adapter.prepareMobiusTributeSummon(session,event,'mobius-partial',[backrow1.uid,backrow2.uid]);
+ clearSummonWindow(session);moveBackrowToGrave(session,0,backrow1.uid);
+ const result=adapter.resolveMobius(session,plan.activationId);
+ assert.equal(result.status,'partial');assert.deepEqual(result.lostUids,[backrow1.uid]);
+ assert.deepEqual(result.destroyedUids,[backrow2.uid]);
+});
+scenario('Mobius não redireciona um alvo que sai e retorna com o mesmo UID',()=>{
+ const {session,source,backrow1,event}=mobiusScenario();
+ const plan=adapter.prepareMobiusTributeSummon(session,event,'mobius-epoch',[backrow1.uid]);
+ clearSummonWindow(session);reenterBackrow(session,0,backrow1.uid);
+ assert.equal(adapter.resolveMobius(session,plan.activationId).status,'target-lost');
+ assert.ok(session.duel.core.players[0].backrow.some(x=>x.uid===backrow1.uid));
+});
+scenario('Mobius preserva a propriedade física de uma Backrow controlada pela equipe adversária',()=>{
+ const {session,source,backrow1,event}=mobiusScenario();
+ assert.equal(backrow1.uid.slice(0,3),'m1:');
+ const plan=adapter.prepareMobiusTributeSummon(session,event,'mobius-stolen',[backrow1.uid]);
+ clearSummonWindow(session);
+ adapter.resolveMobius(session,plan.activationId);
+ assert.ok(session.duel.core.players[1].grave.some(x=>x.uid===backrow1.uid));
+ assert.equal(session.duel.core.players[0].grave.some(x=>x.uid===backrow1.uid),false);
+});
+scenario('Mobius continua resolvendo depois que a fonte deixa o campo',()=>{
+ const {session,source,backrow2,event}=mobiusScenario();
+ const plan=adapter.prepareMobiusTributeSummon(session,event,'mobius-source-leaves',[backrow2.uid]);
+ clearSummonWindow(session);moveMonsterToGrave(session,0,source.uid);
+ assert.equal(adapter.resolveMobius(session,plan.activationId).status,'destroyed');
+});
+scenario('a negação da ativação de Mobius preserva todos os alvos',()=>{
+ const {session,source,backrow1,field,event}=mobiusScenario();
+ const plan=adapter.prepareMobiusTributeSummon(session,event,'mobius-negated',[backrow1.uid,field.uid]);
+ clearSummonWindow(session);
+ const result=adapter.resolveMobius(session,plan.activationId,true);
+ assert.equal(result.status,'activation-negated');
+ assert.ok(session.duel.core.players[0].backrow.some(x=>x.uid===backrow1.uid));
+ assert.equal(session.duel.core.players[0].field.uid,field.uid);
+});
+scenario('Mobius exige um evento de Tribute Summon e não aceita Normal Summon',()=>{
+ const {session,source,backrow1,event}=mobiusScenario();
+ assert.throws(()=>adapter.prepareMobiusTributeSummon(session,{...event,summonType:'normal'},'mobius-normal',[backrow1.uid]),/Tribute Summon/);
+});
+scenario('Mobius não ativa quando o efeito da fonte está negado',()=>{
+ const {session,source,backrow1,event}=mobiusScenario();
+ const negatedAdapter=createTributeTargetDestructionAdapter(lookup,(_duel,uid)=>uid===source.uid);
+ assert.throws(()=>negatedAdapter.prepareMobiusTributeSummon(session,event,'mobius-negated-source',[backrow1.uid]),/negado/);
+});
+scenario('o evento de Mobius não pode ser reutilizado com outro ID de ativação',()=>{
+ const {session,source,backrow1,event}=mobiusScenario();
+ adapter.prepareMobiusTributeSummon(session,event,'mobius-event-first',[backrow1.uid]);
+ assert.throws(()=>adapter.prepareMobiusTributeSummon(session,event,'mobius-event-second',[backrow1.uid]),/duplicado/);
+});
+scenario('um alvo de Mobius que muda de equipe fica inválido sem retarget',()=>{
+ const {session,source,backrow1,event}=mobiusScenario();
+ const plan=adapter.prepareMobiusTributeSummon(session,event,'mobius-team-change',[backrow1.uid]);
+ clearSummonWindow(session);
+ const card=moveBackrowToGrave(session,0,backrow1.uid);
+ session.duel.core.players[1].backrow.push({...card,setTurn:session.duel.core.turn,faceUp:false});
+ synchronizeCardLifetimes(session.duel.core);
+ assert.equal(adapter.resolveMobius(session,plan.activationId).status,'target-lost');
+});
+scenario('Mobius mantém sessão e recibos idempotentes após serialização JSON',()=>{
+ const {session,source,backrow1,event}=mobiusScenario();
+ const plan=adapter.prepareMobiusTributeSummon(session,event,'mobius-json',[backrow1.uid]);
+ clearSummonWindow(session);
+ const restored=JSON.parse(JSON.stringify(session));
+ assert.equal(adapter.resolveMobius(restored,plan.activationId).status,'destroyed');
+ assert.equal(adapter.resolveMobius(restored,plan.activationId).status,'duplicate');
+});
+
 after(()=>{
  const root=path.resolve(__dirname,'..');
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'catalog/engine-v9/manifest.json'),'utf8'));
@@ -386,13 +519,13 @@ after(()=>{
  const ids=new Set(catalog.cards.map(card=>card.id));
  const evidence={
   mission:'M721',passed:completed===scenarioCount,scenarioCount,completed,
-  verifiedCards:completed===scenarioCount?2:0,
-  cardIds:['74131780','51945556'],
+  verifiedCards:completed===scenarioCount?3:0,
+  cardIds:['74131780','51945556','04929256'],
   certifiedCardsBefore:catalog.cards.length,certifiedCardsAfter:catalog.cards.length,
   newCertifications:0,inventoryGrants:0,catalogRevision:manifest.current,
   integratedIntoCentralResolver:false,discordLiveValidated:false,productionChanged:false,
   inventoryConservedChecks:inventoryChecks,
-  cardsAbsentFromEngineCatalog:['74131780','51945556'].every(id=>!ids.has(id))
+  cardsAbsentFromEngineCatalog:['74131780','51945556','04929256'].every(id=>!ids.has(id))
  };
  fs.mkdirSync(path.join(root,'artifacts'),{recursive:true});
  fs.writeFileSync(path.join(root,'artifacts','m721-tribute-target-destruction-results.json'),JSON.stringify(evidence,null,2)+'\n');
