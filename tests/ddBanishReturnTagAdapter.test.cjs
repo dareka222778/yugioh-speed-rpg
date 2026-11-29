@@ -281,15 +281,15 @@ check('um evento de banimento duplicado não pode alterar a origem ou o binding'
 });
 
 check('uma carta fora da Zona Banida não pode ser registrada',()=>{
- const session=setup(),card=take(session.duel,2,fixture.scout);
+ const session=setup(),card=holder(session.duel,2).deck[0];
  const event={eventId:'not-banished',sequence:1,turn:session.duel.core.turn,cardUid:card.uid,
   cardId:card.id,fromZone:'hand',wasFaceUpOnField:false,binding:bindTarget(session.duel.core,card.uid)};
- assert.throws(()=>adapter.recordDdBanishedCard(session,event),/binding físico|Zona da equipe proprietária/);
+ assert.throws(()=>adapter.recordDdBanishedCard(session,event),/Evento físico de banimento inválido/);
 });
 
 check('o evento precisa identificar o ID físico correto',()=>{
  const session=setup(),record=moveToBanish(session,2,fixture.scout,'hand',false,'scout-wrong-id');
- assert.throws(()=>adapter.recordDdBanishedCard(session,{...record.event,eventId:'scout-wrong-id-2',sequence:2,cardId:fixture.other}),/Zona da equipe proprietária/);
+ assert.throws(()=>adapter.recordDdBanishedCard(session,{...record.event,eventId:'scout-wrong-id-2',sequence:2,cardId:fixture.survivor}),/Zona da equipe proprietária/);
 });
 
 check('a carta de outro assento é roteada pelo UID físico e não pelo controlador',()=>{
@@ -302,7 +302,7 @@ check('a carta de outro assento é roteada pelo UID físico e não pelo controla
 check('o limite de mão 6 não é aplicado antes da End Phase nem alterado pelo adapter',()=>{
  const session=setup(),record=moveToBanish(session,2,fixture.scout,'hand',false,'scout-hand-limit');
  const held=holder(session.duel,2);
- for(let i=0;i<2;i++)held.hand.push(held.deck.splice(0,1)[0]);
+ for(let i=0;i<3;i++)held.hand.push(held.deck.splice(0,1)[0]);
  synchronizeCardLifetimes(session.duel.core);
  const event=endPhase(session,'scout-hand-limit-end'),before=snapshot(session.duel);
  const plans=adapter.prepareDdEndPhaseReturns(session,event);
