@@ -355,7 +355,7 @@ scenario('a Field Zone é separada das três Spell/Trap Zones',()=>{
 scenario('quatro monstros em uma equipe excedem as três Monster Zones',()=>{
  const {session}=setup('m721-four-monsters');
  for(let i=0;i<4;i++)deploy(session,0,monsterIds[i],0);
- assert.throws(()=>adapter.createSession(session.duel),/três Monster Zones/);
+ assert.throws(()=>adapter.createSession(session.duel),/limite de zonas/);
 });
 
 scenario('quatro cartas na Backrow excedem as três Spell/Trap Zones',()=>{
