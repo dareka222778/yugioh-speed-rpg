@@ -322,7 +322,7 @@ test('BLS pode escolher o segundo ataque após destruir monstro adversário em b
  source.attacked=session.duel.core.turn;source.attackCount=1;
  const result=secondAttack(session,source,'m1:destroyed-target','m729-battle-second');
  assert.equal(result.status,'second-attack-granted');
- assert.equal(result.attackCountBefore,1);assert.equal(result.attackCountAfter,0);
+ assert.equal(result.attackCountBefore,1);assert.equal(result.attackCountAfter,undefined);assert.equal(source.attacked,0);assert.equal(source.attackCount,undefined);
 });
 
 test('o segundo ataque é opcional e recusa não consome o uso',()=>{
@@ -365,7 +365,7 @@ test('segundo ataque só pode ser usado uma vez por turno',()=>{
  const session=setup(),source=deploy(session,2,0,fixture.bls);
  source.attacked=session.duel.core.turn;source.attackCount=1;
  assert.equal(secondAttack(session,source,'m1:destroyed-target','m729-battle-once').status,'second-attack-granted');
- source.attackCount=1;
+ source.attacked=session.duel.core.turn;source.attackCount=1;
  assert.equal(secondAttack(session,source,'m1:destroyed-target-2','m729-battle-once-again',2).status,'already-used');
 });
 
@@ -373,7 +373,7 @@ test('segunda declaração consome a única permissão extra',()=>{
  const session=setup(),source=deploy(session,2,0,fixture.bls);
  source.attacked=session.duel.core.turn;source.attackCount=1;
  assert.equal(secondAttack(session,source,'m1:destroyed-target','m729-one-extra').status,'second-attack-granted');
- source.attackCount=1;
+ source.attacked=session.duel.core.turn;source.attackCount=1;
  assert.equal(source.effectUsedTurn,session.duel.core.turn);
  assert.equal(source.attackCount,1);
 });

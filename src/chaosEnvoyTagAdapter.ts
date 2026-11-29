@@ -413,7 +413,7 @@ export function executeBlackLusterSecondAttack(
    team,activeSeat:event.activeSeat,sourceOwnerSeat,attackCountBefore:before,
    attackCountAfter:before,replayed:false});
  }
- located.monster.attackCount=0;
+ located.monster.attacked=0;delete located.monster.attackCount;
  assertInventoryUnchanged(beforeInventory,duel);
  return record(session,event,{eventId:event.eventId,sourceUid:event.sourceUid,status:'second-attack-granted',
   team,activeSeat:event.activeSeat,sourceOwnerSeat,attackCountBefore:before,

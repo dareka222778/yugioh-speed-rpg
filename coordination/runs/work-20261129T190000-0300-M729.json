@@ -23,7 +23,7 @@
     "coordination/runs/work-20261129T190000-0300-M729.json"
   ],
   "scope": "Adapter TagDuel clássico 2v2 isolado para Chaos Sorcerer (09596126/CID 5833) e Black Luster Soldier - Envoy of the Beginning (72989439/CID 5835): procedimento LIGHT+DARK do Cemitério compartilhado, banimento de monstro face-up com target binding, bloqueio de ataque, negação de ativação/efeito e segunda declaração consecutiva do BLS. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessão de inventário ou produção.",
-  "nextTask": "Executar CI focada e regressão; corrigir falhas do adapter; revisar semântica de target binding, custo compartilhado, proprietário físico e ataque extra; abrir PR draft após CI focada verde. Integrar somente após handoff explícito.",
+  "nextTask": "Rerun CI focused after attack-counter invariant fix; inspect all 43 tests, audit and full repository regression; then reconcile PR.",
   "nextWindow": "2026-11-29T23:30:00-03:00",
   "ownerRules": {
     "mainDeckMin": 20,
@@ -52,9 +52,9 @@
     }
   ],
   "tests": {
-    "focused": "not run",
-    "typecheck": "not run",
-    "build": "not run",
+    "focused": "first run: 39/43 passed; 4 failed due attackCount=0 invariant; fix committed, rerun pending",
+    "typecheck": "success on commit aa8ce3a",
+    "build": "success on commit aa8ce3a",
     "audit": "not run",
     "fullRegression": "not run",
     "discordLive": false
@@ -92,6 +92,7 @@
     "Criação da branch isolada e reserva M729",
     "Adapter inicial e 41 cenários focados preparados; execução CI ainda pendente",
     "Correção de ownership do Cemitério compartilhado e atualização da suíte para 42 cenários",
-    "Correção da diferença de alvo face-up entre Chaos Sorcerer e BLS; segundo ataque usa o contrato accepted; teste adicional de alvo face-down do BLS"
+    "Correção da diferença de alvo face-up entre Chaos Sorcerer e BLS; segundo ataque usa o contrato accepted; teste adicional de alvo face-down do BLS",
+    "CI identificou quatro invariantes de contador de ataque; correção para reset de attacked/attackCount sem violar duelIntegrity"
   ]
 }

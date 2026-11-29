@@ -69,7 +69,7 @@
   },
   "limitations": [
     "The adapter is isolated and not wired into the central resolver or card catalog.",
-    "The BLS second-attack adapter resets attackCount to grant exactly one additional declaration; integration must preserve this contract in the host resolver.",
+    "O segundo ataque reseta attacked para 0 e remove attackCount, permitindo uma nova declaração sob o limite padrão de um ataque. A integração central deve verificar a composição com outros efeitos de múltiplos ataques e aplicar o teto correto.",
     "No live Discord or hosting validation was performed."
   ]
 }
