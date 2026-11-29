@@ -40,17 +40,18 @@
   },
   "verification": {
     "localNodeTest": {
-      "tests": 6,
-      "pass": 6,
+      "tests": 9,
+      "pass": 9,
       "fail": 0,
       "command": "node --test tests/reservationOverlapAudit.test.cjs"
     },
     "cliFixture": {
-      "cardOverlaps": 2,
+      "reservationCardOverlaps": 2,
+      "openPullRequestCardOverlaps": 1,
       "strictModeExitCode": 1,
       "verified": true
     },
-    "workflow": "pending"
+    "workflow": "initial reservation-only workflow 46288155059 succeeded; PR-aware workflow rerun pending"
   },
   "engineV9": {
     "certifiedBaseline": 969,
@@ -66,6 +67,26 @@
   "limitations": [
     "O relatório extrai IDs de oito dígitos do escopo e de campos estruturados; colisões exigem revisão humana.",
     "A auditoria não distingue, por si só, carta principal de carta mencionada como dependência; não libera reservas.",
-    "Nenhuma integração central ou certificação foi executada."
+    "Nenhuma integração central ou certificação foi executada.",
+    "A varredura de PRs é baseada em passcodes de oito dígitos em título/corpo e é advisory; referências a cartas auxiliares podem gerar falsos positivos."
+  ],
+  "observedOpenPullRequestOverlaps": [
+    {
+      "cardId": "86988864",
+      "cardName": "3-Hump Lacooda",
+      "pullRequests": [
+        {
+          "number": 380,
+          "mission": "M432",
+          "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/380"
+        },
+        {
+          "number": 464,
+          "mission": "M517",
+          "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/464"
+        }
+      ],
+      "status": "owner-resolution-required"
+    }
   ]
 }

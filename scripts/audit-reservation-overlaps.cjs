@@ -59,7 +59,37 @@ function collectOverlaps(reservations, selector) {
     .map(([value, owners]) => ({ value, reservations: [...owners.values()].sort((a, b) => a.runId.localeCompare(b.runId)) }));
 }
 
-function auditReservations(reservations) {
+
+function extractPullRequestCardIds(pullRequest) {
+  const text = `${pullRequest?.title ?? ''}\n${pullRequest?.body ?? ''}`;
+  return [...new Set([...text.matchAll(/\b(\d{8})\b/g)].map(match => match[1]))].sort();
+}
+
+function auditPullRequests(pullRequests, options = {}) {
+  if (!Array.isArray(pullRequests)) throw new TypeError('pullRequests precisa ser um array.');
+  const excluded = new Set(options.excludeHeadBranches ?? []);
+  const groups = new Map();
+  for (const pullRequest of pullRequests) {
+    const headRefName = pullRequest?.headRefName ?? pullRequest?.head?.ref ?? null;
+    if (headRefName && excluded.has(headRefName)) continue;
+    const identity = {
+      number: Number.isInteger(pullRequest?.number) ? pullRequest.number : null,
+      title: typeof pullRequest?.title === 'string' ? pullRequest.title : 'untitled PR',
+      headRefName,
+      headRefOid: pullRequest?.headRefOid ?? pullRequest?.head?.sha ?? null,
+    };
+    for (const cardId of extractPullRequestCardIds(pullRequest)) {
+      if (!groups.has(cardId)) groups.set(cardId, new Map());
+      groups.get(cardId).set(identity.number ?? `${identity.title}:${identity.headRefName}`, identity);
+    }
+  }
+  return [...groups.entries()]
+    .filter(([, owners]) => owners.size > 1)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([cardId, owners]) => ({ cardId, pullRequests: [...owners.values()].sort((a, b) => (a.number ?? 0) - (b.number ?? 0)) }));
+}
+
+function auditReservations(reservations, options = {}) {
   if (!Array.isArray(reservations)) throw new TypeError('activeReservations precisa ser um array.');
   const cardOverlaps = collectOverlaps(reservations, extractCardIds);
   const fileOverlaps = collectOverlaps(reservations, reservation =>
@@ -68,19 +98,22 @@ function auditReservations(reservations) {
       : []
   );
   const ids = new Set(reservations.flatMap(extractCardIds));
+  const pullRequestOverlaps = auditPullRequests(options.pullRequests ?? [], { excludeHeadBranches: options.excludeHeadBranches ?? [] });
   return {
     format: 1,
     advisoryOnly: true,
-    requiresExplicitOwnerResolution: cardOverlaps.length > 0 || fileOverlaps.length > 0,
-    status: cardOverlaps.length > 0 || fileOverlaps.length > 0 ? 'review-required' : 'clear',
+    requiresExplicitOwnerResolution: cardOverlaps.length > 0 || fileOverlaps.length > 0 || pullRequestOverlaps.length > 0,
+    status: cardOverlaps.length > 0 || fileOverlaps.length > 0 || pullRequestOverlaps.length > 0 ? 'review-required' : 'clear',
     totals: {
       activeReservations: reservations.length,
       distinctCardIdsMentioned: ids.size,
       cardIdOverlaps: cardOverlaps.length,
       reservedFileOverlaps: fileOverlaps.length,
+      pullRequestCardOverlaps: pullRequestOverlaps.length,
     },
     cardOverlaps: cardOverlaps.map(item => ({ cardId: item.value, reservations: item.reservations })),
     reservedFileOverlaps: fileOverlaps.map(item => ({ path: item.value, reservations: item.reservations })),
+    pullRequestOverlaps,
     policy: {
       noAutomaticReservationRelease: true,
       noAutomaticCardCertification: true,
@@ -94,7 +127,14 @@ function main(argv) {
   const root = process.cwd();
   const statePath = path.join(root, 'coordination', 'state.json');
   const state = JSON.parse(fs.readFileSync(statePath, 'utf8'));
-  const report = auditReservations(state.activeReservations ?? []);
+  const prsIndex = argv.indexOf('--prs-json');
+  const pullRequests = prsIndex >= 0 && argv[prsIndex + 1]
+    ? JSON.parse(fs.readFileSync(path.resolve(root, argv[prsIndex + 1]), 'utf8'))
+    : [];
+  const excludedBranches = [];
+  const excludeIndex = argv.indexOf('--exclude-head-branch');
+  if (excludeIndex >= 0 && argv[excludeIndex + 1]) excludedBranches.push(argv[excludeIndex + 1]);
+  const report = auditReservations(state.activeReservations ?? [], { pullRequests, excludeHeadBranches: excludedBranches });
   const jsonIndex = argv.indexOf('--json');
   if (jsonIndex >= 0 && argv[jsonIndex + 1]) {
     const outputPath = path.resolve(root, argv[jsonIndex + 1]);
@@ -107,4 +147,4 @@ function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2));
 
-module.exports = { auditReservations, extractCardIds };
+module.exports = { auditReservations, auditPullRequests, extractCardIds, extractPullRequestCardIds };
