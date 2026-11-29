@@ -320,7 +320,7 @@ export function createTributeTargetDestructionAdapter(lookup:TributeDestructionL
    selectedUids.length<1||selectedUids.length>2||new Set(selectedUids).size!==selectedUids.length||
    Object.hasOwn(session.pending,activationId)||Object.hasOwn(session.resolved,activationId)||
    Object.hasOwn(session.mobiusResolved,activationId)||Object.hasOwn(session.eventReceipts,event.eventId)){
-   throw new Error('Evento de Mobius ou seleção de alvos inválidos.');
+   throw new Error('Evento de Mobius duplicado ou seleção de alvos inválida.');
   }
   const duel=session.duel,core=duel.core,pending=core.pending;
   if((core.phase!=='response'&&core.phase!=='choice')||pending.kind!=='summon'||!pending.triggersQueued||
