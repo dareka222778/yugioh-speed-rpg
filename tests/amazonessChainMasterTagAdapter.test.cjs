@@ -212,7 +212,7 @@ test('a inspeção não expõe a mão privada do parceiro inativo do oponente',(
  assert.ok(view.every(card=>!card.uid.startsWith('m3:')));
 });
 
-test('a mão consultada preserva o proprietário físico e separa o destino da transferência',()=>{
+test('a mão consultada preserva o proprietário físico e o assento ativo que a segura',()=>{
  const session=setup(),{plan}=prepare(session);
  const card=putInHand(session,1,1,fixture.otherMonster);
  const view=adapter.getAmazonessChainMasterPrivateHandView(session,plan.eventId,plan.sourceUid,0);
@@ -300,12 +300,12 @@ test('uma carta que saiu e voltou à mão perde o binding antigo',()=>{
  assert.equal(result.public.status,'stale-choice');
 });
 
-test('uma carta transferida para outra mão não pode ser escolhida pela opção antiga',()=>{
+test('uma carta que saiu da mão do oponente não pode ser escolhida pela opção antiga',()=>{
  const session=setup(),{plan}=prepare(session);
  const card=putInHand(session,1,1,fixture.monster);
  adapter.getAmazonessChainMasterChoiceOptions(session,plan.eventId,plan.sourceUid,0);
  const opponent=holder(session.duel,1),index=opponent.hand.findIndex(value=>value.uid===card.uid);
- const [moved]=opponent.hand.splice(index,1);holder(session.duel,3).hand.push(moved);
+ const [moved]=opponent.hand.splice(index,1);opponent.deck.push(moved);
  synchronizeCardLifetimes(session.duel.core);
  const result=adapter.resolveAmazonessChainMasterEffect(session,plan.eventId,plan.sourceUid,0,card.uid);
  assert.equal(result.public.status,'stale-choice');
