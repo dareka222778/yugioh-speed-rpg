@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
-const {createTagDuel,tagInventory,publicTagDuel}=require('../dist/tagDuel');
+const {createTagDuel,stepTagDuel,tagInventory,publicTagDuel}=require('../dist/tagDuel');
 const {enabledCardIds,engineCard,getDuelCard}=require('../dist/effectRegistry');
 const {bindTarget,synchronizeCardLifetimes}=require('../dist/cardLifetime');
 const {rulesFor}=require('../dist/rulesProfile');
@@ -198,7 +198,9 @@ test('The Hunter não declara quando o efeito está negado',()=>{
 });
 
 test('The Hunter exige Invocação-Normal neste turno',()=>{
- const session=setup(),source=addMonster(session,0,0,fixture.hunter,{entered:0,lastSummonedTurn:0});
+ const session=setup(),source=addMonster(session,0,0,fixture.hunter);
+ session.duel=stepTagDuel(session.duel,'m0',{kind:'end'});
+ assert.notEqual(session.duel.core.turn,source.lastSummonedTurn);
  assert.equal(adapter.prepareHunterDeclaration(session,hunterDeclaration(session,source)).status,'not-summoned-this-turn');
 });
 
@@ -295,7 +297,7 @@ test('Rocket Warrior recebe proteção somente na própria Battle Phase',()=>{
 });
 
 test('Rocket Warrior não recebe proteção durante a Battle Phase adversária',()=>{
- const session=setup(),source=addMonster(session,0,0,fixture.rocket),target=addMonster(session,1,1,fixture.warrior);
+ const session=setup({first:1}),source=addMonster(session,0,0,fixture.rocket),target=addMonster(session,1,1,fixture.warrior);
  setBattle(session,1);
  assert.equal(adapter.resolveRocketWarriorBattleProtection(session,rocketProtection(session,source,target)).status,'inactive');
 });
@@ -420,10 +422,10 @@ test('todos os adaptadores preservam inventário, estado público e mãos dos qu
  const session=setup();
  const hunter=addMonster(session,0,0,fixture.hunter),amazoness=addMonster(session,0,0,fixture.amazoness);
  const rocket=addMonster(session,0,0,fixture.rocket),target=addMonster(session,1,1,fixture.dragon);
+ setBattle(session,0);
  const beforeInventory=inventory(session),beforePublic=JSON.stringify(publicTagDuel(session.duel));
  adapter.prepareHunterDeclaration(session,hunterDeclaration(session,hunter));
  adapter.calculateHunterAtkBonus(session,hunterBattle(session,hunter,target,{sequence:2}));
- setBattle(session,0);
  adapter.resolveRocketWarriorBattleProtection(session,rocketProtection(session,rocket,target));
  adapter.resolveRocketWarriorAfterDamage(session,rocketAfterDamage(session,rocket,target,{sequence:3}));
  adapter.redirectAmazonessBattleDamage(session,amazonessDamage(session,amazoness,target,{sequence:4}));
