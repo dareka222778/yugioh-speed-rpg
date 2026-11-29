@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "mission": "M713",
+  "status": "candidate-tests-authored-awaiting-ci",
+  "card": {
+    "id": "58551308",
+    "name": "Spear Cretin",
+    "konamiCid": 4923,
+    "firstTCGRelease": "2002-09-16",
+    "set": "MRL-087 / Magic Ruler",
+    "officialText": "FLIP: When this card is sent to the Graveyard after being flipped, each player selects 1 monster from their Graveyard, and Special Summons it in face-up Attack Position or face-down Defense Position.",
+    "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4923&ope=2&request_locale=en"
+  },
+  "tagDuelInterpretation": {
+    "teams": 2,
+    "sharedFieldAndGraveyard": true,
+    "selectionsPerResolution": 2,
+    "selectionPolicy": "one monster per team shared Graveyard",
+    "reason": "The engine models two shared team fields/Graveyards, not four separate physical Graveyards; each selected card retains its physical owner UID."
+  },
+  "behavior": {
+    "trigger": "after this card has been flipped face-up and physically moved from Monsters to its owner's shared Graveyard",
+    "choices": "each team chooses one eligible monster from its current shared Graveyard at resolution time",
+    "summonPositions": [
+      "face-up Attack Position",
+      "face-down Defense Position"
+    ],
+    "zones": "a team with no free Monster Zone cannot summon",
+    "staleChoice": "a card that leaves its Graveyard before resolution is no longer selectable",
+    "fusionRitual": "must have been properly Summoned before revival"
+  },
+  "behaviorTests": {
+    "path": "tests/spearCretinTagAdapter.test.cjs",
+    "authoredCases": 32,
+    "passedCases": 0,
+    "failedCases": 0,
+    "engineBehaviorCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "engineCertifiedAfter": 969,
+    "newEngineCertified": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "handLimit": 6,
+    "handCheck": "end",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "extraDeckMax": 5
+  },
+  "integrity": {
+    "physicalUidAndEpochBindings": true,
+    "teamControllerPreserved": true,
+    "idempotentEventReplay": true,
+    "inventoryGranted": 0,
+    "inventoryMutation": false,
+    "playerDataMutation": false
+  },
+  "admission": {
+    "playable": false,
+    "duelDefinition": false,
+    "enabled": false,
+    "engineCertified": false
+  },
+  "integration": {
+    "centralResolver": false,
+    "monsterEffectsRegistry": false,
+    "cardMetadata": false,
+    "cardCertifications": false,
+    "releasedCardIds": false,
+    "discordCommands": false,
+    "sqlite": false,
+    "production": false
+  },
+  "verification": {
+    "focusedTests": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "blockers": [
+    "Central handoff requested on PR #17 (comment 7248939370); no central files changed.",
+    "One choice per shared team is the explicit TagDuel adaptation; this is not four independent physical-player Graveyards."
+  ]
+}
