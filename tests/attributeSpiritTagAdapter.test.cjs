@@ -238,7 +238,7 @@ test('Aqua Spirit muda a posição na janela Standby do oponente e bloqueia nova
  const before=inventory(x.session.duel),result=adapter.resolveAttributeSpiritPositionChange(x.session,event);
  const target=x.session.duel.core.players[1].monsters.find(card=>card.uid===x.target.uid);
  assert.equal(result.status,'changed');assert.equal(target.position,'def');assert.equal(target.changed,4);
- assert.equal(target.positionLockedThrough,4);assert.deepEqual(inventory(x.session.duel),before);
+ assert.equal(target.positionLockedThrough,4);assert.equal(x.session.duel.core.players[0].monsters.find(card=>card.uid===x.sourceUid).effectUsedTurn,4);assert.deepEqual(inventory(x.session.duel),before);
  assert.equal(tag.tagActions(x.session.duel,'p1').some(action=>action.kind==='position'&&action.card===target.uid),false);
  const replay=adapter.resolveAttributeSpiritPositionChange(x.session,event);
  assert.equal(replay.replayed,true);assert.equal(replay.sequence,result.sequence);
@@ -287,7 +287,7 @@ test('Garuda muda a posição na janela End Phase do oponente, uma vez por turno
  const result=adapter.resolveAttributeSpiritPositionChange(x.session,event);
  const target=x.session.duel.core.players[1].monsters.find(card=>card.uid===x.target.uid);
  assert.equal(result.status,'changed');assert.equal(target.position,'def');assert.equal(target.changed,4);
- assert.equal(target.positionLockedThrough,undefined);
+ assert.equal(target.positionLockedThrough,undefined);assert.equal(x.session.duel.core.players[0].monsters.find(card=>card.uid===x.sourceUid).effectUsedTurn,4);
  const again=positionEvent(x.session,x.sourceUid,x.target.uid,'opponent-end','garuda-end-again');
  assert.equal(adapter.resolveAttributeSpiritPositionChange(x.session,again).status,'already-used');
 });

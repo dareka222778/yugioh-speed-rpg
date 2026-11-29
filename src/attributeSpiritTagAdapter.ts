@@ -82,7 +82,6 @@ export type AttributeSpiritSession={
  isNegated:(state:TagDuel,uid:string)=>boolean;
  lastSequence:number;
  receipts:Map<string,StoredReceipt>;
- used:Map<string,number>;
 };
 
 const isTeam=(value:unknown):value is SpiritTeam=>value===0||value===1;
@@ -212,7 +211,7 @@ export function createAttributeSpiritSession(
  isNegated:(state:TagDuel,uid:string)=>boolean=(state,uid)=>monsterEffectsNegated(state.core,uid)
 ):AttributeSpiritSession{
  assertAttributeSpiritRules(input);assertLookup(lookup);
- return {duel:structuredClone(input),lookup,isNegated,lastSequence:0,receipts:new Map(),used:new Map()};
+ return {duel:structuredClone(input),lookup,isNegated,lastSequence:0,receipts:new Map()};
 }
 
 export function isAttributeSpiritSpecialSummonOnly(id:string,lookup:SpiritLookup=createExactAttributeSpiritLookup()):boolean{
@@ -324,16 +323,16 @@ export function resolveAttributeSpiritPositionChange(
   throw new Error('A carta não possui efeito de posição nesta janela do turno oponente.');
  }
  if(session.isNegated(state,event.sourceUid))throw new Error('Efeito Attribute Spirit negado antes da ativação.');
- const usedKey=event.sourceUid+':'+event.sourceBinding.epoch;
- if(session.used.get(usedKey)===event.turn){
+ if(sourceFound.monster.effectUsedTurn===event.turn){
   const result:SpiritPositionResult={status:'already-used',state,sourceUid:event.sourceUid,targetUid:event.targetUid,
    position:null,lockedThrough:null,sequence:0,replayed:false};
   return store(session,event.eventId,hash,result);
  }
  // A target that left the field after activation makes the effect resolve without changing position.
  if(!targetBindingValid(state.core,event.targetBinding)){
-  session.used.set(usedKey,event.turn);
-  const result:SpiritPositionResult={status:'no-target',state,sourceUid:event.sourceUid,targetUid:event.targetUid,
+  const next=structuredClone(state),nextSource=findMonster(next,event.sourceUid)!.monster;
+  nextSource.effectUsedTurn=event.turn;session.duel=next;assertAttributeSpiritRules(next);
+  const result:SpiritPositionResult={status:'no-target',state:next,sourceUid:event.sourceUid,targetUid:event.targetUid,
    position:null,lockedThrough:null,sequence:0,replayed:false};
   return store(session,event.eventId,hash,result);
  }
@@ -342,13 +341,15 @@ export function resolveAttributeSpiritPositionChange(
   !canChangePosition(targetFound.monster,event.turn)){
   throw new Error('Alvo deve ser Monstro face-up do oponente que ainda pode mudar de posição.');
  }
- session.used.set(usedKey,event.turn);
  if(event.effectNegated){
-  const result:SpiritPositionResult={status:'effect-negated',state,sourceUid:event.sourceUid,targetUid:event.targetUid,
+  const next=structuredClone(state),nextSource=findMonster(next,event.sourceUid)!.monster;
+  nextSource.effectUsedTurn=event.turn;session.duel=next;assertAttributeSpiritRules(next);
+  const result:SpiritPositionResult={status:'effect-negated',state:next,sourceUid:event.sourceUid,targetUid:event.targetUid,
    position:targetFound.monster.position,lockedThrough:null,sequence:0,replayed:false};
   return store(session,event.eventId,hash,result);
  }
  const before=inventorySnapshot(state),next=structuredClone(state),nextTarget=findMonster(next,event.targetUid)!.monster;
+ const nextSource=findMonster(next,event.sourceUid)!.monster;nextSource.effectUsedTurn=event.turn;
  nextTarget.position=nextTarget.position==='atk'?'def':'atk';nextTarget.changed=event.turn;
  if(definition!.effect==='aqua-position')nextTarget.positionLockedThrough=event.turn;
  synchronizeCardLifetimes(next.core);assertAttributeSpiritRules(next);
