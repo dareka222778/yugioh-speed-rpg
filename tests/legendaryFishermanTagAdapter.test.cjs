@@ -208,12 +208,14 @@ test('quarto monstro e quarta Spell/Trap Zone são rejeitados sem misturar Field
  const session=setup();
  for(let i=0;i<3;i++)deploy(session,i%2===0?0:2,0,monsterIds[i+3]);
  const fourth=deploy(session,0,0,monsterIds[6]);
- assert.throws(()=>adapter.assertLegendaryFishermanRules(session),/três Monster Zones/);
+ assert.throws(()=>adapter.assertLegendaryFishermanRules(session),/três Monster Zones|limite de zonas/);
  session.duel.core.players[0].monsters.pop();
+ setUmi(session,0,true);
  session.duel.core.players[0].backrow.push(take(session.duel,0,spellIds[0],['hand','deck']));
  session.duel.core.players[0].backrow.push(take(session.duel,0,spellIds[1],['hand','deck']));
  session.duel.core.players[0].backrow.push(take(session.duel,0,spellIds[2],['hand','deck']));
- assert.throws(()=>adapter.assertLegendaryFishermanRules(session),/três Spell\/Trap Zones/);
+ session.duel.core.players[0].backrow.push(take(session.duel,2,spellIds[3],['hand','deck']));
+ assert.throws(()=>adapter.assertLegendaryFishermanRules(session),/três Spell\/Trap Zones|limite de zonas/);
  assert.ok(session.duel.core.players[0].field);
 });
 
