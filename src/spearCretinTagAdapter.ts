@@ -143,7 +143,7 @@ function eligibleMonster(card:CardRef):boolean{
  if((info.fusion||info.ritual)&&card.properlySummoned!==true)return false;
  return true;
 }
-function targetOptions(session:SpearCretinSession,plan:SpearCretinPlan):SpearCretinTeamOptions[]{
+function targetOptions(session:SpearCretinSession):SpearCretinTeamOptions[]{
  const result:SpearCretinTeamOptions[]=[];
  for(let team=0;team<2;team++){
   const monsterZonesAvailable=Math.max(0,3-session.duel.core.players[team].monsters.length);
@@ -205,7 +205,7 @@ export function listSpearCretinChoiceOptions(
  assertSession(session);assertId(triggerId,'Trigger Spear Cretin');
  const plan=session.pending[triggerId];
  if(!plan)throw new Error('Trigger Spear Cretin não foi preparado.');
- return structuredClone(targetOptions(session,plan));
+ return structuredClone(targetOptions(session));
 }
 
 export function resolveSpearCretinTrigger(
@@ -223,11 +223,12 @@ export function resolveSpearCretinTrigger(
  if(effectNegated)status='effect-negated';
  else if(session.duel.core.turn!==plan.turn)status='stale-turn';
  else{
-  const options=targetOptions(session,plan),byTeam=new Map(options.map(option=>[option.team,option]));
+  const options=targetOptions(session),byTeam=new Map(options.map(option=>[option.team,option]));
   const seenTeams=new Set<number>(),seenUids=new Set<string>();
   for(const choice of choices){
    if(!choice||!Number.isInteger(choice.team)||choice.team<0||choice.team>1||
     !['atk','def'].includes(choice.position))throw new Error('Escolha de equipe/posição inválida.');
+   assertId(choice.uid,'UID de monstro escolhido');
    if(seenTeams.has(choice.team)||seenUids.has(choice.uid))throw new Error('Equipe ou monstro selecionado em duplicidade.');
    seenTeams.add(choice.team);seenUids.add(choice.uid);
   }
