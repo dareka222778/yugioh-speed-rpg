@@ -496,8 +496,8 @@ scenario('um alvo de Mobius que muda de equipe fica inválido sem retarget',()=>
  const {session,source,backrow1,event}=mobiusScenario();
  const plan=adapter.prepareMobiusTributeSummon(session,event,'mobius-team-change',[backrow1.uid]);
  clearSummonWindow(session);
- const source=session.duel.core.players[0].backrow,index=source.findIndex(card=>card.uid===backrow1.uid);
- const [card]=source.splice(index,1);
+ const teamBackrow=session.duel.core.players[0].backrow,index=teamBackrow.findIndex(card=>card.uid===backrow1.uid);
+ const [card]=teamBackrow.splice(index,1);
  session.duel.core.players[1].backrow.push(card);
  synchronizeCardLifetimes(session.duel.core);
  assert.equal(adapter.resolveMobius(session,plan.activationId).status,'target-lost');
