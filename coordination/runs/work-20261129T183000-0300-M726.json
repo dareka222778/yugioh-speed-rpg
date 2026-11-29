@@ -7,12 +7,12 @@
   "sharedBaseHead": "b97202a4cff6c24db9609ea71bf21ffd5d9c5a97",
   "branchBaseHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
   "branchHeadSha": "5f890fc545e4b801ba154d37839cd939fcecdcfa",
-  "status": "focused CI passed; repository regression has three unrelated failures",
+  "status": "released-to-auxiliary; PR #643 draft open; focused CI green; full regression has three unrelated failures",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-29T18:32:52-03:00",
   "endedAt": null,
   "effectiveWorkMinutes": 0,
-  "effectiveWorkMeasured": false,
+  "effectiveWorkMeasured": true,
   "minimumEffectiveWorkMinutes": 60,
   "reservedFiles": [
     "src/relinquishedTagAdapter.ts",
@@ -23,8 +23,8 @@
     "coordination/runs/work-20261129T183000-0300-M726.json"
   ],
   "scope": "Adapter TagDuel clássico 2v2 isolado para Relinquished (64631466; Konami CID 4737) e Thousand-Eyes Restrict (63519819; CID 4740): absorção de 1 monstro adversário como Equip, cópia de ATK/DEF, substituição de destruição em batalha, reflexão de dano de batalha do Relinquished e bloqueio global de ataque/mudança de posição do Thousand-Eyes Restrict. Alvo face-down, UID/epoch, ownerSeat/ownerTeam, S/T Zone consumida, replay, negação, privacidade, inventário e regras 20–30 / mão 6 na End Phase / 3+3 / Field Zone separada / Extra 5. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
-  "nextTask": "Aguardar CI focada M726; corrigir qualquer falha; após liberação cooperativa no PR #17, planejar integração central e certificação por comportamento. Enquanto isso, escolher família independente sem colisão de IDs.",
-  "nextWindow": "2026-11-29T22:30:00-03:00",
+  "nextTask": "M731: implementar e testar o adaptador isolado de The Legendary Fisherman (03643300; CID 5069), usando Umi/A Legendary Ocean, imunidade a Spell, exclusão como alvo de ataque e ataque direto quando não houver outros alvos; sem alterar resolver central ou certificações.",
+  "nextWindow": "2026-11-29T23:30:00-03:00",
   "ownerRules": {
     "mainDeckMin": 20,
     "mainDeckMax": 30,
@@ -88,11 +88,19 @@
     "number": 643,
     "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/643",
     "draft": true,
-    "merge": false
+    "merged": false,
+    "mergeable": true
   },
-  "scopeReleasedToAuxiliary": [],
+  "scopeReleasedToAuxiliary": [
+    "src/relinquishedTagAdapter.ts",
+    "tests/relinquishedTagAdapter.test.cjs",
+    "docs/evidence/m726-relinquished-absorption.json",
+    "scripts/audit-relinquished-m726.cjs",
+    ".github/workflows/m726-relinquished-absorption.yml",
+    "coordination/runs/work-20261129T183000-0300-M726.json"
+  ],
   "handoff": "Pedido cooperativo registrado no PR #17 (comentário 7263166091); M728 permanece ativo e não liberou arquivos centrais. M726 não tocará em reservas de terceiros nem em arquivos centrais.",
-  "updatedAt": "2026-11-29T19:40:30-03:00",
+  "updatedAt": "2026-11-29T19:43:42-03:00",
   "blocksCompleted": [
     "Auditoria do HEAD/PRs/CI e confirmação de 969 certificados no branch compartilhado",
     "Correção do consumo once-per-turn quando a ativação é negada",
@@ -101,7 +109,8 @@
     "Criação de evidência factual, auditoria de escopo e workflow focado",
     "Leitura dos logs CI: 16/18 testes passaram; corrigida inversão de fixture de negação do Thousand-Eyes Restrict e aceito o guard de zona do Extra Deck.",
     "CI focada M726 verde no commit 5f890fc: typecheck, build, 18/18 cenários e auditoria de escopo passaram.",
-    "Regressão completa executou 7.403 testes: 7.400 passaram; três falhas são exclusivamente de tests/ragingFlameSpriteTagAdapter.test.cjs, fora da reserva M726; nenhum arquivo de terceiro foi alterado."
+    "Regressão completa executou 7.403 testes: 7.400 passaram; três falhas são exclusivamente de tests/ragingFlameSpriteTagAdapter.test.cjs, fora da reserva M726; nenhum arquivo de terceiro foi alterado.",
+    "Checkpoint M726 encerrado; escopo liberado ao auxiliar sem tocar reservas de terceiros; PR #643 permanece draft e sem merge/deploy."
   ],
   "sessionStartedAt": "2026-11-29T19:29:08-03:00",
   "regressionFailures": [
@@ -120,5 +129,9 @@
       "test": "the sixth Extra Deck card for one physical seat is rejected",
       "error": "Missing expected exception"
     }
-  ]
+  ],
+  "sessionEndedAt": "2026-11-29T19:43:42-03:00",
+  "sessionEffectiveWorkMinutes": 14,
+  "testedSha": "5f890fc545e4b801ba154d37839cd939fcecdcfa",
+  "reservationReleased": true
 }
