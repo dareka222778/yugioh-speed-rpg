@@ -274,7 +274,7 @@ test('a seven-card hand is preserved until the End Phase check',()=>{
   const card=held.deck.shift();assert.ok(card);held.hand.push(card);synchronizeCardLifetimes(session.duel.core);
  }
  assert.equal(held.hand.length,7);
- const source=addMonster(session,0,0,fixture.dark),target=addMonster(session,1,1,fixture.target);
+ const source=addMonster(session,2,0,fixture.dark),target=addMonster(session,1,1,fixture.target);
  const event=eventFor(session,source,target,{eventId:'seven-card-hand'});
  const prepared=adapter.prepareDarkJeroidSummon(session,event);
  assert.equal(adapter.resolveDarkJeroidSummon(session,prepared.plan.triggerId).status,'resolved');
