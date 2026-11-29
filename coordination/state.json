@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
-  "updatedAt": "2026-11-29T19:43:42-03:00",
+  "observedHead": "360740d3905ceaf86fcc07a8832bc9c97daed94d",
+  "updatedAt": "2026-11-29T19:50:00-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1512,7 +1512,7 @@
       "conditionalHeadUpdate": true,
       "sharedBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
       "branchBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
-      "branchHeadSha": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+      "branchHeadSha": "8320b1b436db9ba06c48671ebdbcd6af532cc548",
       "reservedFiles": [
         "src/legendaryFishermanTagAdapter.ts",
         "tests/legendaryFishermanTagAdapter.test.cjs",
@@ -1528,7 +1528,9 @@
       "startedAt": "2026-11-29T19:43:42-03:00",
       "nextTask": "Implementar o adapter e suíte determinística para Umi/A Legendary Ocean, negação, alvo de ataque, fallback de ataque direto, face-down, Spell vs Trap/Monster, ambas equipes, snapshots privados/inventário e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5.",
       "nextWindow": "2026-11-29T23:30:00-03:00",
-      "handoff": "Nenhum conflito com M729/M727: arquivos e card ID 03643300 não aparecem nas reservas ativas. Integração central e certificação continuam condicionadas ao handoff explícito do PR #17."
+      "handoff": "Nenhum conflito com M729/M727: arquivos e card ID 03643300 não aparecem nas reservas ativas. Integração central e certificação continuam condicionadas ao handoff explícito do PR #17.",
+      "status": "focused CI rerun pending; first run 14/15 passed and one zone-fixture assertion corrected",
+      "updatedAt": "2026-11-29T19:50:00-03:00"
     }
   ],
   "handoffRequests": [
@@ -35142,7 +35144,7 @@
     "conditionalHeadUpdate": true,
     "sharedBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
     "branchBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
-    "branchHeadSha": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+    "branchHeadSha": "8320b1b436db9ba06c48671ebdbcd6af532cc548",
     "reservedFiles": [
       "src/legendaryFishermanTagAdapter.ts",
       "tests/legendaryFishermanTagAdapter.test.cjs",
@@ -35159,8 +35161,8 @@
     "nextTask": "Implementar o adapter e suíte determinística para Umi/A Legendary Ocean, negação, alvo de ataque, fallback de ataque direto, face-down, Spell vs Trap/Monster, ambas equipes, snapshots privados/inventário e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5.",
     "nextWindow": "2026-11-29T23:30:00-03:00",
     "handoff": "Nenhum conflito com M729/M727: arquivos e card ID 03643300 não aparecem nas reservas ativas. Integração central e certificação continuam condicionadas ao handoff explícito do PR #17.",
-    "status": "reserved-and-implementing",
-    "updatedAt": "2026-11-29T19:43:42-03:00"
+    "status": "focused CI rerun pending; first run 14/15 passed and one zone-fixture assertion corrected",
+    "updatedAt": "2026-11-29T19:50:00-03:00"
   },
   "preparedNextRun": {
     "runId": "work-20261129T233000-0300-M730",
@@ -35184,7 +35186,7 @@
     "conditionalHeadUpdate": true,
     "sharedBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
     "branchBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
-    "branchHeadSha": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+    "branchHeadSha": "8320b1b436db9ba06c48671ebdbcd6af532cc548",
     "reservedFiles": [
       "src/legendaryFishermanTagAdapter.ts",
       "tests/legendaryFishermanTagAdapter.test.cjs",
@@ -35201,8 +35203,8 @@
     "nextTask": "Implementar o adapter e suíte determinística para Umi/A Legendary Ocean, negação, alvo de ataque, fallback de ataque direto, face-down, Spell vs Trap/Monster, ambas equipes, snapshots privados/inventário e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5.",
     "nextWindow": "2026-11-29T23:30:00-03:00",
     "handoff": "Nenhum conflito com M729/M727: arquivos e card ID 03643300 não aparecem nas reservas ativas. Integração central e certificação continuam condicionadas ao handoff explícito do PR #17.",
-    "status": "reserved-and-implementing",
-    "updatedAt": "2026-11-29T19:43:42-03:00"
+    "status": "focused CI rerun pending; first run 14/15 passed and one zone-fixture assertion corrected",
+    "updatedAt": "2026-11-29T19:50:00-03:00"
   },
   "workPrincipalRuns": [
     {
@@ -35683,7 +35685,7 @@
       "conditionalHeadUpdate": true,
       "sharedBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
       "branchBaseHead": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
-      "branchHeadSha": "b70ae6c5c9f84284ea3f30da076bbe0d63a90494",
+      "branchHeadSha": "8320b1b436db9ba06c48671ebdbcd6af532cc548",
       "reservedFiles": [
         "src/legendaryFishermanTagAdapter.ts",
         "tests/legendaryFishermanTagAdapter.test.cjs",
@@ -35700,7 +35702,8 @@
       "nextTask": "Implementar o adapter e suíte determinística para Umi/A Legendary Ocean, negação, alvo de ataque, fallback de ataque direto, face-down, Spell vs Trap/Monster, ambas equipes, snapshots privados/inventário e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5.",
       "nextWindow": "2026-11-29T23:30:00-03:00",
       "handoff": "Nenhum conflito com M729/M727: arquivos e card ID 03643300 não aparecem nas reservas ativas. Integração central e certificação continuam condicionadas ao handoff explícito do PR #17.",
-      "status": "reserved-and-implementing"
+      "status": "focused CI rerun pending; first run 14/15 passed and one zone-fixture assertion corrected",
+      "updatedAt": "2026-11-29T19:50:00-03:00"
     }
   ],
   "parallelAuxiliaryRuns": [
