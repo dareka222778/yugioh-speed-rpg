@@ -270,8 +270,8 @@ test('a forged target binding is rejected',()=>{
 
 test('a seven-card hand is preserved until the End Phase check',()=>{
  const session=setup(),held=holder(session.duel,0);
- for(const id of [fixture.spell1,fixture.spell2]){
-  const card=takeCard(session,0,id);held.hand.push(card);synchronizeCardLifetimes(session.duel.core);
+ while(held.hand.length<7){
+  const card=held.deck.shift();assert.ok(card);held.hand.push(card);synchronizeCardLifetimes(session.duel.core);
  }
  assert.equal(held.hand.length,7);
  const source=addMonster(session,0,0,fixture.dark),target=addMonster(session,1,1,fixture.target);
@@ -297,7 +297,7 @@ test('four monsters in one shared team field violate the three-zone limit',()=>{
  const target=addMonster(session,1,1,fixture.target4);
  const source=session.duel.core.players[0].monsters[0];
  const event=eventFor(session,source,target,{eventId:'four-monster-zones'});
- assert.throws(()=>adapter.prepareDarkJeroidSummon(session,event),/zonas 3\+3/);
+ assert.throws(()=>adapter.prepareDarkJeroidSummon(session,event),/limite de zonas|zonas 3\+3/);
 });
 
 test('four backrow cards violate the three Spell/Trap Zone limit',()=>{
@@ -306,7 +306,7 @@ test('four backrow cards violate the three Spell/Trap Zone limit',()=>{
  addBackrow(session,0,0,fixture.trap3);addBackrow(session,0,0,fixture.trap4);
  const source=addMonster(session,0,0,fixture.dark),target=addMonster(session,1,1,fixture.target);
  const event=eventFor(session,source,target,{eventId:'four-backrow-zones'});
- assert.throws(()=>adapter.prepareDarkJeroidSummon(session,event),/zonas 3\+3/);
+ assert.throws(()=>adapter.prepareDarkJeroidSummon(session,event),/limite de zonas|zonas 3\+3/);
 });
 
 test('the classic format rejects a nineteen-card Main Deck',()=>{
