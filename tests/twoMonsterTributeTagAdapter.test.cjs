@@ -49,9 +49,10 @@ function mainPhase(state,team=0,turn=1){
  state.core.pending={kind:'none'};state.core.chain=[];state.core.damageStep=false;
 }
 function setup(id=adapter.AMAZONESS_ARCHER_ID,seed='default',ownerSeat=0,controllerTeam=0){
- const state=create(seed),source=addSource(state,id,ownerSeat,controllerTeam);
- mainPhase(state,controllerTeam,1);
- return {state,source,session:adapter.createTwoMonsterTributeSession(state)};
+ const duel=create(seed),source=addSource(duel,id,ownerSeat,controllerTeam);
+ mainPhase(duel,controllerTeam,1);
+ const session=adapter.createTwoMonsterTributeSession(duel);
+ return {state:session.duel,source,session};
 }
 function inventory(state){
  return new Map(tag.tagInventory(state).filter(card=>card.entityKind!=='token')
@@ -325,7 +326,7 @@ test('Deck físico abaixo de vinte ou acima de trinta é rejeitado',()=>{
  const short=create('short-deck');holder(short,0).deck.pop();
  assert.throws(()=>adapter.assertTwoMonsterTributeRules(short),/20–30/);
  const long=create('long-deck');
- long.core.players[0].deck.push({uid:'m0:m720-extra-main',id:NORMALS[0]});
+ for(let i=0;i<11;i++)long.core.players[0].deck.push({uid:'m0:m720-extra-main-'+i,id:NORMALS[i]});
  assert.throws(()=>adapter.assertTwoMonsterTributeRules(long),/20–30/);
 });
 
