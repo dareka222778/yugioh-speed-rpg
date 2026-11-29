@@ -1,0 +1,36 @@
+name: M727 reservation overlap audit
+
+on:
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - coordination/state.json
+      - scripts/audit-reservation-overlaps.cjs
+      - tests/reservationOverlapAudit.test.cjs
+      - .github/workflows/m727-reservation-overlap-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test overlap detection
+        run: node --test tests/reservationOverlapAudit.test.cjs
+      - name: Audit active reservations (advisory)
+        run: |
+          mkdir -p artifacts
+          node scripts/audit-reservation-overlaps.cjs --json artifacts/reservation-overlaps.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m727-reservation-overlap-report
+          path: artifacts/reservation-overlaps.json
+          if-no-files-found: ignore
