@@ -42,6 +42,14 @@ function setup(seed='m721-tribute-target',first=0){
  const duel=createTagDuel(players,{classic:true,first,seed});
  return {session:adapter.createSession(duel),adapter};
 }
+function makeDuel(mainCount,extraCount){
+ const normalPool=unique('monster',1000).filter(id=>engineCard(id)?.monsterType==='normal');
+ const main=[...normalPool.slice(0,mainCount-12),...spellIds,...trapIds];
+ const extra=enabledCardIds.filter(id=>engineCard(id)?.fusion).slice(0,extraCount);
+ assert.equal(main.length,mainCount);assert.equal(extra.length,extraCount);
+ const players=[0,1,2,3].map(i=>({id:'d'+i,name:'Deck'+i,cards:[...main],extra:[...extra]}));
+ return createTagDuel(players,{classic:true,seed:'m721-deck-'+mainCount+'-'+extraCount});
+}
 function holder(session,seat){
  return session.duel.active[seat%2]===seat
   ?session.duel.core.players[seat%2]
@@ -169,6 +177,20 @@ scenario('baseline: Deck 20–30, mão 6 apenas na End Phase, zonas 3+3, Field Z
  assert.equal(rules.monsterZones,3);assert.equal(rules.spellTrapZones,3);assert.equal(rules.extraDeckMax,5);
 });
 
+scenario('Deck principal com 30 cartas e Extra Deck com 5 são aceitos',()=>{
+ const duel=makeDuel(30,5),session=adapter.createSession(duel);
+ assertTributeTargetDestructionRules(session.duel);
+ for(const seat of [0,1,2,3]){
+  const held=seat<2?session.duel.core.players[seat]:session.duel.reserves[seat];
+  assert.equal(held.extra.length,5);
+ }
+});
+scenario('Deck principal com 31 cartas é rejeitado',()=>{
+ assert.throws(()=>makeDuel(31,0));
+});
+scenario('Extra Deck com 6 cartas é rejeitado',()=>{
+ assert.throws(()=>makeDuel(20,6));
+});
 scenario('Exiled Force paga o Tributo próprio como custo e oferece alvos dos dois campos',()=>{
  const {session,source,target,actor}=exiledScenario(),before=inventory(session.duel),beforeHands=hands(session);
  const plan=adapter.prepareExiledForce(session,actor,source.uid,'exiled-cost-1');
