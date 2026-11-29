@@ -6,8 +6,8 @@
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedBaseHead": "b97202a4cff6c24db9609ea71bf21ffd5d9c5a97",
   "branchBaseHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
-  "branchHeadSha": null,
-  "status": "focused CI first run found two fixture assertion errors; both corrected; rerun pending",
+  "branchHeadSha": "5f890fc545e4b801ba154d37839cd939fcecdcfa",
+  "status": "focused CI passed; repository regression pending",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-29T18:32:52-03:00",
   "endedAt": null,
@@ -52,11 +52,11 @@
     }
   ],
   "tests": {
-    "focused": "first run: 16 passed, 2 test assertions failed; corrected and rerunning",
+    "focused": "passed 18/18 (run 46318896159)",
     "typecheck": "passed",
     "build": "passed",
-    "audit": "skipped after focused test failure",
-    "fullRegression": "skipped",
+    "audit": "passed",
+    "fullRegression": "in progress; non-blocking",
     "discordLive": false
   },
   "integration": {
@@ -74,7 +74,7 @@
   "counts": {
     "engineCertifiedCards": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
     "scenarioCount": 18,
     "inventoryGrants": 0
   },
@@ -84,17 +84,23 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 643,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/643",
+    "draft": true,
+    "merge": false
+  },
   "scopeReleasedToAuxiliary": [],
   "handoff": "Pedido cooperativo registrado no PR #17 (comentário 7263166091); M728 permanece ativo e não liberou arquivos centrais. M726 não tocará em reservas de terceiros nem em arquivos centrais.",
-  "updatedAt": "2026-11-29T19:36:00-03:00",
+  "updatedAt": "2026-11-29T19:38:46-03:00",
   "blocksCompleted": [
     "Auditoria do HEAD/PRs/CI e confirmação de 969 certificados no branch compartilhado",
     "Correção do consumo once-per-turn quando a ativação é negada",
     "Correção do caso em que a fonte sai ou fica face-down antes da resolução: alvo vai ao GY do dono físico",
     "Ampliação da suíte com cenários de negação da ativação, source-left e source face-down",
     "Criação de evidência factual, auditoria de escopo e workflow focado",
-    "Leitura dos logs CI: 16/18 testes passaram; corrigida inversão de fixture de negação do Thousand-Eyes Restrict e aceito o guard de zona do Extra Deck."
+    "Leitura dos logs CI: 16/18 testes passaram; corrigida inversão de fixture de negação do Thousand-Eyes Restrict e aceito o guard de zona do Extra Deck.",
+    "CI focada M726 verde no commit 5f890fc: typecheck, build, 18/18 cenários e auditoria de escopo passaram."
   ],
   "sessionStartedAt": "2026-11-29T19:29:08-03:00"
 }

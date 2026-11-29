@@ -53,11 +53,11 @@
     "handCheck": "End Phase"
   },
   "tests": {
-    "focused": "pending focused CI",
-    "typecheck": "pending",
-    "build": "pending",
-    "audit": "pending",
-    "fullRegression": "not run",
+    "focused": "passed: 18/18 scenarios (workflow 46318896159)",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "passed",
+    "fullRegression": "running separately; non-blocking",
     "discordLive": false
   },
   "scope": {
@@ -83,5 +83,6 @@
     "Adapter isolado: os dois efeitos ainda não estão ligados aos hooks do resolver central nem ao catálogo de cartas.",
     "Os testes exercitam o contrato do adapter com fixtures físicas já habilitadas; não promovem os IDs ao catálogo nem às certificações engine-v9.",
     "A validação ao vivo no gateway Discord e no host não foi executada."
-  ]
+  ],
+  "verificationStatus": "focused-ci-passed"
 }
