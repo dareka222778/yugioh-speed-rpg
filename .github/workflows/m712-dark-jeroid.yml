@@ -1,0 +1,51 @@
+name: M712 Dark Jeroid TagDuel adapter
+
+on:
+  push:
+    branches:
+      - feat/work-m712-dark-jeroid-summon-atk-20261128
+    paths:
+      - src/darkJeroidTagAdapter.ts
+      - tests/darkJeroidTagAdapter.test.cjs
+      - docs/evidence/m712-dark-jeroid.json
+      - scripts/audit-dark-jeroid-m712.cjs
+      - .github/workflows/m712-dark-jeroid.yml
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - src/darkJeroidTagAdapter.ts
+      - tests/darkJeroidTagAdapter.test.cjs
+      - docs/evidence/m712-dark-jeroid.json
+      - scripts/audit-dark-jeroid-m712.cjs
+      - .github/workflows/m712-dark-jeroid.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m712-dark-jeroid-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dark-jeroid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Type check
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Focused Dark Jeroid behavior tests
+        run: node --test tests/darkJeroidTagAdapter.test.cjs
+      - name: Evidence and non-admission audit
+        run: node scripts/audit-dark-jeroid-m712.cjs
