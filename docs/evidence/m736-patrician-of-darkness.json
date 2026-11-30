@@ -63,5 +63,28 @@
     "O host deve chamar o adapter na janela de declaração de ataque e apresentar targetOptions ao representante ativo da equipe defensora.",
     "O resolvedor central ainda precisa consumir pending.target e continuar o fluxo de batalha; o adapter não calcula dano, destruição ou gatilhos.",
     "A carta não está no catálogo engine-v9 nem em cardMetadata no checkpoint; esta execução não altera catálogo/certificação."
-  ]
+  ],
+  "verification": {
+    "focusedWorkflowRun": 46486912929,
+    "focusedJob": 142088819387,
+    "typecheck": "passed",
+    "build": "passed",
+    "scenarios": 26,
+    "passed": 26,
+    "failed": 0,
+    "audit": "passed",
+    "fullRepositoryRegression": "failed: 3 pre-existing tests in M696-reserved tests/ragingFlameSpriteTagAdapter.test.cjs (2 unavailable physical fixtures 54652250 and 86318356; 1 missing expected exception)",
+    "discordLive": false
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 1,
+    "inventoryGrants": 0
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  }
 }
