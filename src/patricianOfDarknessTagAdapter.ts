@@ -183,6 +183,7 @@ export function resolvePatricianAttackTarget(session:PatricianSession,event:Patr
  if(!plan)throw new Error('Ataque Patrician não aguarda escolha de alvo.');
  validateEvent(session,event);
  if(event.turn!==plan.turn||event.chooserSeat!==plan.chooserSeat)throw new Error('Turno/representante mudou antes da escolha.');
+ if(!targetBindingValid(session.duel.core,plan.attackerBinding))throw new Error('Atacante mudou de zona antes da escolha.');
  const window=readAttackDeclaration(session.duel,event);
  if(window.turn!==plan.turn||window.attackerTeam!==plan.attackerTeam||window.defenderTeam!==plan.defenderTeam||
   window.attackerUid!==plan.attackerUid||window.declaredTargetUid!==plan.declaredTargetUid){

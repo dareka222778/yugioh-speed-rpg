@@ -18,8 +18,10 @@ function unique(kind,count){
   const name=card.englishName||card.name;if(seen.has(name))return false;seen.add(name);return true;
  }).slice(0,count);
 }
-const monsterIds=unique('monster',9),spellIds=unique('spell',6),trapIds=unique('trap',6);
-assert.equal(monsterIds.length,9);assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);
+const monsterIds=unique('monster',9),spellPool=unique('spell',7),trapIds=unique('trap',6);
+const fieldId=enabledCardIds.find(id=>engineCard(id)?.field);
+const spellIds=[...spellPool.filter(id=>id!==fieldId).slice(0,5),fieldId];
+assert.ok(fieldId);assert.equal(monsterIds.length,9);assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);
 const deck=[...monsterIds.slice(0,8),...spellIds,...trapIds];
 assert.equal(deck.length,20);
 const fixture={patrician:monsterIds[0],attacker:monsterIds[1],targetA:monsterIds[2],targetB:monsterIds[3],other:monsterIds[4]};
@@ -45,7 +47,7 @@ function take(duel,seat,id){
 }
 function deploy(duel,team,seat,id,faceUp=true,position='atk'){
  const card=take(duel,seat,id),turn=duel.core.turn;
- const monster={...card,position,faceUp,entered:turn,changed:turn,attacked:0,attackCount:0,atkBoost:0,defBoost:0,owner:team};
+ const monster={...card,position,faceUp,entered:turn,changed:turn,attacked:0,atkBoost:0,defBoost:0,owner:team};
  duel.core.players[team].monsters.push(monster);synchronizeCardLifetimes(duel.core);return monster;
 }
 function moveToGrave(duel,team,uid){
@@ -56,7 +58,7 @@ function moveToGrave(duel,team,uid){
 function reenterField(duel,team,uid){
  const grave=duel.core.players[team].grave,index=grave.findIndex(card=>card.uid===uid);
  assert.ok(index>=0);const [card]=grave.splice(index,1),turn=duel.core.turn;
- duel.core.players[team].monsters.push({...card,position:'atk',faceUp:true,entered:turn,changed:turn,attacked:0,attackCount:0,atkBoost:0,defBoost:0,owner:team});
+ duel.core.players[team].monsters.push({...card,position:'atk',faceUp:true,entered:turn,changed:turn,attacked:0,atkBoost:0,defBoost:0,owner:team});
  synchronizeCardLifetimes(duel.core);
 }
 function beginAttack(duel,attackerTeam,attacker,targetUid=null){
@@ -83,7 +85,7 @@ function assertConserved(before,beforeHands,duel){
  assert.deepEqual(hands(duel),beforeHands);inventoryConservationChecks++;
 }
 function patricianSetup(seed='m736-active',first=0){
- const duel=setup(seed,first),source=deploy(duel,1,1,fixture.patrician,true,'atk');
+ const duel=setup(seed,first),source=deploy(duel.duel,1,1,fixture.patrician,true,'atk');
  return {duel,source};
 }
 
@@ -233,7 +235,7 @@ scenario('o efeito não concede inventário nem altera mãos/decks privados',()=
  assertConserved(before,beforeHands,duel.duel);
 });
 scenario('a Field Zone é independente das três Spell/Trap Zones',()=>{
- const duel=setup('m736-field-zone'),team=duel.duel.core.players[0],card=take(duel.duel,0,spellIds[0]);
+ const duel=setup('m736-field-zone'),team=duel.duel.core.players[0],card=take(duel.duel,0,fieldId);
  team.field={...card,setTurn:0,faceUp:true};
  for(let i=0;i<3;i++){const trap=take(duel.duel,0,trapIds[i]);team.backrow.push({...trap,setTurn:0,faceUp:false});}
  assertPatricianRules(duel.duel);assert.equal(team.backrow.length,3);assert.ok(team.field);
@@ -241,12 +243,12 @@ scenario('a Field Zone é independente das três Spell/Trap Zones',()=>{
 scenario('quatro monstros na equipe violam o limite de três Monster Zones',()=>{
  const duel=setup('m736-monster-cap');
  for(let i=0;i<4;i++)deploy(duel.duel,0,0,monsterIds[i+1]);
- assert.throws(()=>assertPatricianRules(duel.duel),/três Monster Zones/);
+ assert.throws(()=>assertPatricianRules(duel.duel),/limite de zonas/);
 });
 scenario('quatro cartas na retaguarda violam o limite de três Spell/Trap Zones',()=>{
  const duel=setup('m736-backrow-cap');
  for(let i=0;i<4;i++){const trap=take(duel.duel,0,trapIds[i]);duel.duel.core.players[0].backrow.push({...trap,setTurn:0,faceUp:false});}
- assert.throws(()=>assertPatricianRules(duel.duel),/três Spell\/Trap Zones/);
+ assert.throws(()=>assertPatricianRules(duel.duel),/limite de zonas/);
 });
 scenario('o catálogo permanece sem liberar ou certificar Patrician de Darkness',()=>{
  assert.equal(PATRICIAN_OF_DARKNESS_ID,'19153634');assert.equal(enabledCardIds.includes(PATRICIAN_OF_DARKNESS_ID),false);

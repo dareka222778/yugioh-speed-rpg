@@ -7,7 +7,7 @@
       "id": "19153634",
       "name": "Patrician of Darkness",
       "passcode": "19153634",
-      "konamiDatabaseId": null,
+      "konamiDatabaseId": 5020,
       "kind": "monster",
       "race": "Zombie",
       "attribute": "DARK",
@@ -15,11 +15,11 @@
       "atk": 2000,
       "def": 1400,
       "firstTcgRelease": "2003-06-06",
-      "firstOcgRelease": "2001-11-29",
+      "firstOcgRelease": "2003-09-18",
       "effect": "You choose the attack targets for your opponent's attacks.",
       "sources": [
-        "https://ftp.yugipedia.com/wiki/Patrician_of_Darkness",
-        "https://www.yugiohcardguide.com/single/patrician-of-darkness.html"
+        "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5020&ope=2&request_locale=en",
+        "https://ftp.yugipedia.com/wiki/Patrician_of_Darkness"
       ]
     }
   ],
