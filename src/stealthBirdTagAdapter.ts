@@ -314,26 +314,32 @@ export function resolveStealthBirdFlipSummon(
  assertRules(duel);
  const turn=duel.core.turn;
  if(!Number.isSafeInteger(turn)||turn<0)throw new Error('Turno inválido.');
- if(!isTeam(trigger.controllerTeam)||!isSeat(trigger.activeSeat)||
-  trigger.activeSeat%2!==trigger.controllerTeam||!Number.isSafeInteger(trigger.turn)||
-  trigger.turn<0||trigger.damage!==STEALTH_BIRD_FLIP_DAMAGE||
-  !trigger.sourceBinding||trigger.sourceBinding.uid!==trigger.sourceUid||
-  trigger.sourceBinding.zone!=='monsters'||!Number.isSafeInteger(trigger.sourceBinding.epoch)||
-  trigger.sourceBinding.epoch<0){
+ if(!Number.isSafeInteger(trigger.turn)||trigger.turn<0){
   throw new Error('Snapshot de Trigger Stealth Bird inválido.');
  }
  if(trigger.turn!==turn)throw new Error('Trigger Stealth Bird expirado antes da resolução.');
  if(trigger.status==='not-applicable'){
-  return {status:'not-applicable',sourceUid:trigger.sourceUid,controllerTeam:trigger.controllerTeam,
-   opponentTeam:null,turn,damage:0,sourceBinding:trigger.sourceBinding,
+  return {status:'not-applicable',sourceUid:trigger.sourceUid,controllerTeam:null,
+   opponentTeam:null,turn,damage:0,
    fingerprint:fingerprint(['not-applicable',trigger.fingerprint,turn])};
+ }
+ if(trigger.status!=='captured'&&trigger.status!=='negated'){
+  throw new Error('Status de Trigger Stealth Bird desconhecido.');
+ }
+ if(!isTeam(trigger.controllerTeam)||!isSeat(trigger.activeSeat)||
+  trigger.activeSeat%2!==trigger.controllerTeam||
+  !trigger.sourceBinding||trigger.sourceBinding.uid!==trigger.sourceUid||
+  trigger.sourceBinding.zone!=='monsters'||!Number.isSafeInteger(trigger.sourceBinding.epoch)||
+  trigger.sourceBinding.epoch<0||
+  trigger.status==='captured'&&trigger.damage!==STEALTH_BIRD_FLIP_DAMAGE||
+  trigger.status==='negated'&&trigger.damage!==0){
+  throw new Error('Snapshot de Trigger Stealth Bird inválido.');
  }
  if(trigger.status==='negated'||options.activationNegated===true||options.effectNegated===true){
   return {status:'negated',sourceUid:trigger.sourceUid,controllerTeam:trigger.controllerTeam,
    opponentTeam:1-trigger.controllerTeam,turn,damage:0,sourceBinding:trigger.sourceBinding,
    fingerprint:fingerprint(['negated',trigger.fingerprint,turn,options])};
  }
- if(trigger.status!=='captured')throw new Error('Status de Trigger Stealth Bird desconhecido.');
  return {status:'resolved',sourceUid:trigger.sourceUid,controllerTeam:trigger.controllerTeam,
   opponentTeam:1-trigger.controllerTeam,turn,damage:STEALTH_BIRD_FLIP_DAMAGE,
   sourceBinding:trigger.sourceBinding,
