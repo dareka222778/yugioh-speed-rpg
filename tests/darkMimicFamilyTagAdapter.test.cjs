@@ -85,7 +85,7 @@ function standbyResolution(event,activeSeat,overrides={}){
  return {eventId:event.eventId+'-resolve',activationEventId:event.eventId,sequence:event.sequence+1,
   turn:event.turn,activeSeat,...overrides};
 }
-function battleEvent(session,id,source,sequence=1){
+function battleEvent(session,id,source,sequence=session.lastSequence+1){
  return {eventId:id,sequence,turn:session.duel.core.turn,sourceUid:source.uid,battleDestroyed:true,sentToGrave:true};
 }
 function battleResolution(event,activeSeat,overrides={}){
@@ -265,7 +265,7 @@ check('Negação do gatilho de batalha impede a compra',()=>{
 });
 check('Deck com menos de duas cartas causa derrota sem compra parcial',()=>{
  const session=setup(),{monster}=summonByLv1(session,'deckout-origin'),held=holder(session.duel,2);
- held.deck.splice(1);const before=snapshot(session.duel);
+ const spent=held.deck.splice(1);session.duel.core.players[0].grave.push(...spent);synchronizeCardLifetimes(session.duel.core);const before=snapshot(session.duel);
  const {resultEvent}=battleDraw(session,'deckout-battle',monster);
  const result=adapter.resolveDarkMimicBattleDestroyed(session,resultEvent);
  assert.equal(result.status,'deck-out');assert.equal(session.duel.core.phase,'finished');
