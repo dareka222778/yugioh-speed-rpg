@@ -125,11 +125,6 @@ function findOnField(duel:TagDuel,uid:string):{monster:Monster;team:RandomBattle
  for(const team of [0,1] as const){const monster=findMonster(duel,team,uid);if(monster)return {monster,team};}
  return undefined;
 }
-function activeEffect(session:RandomBattleSession,uid:string,effect:'sasuke-samurai-4'|'roulette-barrel'){
- const found=findOnField(session.duel,uid);if(!found||!found.monster.faceUp)return undefined;
- const definition=session.lookup(found.monster.id);
- return definition?.kind==='monster'&&definition.effect===effect&&!session.isNegated(session.duel.core,uid)?found:undefined;
-}
 function validateSequence(session:RandomBattleSession,event:{eventId:string;sequence:number;turn:number}):void{
  if(!validEventId(event.eventId)||!Number.isSafeInteger(event.sequence)||event.sequence<=session.lastSequence||
   !Number.isSafeInteger(event.turn)||event.turn!==session.duel.core.turn){
