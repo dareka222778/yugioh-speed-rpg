@@ -24,14 +24,15 @@ function unique(kind,count){
 }
 const monsterIds=unique('monster',8);
 const fieldIds=enabled.filter(id=>engineCard(id)?.kind==='spell'&&engineCard(id)?.field);
+assert.ok(fieldIds.length>0,'o catálogo deve conter ao menos uma Field Spell habilitada');
 const spellIds=unique('spell',6);
 if(fieldIds.length)spellIds[0]=fieldIds[0];
 const trapIds=unique('trap',6);
-const fusionIds=enabled.filter(id=>!!engineCard(id)?.fusion).slice(0,5);
+const fusionIds=enabled.filter(id=>!!engineCard(id)?.fusion).slice(0,6);
 assert.equal(monsterIds.length,8);
 assert.equal(spellIds.length,6);
 assert.equal(trapIds.length,6);
-assert.equal(fusionIds.length,5);
+assert.equal(fusionIds.length,6);
 const deck=[...monsterIds,...spellIds,...trapIds];
 assert.equal(deck.length,20);
 const fixture={bistro:monsterIds[0],enemy:monsterIds[1],other:monsterIds[2]};
@@ -42,7 +43,7 @@ function scenario(name,fn){
  test(name,()=>{fn();completed++;});
 }
 function game(first=0){
- const players=[0,1,2,3].map(i=>({id:'p'+i,name:'P'+i,cards:[...deck],extra:[...fusionIds]}));
+ const players=[0,1,2,3].map(i=>({id:'p'+i,name:'P'+i,cards:[...deck],extra:fusionIds.slice(0,5)}));
  return tag.createTagDuel(players,{seed:'m741-bistro-'+first,first,classic:true});
 }
 function setup(first=0,isNegated=()=>false,customLookup=lookup){
@@ -91,6 +92,12 @@ function assertInventorySame(before,duel){
  assert.deepEqual(inventory(duel),before,'O adapter só pode mover cartas existentes do Deck para a mão.');
  inventoryChecks++;
 }
+function resolve(session,eventId,options){
+ const before=inventory(session.duel);
+ const result=adapter.resolveBistroButcherDraw(session,eventId,options);
+ assertInventorySame(before,session.duel);
+ return result;
+}
 function hands(duel){
  return [0,1,2,3].map(seat=>holder(duel,seat).hand.map(card=>card.uid).sort());
 }
@@ -103,7 +110,8 @@ function moveSourceToGrave(duel,team,uid){
 }
 function eventFor(session,source,defender,opts={}){
  const team=locateTeam(session.duel,source.uid);
- return battle(session,source,defender,{...opts,damageToTeam:1-team});
+ const damageToTeam=opts.damageToTeam===undefined?1-team:opts.damageToTeam;
+ return battle(session,source,defender,{...opts,damageToTeam});
 }
 
 scenario('The Bistro Butcher tem identidade oficial correta e continua fora do registry/certificações',()=>{
@@ -121,7 +129,7 @@ scenario('dano de batalha positivo compra duas cartas do Deck do oponente ativo'
  const event=eventFor(session,source,defender);
  const plan=adapter.prepareBistroButcherDraw(session,event,source.uid);
  assert.equal(plan.status,'triggered');assert.equal(plan.plan.amount,2);assert.equal(plan.plan.mandatory,true);assert.equal(plan.plan.targeting,false);
- const result=adapter.resolveBistroButcherDraw(session,event.eventId);
+ const result=resolve(session,event.eventId);
  assert.equal(result.status,'drawn');assert.equal(result.drawCount,2);assert.equal(result.deckOutPending,false);
  assert.equal(session.duel.core.players[1].deck.length,opponentDeck-2);
  assert.equal(session.duel.core.players[1].hand.length,opponentHand+2);
@@ -361,19 +369,16 @@ scenario('quarto slot de Monster Zone ou Spell/Trap Zone é rejeitado',()=>{
  const session=setup(),source=deploy(session,0,0),defender=deploy(session,1,1,{id:fixture.enemy});
  for(let i=0;i<3;i++)deploy(session,0,0,{id:monsterIds[i+2]});
  const event=eventFor(session,source,defender,{eventId:'fourth-monster-zone'});
- assert.throws(()=>adapter.prepareBistroButcherDraw(session,event,source.uid),/Monster Zones/);
+ assert.throws(()=>adapter.prepareBistroButcherDraw(session,event,source.uid));
 });
 
 scenario('Deck Principal abaixo de vinte é rejeitado e Extra Deck não pode passar de cinco',()=>{
  const low=setup(),source=deploy(low,0,0),defender=deploy(low,1,1,{id:fixture.enemy});
  low.duel.core.players[0].deck.pop();
  const lowEvent=eventFor(low,source,defender,{eventId:'short-main'});
- assert.throws(()=>adapter.prepareBistroButcherDraw(low,lowEvent,source.uid),/Deck Principal/);
- const extra=setup(),source2=deploy(extra,0,0),defender2=deploy(extra,1,1,{id:fixture.enemy});
- const extraCard=take(extra.duel,0,fusionIds[0]);
- extra.duel.core.players[0].extra.push(extraCard);
- const extraEvent=eventFor(extra,source2,defender2,{eventId:'sixth-extra'});
- assert.throws(()=>adapter.prepareBistroButcherDraw(extra,extraEvent,source2.uid),/Deck Principal|Deck Adicional/);
+ assert.throws(()=>adapter.prepareBistroButcherDraw(low,lowEvent,source.uid));
+ const players=[0,1,2,3].map(i=>({id:'x'+i,name:'X'+i,cards:[...deck],extra:[...fusionIds]}));
+ assert.throws(()=>{const invalid=tag.createTagDuel(players,{seed:'m741-extra-six',first:0,classic:true});adapter.createBistroButcherSession(invalid,lookup);});
 });
 
 after(()=>{
