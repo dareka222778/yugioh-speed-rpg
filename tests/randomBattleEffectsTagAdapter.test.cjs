@@ -57,7 +57,7 @@ function take(value,seat,id){
 }
 function deploy(value,team,seat,id,faceUp=true,position='atk'){
  const duel=state(value),card=take(duel,seat,id),turn=duel.core.turn;
- const monster={...card,position,faceUp,entered:turn,changed:turn,attacked:0,attackCount:0,atkBoost:0,defBoost:0,owner:team};
+ const monster={...card,position,faceUp,entered:turn,changed:turn,attacked:0,atkBoost:0,defBoost:0,owner:team};
  duel.core.players[team].monsters.push(monster);synchronizeCardLifetimes(duel.core);assertTagDuel(duel);return monster;
 }
 function moveToGrave(duel,team,uid){
@@ -68,7 +68,7 @@ function moveToGrave(duel,team,uid){
 function reenterField(duel,team,uid){
  const grave=duel.core.players[team].grave,index=grave.findIndex(card=>card.uid===uid);
  assert.ok(index>=0);const [card]=grave.splice(index,1),turn=duel.core.turn;
- duel.core.players[team].monsters.push({...card,position:'atk',faceUp:true,entered:turn,changed:turn,attacked:0,attackCount:0,atkBoost:0,defBoost:0,owner:team});
+ duel.core.players[team].monsters.push({...card,position:'atk',faceUp:true,entered:turn,changed:turn,attacked:0,atkBoost:0,defBoost:0,owner:team});
  synchronizeCardLifetimes(duel.core);assertTagDuel(duel);
 }
 function beginBattle(session,sourceTeam,sourceUid,opponentUid,eventId,call='heads'){
