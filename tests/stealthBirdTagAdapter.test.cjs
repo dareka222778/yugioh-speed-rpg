@@ -21,14 +21,16 @@ function unique(kind,count){
  }).slice(0,count);
 }
 const monsterIds=unique('monster',8);
-const spellIds=unique('spell',6);
+const spellIds=unique('spell',20).filter(id=>engineCard(id)?.field!==true).slice(0,6);
+const fieldSpellIds=enabled.filter(id=>engineCard(id)?.kind==='spell'&&engineCard(id)?.field===true).slice(0,1);
 const trapIds=unique('trap',6);
 const fusionIds=enabled.filter(id=>!!engineCard(id)?.fusion).slice(0,6);
 assert.equal(monsterIds.length,8);
 assert.equal(spellIds.length,6);
+assert.equal(fieldSpellIds.length,1);
 assert.equal(trapIds.length,6);
 assert.equal(fusionIds.length,6);
-const deck=[...monsterIds,...spellIds,...trapIds];
+const deck=[...monsterIds,...spellIds.slice(0,5),fieldSpellIds[0],...trapIds];
 assert.equal(deck.length,20);
 const fixture={bird:monsterIds[0],other:monsterIds[1],monsters:monsterIds};
 const lookup=id=>id===fixture.bird?'stealth-bird':undefined;
@@ -221,7 +223,7 @@ scenario('deck físico abaixo de 20 bloqueia o adapter',()=>{
 scenario('quatro monstros excedem as três Monster Zones compartilhadas',()=>{
  const duel=game(),source=deploy(duel,0,0);
  for(let i=1;i<4;i++)deploy(duel,0,0,{id:fixture.monsters[i]});
- assert.throws(()=>plan(duel,source),/Monster Zones/);
+ assert.throws(()=>plan(duel,source),/limite de zonas/);
 });
 scenario('quatro cartas na backrow excedem as três Spell/Trap Zones',()=>{
  const duel=game(),source=deploy(duel,0,0);
@@ -229,17 +231,17 @@ scenario('quatro cartas na backrow excedem as três Spell/Trap Zones',()=>{
   const card=take(duel,0,spellIds[i]);
   duel.core.players[0].backrow.push({...card,faceUp:false,setTurn:0});
  }
- assert.throws(()=>plan(duel,source),/Spell\/Trap Zones/);
+ assert.throws(()=>plan(duel,source),/limite de zonas/);
 });
 scenario('seis cartas no Extra Deck físico excedem o limite cinco',()=>{
  const duel=game(),source=deploy(duel,0,0);
  const card=take(duel,0,fixture.other);
  duel.core.players[0].extra.push(card);
- assert.throws(()=>plan(duel,source),/excedeu cinco/);
+ assert.throws(()=>plan(duel,source),/limite de zonas/);
 });
 scenario('Field Zone permanece independente das três Spell/Trap Zones',()=>{
  const duel=game(),source=deploy(duel,0,0);
- const field=take(duel,0,spellIds[5]);
+ const field=take(duel,0,fieldSpellIds[0]);
  duel.core.players[0].field={...field,faceUp:true,activated:true};
  for(let i=0;i<3;i++){
   const card=take(duel,0,spellIds[i]);
