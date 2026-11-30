@@ -133,7 +133,7 @@ scenario('Patrician face-up deixa o representante ativo escolher qualquer monstr
 scenario('Patrician face-down não substitui a escolha normal de alvo',()=>{
  const duel=setup('m736-face-down'),source=deploy(duel.duel,1,1,fixture.patrician,false,'def');
  const attacker=deploy(duel.duel,0,0,fixture.attacker),target=deploy(duel.duel,1,3,fixture.targetA);
- const window=beginAttack(duel.duel,0,attacker);
+ const window=beginAttack(duel.duel,0,attacker,target.uid);
  assert.equal(preparePatricianAttackTarget(duel,attackEvent(duel.duel,'face-down',window)),undefined);
  assert.ok(source.uid);assert.equal(duel.duel.core.pending.target,target.uid);
 });
