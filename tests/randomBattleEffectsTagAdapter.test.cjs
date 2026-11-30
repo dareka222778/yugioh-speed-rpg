@@ -82,6 +82,17 @@ function beginBattle(session,sourceTeam,sourceUid,opponentUid,eventId,call='head
  assertTagDuel(duel);
  return {eventId,sequence:1,turn:core.turn,actorSeat:duel.active[sourceTeam],sourceUid,opponentUid,call};
 }
+function beginDefenseBattle(session,sourceTeam,sourceUid,attackerUid,eventId,call='heads'){
+ const duel=session.duel,core=duel.core,attackerTeam=1-sourceTeam;
+ const source=duel.core.players[sourceTeam].monsters.find(m=>m.uid===sourceUid);
+ const attacker=duel.core.players[attackerTeam].monsters.find(m=>m.uid===attackerUid);
+ assert.ok(source);assert.ok(attacker);core.turn=Math.max(2,core.turn);core.current=attackerTeam;
+ core.phase='response';core.resume='battle';core.priority=sourceTeam;core.passes=0;core.damageStep=true;
+ core.pending={kind:'attack',actor:attackerTeam,card:attackerUid,target:sourceUid,stage:'damage',defenders:[sourceUid]};
+ core.pendingNegated=false;core.chain=[];attacker.attackCount=1;attacker.attacked=core.turn;
+ assertTagDuel(duel);
+ return {eventId,sequence:1,turn:core.turn,actorSeat:duel.active[sourceTeam],sourceUid,opponentUid:attackerUid,call};
+}
 function snapshot(duel){return new Map(tagInventory(duel).filter(card=>card.entityKind!=='token').map(card=>[card.uid,card.id]));}
 function hands(duel){
  const out=[];for(const player of duel.core.players)for(const card of player.hand)out.push(card.uid);
@@ -112,6 +123,23 @@ scenario('baseline: 2v2 clássico preserva Deck 20–30, mão 6 na End Phase, zo
  assert.equal(duel.mode,'tag-classic');assert.equal(duel.core.players[0].hand.length,4);
  assert.equal(rules.mainDeckMin,20);assert.equal(rules.mainDeckMax,30);assert.equal(rules.handLimit,6);assert.equal(rules.handCheck,'end');
  assert.equal(rules.monsterZones,3);assert.equal(rules.spellTrapZones,3);assert.equal(rules.extraDeckMax,5);
+});
+scenario('Sasuke ativa quando é o defensor e destrói o atacante do adversário',()=>{
+ const session=setup('m737-sasuke-defender'),source=deploy(session.duel,1,3,fixture.sasuke);
+ const attacker=deploy(session.duel,0,0,fixture.levels[3]);
+ const event=beginDefenseBattle(session,1,source.uid,attacker.uid,'sasuke-defender','heads');
+ prepareSasukeBattle(session,event);
+ const result=resolveSasukeBattle(session,{...event,sequence:2});
+ assert.ok(result.coin);assert.equal(result.opponentUid,attacker.uid);
+ assert.equal(result.destroyTargetUid,result.correct?attacker.uid:null);
+});
+scenario('Sasuke de propriedade física do parceiro usa o representante ativo da equipe',()=>{
+ const session=setup('m737-sasuke-partner'),source=deploy(session.duel,0,2,fixture.sasuke);
+ const opponent=deploy(session.duel,1,1,fixture.levels[3]);
+ const event=beginBattle(session,0,source.uid,opponent.uid,'sasuke-partner','tails');
+ assert.equal(event.actorSeat,session.duel.active[0]);assert.notEqual(event.actorSeat,2);
+ prepareSasukeBattle(session,event);
+ const result=resolveSasukeBattle(session,{...event,sequence:2});assert.ok(result.coin);
 });
 scenario('Sasuke: chamada correta destrói o monstro que batalha sem mover inventário',()=>{
  const {session,source,opponent,event}=deploySasukeBattle('m737-sasuke-hit','heads');
@@ -175,6 +203,17 @@ scenario('mão 7 na Main Phase permanece intacta até a checagem da End Phase',(
   sourceUid:session.duel.core.players[0].monsters[0].uid};
  prepareRouletteBarrel(session,event);
  assert.equal(session.duel.core.players[0].hand.length,7);
+});
+scenario('Roulette exclui monstros face-down das opções de destruição',()=>{
+ const {session,targets,event}=deployRoulette('m737-roulette-facedown-target');targets[0].faceUp=false;
+ prepareRouletteBarrel(session,event);const plan=resolveRouletteBarrel(session,{...event,sequence:2});
+ assert.equal((plan.targetOptionsByResult['1']??[]).includes(targets[0].uid),false);
+});
+scenario('Roulette continua resolvendo após a fonte sair do campo depois da ativação',()=>{
+ const {session,source,event}=deployRoulette('m737-roulette-source-leaves');prepareRouletteBarrel(session,event);
+ moveToGrave(session.duel,0,source.uid);
+ const plan=resolveRouletteBarrel(session,{...event,sequence:2});
+ assert.ok(Array.isArray(plan.dice));assert.equal(plan.sourceUid,source.uid);
 });
 scenario('Roulette: dois dados HMAC e escolha de alvo do Level correspondente',()=>{
  const {session,source,event}=deployRoulette('m737-roulette-hit'),before=snapshot(session.duel),beforeHands=hands(session.duel);
