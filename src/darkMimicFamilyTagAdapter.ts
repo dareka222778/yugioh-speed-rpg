@@ -209,7 +209,17 @@ export function createDarkMimicSession(input:TagDuel,lookup:DarkMimicLookup=defa
  isNegated:DarkMimicNegationCheck=monsterEffectsNegated,metadata?:Partial<DarkMimicMetadata>):DarkMimicSession{
  if(typeof lookup!=='function'||typeof isNegated!=='function')throw new Error('Consulta Dark Mimic inválida.');
  assertDarkMimicRules(input);assertDuelRandom(input.core.random);
- const session:DarkMimicSession={duel:JSON.parse(JSON.stringify(input)),lookup,isNegated,
+ const duel=JSON.parse(JSON.stringify(input)) as TagDuel;
+ // JSON cloning breaks the shared aliases that TagDuel keeps between its public
+ // coordinator and DuelState.teamRotation. Rebind them before any private-zone
+ // mutation, or an inactive member's card remains duplicated in the serialized
+ // coordinator and is rejected by duel integrity.
+ if(duel.mode==='tag-classic'&&duel.core.teamRotation){
+  duel.core.teamRotation.active=duel.active;
+  duel.core.teamRotation.cursor=duel.cursor;
+  duel.core.teamRotation.reserves=duel.reserves as any;
+ }
+ const session:DarkMimicSession={duel,lookup,isNegated,
   lastSequence:metadata?.lastSequence??0,usedStandby:metadata?.usedStandby??Object.create(null),
   summonedByLv1:metadata?.summonedByLv1??Object.create(null),pending:metadata?.pending??Object.create(null),
   receipts:metadata?.receipts??Object.create(null),completed:metadata?.completed??Object.create(null)};

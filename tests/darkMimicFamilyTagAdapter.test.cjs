@@ -20,7 +20,7 @@ const monsters=unique('monster',10),spells=unique('spell',6),traps=unique('trap'
 const fusionIds=enabledCardIds.filter(id=>!!engineCard(id)?.fusion).slice(0,5);
 assert.equal(monsters.length,10);assert.equal(spells.length,6);assert.equal(traps.length,6);assert.equal(fusionIds.length,5);
 const deck=[...monsters.slice(0,8),...spells,...traps];assert.equal(deck.length,20);
-const fixture={lv1:monsters[0],lv3:monsters[1],other:monsters[2]};
+const fixture={lv1:monsters[0],lv3:monsters[1],other:monsters[2],blockers:monsters.slice(3,6)};
 const defs={
  [fixture.lv1]:{kind:'monster',effect:'dark-mimic-lv1'},
  [fixture.lv3]:{kind:'monster',effect:'dark-mimic-lv3'}
@@ -37,6 +37,14 @@ function holder(duel,seat){const team=seat%2;return duel.active[team]===seat?due
 function take(duel,seat,id,zones=['hand','deck','extra']){
  const h=holder(duel,seat);for(const zone of zones){const list=h[zone]||[],i=list.findIndex(c=>c.id===id);if(i>=0)return list.splice(i,1)[0];}
  throw new Error('Fixture card not found: '+seat+'/'+id);
+}
+function placeInZone(duel,seat,id,zone){
+ const h=holder(duel,seat),other=zone==='deck'?'hand':'deck';
+ let index=(h[zone]||[]).findIndex(c=>c.id===id);
+ if(index>=0)return h[zone][index];
+ index=(h[other]||[]).findIndex(c=>c.id===id);
+ if(index<0)throw new Error('Fixture card not found in private zones: '+seat+'/'+id);
+ const [card]=h[other].splice(index,1);h[zone].push(card);return card;
 }
 function deploy(session,ownerSeat,team,id,faceUp=true,position='atk'){
  const card=take(session.duel,ownerSeat,id),turn=session.duel.core.turn;
@@ -87,7 +95,7 @@ function battleResolution(event,activeSeat,overrides={}){
 function summonByLv1(session,id='summon-origin'){
  const source=deploy(session,0,0,fixture.lv1),event=standbyEvent(session,id,source);
  adapter.prepareDarkMimicStandby(session,event);
- const target=holder(session.duel,2).deck.find(c=>c.id===fixture.lv3);assert.ok(target);
+ const target=placeInZone(session.duel,2,fixture.lv3,'deck');
  const resolution=standbyResolution(event,2,{targetUid:target.uid,sourceZone:'deck'});
  const result=adapter.resolveDarkMimicStandby(session,resolution);
  assert.equal(result.status,'summoned');
@@ -152,21 +160,21 @@ function assertPrivateMoveCheck(before,duel,seat,zone,uid){
 }
 check('LV1 também invoca LV3 da mão privada ativa',()=>{
  const session=setup(),source=deploy(session,2,0,fixture.lv1),event=standbyEvent(session,'standby-hand',source);
- adapter.prepareDarkMimicStandby(session,event);const target=take(session.duel,2,fixture.lv3,['deck']);
- holder(session.duel,2).hand.push(target);const before=snapshot(session.duel);
+ adapter.prepareDarkMimicStandby(session,event);const target=placeInZone(session.duel,2,fixture.lv3,'hand');
+ const before=snapshot(session.duel);
  assert.equal(adapter.resolveDarkMimicStandby(session,standbyResolution(event,2,{targetUid:target.uid,sourceZone:'hand'})).status,'summoned');
  assertPrivateMoveCheck(before,session.duel,2,'hand',target.uid);
 });
 check('A mão/deck do parceiro inativo nunca é pesquisada pelo efeito de Standby',()=>{
  const session=setup(),source=deploy(session,2,0,fixture.lv1),event=standbyEvent(session,'partner-private',source);
- adapter.prepareDarkMimicStandby(session,event);const partner=holder(session.duel,0).deck.find(c=>c.id===fixture.lv3);assert.ok(partner);
+ adapter.prepareDarkMimicStandby(session,event);const partner=placeInZone(session.duel,0,fixture.lv3,'deck');
  const before=snapshot(session.duel),result=adapter.resolveDarkMimicStandby(session,standbyResolution(event,2,{targetUid:partner.uid,sourceZone:'deck'}));
  assert.equal(result.status,'no-target');assertNoPrivate(before,session.duel);
 });
 check('Sem LV3 disponível o custo já pago permanece e nenhum monstro é concedido',()=>{
  const session=setup(),source=deploy(session,2,0,fixture.lv1),event=standbyEvent(session,'no-lv3',source);
- adapter.prepareDarkMimicStandby(session,event);const held=holder(session.duel,2),missingIndex=held.deck.findIndex(c=>c.id===fixture.lv3);
- const [missing]=held.deck.splice(missingIndex,1);session.duel.core.players[0].grave.push(missing);synchronizeCardLifetimes(session.duel.core);
+ adapter.prepareDarkMimicStandby(session,event);const held=holder(session.duel,2),missing=placeInZone(session.duel,2,fixture.lv3,'deck');
+ held.deck.splice(held.deck.findIndex(c=>c.uid===missing.uid),1);session.duel.core.players[0].grave.push(missing);synchronizeCardLifetimes(session.duel.core);
  const before=inventory(session.duel);const result=adapter.resolveDarkMimicStandby(session,standbyResolution(event,2));
  assert.equal(result.status,'no-target');assertInventory(before,session.duel);
  assert.ok(session.duel.core.players[0].grave.some(c=>c.uid===source.uid));
@@ -200,7 +208,7 @@ check('Negação após pagar o custo impede a Invocação, mas não devolve LV1'
 check('Zona de Monstro cheia na resolução impede a Invocação sem consumir o LV3',()=>{
  const session=setup(),source=deploy(session,2,0,fixture.lv1),event=standbyEvent(session,'no-monster-zone',source);
  adapter.prepareDarkMimicStandby(session,event);
- deploy(session,2,0,fixture.other);deploy(session,0,0,fixture.other);deploy(session,2,0,fixture.other);
+ deploy(session,2,0,fixture.blockers[0]);deploy(session,0,0,fixture.blockers[1]);deploy(session,2,0,fixture.blockers[2]);
  const target=holder(session.duel,2).deck.find(c=>c.id===fixture.lv3);assert.ok(target);const before=snapshot(session.duel);
  assert.equal(adapter.resolveDarkMimicStandby(session,standbyResolution(event,2,{targetUid:target.uid,sourceZone:'deck'})).status,'no-zone');
  assert.deepEqual(snapshot(session.duel),before);
