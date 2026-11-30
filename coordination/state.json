@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "c7347a5694d91b0f13946d8174afd08f6cd39884",
-  "updatedAt": "2026-11-30T20:03:53-03:00",
+  "observedHead": "fb9c18038f781288cb595b246d4b223585f8e2c9",
+  "updatedAt": "2026-11-30T20:15:09-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1646,7 +1646,31 @@
       ],
       "scope": "Adapter TagDuel clássico 2v2 isolado para The Bistro Butcher (71107816, Konami CID 4529): Trigger Effect obrigatório após causar dano de batalha positivo ao time adversário; o assento físico ativo da equipe adversária compra até duas cartas do próprio Deck privado. Cobrir ataque direto e dano contra monstro, negação, source removal após ativação, troca de controle, deck com 0/1/2 cartas, deck-out pendente para adjudicação central, rotação 2v2, UID/epoch, replay, privacidade das mãos e conservação de inventário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
       "startedAt": "2026-11-30T20:03:53-03:00",
-      "baseHead": "c7347a5694d91b0f13946d8174afd08f6cd39884"
+      "baseHead": "c7347a5694d91b0f13946d8174afd08f6cd39884",
+      "branchHeadSha": "f317fbc6cbfd746fc7ae3b07487d42b97bd81241",
+      "lastActivityAt": "2026-11-30T20:15:09-03:00"
+    },
+    {
+      "runId": "work-20261130T201509-0300-M742",
+      "mission": "M742",
+      "branch": "feat/work-m742-muka-muka-hand-stat-20261130",
+      "state": "reserved-and-preparing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "reservedFiles": [
+        "src/mukaMukaTagAdapter.ts",
+        "tests/mukaMukaTagAdapter.test.cjs",
+        "docs/evidence/m742-muka-muka.json",
+        "scripts/audit-muka-muka-m742.cjs",
+        ".github/workflows/m742-muka-muka.yml",
+        "coordination/runs/work-20261130T201509-0300-M742.json"
+      ],
+      "cardIds": [
+        "46657337"
+      ],
+      "scope": "Adapter isolado para Muka Muka (46657337, Konami CID 4522): efeito contínuo que adiciona 300 ATK/DEF por carta na mão do controlador. No modelo TagDuel 2v2, avaliar explicitamente a mão privada do assento físico ativo da equipe que controla a carta, recalculando após draw/discard e rotação; não misturar a mão do parceiro nem do adversário. Cobrir face-up/down, posição ATK/DEF, negação, mudança de controle, UID/epoch, conservação e limites de Deck 20–30, mão 6 com descarte na End Phase, zonas 3+3 e Extra 5. A semântica de 'mão do controlador' no Tag Duel fica documentada como convenção do projeto, pendente de confirmação central. Sem alterar resolver, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
+      "startedAt": "2026-11-30T20:15:09-03:00",
+      "baseHead": "fb9c18038f781288cb595b246d4b223585f8e2c9"
     }
   ],
   "handoffRequests": [
@@ -2305,7 +2329,8 @@
     }
   ],
   "notes": [
-    "2026-11-30T20:03:53-03:00: M740 liberado após CI focada verde; regressão ampla falhou apenas em três testes reservados por M696. M741 reservado para The Bistro Butcher (71107816), condicionado ao HEAD c7347a5694d91b0f13946d8174afd08f6cd39884."
+    "2026-11-30T20:03:53-03:00: M740 liberado após CI focada verde; regressão ampla falhou apenas em três testes reservados por M696. M741 reservado para The Bistro Butcher (71107816), condicionado ao HEAD c7347a5694d91b0f13946d8174afd08f6cd39884.",
+    "2026-11-30T20:15:09-03:00: M741 PR #651 em draft; 29/30 cenários na revisão anterior, correção enviada em f317 e CI completa em andamento. M742 reservado para Muka Muka (46657337), sem sobreposição, condicionado ao HEAD fb9c18038f781288cb595b246d4b223585f8e2c9."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -2441,40 +2466,40 @@
   "nextExecution": {
     "scheduledAt": "2026-11-30T22:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
-    "task": "Validar PR/CI M741, reconciliar regressão M696 apenas após handoff, e continuar a próxima família independente.",
+    "task": "Validar CI M741/M742, reconciliar handoff central e continuar expansão comportamental.",
     "status": "scheduled"
   },
   "currentWorkRun": {
     "schema": 1,
-    "runId": "work-20261130T200353-0300-M741",
-    "mission": "M741",
+    "runId": "work-20261130T201509-0300-M742",
+    "mission": "M742",
     "priority": "P1",
-    "branch": "feat/work-m741-bistro-butcher-battle-draw-20261130",
+    "branch": "feat/work-m742-muka-muka-hand-stat-20261130",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "c7347a5694d91b0f13946d8174afd08f6cd39884",
+    "sharedBaseHead": "fb9c18038f781288cb595b246d4b223585f8e2c9",
     "branchBaseHead": null,
     "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-30T20:03:53-03:00",
+    "startedAt": "2026-11-30T20:15:09-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": true,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
-    "state": "reserved-and-implementing",
+    "state": "reserved-and-preparing",
     "reservedFiles": [
-      "src/bistroButcherBattleDamageTagAdapter.ts",
-      "tests/bistroButcherBattleDamageTagAdapter.test.cjs",
-      "docs/evidence/m741-bistro-butcher.json",
-      "scripts/audit-bistro-butcher-m741.cjs",
-      ".github/workflows/m741-bistro-butcher.yml",
-      "coordination/runs/work-20261130T200353-0300-M741.json"
+      "src/mukaMukaTagAdapter.ts",
+      "tests/mukaMukaTagAdapter.test.cjs",
+      "docs/evidence/m742-muka-muka.json",
+      "scripts/audit-muka-muka-m742.cjs",
+      ".github/workflows/m742-muka-muka.yml",
+      "coordination/runs/work-20261130T201509-0300-M742.json"
     ],
     "cardIds": [
-      "71107816"
+      "46657337"
     ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para The Bistro Butcher (71107816, Konami CID 4529): Trigger Effect obrigatório após causar dano de batalha positivo ao time adversário; o assento físico ativo da equipe adversária compra até duas cartas do próprio Deck privado. Cobrir ataque direto e dano contra monstro, negação, source removal após ativação, troca de controle, deck com 0/1/2 cartas, deck-out pendente para adjudicação central, rotação 2v2, UID/epoch, replay, privacidade das mãos e conservação de inventário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "scope": "Adapter isolado para Muka Muka (46657337, Konami CID 4522): efeito contínuo que adiciona 300 ATK/DEF por carta na mão do controlador. No modelo TagDuel 2v2, avaliar explicitamente a mão privada do assento físico ativo da equipe que controla a carta, recalculando após draw/discard e rotação; não misturar a mão do parceiro nem do adversário. Cobrir face-up/down, posição ATK/DEF, negação, mudança de controle, UID/epoch, conservação e limites de Deck 20–30, mão 6 com descarte na End Phase, zonas 3+3 e Extra 5. A semântica de 'mão do controlador' no Tag Duel fica documentada como convenção do projeto, pendente de confirmação central. Sem alterar resolver, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2517,62 +2542,62 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Integração e certificação exigem liberação explícita dos arquivos centrais já solicitada no PR #17, comentário 7294255614. Nenhum arquivo central será alterado antes da transferência.",
-    "nextTask": "Implementar adapter e 24+ cenários de dano de batalha, compra privada do oponente ativo e deck-out pendente; abrir PR draft após CI focada.",
+    "handoff": "Integração/certificação exige liberação explícita dos arquivos centrais já solicitada no PR #17, comentário 7294255614. Nenhum arquivo central será alterado antes da transferência.",
+    "nextTask": "Implementar função pura de ATK/DEF dinâmico e 24+ cenários; validar se a mão do assento ativo é a interpretação do projeto para 'controller's hand'; abrir PR draft somente após CI focada.",
     "sources": [
       {
-        "id": "71107816",
-        "name": "The Bistro Butcher",
-        "konamiCid": 4529,
-        "attribute": "DARK",
-        "race": "Fiend",
-        "level": 4,
-        "atk": 1800,
-        "def": 1000,
+        "id": "46657337",
+        "name": "Muka Muka",
+        "konamiCid": 4522,
+        "attribute": "EARTH",
+        "race": "Rock",
+        "level": 2,
+        "atk": 600,
+        "def": 300,
         "firstTcgRelease": "2002-06-26",
-        "effect": "When this card inflicts Battle Damage to your opponent's Life Points, your opponent draws 2 cards from their Deck.",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4529&ope=2&request_locale=en"
+        "effect": "Gains 300 ATK/DEF for each card in your hand.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4522&ope=2&request_locale=en"
       }
     ],
     "blocksCompleted": [
-      "Auditoria de candidatos: 71107816 não consta em cardCertifications nem nas reservas ativas; não foi encontrada implementação no branch compartilhado.",
-      "Texto, estatísticas e lançamento TCG confirmados na base oficial Konami (CID 4529).",
-      "Reserva M741 criada sem sobreposição com caminhos de outros agentes; adapter-only até handoff central."
+      "Auditoria de candidatos: 46657337 não consta em cardCertifications nem nas reservas ativas; sem PR aberto identificado para esta carta.",
+      "Texto, estatísticas e lançamento TCG confirmados no banco oficial Konami (CID 4522).",
+      "Reserva M742 criada em arquivos próprios; sem sobreposição com M741 ou reservas de terceiros."
     ],
     "scopeReleasedToAuxiliary": []
   },
   "preparedNextRun": null,
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-20261130T200353-0300-M741",
-    "mission": "M741",
+    "runId": "work-20261130T201509-0300-M742",
+    "mission": "M742",
     "priority": "P1",
-    "branch": "feat/work-m741-bistro-butcher-battle-draw-20261130",
+    "branch": "feat/work-m742-muka-muka-hand-stat-20261130",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "c7347a5694d91b0f13946d8174afd08f6cd39884",
+    "sharedBaseHead": "fb9c18038f781288cb595b246d4b223585f8e2c9",
     "branchBaseHead": null,
     "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-30T20:03:53-03:00",
+    "startedAt": "2026-11-30T20:15:09-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": true,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
-    "state": "reserved-and-implementing",
+    "state": "reserved-and-preparing",
     "reservedFiles": [
-      "src/bistroButcherBattleDamageTagAdapter.ts",
-      "tests/bistroButcherBattleDamageTagAdapter.test.cjs",
-      "docs/evidence/m741-bistro-butcher.json",
-      "scripts/audit-bistro-butcher-m741.cjs",
-      ".github/workflows/m741-bistro-butcher.yml",
-      "coordination/runs/work-20261130T200353-0300-M741.json"
+      "src/mukaMukaTagAdapter.ts",
+      "tests/mukaMukaTagAdapter.test.cjs",
+      "docs/evidence/m742-muka-muka.json",
+      "scripts/audit-muka-muka-m742.cjs",
+      ".github/workflows/m742-muka-muka.yml",
+      "coordination/runs/work-20261130T201509-0300-M742.json"
     ],
     "cardIds": [
-      "71107816"
+      "46657337"
     ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para The Bistro Butcher (71107816, Konami CID 4529): Trigger Effect obrigatório após causar dano de batalha positivo ao time adversário; o assento físico ativo da equipe adversária compra até duas cartas do próprio Deck privado. Cobrir ataque direto e dano contra monstro, negação, source removal após ativação, troca de controle, deck com 0/1/2 cartas, deck-out pendente para adjudicação central, rotação 2v2, UID/epoch, replay, privacidade das mãos e conservação de inventário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "scope": "Adapter isolado para Muka Muka (46657337, Konami CID 4522): efeito contínuo que adiciona 300 ATK/DEF por carta na mão do controlador. No modelo TagDuel 2v2, avaliar explicitamente a mão privada do assento físico ativo da equipe que controla a carta, recalculando após draw/discard e rotação; não misturar a mão do parceiro nem do adversário. Cobrir face-up/down, posição ATK/DEF, negação, mudança de controle, UID/epoch, conservação e limites de Deck 20–30, mão 6 com descarte na End Phase, zonas 3+3 e Extra 5. A semântica de 'mão do controlador' no Tag Duel fica documentada como convenção do projeto, pendente de confirmação central. Sem alterar resolver, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2615,27 +2640,27 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Integração e certificação exigem liberação explícita dos arquivos centrais já solicitada no PR #17, comentário 7294255614. Nenhum arquivo central será alterado antes da transferência.",
-    "nextTask": "Implementar adapter e 24+ cenários de dano de batalha, compra privada do oponente ativo e deck-out pendente; abrir PR draft após CI focada.",
+    "handoff": "Integração/certificação exige liberação explícita dos arquivos centrais já solicitada no PR #17, comentário 7294255614. Nenhum arquivo central será alterado antes da transferência.",
+    "nextTask": "Implementar função pura de ATK/DEF dinâmico e 24+ cenários; validar se a mão do assento ativo é a interpretação do projeto para 'controller's hand'; abrir PR draft somente após CI focada.",
     "sources": [
       {
-        "id": "71107816",
-        "name": "The Bistro Butcher",
-        "konamiCid": 4529,
-        "attribute": "DARK",
-        "race": "Fiend",
-        "level": 4,
-        "atk": 1800,
-        "def": 1000,
+        "id": "46657337",
+        "name": "Muka Muka",
+        "konamiCid": 4522,
+        "attribute": "EARTH",
+        "race": "Rock",
+        "level": 2,
+        "atk": 600,
+        "def": 300,
         "firstTcgRelease": "2002-06-26",
-        "effect": "When this card inflicts Battle Damage to your opponent's Life Points, your opponent draws 2 cards from their Deck.",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4529&ope=2&request_locale=en"
+        "effect": "Gains 300 ATK/DEF for each card in your hand.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4522&ope=2&request_locale=en"
       }
     ],
     "blocksCompleted": [
-      "Auditoria de candidatos: 71107816 não consta em cardCertifications nem nas reservas ativas; não foi encontrada implementação no branch compartilhado.",
-      "Texto, estatísticas e lançamento TCG confirmados na base oficial Konami (CID 4529).",
-      "Reserva M741 criada sem sobreposição com caminhos de outros agentes; adapter-only até handoff central."
+      "Auditoria de candidatos: 46657337 não consta em cardCertifications nem nas reservas ativas; sem PR aberto identificado para esta carta.",
+      "Texto, estatísticas e lançamento TCG confirmados no banco oficial Konami (CID 4522).",
+      "Reserva M742 criada em arquivos próprios; sem sobreposição com M741 ou reservas de terceiros."
     ],
     "scopeReleasedToAuxiliary": []
   },
@@ -4138,5 +4163,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "c7347a5694d91b0f13946d8174afd08f6cd39884"
+  "conditionalExpectedHead": "fb9c18038f781288cb595b246d4b223585f8e2c9"
 }
