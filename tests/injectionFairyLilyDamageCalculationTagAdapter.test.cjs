@@ -123,8 +123,8 @@ scenario('fora da Damage Calculation o efeito não dispara',()=>{
  assert.equal(prepare(c,{timing:'battle-start'}).status,'not-triggered');
 });
 scenario('fase de batalha sem stage calculation não dispara',()=>{
- const c=setup();
- assert.equal(prepare(c,{stage:'declare'}).status,'not-triggered');
+ const c=setup();c.session.duel.core.pending.stage='declare';
+ assert.equal(prepare(c).status,'not-triggered');
 });
 scenario('evento deve corresponder aos participantes do ataque pendente',()=>{
  const c=setup();
@@ -327,8 +327,8 @@ scenario('limite de Monster Zones 3+3 é aplicado',()=>{
  assert.throws(()=>prepare(c),/limite de zonas/);
 });
 scenario('limite de Spell/Trap Zones 3+3 é aplicado',()=>{
- const c=setup();for(let i=0;i<4;i++){
-  const card=take(c.session.duel,0,spellIds[i%spellIds.length]);
+ const c=setup();for(const id of [...spellIds,trapIds[0]]){
+  const card=take(c.session.duel,0,id);
   c.session.duel.core.players[0].backrow.push({...card,faceUp:false,setTurn:0});
  }
  assert.throws(()=>prepare(c),/limite de zonas/);

@@ -127,7 +127,7 @@ function activeSeatForTeam(duel:TagDuel,team:Team,seat:Seat):void{
  }
 }
 function validateEvent(event:InjectionFairyLilyDamageEvent):void{
- if(!event||event.timing!=='damage-calculation'||!isSeat(event.actorSeat)){
+ if(!event||!isSeat(event.actorSeat)){
   throw new Error('Evento de Damage Calculation inválido.');
  }
  assertText(event.eventId,'ID de evento');assertText(event.battleId,'ID de batalha');
@@ -171,6 +171,7 @@ export function prepareInjectionFairyLilyDamageCalculation(
 ):InjectionFairyLilyPrepareResult{
  assertSession(session);validateEvent(event);
  const duel=session.duel,core=duel.core,pending=core.pending,fp=fingerprint(event);
+ if((event.timing as string)!=='damage-calculation')return {status:'not-triggered',reason:'damage-calculation-window-not-open'};
  const existing=session.plans[event.eventId];
  if(existing){
   if(existing.fingerprint!==fp)throw new Error('ID de evento Injection Fairy Lily reutilizado com fatos diferentes.');
