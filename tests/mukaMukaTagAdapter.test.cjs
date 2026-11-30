@@ -84,8 +84,8 @@ scenario('Muka Muka tem identidade oficial correta e continua fora do registry/c
  assert.equal(getDuelCard(adapter.MUKA_MUKA_ID),undefined);
 });
 
-scenario('quatro cartas na mão ativa concedem +1200 ATK/DEF',()=>{
- const duel=game(),source=deploy(duel,0,0);
+scenario('cinco cartas na mão ativa concedem +1500 ATK/DEF',()=>{
+ const duel=game(),source=deploy(duel,2,0);
  const result=stats(duel,source);
  assert.equal(result.status,'applied');assert.equal(result.handCount,5);
  assert.equal(result.bonus,1500);assert.equal(result.atk,2100);assert.equal(result.def,1800);
@@ -132,7 +132,7 @@ scenario('a mão da equipe adversária não altera o bônus',()=>{
 scenario('rotação para o parceiro ativo recalcula usando a nova mão privada',()=>{
  const duel=game(),source=deploy(duel,0,0);
  const reserve=holder(duel,2);
- reserve.hand.push(...reserve.deck.splice(0,3));
+ reserve.hand.push(...reserve.deck.splice(0,4));
  const before=stats(duel,source);
  swapTeamSeat(duel.core,2);
  duel.active[0]=duel.core.teamRotation.active[0];duel.reserves=duel.core.teamRotation.reserves;
