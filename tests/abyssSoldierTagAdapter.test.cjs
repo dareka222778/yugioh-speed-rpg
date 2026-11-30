@@ -44,6 +44,14 @@ function take(duel,seat,id,zones=['hand','deck']){
  }
  throw new Error('Fixture card not found: '+seat+'/'+id);
 }
+function handCard(duel,seat,id){
+ const held=holder(duel,seat);
+ const existing=held.hand.find(card=>card.id===id);
+ if(existing)return existing;
+ const index=held.deck.findIndex(card=>card.id===id);
+ if(index<0)throw new Error('WATER cost fixture missing from hand/deck: '+seat+'/'+id);
+ const [card]=held.deck.splice(index,1);held.hand.push(card);return card;
+}
 function setup(first=0,isNegated=()=>false,seed='default'){
  const players=[0,1,2,3].map(i=>({id:'m733-seat-'+i,name:'M733 Seat '+i,cards:[...deck],extra:[...fusionIds]}));
  const duel=createTagDuel(players,{classic:true,first,seed:'m733-'+seed});
@@ -94,7 +102,7 @@ test('identidade, CID e texto Once Per Turn do Abyss Soldier',()=>{
 
 test('descarta exatamente um WATER da mão privada ativa como custo antes da resposta',()=>{
  const session=setup(),source=deploy(session,0,0,sourceId),target=deploy(session,3,1,otherMonsterIds[0]);
- const discard=take(session.duel,0,discardId),before=inventory(session.duel),beforeHands=hands(session.duel);
+ const discard=handCard(session.duel,0,discardId),before=inventory(session.duel),beforeHands=hands(session.duel);
  const activated=adapter.activateAbyssSoldier(session,source.uid,discard.uid,target.uid,'m733-cost');
  assert.equal(activated.result.costPaid,true);
  assert.ok(activated.session.duel.core.players[0].grave.some(c=>c.uid===discard.uid));
@@ -173,7 +181,7 @@ test('Once Per Turn é por cópia física e continua consumido mesmo após resol
  const resolved=adapter.resolveAbyssSoldier(activated.session,'m733-once');
  assert.equal(resolved.result.effectApplied,true);
  const secondTarget=deploy(resolved.session,3,1,otherMonsterIds[1]);
- const secondDiscard=take(resolved.session.duel,0,waterIds[2]);
+ const secondDiscard=handCard(resolved.session.duel,0,waterIds[2]);
  assert.throws(()=>adapter.activateAbyssSoldier(resolved.session,source.uid,secondDiscard.uid,secondTarget.uid,'m733-once-2'),/Once Per Turn/);
 });
 
