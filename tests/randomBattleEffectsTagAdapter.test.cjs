@@ -7,8 +7,8 @@ const {rulesFor}=require('../dist/rulesProfile');
 const {synchronizeCardLifetimes}=require('../dist/cardLifetime');
 const {swapTeamSeat}=require('../dist/teamRotation');
 const {
- createRandomBattleSession,prepareSasukeBattle,resolveSasukeBattle,
- prepareRouletteBarrel,resolveRouletteBarrel,chooseRouletteBarrelTarget,
+ createRandomBattleSession,prepareSasukeBattle,resolveSasukeBattle,cancelSasukeBattleActivation,
+ prepareRouletteBarrel,resolveRouletteBarrel,chooseRouletteBarrelTarget,cancelRouletteActivation,
  SASUKE_SAMURAI_4_ID,ROULETTE_BARREL_ID
 }=require('../dist/randomBattleEffectsTagAdapter');
 
@@ -142,6 +142,13 @@ scenario('Sasuke: fonte negada antes da ativação não inicia o efeito',()=>{
  const b=deploySasukeBattle('m737-sasuke-negated','heads');negated.add(b.source.uid);
  assert.throws(()=>prepareSasukeBattle(b.session,b.event),/não está ativo/);negated.delete(b.source.uid);
 });
+scenario('Sasuke: ativação negada é cancelada sem consumir a moeda',()=>{
+ const {session,event}=deploySasukeBattle('m737-sasuke-activation-negated','heads');prepareSasukeBattle(session,event);
+ const counter=session.duel.core.random.counter;
+ const cancelled=cancelSasukeBattleActivation(session,{...event,sequence:2});
+ assert.equal(cancelled.cancelled,true);assert.equal(session.duel.core.random.counter,counter);
+ assert.equal(session.sasukePending[event.eventId],undefined);
+});
 scenario('Sasuke: negação após ativação impede sorteio e destruição',()=>{
  const {session,source,event}=deploySasukeBattle('m737-sasuke-negated-resolution','heads');
  prepareSasukeBattle(session,event);const counter=session.duel.core.random.counter;negated.add(source.uid);
@@ -198,11 +205,20 @@ scenario('Roulette: somente Main Phase aberta e fonte face-up não negada',()=>{
  const c=deployRoulette('m737-roulette-negated');negated.add(c.source.uid);
  assert.throws(()=>prepareRouletteBarrel(c.session,c.event),/não está ativo/);negated.delete(c.source.uid);
 });
+scenario('Roulette: ativação negada libera o uso por turno sem consumir dados',()=>{
+ const {session,source,event}=deployRoulette('m737-roulette-activation-negated');prepareRouletteBarrel(session,event);
+ const counter=session.duel.core.random.counter;
+ const cancelled=cancelRouletteActivation(session,{...event,sequence:2});
+ assert.equal(cancelled.cancelled,true);assert.equal(session.duel.core.random.counter,counter);
+ const retry={...event,eventId:'roulette-after-negated-activation',sequence:3};
+ prepareRouletteBarrel(session,retry);assert.ok(session.roulettePending[retry.eventId]);assert.ok(source.uid);
+});
 scenario('Roulette: efeito negado não consome dados e não revela a semente',()=>{
  const {session,source,event}=deployRoulette('m737-roulette-negated-resolution');prepareRouletteBarrel(session,event);
  const counter=session.duel.core.random.counter;negated.add(source.uid);
  const result=resolveRouletteBarrel(session,{...event,sequence:2});negated.delete(source.uid);
  assert.equal(result.negated,true);assert.equal(result.dice,null);assert.equal(session.duel.core.random.counter,counter);
+ assert.throws(()=>prepareRouletteBarrel(session,{...event,eventId:'roulette-effect-negated-retry',sequence:3}),/já foi usada neste turno/);
 });
 scenario('Roulette: resultado fora dos dois dados e alvo de outro Level são rejeitados',()=>{
  const {session,event}=deployRoulette('m737-roulette-invalid-choice');prepareRouletteBarrel(session,event);
