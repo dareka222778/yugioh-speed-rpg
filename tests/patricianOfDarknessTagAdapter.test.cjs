@@ -1,7 +1,7 @@
 const {test,after}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const {createTagDuel,tagInventory,assertTagDuel}=require('../dist/tagDuel');
+const {createTagDuel,tagInventory,assertTagDuel,stepTagDuel,tagDecisionMember}=require('../dist/tagDuel');
 const {enabledCardIds,engineCard,getPlayableCard}=require('../dist/effectRegistry');
 const {rulesFor}=require('../dist/rulesProfile');
 const {swapTeamSeat}=require('../dist/teamRotation');
@@ -34,19 +34,26 @@ function setup(seed='m736-patrician',first=0){
  const players=[0,1,2,3].map(i=>({id:'p'+i,name:'P'+i,cards:[...deck]}));
  return createPatricianSession(createTagDuel(players,{classic:true,first,seed}),adapterLookup,isNegated);
 }
-function holder(duel,seat){
- const team=seat%2;return seat===duel.active[team]?duel.core.players[team]:duel.reserves[seat];
+function tagState(value){
+ const state=value?.duel?.core?value.duel:value;
+ if(!state?.core?.teamRotation)throw new Error('Fixture exige um TagDuel clássico.');
+ return state;
 }
-function take(duel,seat,id){
- const h=holder(duel,seat);
+function holder(value,seat){
+ const duel=tagState(value),team=seat%2,active=duel.active??duel.core.teamRotation.active;
+ const reserves=duel.reserves??duel.core.teamRotation.reserves;
+ return seat===active[team]?duel.core.players[team]:reserves[seat];
+}
+function take(value,seat,id){
+ const duel=tagState(value),h=holder(duel,seat);
  for(const zone of ['hand','deck','extra']){
   const list=h[zone]||[],index=list.findIndex(card=>card.id===id);
   if(index>=0)return list.splice(index,1)[0];
  }
  throw new Error('Fixture card not found: '+seat+'/'+id);
 }
-function deploy(duel,team,seat,id,faceUp=true,position='atk'){
- const card=take(duel,seat,id),turn=duel.core.turn;
+function deploy(value,team,seat,id,faceUp=true,position='atk'){
+ const duel=tagState(value),card=take(duel,seat,id),turn=duel.core.turn;
  const monster={...card,position,faceUp,entered:turn,changed:turn,attacked:0,atkBoost:0,defBoost:0,owner:team};
  duel.core.players[team].monsters.push(monster);synchronizeCardLifetimes(duel.core);return monster;
 }
@@ -61,10 +68,17 @@ function reenterField(duel,team,uid){
  duel.core.players[team].monsters.push({...card,position:'atk',faceUp:true,entered:turn,changed:turn,attacked:0,atkBoost:0,defBoost:0,owner:team});
  synchronizeCardLifetimes(duel.core);
 }
+function applyAction(duel,action){
+ const next=stepTagDuel(duel,tagDecisionMember(duel).id,action);
+ Object.assign(duel,next);
+}
 function beginAttack(duel,attackerTeam,attacker,targetUid=null){
- const defenderTeam=1-attackerTeam;attacker.attacked=1;attacker.attackCount=1;
- assert.equal(duel.core.current,attackerTeam);duel.core.priority=defenderTeam;duel.core.phase='response';duel.core.resume='battle';
- duel.core.pending={kind:'attack',actor:attackerTeam,card:attacker.uid,...targetUid?{target:targetUid}:{},stage:'declare'};
+ const defenderTeam=1-attackerTeam;
+ assert.equal(duel.core.current,attackerTeam);
+ applyAction(duel,{kind:'battle'});
+ applyAction(duel,{kind:'pass'});
+ applyAction(duel,{kind:'pass'});
+ applyAction(duel,{kind:'attack',card:attacker.uid,...targetUid?{target:targetUid}:{}});
  return {chooserSeat:duel.active[defenderTeam],attackerUid:attacker.uid};
 }
 function attackEvent(duel,id,window,sequence=1){
@@ -199,7 +213,7 @@ scenario('a declaração de ataque não pode mudar entre preparação e escolha'
 scenario('a troca do representante defensor invalida a escolha iniciada pelo assento anterior',()=>{
  const {duel}=patricianSetup('m736-seat-rotated',0),attacker=deploy(duel.duel,0,0,fixture.attacker);
  deploy(duel.duel,1,3,fixture.targetA);const window=beginAttack(duel.duel,0,attacker),event=attackEvent(duel.duel,'seat-rotated',window);
- preparePatricianAttackTarget(duel,event);swapTeamSeat(duel.duel.core,3);const before=snapshot(duel.duel),beforeHands=hands(duel.duel);
+ preparePatricianAttackTarget(duel,event);swapTeamSeat(duel.duel.core,3);duel.duel.active=duel.duel.core.teamRotation.active;duel.duel.cursor=duel.duel.core.teamRotation.cursor;duel.duel.reserves=duel.duel.core.teamRotation.reserves;const before=snapshot(duel.duel),beforeHands=hands(duel.duel);
  assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'seat-rotated',window,fixture.targetA)),/representante ativo/);assertConserved(before,beforeHands,duel.duel);
 });
 scenario('ID de evento repetido com payload diferente é rejeitado',()=>{
@@ -236,8 +250,8 @@ scenario('o efeito não concede inventário nem altera mãos/decks privados',()=
 });
 scenario('a Field Zone é independente das três Spell/Trap Zones',()=>{
  const duel=setup('m736-field-zone'),team=duel.duel.core.players[0],card=take(duel.duel,0,fieldId);
- team.field={...card,setTurn:0,faceUp:true};
- for(let i=0;i<3;i++){const trap=take(duel.duel,0,trapIds[i]);team.backrow.push({...trap,setTurn:0,faceUp:false});}
+ team.field={...card,setTurn:duel.duel.core.turn,faceUp:true};
+ for(let i=0;i<3;i++){const trap=take(duel.duel,0,trapIds[i]);team.backrow.push({...trap,setTurn:duel.duel.core.turn,faceUp:false});}
  assertPatricianRules(duel.duel);assert.equal(team.backrow.length,3);assert.ok(team.field);
 });
 scenario('quatro monstros na equipe violam o limite de três Monster Zones',()=>{
