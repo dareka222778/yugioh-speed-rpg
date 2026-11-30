@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "mission": "M741",
+  "title": "The Bistro Butcher — mandatory opponent draw after positive battle damage",
+  "card": {
+    "id": "71107816",
+    "konamiId": 4529,
+    "name": "The Bistro Butcher",
+    "attribute": "DARK",
+    "race": "Fiend",
+    "level": 4,
+    "atk": 1800,
+    "def": 1000,
+    "firstTcgRelease": "2002-06-26",
+    "effect": "When this card inflicts Battle Damage to your opponent's Life Points, your opponent draws 2 cards from their Deck.",
+    "officialCardUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4529&ope=2&request_locale=en"
+  },
+  "ruling": {
+    "type": "mandatory-trigger-effect",
+    "timing": "after-positive-battle-damage",
+    "targeting": false,
+    "drawCount": 2,
+    "recipient": "opponent team's active physical seat private Deck and hand",
+    "directAttack": true,
+    "monsterBattle": true,
+    "deckShortfall": "draw as many as possible; report deckOutPending to central adjudication"
+  },
+  "scenarioCount": 27,
+  "rules": {
+    "mainDeck": "20–30 per physical seat",
+    "hand": "limit 6; discard only in End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "extraDeckMax": 5,
+    "fieldZoneIndependent": true,
+    "tagDuel": "classic 2v2 with four physical owners"
+  },
+  "integrity": {
+    "sourceBoundByUidAndEpoch": true,
+    "controllerTeamBoundAtActivation": true,
+    "opponentActiveSeatBoundAtActivation": true,
+    "privateOpponentHandOnly": true,
+    "privateDrawUidsExcludedFromPublicResult": true,
+    "inventoryConserved": true,
+    "inventoryGrants": 0,
+    "sourceRemovalAfterActivationResolves": true,
+    "negationHandled": true,
+    "replayIdempotent": true
+  },
+  "certification": {
+    "engineCertifiedCardsBefore": 969,
+    "newEngineCertifications": 0,
+    "adapterBehaviorVerifiedCards": 1,
+    "status": "adapter-behavior-verified-not-engine-certified",
+    "enabledRegistryChanged": false,
+    "releaseAllowlistChanged": false
+  },
+  "integration": {
+    "status": "isolated-adapter-only",
+    "duelEngineCurrentChanged": false,
+    "monsterEffectsChanged": false,
+    "cardMetadataChanged": false,
+    "cardCertificationsChanged": false,
+    "effectRegistryChanged": false,
+    "commandsChanged": false,
+    "sqliteChanged": false,
+    "playerDataChanged": false,
+    "discordLiveValidation": false
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "O host deve chamar prepareBistroButcherDraw somente após confirmar que o atacante causou dano de batalha positivo; o adapter não calcula dano.",
+    "O adapter compra até duas cartas do Deck privado do assento adversário ativo e devolve os UIDs apenas ao chamador privado; publicBistroButcherResult omite UIDs.",
+    "Quando o Deck contém menos de duas cartas, deckOutPending sinaliza a adjudicação de deck-out ao resolver central; o adapter não encerra o duelo.",
+    "A carta permanece fora do effectRegistry e das certificações até integração central com handoff explícito.",
+    "Nenhum comando Discord, SQLite, dado persistente, inventário concedido, merge ou deploy foi alterado."
+  ],
+  "sources": [
+    {
+      "kind": "official-konami-card-database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4529&ope=2&request_locale=en",
+      "finding": "Card identity, DARK Fiend Level 4, 1800/1000, effect text and TCG printing 2002-06-26."
+    }
+  ]
+}
