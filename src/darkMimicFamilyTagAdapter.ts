@@ -129,6 +129,9 @@ function findMonster(duel:TagDuel,uid:string):LocatedMonster|undefined{
 function effectOf(session:DarkMimicSession,monster:Monster):DarkMimicEffect|undefined{
  const def=session.lookup(monster.id);return def?.kind==='monster'?def.effect:undefined;
 }
+function isDarkMimicLv3(session:DarkMimicSession,id:string):boolean{
+ const def=session.lookup(id);return def?.kind==='monster'&&def.effect==='dark-mimic-lv3';
+}
 function inventorySnapshot(duel:TagDuel):Map<string,string>{
  const map=new Map<string,string>();for(const card of tagInventory(duel).filter(c=>c.entityKind!=='token')){
   if(map.has(card.uid))throw new Error('UID físico duplicado.');map.set(card.uid,card.id);}
@@ -296,7 +299,7 @@ export function resolveDarkMimicStandby(session:DarkMimicSession,event:MimicStan
  else{
   validId(event.targetUid,'Alvo');
   if(event.sourceZone!=='hand'&&event.sourceZone!=='deck')throw new Error('Zona privada de Invocação inválida.');
-  const held=heldForSeat(session.duel,plan.activeSeat),list=held[event.sourceZone],index=list.findIndex(c=>c.uid===event.targetUid&&c.id===DARK_MIMIC_LV3_ID);
+  const held=heldForSeat(session.duel,plan.activeSeat),list=held[event.sourceZone],index=list.findIndex(c=>c.uid===event.targetUid&&isDarkMimicLv3(session,c.id));
   if(index<0||physicalSeat(event.targetUid)!==plan.activeSeat)status='no-target';
   else if(session.duel.core.players[plan.team].monsters.length>=3)status='no-zone';
   else{

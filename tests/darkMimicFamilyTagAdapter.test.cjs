@@ -144,7 +144,7 @@ check('Standby envia LV1 como custo ao Cemitério do proprietário físico antes
 check('LV1 pode invocar LV3 do Deck privado do assento ativo e marca a origem persistente',()=>{
  const session=setup(),source=deploy(session,0,0,fixture.lv1),event=standbyEvent(session,'standby-deck',source);
  adapter.prepareDarkMimicStandby(session,event);
- const target=holder(session.duel,2).deck.find(c=>c.id===fixture.lv3);assert.ok(target);const before=snapshot(session.duel),inv=inventory(session.duel);
+ const target=placeInZone(session.duel,2,fixture.lv3,'deck');const before=snapshot(session.duel),inv=inventory(session.duel);
  const result=adapter.resolveDarkMimicStandby(session,standbyResolution(event,2,{targetUid:target.uid,sourceZone:'deck'}));
  assert.equal(result.status,'summoned');assertInventory(inv,session.duel);
  assert.equal(session.duel.core.players[0].monsters.some(m=>m.uid===target.uid),true);
@@ -200,7 +200,7 @@ check('Standby fora do assento ativo/turno correto é rejeitado',()=>{
 });
 check('Negação após pagar o custo impede a Invocação, mas não devolve LV1',()=>{
  const session=setup(),source=deploy(session,2,0,fixture.lv1),event=standbyEvent(session,'standby-chain-negated',source);
- adapter.prepareDarkMimicStandby(session,event);const target=holder(session.duel,2).deck.find(c=>c.id===fixture.lv3);assert.ok(target);
+ adapter.prepareDarkMimicStandby(session,event);const target=placeInZone(session.duel,2,fixture.lv3,'deck');
  const result=adapter.resolveDarkMimicStandby(session,standbyResolution(event,2,{targetUid:target.uid,sourceZone:'deck',effectNegated:true}));
  assert.equal(result.status,'effect-negated');assert.ok(session.duel.core.players[0].grave.some(c=>c.uid===source.uid));
  assert.ok(holder(session.duel,2).deck.some(c=>c.uid===target.uid));
@@ -209,7 +209,7 @@ check('Zona de Monstro cheia na resolução impede a Invocação sem consumir o 
  const session=setup(),source=deploy(session,2,0,fixture.lv1),event=standbyEvent(session,'no-monster-zone',source);
  adapter.prepareDarkMimicStandby(session,event);
  deploy(session,2,0,fixture.blockers[0]);deploy(session,0,0,fixture.blockers[1]);deploy(session,2,0,fixture.blockers[2]);
- const target=holder(session.duel,2).deck.find(c=>c.id===fixture.lv3);assert.ok(target);const before=snapshot(session.duel);
+ const target=placeInZone(session.duel,2,fixture.lv3,'deck');const before=snapshot(session.duel);
  assert.equal(adapter.resolveDarkMimicStandby(session,standbyResolution(event,2,{targetUid:target.uid,sourceZone:'deck'})).status,'no-zone');
  assert.deepEqual(snapshot(session.duel),before);
 });
