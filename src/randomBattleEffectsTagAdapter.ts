@@ -158,7 +158,9 @@ export function createRandomBattleSession(input:TagDuel,lookup:RandomBattleLooku
  const duel=structuredClone(input);
  // structuredClone separates these convenience references from core.teamRotation;
  // restore the canonical aliases before any 2v2 ownership/seat check.
- duel.active=duel.core.teamRotation.active;duel.cursor=duel.core.teamRotation.cursor;duel.reserves=duel.core.teamRotation.reserves;
+ const rotation=duel.core.teamRotation;
+ if(!rotation)throw new Error('Rotação física 2v2 ausente.');
+ duel.active=rotation.active;duel.cursor=rotation.cursor;duel.reserves=rotation.reserves;
  assertDuelRandom(duel.core.random);
  const session:RandomBattleSession={duel,lookup,isNegated,lastSequence:0,seen:Object.create(null),
   sasukePending:Object.create(null),sasukeReceipts:Object.create(null),roulettePending:Object.create(null),
