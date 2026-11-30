@@ -75,6 +75,9 @@ function applyAction(duel,action){
 function beginAttack(duel,attackerTeam,attacker,targetUid=null){
  const defenderTeam=1-attackerTeam;
  assert.equal(duel.core.current,attackerTeam);
+ // The engine intentionally blocks entering the Battle Phase on turn one.
+ // Fixtures place their already-established field on turn two.
+ duel.core.turn=Math.max(2,duel.core.turn);
  applyAction(duel,{kind:'battle'});
  applyAction(duel,{kind:'pass'});
  applyAction(duel,{kind:'pass'});
