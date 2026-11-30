@@ -247,7 +247,7 @@ scenario('reutilizar o ID do evento com fatos diferentes é rejeitado',()=>{
  const duel=game(),source=deploy(duel,0,0,{id:machineId}),a=deploy(duel,1,1,{id:warriorId}),b=deploy(duel,3,1,{id:warriorId});
  const session=sessionFor(duel),event=setBattle(session.duel,source,a);
  prepareCipherSoldierDamageCalculation(session,event);
- const divergent={...event,defenderUid:b.uid};
+ const divergent={...event,battleId:'battle-divergent'};
  assert.throws(()=>prepareCipherSoldierDamageCalculation(session,divergent),/fatos diferentes|payload diferente/i);
 });
 
