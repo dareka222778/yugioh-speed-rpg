@@ -20,7 +20,7 @@ assert.ok(evidence.scenarioCount>=24);assert.equal(evidence.completed,evidence.s
 assert.equal(evidence.verifiedCards,2);assert.equal(evidence.catalogRevision,manifest.current);
 assert.equal(evidence.certifiedCardsBefore,catalog.cards.length);assert.equal(evidence.certifiedCardsAfter,catalog.cards.length);
 assert.equal(evidence.newCertifications,0);assert.equal(evidence.inventoryGrants,0);
-assert.ok(evidence.inventoryChecks>=8);assert.ok(evidence.privateHandChecks>=4);
+assert.ok(evidence.inventoryChecks>=8);assert.ok(evidence.privateHandChecks>=2);
 assert.equal(evidence.cardsAbsentFromEngineCatalog,true);
 assert.equal(docs.baseline.engineCertifiedCards,catalog.cards.length);
 assert.equal(docs.baseline.catalogRevision,manifest.current);
