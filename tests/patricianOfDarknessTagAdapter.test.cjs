@@ -70,11 +70,12 @@ function reenterField(duel,team,uid){
 }
 function applyAction(duel,action){
  const member=tagDecisionMember(duel).id;
+ const state=`phase=${duel.core.phase},current=${duel.core.current},priority=${duel.core.priority},passes=${duel.core.passes},turn=${duel.core.turn}`;
  try{
   const next=stepTagDuel(duel,member,action);
   Object.assign(duel,next);
  }catch(error){
-  throw new Error(`Fixture action ${action.kind} as ${member} failed: ${error.message}`);
+  throw new Error(`Fixture action ${action.kind} as ${member} failed (${state}): ${error.message}`);
  }
 }
 function beginAttack(duel,attackerTeam,attacker,targetUid=null){
