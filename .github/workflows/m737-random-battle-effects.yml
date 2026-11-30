@@ -1,0 +1,47 @@
+name: M737 deterministic random battle effects
+on:
+  push:
+    branches:
+      - feat/work-m737-battle-retaliation-20261130
+    paths:
+      - 'src/randomBattleEffectsTagAdapter.ts'
+      - 'tests/randomBattleEffectsTagAdapter.test.cjs'
+      - 'docs/evidence/m737-random-battle-effects.json'
+      - 'scripts/audit-random-battle-effects-m737.cjs'
+      - '.github/workflows/m737-random-battle-effects.yml'
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - 'src/randomBattleEffectsTagAdapter.ts'
+      - 'tests/randomBattleEffectsTagAdapter.test.cjs'
+      - 'docs/evidence/m737-random-battle-effects.json'
+      - 'scripts/audit-random-battle-effects-m737.cjs'
+      - '.github/workflows/m737-random-battle-effects.yml'
+permissions:
+  contents: read
+concurrency:
+  group: m737-random-battle-effects-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/randomBattleEffectsTagAdapter.test.cjs
+      - run: node scripts/audit-random-battle-effects-m737.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m737-random-battle-effects-evidence
+          path: artifacts/m737-random-battle-effects-results.json
+          if-no-files-found: ignore
+          retention-days: 14
