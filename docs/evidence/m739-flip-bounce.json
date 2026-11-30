@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "mission": "M739",
+  "title": "Hane-Hane + Penguin Soldier — FLIP bounce em TagDuel 2v2",
+  "cards": [
+    {
+      "id": "07089711",
+      "konamiId": 4547,
+      "name": "Hane-Hane",
+      "kind": "monster",
+      "monsterType": "flip/effect",
+      "attribute": "EARTH",
+      "race": "Beast",
+      "level": 2,
+      "atk": 450,
+      "def": 500,
+      "firstTcgRelease": "2002-03-08",
+      "effect": "FLIP: Select 1 monster on the field and return it to its owner's hand.",
+      "sources": [
+        "https://ftp.yugipedia.com/wiki/07089711"
+      ]
+    },
+    {
+      "id": "93920745",
+      "konamiId": 4608,
+      "name": "Penguin Soldier",
+      "kind": "monster",
+      "monsterType": "flip/effect",
+      "attribute": "WATER",
+      "race": "Aqua",
+      "level": 2,
+      "atk": 750,
+      "def": 500,
+      "firstTcgRelease": "2003-03-30",
+      "effect": "FLIP: You can target up to 2 monsters on the field; return those targets to the hand.",
+      "sources": [
+        "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4608&ope=2&request_locale=en",
+        "https://ftp.yugipedia.com/wiki/93920745"
+      ]
+    }
+  ],
+  "scope": "Adapters isolados para gatilho FLIP, seleção de um/dois alvos, binding UID/zone epoch, resolução parcial sem retarget, retorno ao proprietário físico, Fusion para Extra Deck e remoção correta de Fichas. Hane-Hane aceita exatamente um alvo; Penguin Soldier aceita um ou dois.",
+  "scenarioCount": 28,
+  "rules": {
+    "mainDeck": "20–30 por assento físico",
+    "hand": "limite 6; descarte somente na End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "extraDeckMax": 5,
+    "fieldZoneIndependent": true
+  },
+  "integrity": {
+    "preserveUid": true,
+    "preserveCardId": true,
+    "returnToPhysicalOwner": true,
+    "privateHands": true,
+    "zoneEpochChecked": true,
+    "partialResolution": true,
+    "tokenDisappears": true,
+    "inventoryGrants": 0
+  },
+  "certification": {
+    "status": "adapter-behavior-pending-ci",
+    "newEngineCertifications": 0,
+    "engineCertifiedCardsBefore": 969,
+    "enabledRegistryChanged": false,
+    "releaseAllowlistChanged": false
+  },
+  "integration": {
+    "status": "isolated-adapter-only",
+    "centralResolverChanged": false,
+    "monsterEffectsChanged": false,
+    "effectRegistryChanged": false,
+    "cardMetadataChanged": false,
+    "cardCertificationsChanged": false,
+    "commandsChanged": false,
+    "sqliteChanged": false,
+    "playerDataChanged": false,
+    "discordLiveValidation": false
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "O host ainda precisa chamar o adapter no evento real de virada para face-up e persistir pending/resolved na mesma transação do duelo.",
+    "O adapter não substitui o resolver central para regras de proteção, negação de ativação/efeito ou execução de triggers; o host fornece os fatos de cadeia.",
+    "Hane-Hane e Penguin Soldier continuam fora do catálogo engine-v9; nenhum card foi liberado ou certificado nesta etapa.",
+    "Não houve validação live no gateway Discord, merge ou deploy."
+  ]
+}
