@@ -31,6 +31,7 @@ assert.ok(source.includes('synchronizeCardLifetimes'));
 assert.ok(source.includes('tagInventory'));
 assert.equal(source.includes('Math.random'),false);
 assert.ok(results.scenarioCount>=24);
+assert.equal(evidence.scenarioCount,results.scenarioCount);
 assert.equal(results.completed,results.scenarioCount);
 assert.equal(results.failed,0);
 assert.ok(results.inventoryConservationChecks>=10);

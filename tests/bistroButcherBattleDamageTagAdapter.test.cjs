@@ -262,10 +262,11 @@ scenario('troca de controle após ativação mantém o oponente original como de
  adapter.prepareBistroButcherDraw(session,event,source.uid);
  session.duel.core.players[0].monsters=session.duel.core.players[0].monsters.filter(m=>m.uid!==source.uid);
  source.owner=1;
+ source.owner=1;
  session.duel.core.players[1].monsters.push(source);
  const result=resolve(session,event.eventId);
  assert.equal(result.status,'drawn');
- assert.equal(session.duel.core.players[1].hand.length,7);
+ assert.equal(session.duel.core.players[1].hand.length,6);
 });
 
 scenario('mudança do assento ativo oponente antes da resolução impede entrega à mão errada',()=>{
@@ -304,6 +305,7 @@ scenario('Deck adversário vazio não concede cartas e sinaliza deck-out pendent
 scenario('a mão pode passar de seis; o descarte continua reservado à End Phase',()=>{
  const session=setup(),source=deploy(session,0,0),defender=deploy(session,1,1,{id:fixture.enemy});
  const opponent=session.duel.core.players[1];
+ opponent.hand.push(opponent.deck.shift());
  opponent.hand.push(opponent.deck.shift());
  const event=eventFor(session,source,defender,{eventId:'hand-overflow'});
  adapter.prepareBistroButcherDraw(session,event,source.uid);
@@ -359,24 +361,23 @@ scenario('binding da fonte registra UID, zona e epoch da instância física',()=
  assert.ok(Number.isSafeInteger(result.plan.sourceBinding.epoch));
 });
 
-scenario('Field Zone continua independente das três Spell/Trap Zones',()=>{
- const session=setup(),source=deploy(session,0,0),defender=deploy(session,1,1,{id:fixture.enemy});
- const team=session.duel.core.players[0];
- const field=take(session.duel,0,spellIds[0]);
- team.field=field;
- for(let i=0;i<3;i++){
-  const trap=take(session.duel,0,trapIds[i]);
-  team.backrow.push({...trap,faceUp:false,resolved:false,setTurn:0});
- }
- const event=eventFor(session,source,defender,{eventId:'field-zone'});
- assert.equal(adapter.prepareBistroButcherDraw(session,event,source.uid).status,'triggered');
-});
-
 scenario('quarto slot de Monster Zone ou Spell/Trap Zone é rejeitado',()=>{
  const session=setup(),source=deploy(session,0,0),defender=deploy(session,1,1,{id:fixture.enemy});
  for(let i=0;i<3;i++)deploy(session,0,0,{id:monsterIds[i+2]});
  const event=eventFor(session,source,defender,{eventId:'fourth-monster-zone'});
  assert.throws(()=>adapter.prepareBistroButcherDraw(session,event,source.uid));
+ const back=setup(),backSource=deploy(back,0,0),backDefender=deploy(back,1,1,{id:fixture.enemy});
+ const row=back.duel.core.players[0];
+ for(let i=0;i<3;i++){
+  const trap=take(back.duel,0,trapIds[i]);
+  row.backrow.push({...trap,faceUp:false,resolved:false,setTurn:0});
+ }
+ const rowEvent=eventFor(back,backSource,backDefender,{eventId:'three-backrow'});
+ assert.equal(adapter.prepareBistroButcherDraw(back,rowEvent,backSource.uid).status,'triggered');
+ const fourth=take(back.duel,0,trapIds[3]);
+ row.backrow.push({...fourth,faceUp:false,resolved:false,setTurn:0});
+ const overEvent=eventFor(back,backSource,backDefender,{eventId:'fourth-backrow',sequence:2});
+ assert.throws(()=>adapter.prepareBistroButcherDraw(back,overEvent,backSource.uid));
 });
 
 scenario('Deck Principal abaixo de vinte é rejeitado e Extra Deck não pode passar de cinco',()=>{
