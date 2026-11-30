@@ -4,7 +4,7 @@ import {engineCard} from './effectRegistry';
 import {bindTarget,targetBindingValid,type TargetBinding} from './cardLifetime';
 import {canAffectMonster,monsterEffectsNegated} from './continuousEffects';
 import {RULES_PROFILE,rulesFor} from './rulesProfile';
-import {assertDuelRandom,randomIndex} from './duelRandom';
+import {assertDuelRandom,randomIndex,type DuelRandom} from './duelRandom';
 import type {Monster} from './duelEngine';
 
 export const SASUKE_SAMURAI_4_ID='64538655';
@@ -109,6 +109,11 @@ function assertRandomBattleRules(duel:TagDuel):void{
  }
  // Field Zone remains independent from the three Spell/Trap Zones.
 }
+function randomStream(duel:TagDuel):DuelRandom{
+ const random=duel.core.random;
+ assertDuelRandom(random);
+ return random;
+}
 function assertSession(session:RandomBattleSession):void{
  if(!session||!session.duel||typeof session.lookup!=='function'||typeof session.isNegated!=='function'||
   !Number.isSafeInteger(session.lastSequence)||session.lastSequence<0||!session.seen||!session.sasukePending||
@@ -205,7 +210,7 @@ export function resolveSasukeBattle(session:RandomBattleSession,event:{eventId:s
  let coin:CoinCall|null=null,correct=false,destroyTargetUid:string|null=null,negated=false;
  if(session.isNegated(session.duel.core,plan.sourceUid))negated=true;
  else{
-  coin=randomIndex(session.duel.core.random,2)===0?'heads':'tails';
+  coin=randomIndex(randomStream(session.duel),2)===0?'heads':'tails';
   correct=coin===plan.call;
   if(correct&&targetBindingValid(session.duel.core,plan.opponentBinding)&&canAffectMonster(session.duel.core,plan.opponentUid,'monster'))destroyTargetUid=plan.opponentUid;
  }
@@ -259,7 +264,7 @@ export function resolveRouletteBarrel(session:RandomBattleSession,event:{eventId
   session.rouletteReceipts[event.eventId]={fingerprint:fingerprint(event),result:structuredClone(result)};
   assertConserved(before,hands,session.duel);assertSession(session);return structuredClone(result);
  }
- const dice:[number,number]=[randomIndex(session.duel.core.random,6)+1,randomIndex(session.duel.core.random,6)+1];
+ const dice:[number,number]=[randomIndex(randomStream(session.duel),6)+1,randomIndex(session.duel.core.random,6)+1];
  const targetOptionsByResult:Record<string,string[]>={},targetBindings:Record<string,TargetBinding>={};
  for(const result of new Set(dice)){
   const options=session.duel.core.players.flatMap(player=>player.monsters.filter(monster=>{
