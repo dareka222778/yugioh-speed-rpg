@@ -5,17 +5,19 @@
   "priority": "P1",
   "branch": "feat/work-m734-spirit-reaper-family-20261130",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "sharedBaseHead": "4d4b734dc2a72a7a618f1916ad8248ea5286010d",
-  "branchBaseHead": "4d4b734dc2a72a7a618f1916ad8248ea5286010d",
+  "sharedBaseHead": "8d747c9213abc1e14cfcd3165f7c4ff22f0f079b",
+  "branchBaseHead": "8d747c9213abc1e14cfcd3165f7c4ff22f0f079b",
   "branchHeadSha": null,
+  "testedSha": null,
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-30T00:46:11-03:00",
+  "resumedAt": "2026-11-30T09:29:26-03:00",
   "endedAt": null,
   "effectiveWorkMinutes": 0,
   "effectiveWorkMeasured": false,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
-  "state": "reserved-and-implementing",
+  "state": "implementation-preparing",
   "reservedFiles": [
     "src/spiritReaperFamilyTagAdapter.ts",
     "tests/spiritReaperFamilyTagAdapter.test.cjs",
@@ -28,7 +30,7 @@
     "23205979",
     "85684223"
   ],
-  "scope": "Adapter TagDuel clássico 2v2 isolado para Spirit Reaper (23205979; Konami CID 5526) e Reaper on the Nightmare (85684223; Konami CID 5528): proteção contra destruição em batalha enquanto face-up e não negados; autodestruição após resolução de efeito que os tenha escolhido como alvo, condicionada à face-up no início e ao fim; Reaper on the Nightmare pode atacar diretamente apesar de monstros adversários; ambos descartam uma carta aleatória da mão privada do representante adversário ativo somente após dano direto positivo. Preservar UID/epoch, ownerSeat, cemitérios por equipe, privacidade das mãos, aleatoriedade persistida e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5. Sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Spirit Reaper e Reaper on the Nightmare: proteção contra destruição em batalha enquanto face-up e não negados; autodestruição após resolução de efeito que os tenha escolhido como alvo, condicionada à face-up no início e ao fim; Reaper on the Nightmare pode atacar diretamente apesar de monstros adversários; ambos descartam uma carta aleatória da mão privada do representante adversário ativo somente após dano direto positivo. Preservar UID/epoch, ownerSeat, cemitérios por equipe, privacidade das mãos, aleatoriedade persistida e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5. Sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
   "ownerRules": {
     "mainDeckMin": 20,
     "mainDeckMax": 30,
@@ -70,5 +72,5 @@
     "backupVerified": false
   },
   "pullRequest": null,
-  "handoff": "IDs 23205979 e 85684223 e os seis caminhos M734 não aparecem nas reservas ativas nem em PRs abertos. Integração/certificação central continua condicionada ao handoff do PR #17."
+  "handoff": "Os IDs 23205979 e 85684223 e os seis caminhos M734 não estavam reservados por terceiros nem presentes em PRs abertos no checkpoint. Integração/certificação central depende de transferência explícita do responsável pelos arquivos centrais via PR #17."
 }

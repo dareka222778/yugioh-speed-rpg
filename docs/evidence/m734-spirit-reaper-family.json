@@ -1,0 +1,68 @@
+{
+  "mission": "M734",
+  "status": "adapter-only; certification pending central resolver handoff",
+  "cards": [
+    {
+      "id": "23205979",
+      "name": "Spirit Reaper",
+      "konamiCid": 5526
+    },
+    {
+      "id": "85684223",
+      "name": "Reaper on the Nightmare",
+      "konamiCid": 5528
+    }
+  ],
+  "oracle": {
+    "shared": [
+      "Cannot be destroyed by battle while face-up and not negated.",
+      "After a resolving Spell, Trap or Effect Monster effect targeted the face-up card, destroy that same instance if it remains face-up."
+    ],
+    "spiritReaper": [
+      "Uses ordinary direct-attack eligibility; after positive battle damage by direct attack, discard one random card from the opposing active seat's private hand."
+    ],
+    "reaperOnTheNightmare": [
+      "May attack directly despite opposing monsters; after positive battle damage by direct attack, discard one random card from the opposing active seat's private hand."
+    ]
+  },
+  "behavior": {
+    "targetBinding": "UID plus zone epoch; leave-and-return invalidates the original target.",
+    "random": "Persisted DuelRandom HMAC stream; no hidden card identity is returned.",
+    "ownerRouting": "Destroyed cards return to the physical owner's team Graveyard; discarded cards come only from the active opposing seat's hand.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "handLimit": 6,
+      "handCheck": "End Phase",
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "extraDeckMax": 5
+    }
+  },
+  "baseline": {
+    "engineCertifiedCards": 969,
+    "catalogRevision": "3af4ee461ba728be019de373b6c9652c3a7fd21b94fd475aac6af22b5127ca99"
+  },
+  "expected": {
+    "adapterBehaviorVerifiedCards": 2,
+    "newEngineCertifications": 0,
+    "inventoryGrants": 0
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  }
+}

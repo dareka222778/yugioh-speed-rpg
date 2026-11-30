@@ -1,0 +1,54 @@
+name: M734 Spirit Reaper family TagDuel adapter
+on:
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - src/spiritReaperFamilyTagAdapter.ts
+      - tests/spiritReaperFamilyTagAdapter.test.cjs
+      - docs/evidence/m734-spirit-reaper-family.json
+      - scripts/audit-spirit-reaper-family-m734.cjs
+      - .github/workflows/m734-spirit-reaper-family.yml
+      - coordination/runs/work-20261130T004611-0300-M734.json
+  push:
+    branches: [feat/work-m734-spirit-reaper-family-20261130]
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: git fetch origin feat/rea-engine-recovery-20261026:refs/remotes/origin/feat/rea-engine-recovery-20261026
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/spiritReaperFamilyTagAdapter.test.cjs
+      - run: node scripts/audit-spirit-reaper-family-m734.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m734-spirit-reaper-family-evidence
+          path: |
+            artifacts/m734-spirit-reaper-family-results.json
+            artifacts/m734-spirit-reaper-family-audit.json
+          if-no-files-found: ignore
+          retention-days: 14
+  repository-regression:
+    needs: focused
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run audit:tag-classic
