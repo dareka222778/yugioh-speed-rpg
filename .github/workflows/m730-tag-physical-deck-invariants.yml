@@ -1,0 +1,50 @@
+name: M730 TagDuel physical-owner invariants
+on:
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - src/duelIntegrity.ts
+      - tests/tagDuelPhysicalDeckInvariantsM730.test.cjs
+      - docs/evidence/m730-tag-physical-deck-invariants.json
+      - scripts/audit-tag-physical-deck-invariants-m730.cjs
+      - .github/workflows/m730-tag-physical-deck-invariants.yml
+  push:
+    branches: [feat/work-m730-tag-physical-deck-invariants-20261129]
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/tagDuelPhysicalDeckInvariantsM730.test.cjs
+      - run: node scripts/audit-tag-physical-deck-invariants-m730.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m730-tag-physical-deck-invariants
+          path: docs/evidence/m730-tag-physical-deck-invariants.json
+          if-no-files-found: error
+          retention-days: 14
+  repository-regression:
+    needs: focused
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run audit:tag-classic
