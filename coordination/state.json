@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "8d5afc3e426ec081e13eba085e06785fa292a245",
-  "updatedAt": "2026-11-30T20:31:56-03:00",
+  "observedHead": "aa29f0aecbd75279df35e05fda8616a6f7645c8b",
+  "updatedAt": "2026-11-30T20:42:08-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1692,6 +1692,27 @@
         "coordination/runs/work-20261130T203156-0300-M743.json"
       ],
       "scope": "Adapter TagDuel clássico 2v2 isolado para Stealth Bird (03510565; Konami CID 5882): efeito Ignition uma vez por turno para mudar a própria carta face-up para face-down Defense na Main Phase; Trigger obrigatório após Flip Summon para causar 1000 de dano ao time adversário. Uso por UID+epoch, assento físico ativo, LP compartilhado por equipe, negação, remoção da fonte após ativação, rotação 2v2, replay, conservação de inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção."
+    },
+    {
+      "runId": "work-20261130T204208-0300-M744",
+      "mission": "M744",
+      "branch": "feat/work-m744-injection-fairy-lily-damage-calc-20261130",
+      "state": "reserved-and-implementing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "baseHead": "aa29f0aecbd75279df35e05fda8616a6f7645c8b",
+      "cardIds": [
+        "79575620"
+      ],
+      "reservedFiles": [
+        "src/injectionFairyLilyDamageCalculationTagAdapter.ts",
+        "tests/injectionFairyLilyDamageCalculationTagAdapter.test.cjs",
+        "docs/evidence/m744-injection-fairy-lily.json",
+        "scripts/audit-injection-fairy-lily-m744.cjs",
+        ".github/workflows/m744-injection-fairy-lily.yml",
+        "coordination/runs/work-20261130T204208-0300-M744.json"
+      ],
+      "scope": "Adapter isolado para Injection Fairy Lily (79575620, CID 5031): Quick Effect opcional durante damage calculation quando a carta batalha, paga 2000 LP da equipe controladora e recebe +3000 ATK somente no cálculo atual; uma vez por batalha. Ledger UID+epoch+battleId, combate como atacante/defensora e em qualquer turno, LP compartilhado, custo não reembolsado se ativação/efeito for negado, negação, saída/reentrada da fonte, troca de controle, rotação de assentos, inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção."
     }
   ],
   "handoffRequests": [
@@ -2352,7 +2373,8 @@
   "notes": [
     "2026-11-30T20:03:53-03:00: M740 liberado após CI focada verde; regressão ampla falhou apenas em três testes reservados por M696. M741 reservado para The Bistro Butcher (71107816), condicionado ao HEAD c7347a5694d91b0f13946d8174afd08f6cd39884.",
     "2026-11-30T20:15:09-03:00: M741 PR #651 em draft; 29/30 cenários na revisão anterior, correção enviada em f317 e CI completa em andamento. M742 reservado para Muka Muka (46657337), sem sobreposição, condicionado ao HEAD fb9c18038f781288cb595b246d4b223585f8e2c9.",
-    "2026-11-30T20:31:56-03:00: M743 reservado condicionalmente ao HEAD 8d5afc3e426ec081e13eba085e06785fa292a245; Stealth Bird (03510565) é candidato distinto. M741/M742 preservados; nenhuma integração central autorizada."
+    "2026-11-30T20:31:56-03:00: M743 reservado condicionalmente ao HEAD 8d5afc3e426ec081e13eba085e06785fa292a245; Stealth Bird (03510565) é candidato distinto. M741/M742 preservados; nenhuma integração central autorizada.",
+    "2026-11-30T20:42:08-03:00: M744 reservado condicionalmente ao HEAD aa29f0aecbd75279df35e05fda8616a6f7645c8b; Injection Fairy Lily (79575620) distinta e sem certificação/metadata. M740/M743 preservados."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -2488,7 +2510,7 @@
   "nextExecution": {
     "scheduledAt": "2026-11-30T22:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
-    "task": "Validar CI M743 e o estado M741/M742; continuar expansão comportamental sem tocar reservas alheias.",
+    "task": "Validar CI M743/M744, liberar reservas próprias e seguir próxima família sem tocar M740/M741/M742.",
     "status": "scheduled"
   },
   "currentWorkRun": {
@@ -4188,6 +4210,103 @@
         "Candidato verificado na base oficial Konami: Stealth Bird, CID 5882, 700/1700, texto de flip-down e dano de 1000 após Flip Summon."
       ],
       "scopeReleasedToAuxiliary": []
+    },
+    {
+      "schema": 1,
+      "runId": "work-20261130T204208-0300-M744",
+      "mission": "M744",
+      "priority": "P1",
+      "branch": "feat/work-m744-injection-fairy-lily-damage-calc-20261130",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedBaseHead": "aa29f0aecbd75279df35e05fda8616a6f7645c8b",
+      "branchBaseHead": null,
+      "branchHeadSha": null,
+      "testedSha": null,
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-30T20:42:08-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": true,
+      "minimumEffectiveWorkMinutes": 60,
+      "minimumWorkTargetMet": false,
+      "state": "reserved-and-implementing",
+      "reservedFiles": [
+        "src/injectionFairyLilyDamageCalculationTagAdapter.ts",
+        "tests/injectionFairyLilyDamageCalculationTagAdapter.test.cjs",
+        "docs/evidence/m744-injection-fairy-lily.json",
+        "scripts/audit-injection-fairy-lily-m744.cjs",
+        ".github/workflows/m744-injection-fairy-lily.yml",
+        "coordination/runs/work-20261130T204208-0300-M744.json"
+      ],
+      "cardIds": [
+        "79575620"
+      ],
+      "scope": "Adapter isolado para Injection Fairy Lily (79575620, CID 5031): Quick Effect opcional durante damage calculation quando a carta batalha, paga 2000 LP da equipe controladora e recebe +3000 ATK somente no cálculo atual; uma vez por batalha. Ledger UID+epoch+battleId, combate como atacante/defensora e em qualquer turno, LP compartilhado, custo não reembolsado se ativação/efeito for negado, negação, saída/reentrada da fonte, troca de controle, rotação de assentos, inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "end"
+      },
+      "counts": {
+        "engineCertifiedCards": 969,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 0,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "typecheck": "pending",
+        "build": "pending",
+        "focused": "pending",
+        "audit": "pending",
+        "fullRegression": "not run",
+        "discordLive": false
+      },
+      "integration": {
+        "centralResolverModified": false,
+        "duelEngineCurrentModified": false,
+        "monsterEffectsModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "effectRegistryModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "pullRequest": null,
+      "handoff": "M740 permanece em sua própria reserva/branch. M743 continua em CI no PR #654. M744 não toca arquivos compartilhados de combate ou resolver; apenas novos arquivos de adapter/teste.",
+      "nextTask": "Implementar Quick Effect de Lily durante damage calculation, custo 2000 LP compartilhado, +3000 ATK temporário e once-per-battle; validar em 30+ cenários.",
+      "sources": [
+        {
+          "id": "79575620",
+          "name": "Injection Fairy Lily",
+          "konamiCid": 5031,
+          "attribute": "EARTH",
+          "race": "Spellcaster",
+          "level": 3,
+          "atk": 400,
+          "def": 1500,
+          "firstTcgRelease": "2003-06-06",
+          "effect": "Once per battle, during damage calculation, if this card battles (Quick Effect): You can pay 2000 LP; this card gains 3000 ATK during that damage calculation only.",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5031&ope=2&request_locale=en"
+        }
+      ],
+      "blocksCompleted": [
+        "Card ID 79575620 verificado fora de cardCertifications, cardMetadata e reservas ativas.",
+        "Efeito, estatísticas, CID 5031 e primeira impressão TCG 2003-06-06 confirmados na base oficial Konami; passcode conferido em fonte secundária de cartas.",
+        "M740 não será alterado; M744 usa arquivos próprios e não toca o resolver central."
+      ],
+      "scopeReleasedToAuxiliary": []
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -4294,5 +4413,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "8d5afc3e426ec081e13eba085e06785fa292a245"
+  "conditionalExpectedHead": "aa29f0aecbd75279df35e05fda8616a6f7645c8b"
 }

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "runId": "work-20261130T204208-0300-M744",
+  "mission": "M744",
+  "priority": "P1",
+  "branch": "feat/work-m744-injection-fairy-lily-damage-calc-20261130",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "aa29f0aecbd75279df35e05fda8616a6f7645c8b",
+  "branchBaseHead": null,
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-30T20:42:08-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": true,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "state": "reserved-and-implementing",
+  "reservedFiles": [
+    "src/injectionFairyLilyDamageCalculationTagAdapter.ts",
+    "tests/injectionFairyLilyDamageCalculationTagAdapter.test.cjs",
+    "docs/evidence/m744-injection-fairy-lily.json",
+    "scripts/audit-injection-fairy-lily-m744.cjs",
+    ".github/workflows/m744-injection-fairy-lily.yml",
+    "coordination/runs/work-20261130T204208-0300-M744.json"
+  ],
+  "cardIds": [
+    "79575620"
+  ],
+  "scope": "Adapter isolado para Injection Fairy Lily (79575620, CID 5031): Quick Effect opcional durante damage calculation quando a carta batalha, paga 2000 LP da equipe controladora e recebe +3000 ATK somente no cálculo atual; uma vez por batalha. Ledger UID+epoch+battleId, combate como atacante/defensora e em qualquer turno, LP compartilhado, custo não reembolsado se ativação/efeito for negado, negação, saída/reentrada da fonte, troca de controle, rotação de assentos, inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "end"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "M740 permanece em sua própria reserva/branch. M743 continua em CI no PR #654. M744 não toca arquivos compartilhados de combate ou resolver; apenas novos arquivos de adapter/teste.",
+  "nextTask": "Implementar Quick Effect de Lily durante damage calculation, custo 2000 LP compartilhado, +3000 ATK temporário e once-per-battle; validar em 30+ cenários.",
+  "sources": [
+    {
+      "id": "79575620",
+      "name": "Injection Fairy Lily",
+      "konamiCid": 5031,
+      "attribute": "EARTH",
+      "race": "Spellcaster",
+      "level": 3,
+      "atk": 400,
+      "def": 1500,
+      "firstTcgRelease": "2003-06-06",
+      "effect": "Once per battle, during damage calculation, if this card battles (Quick Effect): You can pay 2000 LP; this card gains 3000 ATK during that damage calculation only.",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5031&ope=2&request_locale=en"
+    }
+  ],
+  "blocksCompleted": [
+    "Card ID 79575620 verificado fora de cardCertifications, cardMetadata e reservas ativas.",
+    "Efeito, estatísticas, CID 5031 e primeira impressão TCG 2003-06-06 confirmados na base oficial Konami; passcode conferido em fonte secundária de cartas.",
+    "M740 não será alterado; M744 usa arquivos próprios e não toca o resolver central."
+  ],
+  "scopeReleasedToAuxiliary": []
+}
