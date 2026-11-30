@@ -7,16 +7,16 @@
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedBaseHead": "8d747c9213abc1e14cfcd3165f7c4ff22f0f079b",
   "branchBaseHead": "8d747c9213abc1e14cfcd3165f7c4ff22f0f079b",
-  "branchHeadSha": null,
-  "testedSha": null,
+  "branchHeadSha": "30c00f8fdb8d39adb1d12c6b4d23a485a02e430b",
+  "testedSha": "30c00f8fdb8d39adb1d12c6b4d23a485a02e430b",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-30T09:42:00-03:00",
-  "endedAt": null,
-  "effectiveWorkMinutes": 0,
-  "effectiveWorkMeasured": false,
+  "endedAt": "2026-11-30T14:46:07-03:00",
+  "effectiveWorkMinutes": 16,
+  "effectiveWorkMeasured": true,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
-  "state": "implementation-preparing",
+  "state": "completed-adapter-only; focused CI and audit passed; repository regression blocked by three M696-reserved tests; PR #647 draft",
   "reservedFiles": [
     "src/darkMimicFamilyTagAdapter.ts",
     "tests/darkMimicFamilyTagAdapter.test.cjs",
@@ -43,15 +43,15 @@
   "counts": {
     "engineCertifiedCards": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
     "inventoryGrants": 0
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
-    "fullRegression": "not run",
+    "typecheck": "passed (workflow 46475397117)",
+    "build": "passed (workflow 46475397117)",
+    "focused": "26/26 passed",
+    "audit": "passed (workflow 46475397117)",
+    "fullRegression": "failed: 3 M696-reserved tests in tests/ragingFlameSpriteTagAdapter.test.cjs; two physical fixtures unavailable (54652250, 86318356), one missing expected exception",
     "discordLive": false
   },
   "integration": {
@@ -70,6 +70,34 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
-  "handoff": "No checkpoint M735 havia IDs 74713516 e 01102515 sem certificação, catálogo, reserva ou PR. A integração central requer handoff explícito no PR #17."
+  "pullRequest": {
+    "number": 647,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/647",
+    "state": "open",
+    "draft": true,
+    "merged": false
+  },
+  "handoff": "Solicitação explícita no PR #17 comentário 7286622262 para central resolver, monsterEffects, effectRegistry, cardMetadata, cardCertifications, effectDefinitions, releasedCardIds e teste M696; sem resposta/liberação registrada até o fechamento.",
+  "resumedAt": "2026-11-30T14:29:49-03:00",
+  "effectiveWorkMinutesThisSession": 16,
+  "blocksCompleted": [
+    "Leitura de coordination/state.json e checkpoint; verificação do HEAD compartilhado, branch M735, branches, PRs, CI e deployments.",
+    "Corrigido o clone JSON de TagDuel: reatadas as referências active/cursor/reserves com core.teamRotation para preservar inventário em 2v2.",
+    "Corrigido lookup injetável de LV3 para fixtures físicos habilitados sem liberar Dark Mimic prematuramente.",
+    "Tornadas determinísticas as zonas privadas, os alvos de teste e os três bloqueadores únicos de Monster Zone.",
+    "Corrigida a sequência monotônica de eventos de batalha e o teste de deck-out para mover cartas ao Cemitério, sem apagar inventário.",
+    "CI focada 46475397117: npm ci, typecheck, build, 26/26 cenários e auditoria passaram; relatório registra 969 certificações centrais, 2 comportamentos adapter verificados, 0 certificações novas e 0 concessões.",
+    "Regressão ampla falhou em três testes da suíte M696 reservada (fixtures físicos 54652250 e 86318356 indisponíveis; uma expectativa de exceção ausente); nenhum arquivo de terceiro foi alterado.",
+    "Aberto PR #647 como draft; sem merge, deploy ou Discord live."
+  ],
+  "scopeReleasedToAuxiliary": [
+    "src/darkMimicFamilyTagAdapter.ts",
+    "tests/darkMimicFamilyTagAdapter.test.cjs",
+    "docs/evidence/m735-dark-mimic-family.json",
+    "scripts/audit-dark-mimic-family-m735.cjs",
+    ".github/workflows/m735-dark-mimic-family.yml",
+    "coordination/runs/work-20261130T094200-0300-M735.json"
+  ],
+  "nextTask": "M735 libera seus seis caminhos próprios. Continuar M736 Patrician of Darkness em branch isolada; aguardar handoff explícito no PR #17 para resolver M696 e integrar/certificar centralmente. Não tocar nos arquivos centrais nem nas reservas de terceiros.",
+  "updatedAt": "2026-11-30T14:46:07-03:00"
 }
