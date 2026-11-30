@@ -23,9 +23,9 @@ const spellIds=unique('spell',5);
 const trapIds=unique('trap',6);
 const fieldId=enabledCardIds.find(id=>engineCard(id)?.kind==='spell'&&engineCard(id)?.field===true);
 const fusionIds=enabledCardIds.filter(id=>engineCard(id)?.fusion).slice(0,5);
-assert.ok(sourceId&&discardId&&sourceId!==discardId);
+assert.ok(sourceId&&discardId&&waterIds[2]&&sourceId!==discardId);
 assert.equal(spellIds.length,5);assert.equal(trapIds.length,6);assert.ok(fieldId);assert.equal(fusionIds.length,5);
-const deck=[sourceId,discardId,...otherMonsterIds.slice(0,6),...spellIds,fieldId,...trapIds];
+const deck=[sourceId,discardId,waterIds[2],...otherMonsterIds.slice(0,5),...spellIds,fieldId,...trapIds];
 assert.equal(deck.length,20);
 const lookup=id=>{
  if(id===sourceId)return {kind:'monster',attribute:'WATER',effect:'abyss-soldier'};
