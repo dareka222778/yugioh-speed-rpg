@@ -39,7 +39,7 @@
   ],
   "scope": "Adapters isolados TagDuel 2v2. Sasuke declara cara/coroa antes do cálculo de dano e só destrói o monstro adversário se o resultado HMAC corresponder; alvo e fonte são vinculados por UID/epoch, sem movimentação de carta pelo adapter. Roulette Barrel aceita uma ativação por cópia/epoch/turno na Main Phase, rola dois dados persistidos, apresenta alvos face-up do Level escolhido e retorna apenas um plano de destruição. O resolvedor central continua responsável por destruição, triggers, dano e persistência transacional.",
   "testFile": "tests/randomBattleEffectsTagAdapter.test.cjs",
-  "scenarioCount": 22,
+  "scenarioCount": 24,
   "randomness": {
     "algorithm": "hmac-sha256-v1",
     "source": "DuelRandom persistido no estado do duelo",
