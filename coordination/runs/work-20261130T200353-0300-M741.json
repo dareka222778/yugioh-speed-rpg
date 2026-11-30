@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "runId": "work-20261130T200353-0300-M741",
+  "mission": "M741",
+  "priority": "P1",
+  "branch": "feat/work-m741-bistro-butcher-battle-draw-20261130",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "c7347a5694d91b0f13946d8174afd08f6cd39884",
+  "branchBaseHead": null,
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-30T20:03:53-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": true,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "state": "reserved-and-implementing",
+  "reservedFiles": [
+    "src/bistroButcherBattleDamageTagAdapter.ts",
+    "tests/bistroButcherBattleDamageTagAdapter.test.cjs",
+    "docs/evidence/m741-bistro-butcher.json",
+    "scripts/audit-bistro-butcher-m741.cjs",
+    ".github/workflows/m741-bistro-butcher.yml",
+    "coordination/runs/work-20261130T200353-0300-M741.json"
+  ],
+  "cardIds": [
+    "71107816"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para The Bistro Butcher (71107816, Konami CID 4529): Trigger Effect obrigatório após causar dano de batalha positivo ao time adversário; o assento físico ativo da equipe adversária compra até duas cartas do próprio Deck privado. Cobrir ataque direto e dano contra monstro, negação, source removal após ativação, troca de controle, deck com 0/1/2 cartas, deck-out pendente para adjudicação central, rotação 2v2, UID/epoch, replay, privacidade das mãos e conservação de inventário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Integração e certificação exigem liberação explícita dos arquivos centrais já solicitada no PR #17, comentário 7294255614. Nenhum arquivo central será alterado antes da transferência.",
+  "nextTask": "Implementar adapter e 24+ cenários de dano de batalha, compra privada do oponente ativo e deck-out pendente; abrir PR draft após CI focada.",
+  "sources": [
+    {
+      "id": "71107816",
+      "name": "The Bistro Butcher",
+      "konamiCid": 4529,
+      "attribute": "DARK",
+      "race": "Fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "firstTcgRelease": "2002-06-26",
+      "effect": "When this card inflicts Battle Damage to your opponent's Life Points, your opponent draws 2 cards from their Deck.",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4529&ope=2&request_locale=en"
+    }
+  ],
+  "blocksCompleted": [
+    "Auditoria de candidatos: 71107816 não consta em cardCertifications nem nas reservas ativas; não foi encontrada implementação no branch compartilhado.",
+    "Texto, estatísticas e lançamento TCG confirmados na base oficial Konami (CID 4529).",
+    "Reserva M741 criada sem sobreposição com caminhos de outros agentes; adapter-only até handoff central."
+  ],
+  "scopeReleasedToAuxiliary": []
+}

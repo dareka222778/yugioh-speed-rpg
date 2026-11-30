@@ -5,18 +5,18 @@
   "priority": "P1",
   "branch": "feat/work-m740-cipher-soldier-damage-calculation-20261130",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "sharedBaseHead": "2a41929421e709c0385c6e339eb98b40b1e93fc6",
-  "branchBaseHead": "2a41929421e709c0385c6e339eb98b40b1e93fc6",
-  "branchHeadSha": null,
-  "testedSha": null,
+  "sharedBaseHead": "c7347a5694d91b0f13946d8174afd08f6cd39884",
+  "branchBaseHead": "c7347a5694d91b0f13946d8174afd08f6cd39884",
+  "branchHeadSha": "9c136d2d7c070a605d9840959e750ab70e64fac9",
+  "testedSha": "9c136d2d7c070a605d9840959e750ab70e64fac9",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-30T19:45:09-03:00",
-  "endedAt": null,
-  "effectiveWorkMinutes": 0,
+  "endedAt": "2026-11-30T20:03:53-03:00",
+  "effectiveWorkMinutes": 7,
   "effectiveWorkMeasured": true,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
-  "state": "reserved-and-implementing",
+  "state": "completed-adapter-only; focused CI passed; full regression blocked by three M696-reserved tests",
   "reservedFiles": [
     "src/cipherSoldierDamageCalculationTagAdapter.ts",
     "tests/cipherSoldierDamageCalculationTagAdapter.test.cjs",
@@ -42,15 +42,16 @@
   "counts": {
     "engineCertifiedCards": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 1,
     "inventoryGrants": 0
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
-    "fullRegression": "not run",
+    "typecheck": "passed (workflow 46531258990)",
+    "build": "passed (workflow 46531258990)",
+    "focused": "28/28 scenarios passed (workflow 46531258990)",
+    "audit": "passed (workflow 46531258990)",
+    "fullRegression": "failed 3/7413; 7410 passed. All three failures are in tests/ragingFlameSpriteTagAdapter.test.cjs reserved by M696: two unavailable physical fixture cards and one missing expected Extra Deck capacity exception (workflow 46531259012)",
+    "extendedSoak": "in progress at 2026-11-30T20:03:53-03:00; no completion claim",
     "discordLive": false
   },
   "integration": {
@@ -70,9 +71,18 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
-  "handoff": "Handoff solicitado no PR #17, comentário 7294255614; aguardando liberação explícita dos caminhos centrais e SHA. Nenhum arquivo central será alterado antes da transferência.",
-  "nextTask": "Implementar e testar o adaptador de Trigger Effect obrigatório no Damage Calculation; após CI, verificar novo HEAD/coordenação e preparar próxima família não reservada.",
+  "pullRequest": {
+    "number": 650,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/650",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "mergeable": true,
+    "baseSha": "c7347a5694d91b0f13946d8174afd08f6cd39884",
+    "headSha": "9c136d2d7c070a605d9840959e750ab70e64fac9"
+  },
+  "handoff": "Handoff solicitado no PR #17, comentário 7294255614; continua aguardando liberação explícita dos caminhos centrais. Escopo isolado M740 liberado; não liberar reservas de terceiros.",
+  "nextTask": "M741: adapter isolado para The Bistro Butcher; integração/certificação central continua aguardando handoff explícito no PR #17.",
   "sources": [
     {
       "id": "79853073",
@@ -102,7 +112,20 @@
     "M739 foi encerrado sem publicação: os dois candidatos estavam certificados; nenhum card duplicado será acrescentado.",
     "Verificada a proposta Cipher Soldier: não consta em cardCertifications nem nos módulos importados; proposta ainda não aprovada para engine.",
     "Confirmada na FAQ oficial OCG a natureza de Trigger Effect obrigatório, não-alvo, no Damage Calculation, em ambas as direções de batalha.",
-    "Solicitada transferência cooperativa dos arquivos centrais no PR #17; comentário 7294255614, aguardando resposta."
+    "Solicitada transferência cooperativa dos arquivos centrais no PR #17; comentário 7294255614, aguardando resposta.",
+    "Implementado adapter isolado para o Trigger Effect obrigatório e não-alvo de Cipher Soldier durante Damage Calculation, em ambas as direções contra Warrior.",
+    "CI focada no SHA 9c136d2d7c070a605d9840959e750ab70e64fac9: typecheck, build, 28/28 cenários e auditoria passaram.",
+    "Regressão completa executou 7413 testes: 7410 passaram e três falharam exclusivamente em tests/ragingFlameSpriteTagAdapter.test.cjs, reservado por M696; nenhuma alteração nesses arquivos.",
+    "Contagem confirmada: 969 certificações engine, 0 novas certificações, 1 comportamento de adapter verificado, 0 concessões de inventário.",
+    "PR #650 permanece draft; sem merge, deploy, backup verificável ou validação live no Discord."
   ],
-  "scopeReleasedToAuxiliary": []
+  "scopeReleasedToAuxiliary": [
+    "src/cipherSoldierDamageCalculationTagAdapter.ts",
+    "tests/cipherSoldierDamageCalculationTagAdapter.test.cjs",
+    "docs/evidence/m740-cipher-soldier.json",
+    "scripts/audit-cipher-soldier-m740.cjs",
+    ".github/workflows/m740-cipher-soldier.yml",
+    "coordination/runs/work-20261130T194509-0300-M740.json"
+  ],
+  "releasedAt": "2026-11-30T20:03:53-03:00"
 }
