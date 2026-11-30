@@ -85,8 +85,7 @@ function beginAttack(duel,attackerTeam,attacker,targetUid=null){
  // Fixtures place their already-established field on turn two.
  duel.core.turn=Math.max(2,duel.core.turn);
  applyAction(duel,{kind:'battle'});
- // The Battle Phase entry already consumes the turn player's first priority pass.
- applyAction(duel,{kind:'pass'});
+ // Entering the Battle Phase already completes the priority handoff; do not pass twice.
  const declaredTarget=targetUid??duel.core.players[defenderTeam].monsters[0]?.uid;
  applyAction(duel,{kind:'attack',card:attacker.uid,...declaredTarget?{target:declaredTarget}:{}});
  return {chooserSeat:duel.active[defenderTeam],attackerUid:attacker.uid};
