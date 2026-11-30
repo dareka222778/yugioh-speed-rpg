@@ -63,11 +63,11 @@
     "inventoryGrants": 0
   },
   "certification": {
-    "status": "not-certified",
+    "status": "pending-focused-ci",
     "newEngineCertifications": 0,
     "enabledRegistryChanged": false,
     "releaseAllowlistChanged": false,
-    "adapterBehaviorVerifiedAfterFocusedCI": 2
+    "adapterBehaviorVerifiedAfterFocusedCI": 0
   },
   "integration": {
     "status": "adapter-only",
