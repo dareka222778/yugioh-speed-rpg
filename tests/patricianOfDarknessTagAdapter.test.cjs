@@ -1,7 +1,7 @@
 const {test,after}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const {createTagDuel,tagInventory,assertTagDuel,stepTagDuel,tagDecisionMember}=require('../dist/tagDuel');
+const {createTagDuel,tagInventory,assertTagDuel}=require('../dist/tagDuel');
 const {enabledCardIds,engineCard,getPlayableCard}=require('../dist/effectRegistry');
 const {rulesFor}=require('../dist/rulesProfile');
 const {swapTeamSeat}=require('../dist/teamRotation');
@@ -68,26 +68,26 @@ function reenterField(duel,team,uid){
  duel.core.players[team].monsters.push({...card,position:'atk',faceUp:true,entered:turn,changed:turn,attacked:0,atkBoost:0,defBoost:0,owner:team});
  synchronizeCardLifetimes(duel.core);
 }
-function applyAction(duel,action){
- const member=tagDecisionMember(duel).id;
- const state=`phase=${duel.core.phase},current=${duel.core.current},priority=${duel.core.priority},passes=${duel.core.passes},turn=${duel.core.turn}`;
- try{
-  const next=stepTagDuel(duel,member,action);
-  Object.assign(duel,next);
- }catch(error){
-  throw new Error(`Fixture action ${action.kind} as ${member} failed (${state}): ${error.message}`);
- }
-}
 function beginAttack(duel,attackerTeam,attacker,targetUid=null){
  const defenderTeam=1-attackerTeam;
- assert.equal(duel.core.current,attackerTeam);
- // The engine intentionally blocks entering the Battle Phase on turn one.
- // Fixtures place their already-established field on turn two.
+ // The adapter is called in the narrow declaration window before the engine's
+ // automatic no-response settlement advances the attack into damage calculation.
  duel.core.turn=Math.max(2,duel.core.turn);
- applyAction(duel,{kind:'battle'});
- // Entering the Battle Phase already completes the priority handoff; do not pass twice.
- const declaredTarget=targetUid??duel.core.players[defenderTeam].monsters[0]?.uid;
- applyAction(duel,{kind:'attack',card:attacker.uid,...declaredTarget?{target:declaredTarget}:{}});
+ duel.core.current=attackerTeam;
+ duel.core.phase='response';
+ duel.core.resume='battle';
+ duel.core.priority=defenderTeam;
+ duel.core.passes=0;
+ duel.core.pending={
+  kind:'attack',actor:attackerTeam,card:attacker.uid,
+  ...targetUid?{target:targetUid}:{},
+  stage:'declare',defenders:duel.core.players[defenderTeam].monsters.map(monster=>monster.uid)
+ };
+ duel.core.pendingNegated=false;
+ duel.core.chain=[];
+ attacker.attackCount=1;
+ attacker.attacked=duel.core.turn;
+ assertTagDuel(duel);
  return {chooserSeat:duel.active[defenderTeam],attackerUid:attacker.uid};
 }
 function attackEvent(duel,id,window,sequence=1){
