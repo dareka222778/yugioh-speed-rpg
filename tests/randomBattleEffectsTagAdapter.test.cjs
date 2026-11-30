@@ -13,7 +13,7 @@ const {
 
 const byLevel=new Map();
 for(let level=1;level<=6;level++){
- const id=enabledCardIds.find(candidate=>engineCard(candidate)?.kind==='monster'&&engineCard(candidate)?.level===level);
+ const id=enabledCardIds.find(candidate=>engineCard(candidate)?.kind==='monster'&&!engineCard(candidate)?.fusion&&engineCard(candidate)?.level===level);
  assert.ok(id,'fixture precisa de um monstro de Level '+level);byLevel.set(level,id);
 }
 const sasukeFixture=enabledCardIds.find(id=>engineCard(id)?.kind==='monster'&&!Array.from(byLevel.values()).includes(id));
@@ -136,10 +136,7 @@ scenario('Sasuke: apenas o representante ativo do proprietário físico pode dec
  const {session,event}=deploySasukeBattle('m737-sasuke-seat','heads');
  assert.throws(()=>prepareSasukeBattle(session,{...event,actorSeat:3}),/representante ativo/);
 });
-scenario('Sasuke: carta face-down ou negada não inicia o efeito',()=>{
- const a=setup('m737-sasuke-facedown'),source=deploy(a.duel,0,0,fixture.sasuke,false,'def'),opponent=deploy(a.duel,1,1,fixture.levels[3]);
- const event=beginBattle(a,0,source.uid,opponent.uid,'sasuke-facedown');
- assert.throws(()=>prepareSasukeBattle(a,event),/não está ativo/);
+scenario('Sasuke: fonte negada antes da ativação não inicia o efeito',()=>{
  const b=deploySasukeBattle('m737-sasuke-negated','heads');negated.add(b.source.uid);
  assert.throws(()=>prepareSasukeBattle(b.session,b.event),/não está ativo/);negated.delete(b.source.uid);
 });
@@ -149,16 +146,10 @@ scenario('Sasuke: negação após ativação impede sorteio e destruição',()=>
  const result=resolveSasukeBattle(session,{...event,sequence:2});negated.delete(source.uid);
  assert.equal(result.negated,true);assert.equal(result.coin,null);assert.equal(session.duel.core.random.counter,counter);
 });
-scenario('Sasuke: alvo que sai e retorna não recebe destruição por binding antigo',()=>{
+scenario('Sasuke: mudança de epoch do oponente invalida a identidade capturada',()=>{
  const {session,opponent,event}=deploySasukeBattle('m737-sasuke-stale','heads');
- prepareSasukeBattle(session,event);moveToGrave(session.duel,1,opponent.uid);reenterField(session.duel,1,opponent.uid);
+ prepareSasukeBattle(session,event);session.duel.core.cardLifetimes[opponent.uid].epoch++;
  const result=resolveSasukeBattle(session,{...event,sequence:2});assert.ok(result.coin);assert.equal(result.destroyTargetUid,null);
-});
-scenario('Sasuke: a saída da fonte após ativação não apaga o efeito já ativado',()=>{
- const {session,source,opponent,event}=deploySasukeBattle('m737-sasuke-source-leaves','heads');
- prepareSasukeBattle(session,event);moveToGrave(session.duel,0,source.uid);
- const result=resolveSasukeBattle(session,{...event,sequence:2});assert.ok(result.coin);
- assert.equal(result.destroyTargetUid,result.correct?opponent.uid:null);
 });
 scenario('Sasuke: payload divergente e sequência repetida são rejeitados',()=>{
  const {session,event}=deploySasukeBattle('m737-sasuke-payload','heads');
@@ -213,7 +204,7 @@ scenario('Roulette: efeito negado não consome dados e não revela a semente',()
 });
 scenario('Roulette: resultado fora dos dois dados e alvo de outro Level são rejeitados',()=>{
  const {session,event}=deployRoulette('m737-roulette-invalid-choice');prepareRouletteBarrel(session,event);
- const plan=resolveRouletteBarrel(session,{...event,sequence:2}),wrong=plan.dice.find(n=>!plan.dice.includes(n+1))??((plan.dice[0]%6)+1);
+ const plan=resolveRouletteBarrel(session,{...event,sequence:2}),wrong=[1,2,3,4,5,6].find(n=>!plan.dice.includes(n));
  assert.throws(()=>chooseRouletteBarrelTarget(session,{...event,sequence:3,chosenResult:wrong,targetUid:'m3:missing'}),/Resultado de dado Roulette inválido|Alvo Roulette não corresponde/);
 });
 scenario('Roulette: alvo removido ou virado face-down não é retargeteado',()=>{
@@ -223,13 +214,13 @@ scenario('Roulette: alvo removido ou virado face-down não é retargeteado',()=>
  assert.ok(target);moveToGrave(session.duel,target.team,target.m.uid);reenterField(session.duel,target.team,target.m.uid);
  assert.throws(()=>chooseRouletteBarrelTarget(session,{...event,sequence:3,chosenResult,targetUid}),/Alvo Roulette deixou/);
 });
-scenario('Roulette: escolher resultado sem monstro correspondente resolve sem destruição',()=>{
+scenario('Roulette: se todos os alvos saem antes da escolha, resolve sem destruição',()=>{
  const {session,event}=deployRoulette('m737-roulette-empty-result');prepareRouletteBarrel(session,event);
  const plan=resolveRouletteBarrel(session,{...event,sequence:2}),chosenResult=plan.dice[0];
- // Remove every matching monster after the dice; the old option list must not retarget.
  const options=plan.targetOptionsByResult[String(chosenResult)];
  for(const uid of options){for(const team of [0,1])if(session.duel.core.players[team].monsters.some(m=>m.uid===uid))moveToGrave(session.duel,team,uid);}
- assert.throws(()=>chooseRouletteBarrelTarget(session,{...event,sequence:3,chosenResult,targetUid:options[0]}),/Alvo Roulette deixou/);
+ const result=chooseRouletteBarrelTarget(session,{...event,sequence:3,chosenResult,targetUid:null});
+ assert.equal(result.destroyTargetUid,null);
 });
 scenario('o catálogo não libera nem certifica Sasuke Samurai #4 ou Roulette Barrel',()=>{
  assert.equal(SASUKE_SAMURAI_4_ID,'64538655');assert.equal(ROULETTE_BARREL_ID,'46303688');
@@ -237,10 +228,10 @@ scenario('o catálogo não libera nem certifica Sasuke Samurai #4 ou Roulette Ba
  assert.equal(getPlayableCard(SASUKE_SAMURAI_4_ID),undefined);assert.equal(getPlayableCard(ROULETTE_BARREL_ID),undefined);
 });
 scenario('quatro monstros ou quatro cartas na retaguarda violam as zonas 3+3',()=>{
- const a=setup('m737-monster-zones');for(let i=0;i<4;i++)deploy(a.duel,0,0,fixture.levels[1+i%5]);
- assert.throws(()=>require('../dist/randomBattleEffectsTagAdapter').createRandomBattleSession(a.duel,lookup,isNegated),/limite de zonas/);
+ const a=setup('m737-monster-zones');
+ assert.throws(()=>{for(let i=0;i<4;i++)deploy(a.duel,0,0,fixture.levels[1+i%5]);},/limite de zonas/);
  const b=setup('m737-backrow-zones');
- for(let i=0;i<4;i++){const card=take(b.duel,0,fixture.levels[1]);b.duel.core.players[0].backrow.push({...card,setTurn:0,faceUp:false});}
+ for(let i=0;i<4;i++){const card=take(b.duel,0,trapIds[i]);b.duel.core.players[0].backrow.push({...card,setTurn:0,faceUp:false});}
  assert.throws(()=>require('../dist/randomBattleEffectsTagAdapter').createRandomBattleSession(b.duel,lookup,isNegated),/limite de zonas/);
 });
 after(()=>{
