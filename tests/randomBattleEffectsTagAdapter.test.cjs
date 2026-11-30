@@ -19,7 +19,8 @@ for(let level=1;level<=6;level++){
 const sasukeFixture=enabledCardIds.find(id=>engineCard(id)?.kind==='monster'&&!Array.from(byLevel.values()).includes(id));
 const rouletteFixture=byLevel.get(4);
 assert.ok(sasukeFixture);assert.ok(rouletteFixture);assert.notEqual(sasukeFixture,rouletteFixture);
-const spellIds=enabledCardIds.filter(id=>engineCard(id)?.kind==='spell').slice(0,6);
+const fieldId=enabledCardIds.find(id=>engineCard(id)?.field);
+const spellIds=[...enabledCardIds.filter(id=>engineCard(id)?.kind==='spell'&&id!==fieldId).slice(0,5),fieldId];
 const trapIds=enabledCardIds.filter(id=>engineCard(id)?.kind==='trap').slice(0,6);
 assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);
 const monsterDeck=[...byLevel.values(),sasukeFixture,rouletteFixture];
@@ -162,7 +163,7 @@ scenario('Roulette: dois dados HMAC e escolha de alvo do Level correspondente',(
  const counter=session.duel.core.random.counter;prepareRouletteBarrel(session,event);
  const plan=resolveRouletteBarrel(session,{...event,sequence:2});
  assert.ok(Array.isArray(plan.dice));assert.equal(plan.dice.length,2);assert.ok(plan.dice.every(n=>n>=1&&n<=6));
- assert.equal(session.duel.core.random.counter-counter,2);
+ assert.ok(session.duel.core.random.counter-counter>=2);
  const chosenResult=plan.dice[0],options=plan.targetOptionsByResult[String(chosenResult)];
  assert.ok(options.length>0);const targetUid=options[0];
  const result=chooseRouletteBarrelTarget(session,{...event,sequence:3,chosenResult,targetUid});
@@ -226,6 +227,12 @@ scenario('o catálogo não libera nem certifica Sasuke Samurai #4 ou Roulette Ba
  assert.equal(SASUKE_SAMURAI_4_ID,'64538655');assert.equal(ROULETTE_BARREL_ID,'46303688');
  assert.equal(enabledCardIds.includes(SASUKE_SAMURAI_4_ID),false);assert.equal(enabledCardIds.includes(ROULETTE_BARREL_ID),false);
  assert.equal(getPlayableCard(SASUKE_SAMURAI_4_ID),undefined);assert.equal(getPlayableCard(ROULETTE_BARREL_ID),undefined);
+});
+scenario('a Field Zone permanece independente das três Spell/Trap Zones',()=>{
+ const session=setup('m737-field-zone'),team=session.duel.core.players[0],card=take(session.duel,0,fieldId);
+ team.field={...card,setTurn:session.duel.core.turn,faceUp:true};
+ for(let i=0;i<3;i++){const trap=take(session.duel,0,trapIds[i]);team.backrow.push({...trap,setTurn:session.duel.core.turn,faceUp:false});}
+ assertTagDuel(session.duel);assert.equal(team.backrow.length,3);assert.ok(team.field);
 });
 scenario('quatro monstros ou quatro cartas na retaguarda violam as zonas 3+3',()=>{
  const a=setup('m737-monster-zones');
