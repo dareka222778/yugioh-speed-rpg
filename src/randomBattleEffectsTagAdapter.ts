@@ -264,7 +264,7 @@ export function resolveRouletteBarrel(session:RandomBattleSession,event:{eventId
   session.rouletteReceipts[event.eventId]={fingerprint:fingerprint(event),result:structuredClone(result)};
   assertConserved(before,hands,session.duel);assertSession(session);return structuredClone(result);
  }
- const dice:[number,number]=[randomIndex(randomStream(session.duel),6)+1,randomIndex(session.duel.core.random,6)+1];
+ const random=randomStream(session.duel),dice:[number,number]=[randomIndex(random,6)+1,randomIndex(random,6)+1];
  const targetOptionsByResult:Record<string,string[]>={},targetBindings:Record<string,TargetBinding>={};
  for(const result of new Set(dice)){
   const options=session.duel.core.players.flatMap(player=>player.monsters.filter(monster=>{
