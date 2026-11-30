@@ -203,6 +203,15 @@ export function prepareSasukeBattle(session:RandomBattleSession,event:SasukeBatt
  assertSession(session);return structuredClone(plan);
 }
 
+/** An activation negated by the chain is cancelled without consuming the private random stream. */
+export function cancelSasukeBattleActivation(session:RandomBattleSession,event:{eventId:string;sequence:number;turn:number;actorSeat:RandomBattleSeat;sourceUid:string;opponentUid:string;call:CoinCall}):{eventId:string;cancelled:true}{
+ assertSession(session);
+ const plan=session.sasukePending[event.eventId];if(!plan)throw new Error('Ativação Sasuke não aguarda cancelamento.');
+ validateSequence(session,event);
+ if(event.turn!==plan.turn||event.actorSeat!==plan.actorSeat||event.sourceUid!==plan.sourceUid||
+  event.opponentUid!==plan.opponentUid||event.call!==plan.call)throw new Error('Cancelamento Sasuke diverge da ativação.');
+ delete session.sasukePending[event.eventId];session.lastSequence=event.sequence;return {eventId:event.eventId,cancelled:true};
+}
 /** The HMAC stream is consumed only when the activated effect resolves; no seed leaves the server. */
 export function resolveSasukeBattle(session:RandomBattleSession,event:{eventId:string;sequence:number;turn:number;actorSeat:RandomBattleSeat;sourceUid:string;opponentUid:string;call:CoinCall}):SasukeBattleResult{
  assertSession(session);
@@ -251,6 +260,18 @@ export function prepareRouletteBarrel(session:RandomBattleSession,event:Roulette
  session.roulettePending[event.eventId]=pending;assertSession(session);
 }
 
+/** A negated activation releases the soft once-per-turn use; effect negation does not. */
+export function cancelRouletteActivation(session:RandomBattleSession,event:{eventId:string;sequence:number;turn:number;actorSeat:RandomBattleSeat;sourceUid:string}):{eventId:string;cancelled:true}{
+ assertSession(session);
+ const pending=session.roulettePending[event.eventId];if(!pending)throw new Error('Ativação Roulette não aguarda cancelamento.');
+ validateSequence(session,event);
+ if(event.turn!==pending.activation.turn||event.actorSeat!==pending.activation.actorSeat||event.sourceUid!==pending.activation.sourceUid){
+  throw new Error('Cancelamento Roulette diverge da ativação.');
+ }
+ delete session.roulettePending[event.eventId];
+ if(session.usedTurn[pending.usedKey]===event.turn)delete session.usedTurn[pending.usedKey];
+ session.lastSequence=event.sequence;return {eventId:event.eventId,cancelled:true};
+}
 /** Rolls two persisted six-sided dice after the effect survives negation. */
 export function resolveRouletteBarrel(session:RandomBattleSession,event:{eventId:string;sequence:number;turn:number;actorSeat:RandomBattleSeat;sourceUid:string}):RouletteRollPlan|RouletteResult{
  assertSession(session);
