@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {assertTagDuel,tagInventory,type TagDuel} from './tagDuel';
 import {engineCard} from './effectRegistry';
 import {bindTarget,targetBindingValid,type TargetBinding} from './cardLifetime';
-import {monsterEffectsNegated} from './continuousEffects';
+import {canAffectMonster,monsterEffectsNegated} from './continuousEffects';
 import {RULES_PROFILE,rulesFor} from './rulesProfile';
 import {assertDuelRandom,randomIndex} from './duelRandom';
 import type {Monster} from './duelEngine';
@@ -40,7 +40,7 @@ export type RouletteChoice={
  chosenResult:number;targetUid?:string|null;
 };
 export type RouletteResult={
- eventId:string;sourceUid:string;dice:[number,number];chosenResult:number|null;
+ eventId:string;sourceUid:string;dice:[number,number]|null;chosenResult:number|null;
  destroyTargetUid:string|null;negated:boolean;replayed:boolean;
 };
 type RoulettePending={activation:RouletteActivation;sourceBinding:TargetBinding;sourceTeam:RandomBattleTeam;usedKey:string};
@@ -180,12 +180,13 @@ export function prepareSasukeBattle(session:RandomBattleSession,event:SasukeBatt
   throw new Error('Os participantes do combate não correspondem ao evento Sasuke.');
  }
  const sourceTeam=source.team,opponentTeam=opponent.team,seat=event.actorSeat;
- if(sourceTeam!==sourceTeamForSeat(duel,seat)||physicalSeat(source.monster.uid)?.valueOf()===undefined||
-  physicalSeat(source.monster.uid)!%2!==sourceTeam||physicalSeat(opponent.monster.uid)!%2!==opponentTeam){
+ const sourceOwner=physicalSeat(source.monster.uid),opponentOwner=physicalSeat(opponent.monster.uid);
+ if(sourceTeam!==sourceTeamForSeat(duel,seat)||sourceOwner===null||opponentOwner===null||
+  sourceOwner%2!==sourceTeam||opponentOwner%2!==opponentTeam){
   throw new Error('Proprietário físico/equipe do Sasuke ou do oponente inválido.');
  }
  const definition=session.lookup(source.monster.id);
- if(!source.monster.faceUp||definition?.kind!=='monster'||definition.effect!=='sasuke-samurai-4'||
+ if(!source.monster.faceUp||!opponent.monster.faceUp||definition?.kind!=='monster'||definition.effect!=='sasuke-samurai-4'||
   session.isNegated(core,source.monster.uid))throw new Error('Sasuke Samurai #4 não está ativo.');
  const sourceBinding=bindTarget(core,source.monster.uid),opponentBinding=bindTarget(core,opponent.monster.uid);
  if(!sourceBinding||!opponentBinding)throw new Error('Identidade de zona do combate ausente.');
@@ -211,7 +212,7 @@ export function resolveSasukeBattle(session:RandomBattleSession,event:{eventId:s
  else{
   coin=randomIndex(session.duel.core.random,2)===0?'heads':'tails';
   correct=coin===plan.call;
-  if(correct&&targetBindingValid(session.duel.core,plan.opponentBinding))destroyTargetUid=plan.opponentUid;
+  if(correct&&targetBindingValid(session.duel.core,plan.opponentBinding)&&canAffectMonster(session.duel.core,plan.opponentUid,'monster'))destroyTargetUid=plan.opponentUid;
  }
  const result:SasukeBattleResult={eventId:event.eventId,sourceUid:plan.sourceUid,opponentUid:plan.opponentUid,
   call:plan.call,coin,correct,destroyTargetUid,negated,replayed:false};
@@ -227,7 +228,8 @@ export function prepareRouletteBarrel(session:RandomBattleSession,event:Roulette
  if(existing)return;
  validateSequence(session,event);
  const duel=session.duel,source=findOnField(duel,event.sourceUid);
- if(!source||sourceTeamForSeat(duel,event.actorSeat)!==source.team||physicalSeat(source.monster.uid)!%2!==source.team||
+ const sourceOwner=source?physicalSeat(source.monster.uid):null;
+ if(!source||sourceOwner===null||sourceTeamForSeat(duel,event.actorSeat)!==source.team||sourceOwner%2!==source.team||
   duel.core.phase!=='main'||duel.core.current!==source.team||duel.core.priority!==source.team||
   duel.core.chain.length||duel.core.choice||duel.core.turnEnding||duel.core.damageStep){
   throw new Error('Roulette Barrel só pode ser ativado na Main Phase aberta do representante ativo.');
@@ -257,7 +259,7 @@ export function resolveRouletteBarrel(session:RandomBattleSession,event:{eventId
  }
  const before=inventorySnapshot(session.duel),hands=handSnapshot(session.duel);
  if(session.isNegated(session.duel.core,pending.activation.sourceUid)){
-  const result:RouletteResult={eventId:event.eventId,sourceUid:event.sourceUid,dice:[0,0],chosenResult:null,destroyTargetUid:null,negated:true,replayed:false};
+  const result:RouletteResult={eventId:event.eventId,sourceUid:event.sourceUid,dice:null,chosenResult:null,destroyTargetUid:null,negated:true,replayed:false};
   session.lastSequence=event.sequence;delete session.roulettePending[event.eventId];
   session.rouletteReceipts[event.eventId]={fingerprint:fingerprint(event),result:structuredClone(result)};
   assertConserved(before,hands,session.duel);assertSession(session);return structuredClone(result);
@@ -266,7 +268,7 @@ export function resolveRouletteBarrel(session:RandomBattleSession,event:{eventId
  const targetOptionsByResult:Record<string,string[]>={},targetBindings:Record<string,TargetBinding>={};
  for(const result of new Set(dice)){
   const options=session.duel.core.players.flatMap(player=>player.monsters.filter(monster=>{
-   const info=engineCard(monster.id);return monster.faceUp&&info?.level===result;
+   const info=engineCard(monster.id);return monster.faceUp&&info?.level===result&&canAffectMonster(session.duel.core,monster.uid,'monster');
   }).map(monster=>monster.uid));
   targetOptionsByResult[String(result)]=options;
   for(const uid of options){const binding=bindTarget(session.duel.core,uid);if(binding)targetBindings[uid]=binding;}
@@ -291,7 +293,7 @@ export function chooseRouletteBarrelTarget(session:RandomBattleSession,event:Rou
  if(event.targetUid){
   if(!options.includes(event.targetUid))throw new Error('Alvo Roulette não corresponde ao resultado escolhido.');
   const target=findOnField(session.duel,event.targetUid),binding=plan.targetBindings[event.targetUid];
-  if(!target||!target.monster.faceUp||engineCard(target.monster.id)?.level!==event.chosenResult||
+  if(!target||!target.monster.faceUp||engineCard(target.monster.id)?.level!==event.chosenResult||!canAffectMonster(session.duel.core,event.targetUid,'monster')||
    !binding||!targetBindingValid(session.duel.core,binding))throw new Error('Alvo Roulette deixou o campo ou mudou de identidade.');
   destroyTargetUid=event.targetUid;
  }else if(options.length)throw new Error('Escolha um monstro face-up do Level indicado pelo dado.');
