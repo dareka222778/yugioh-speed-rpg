@@ -44,6 +44,13 @@ function moveFromDeck(player,id){
  assert.notEqual(index,-1,'fixture card must exist in physical deck');
  return player.deck.splice(index,1)[0];
 }
+function takeFromPrivate(player,id){
+ for(const zone of ['hand','deck']){
+  const index=player[zone].findIndex(card=>card.id===id);
+  if(index>=0)return player[zone].splice(index,1)[0];
+ }
+ throw new Error('fixture card must exist in private hand or deck');
+}
 function inventory(state){
  return duelCards(state).filter(card=>card.entityKind!=='token').map(card=>card.uid+'|'+card.id).sort();
 }
@@ -67,8 +74,10 @@ test('each of the four physical seats must retain at least twenty Main Deck card
 });
 
 test('the thirty-first Main Deck card is rejected for its physical owner',()=>{
- const duel=setup();
- heldFor(duel,2).deck.push({uid:'m2:m730-main-31',id:monsterIds[8]});
+ const duel=setup(),held=heldFor(duel,2);
+ const overflowIds=enabledCardIds.filter(id=>!engineCard(id)?.fusion&&!engineCard(id)?.field&&!deck.includes(id)).slice(0,11);
+ assert.equal(overflowIds.length,11);
+ overflowIds.forEach((id,index)=>held.deck.push({uid:'m2:m730-main-'+(index+21),id}));
  assert.throws(()=>assertDuelState(duel.core),/Deck Principal físico/);
 });
 
@@ -106,7 +115,7 @@ test('three Monster Zones and three Spell/Trap Zones are enforced while Field Zo
  assert.throws(()=>assertDuelState(backrowDuel.core),/limite de zonas/);
 
  const validDuel=setup(),validPlayer=validDuel.core.players[0];
- const field=moveFromDeck(validPlayer,fieldId);
+ const field=takeFromPrivate(validPlayer,fieldId);
  validPlayer.field={...field,faceUp:true,setTurn:0};
  const threeBackrow=validPlayer.deck.filter(card=>{
   const info=engineCard(card.id);return (info?.kind==='spell'||info?.kind==='trap')&&!info.field;
