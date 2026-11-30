@@ -171,12 +171,12 @@ scenario('Roulette: dois dados HMAC e escolha de alvo do Level correspondente',(
  assertConserved(before,beforeHands,session.duel);assert.equal(JSON.stringify(plan).includes(session.duel.core.random.seed),false);
 });
 scenario('Roulette: repetir rolagem e escolha não consome dados nem aplica destruição duas vezes',()=>{
- const {session,event}=deployRoulette('m737-roulette-replay');prepareRouletteBarrel(session,event);
+ const {session,event}=deployRoulette('m737-roulette-replay'),before=snapshot(session.duel),beforeHands=hands(session.duel);prepareRouletteBarrel(session,event);
  const rollEvent={...event,sequence:2},plan=resolveRouletteBarrel(session,rollEvent),counter=session.duel.core.random.counter;
  const replay=resolveRouletteBarrel(session,rollEvent);assert.deepEqual(replay,plan);assert.equal(session.duel.core.random.counter,counter);
  const chosenResult=plan.dice[0],targetUid=plan.targetOptionsByResult[String(chosenResult)][0];
  const choice={...event,sequence:3,chosenResult,targetUid},first=chooseRouletteBarrelTarget(session,choice),second=chooseRouletteBarrelTarget(session,choice);
- assert.equal(first.destroyTargetUid,targetUid);assert.equal(second.replayed,true);
+ assert.equal(first.destroyTargetUid,targetUid);assert.equal(second.replayed,true);assertConserved(before,beforeHands,session.duel);
 });
 scenario('Roulette: uma cópia não pode ativar duas vezes no mesmo turno',()=>{
  const {session,source,event}=deployRoulette('m737-roulette-once');prepareRouletteBarrel(session,event);
@@ -209,19 +209,19 @@ scenario('Roulette: resultado fora dos dois dados e alvo de outro Level são rej
  assert.throws(()=>chooseRouletteBarrelTarget(session,{...event,sequence:3,chosenResult:wrong,targetUid:'m3:missing'}),/Resultado de dado Roulette inválido|Alvo Roulette não corresponde/);
 });
 scenario('Roulette: alvo removido ou virado face-down não é retargeteado',()=>{
- const {session,event}=deployRoulette('m737-roulette-stale');prepareRouletteBarrel(session,event);
+ const {session,event}=deployRoulette('m737-roulette-stale'),before=snapshot(session.duel),beforeHands=hands(session.duel);prepareRouletteBarrel(session,event);
  const plan=resolveRouletteBarrel(session,{...event,sequence:2}),chosenResult=plan.dice[0],targetUid=plan.targetOptionsByResult[String(chosenResult)][0];
  const target=(()=>{for(const team of [0,1]){const m=session.duel.core.players[team].monsters.find(x=>x.uid===targetUid);if(m)return {team,m};}})();
  assert.ok(target);moveToGrave(session.duel,target.team,target.m.uid);reenterField(session.duel,target.team,target.m.uid);
- assert.throws(()=>chooseRouletteBarrelTarget(session,{...event,sequence:3,chosenResult,targetUid}),/Alvo Roulette deixou/);
+ assert.throws(()=>chooseRouletteBarrelTarget(session,{...event,sequence:3,chosenResult,targetUid}),/Alvo Roulette deixou/);assertConserved(before,beforeHands,session.duel);
 });
 scenario('Roulette: se todos os alvos saem antes da escolha, resolve sem destruição',()=>{
- const {session,event}=deployRoulette('m737-roulette-empty-result');prepareRouletteBarrel(session,event);
+ const {session,event}=deployRoulette('m737-roulette-empty-result'),before=snapshot(session.duel),beforeHands=hands(session.duel);prepareRouletteBarrel(session,event);
  const plan=resolveRouletteBarrel(session,{...event,sequence:2}),chosenResult=plan.dice[0];
  const options=plan.targetOptionsByResult[String(chosenResult)];
  for(const uid of options){for(const team of [0,1])if(session.duel.core.players[team].monsters.some(m=>m.uid===uid))moveToGrave(session.duel,team,uid);}
  const result=chooseRouletteBarrelTarget(session,{...event,sequence:3,chosenResult,targetUid:null});
- assert.equal(result.destroyTargetUid,null);
+ assert.equal(result.destroyTargetUid,null);assertConserved(before,beforeHands,session.duel);
 });
 scenario('o catálogo não libera nem certifica Sasuke Samurai #4 ou Roulette Barrel',()=>{
  assert.equal(SASUKE_SAMURAI_4_ID,'64538655');assert.equal(ROULETTE_BARREL_ID,'46303688');
