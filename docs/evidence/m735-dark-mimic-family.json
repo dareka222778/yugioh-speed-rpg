@@ -1,0 +1,65 @@
+{
+  "mission": "M735",
+  "status": "adapter-only; certification pending central resolver handoff",
+  "cards": [
+    {
+      "id": "74713516",
+      "name": "Dark Mimic LV1",
+      "konamiCid": 6101
+    },
+    {
+      "id": "01102515",
+      "name": "Dark Mimic LV3",
+      "konamiCid": 6102
+    }
+  ],
+  "oracle": {
+    "lv1": [
+      "FLIP: draw 1 card.",
+      "Once per turn during your Standby Phase, send this face-up card to the Graveyard; Special Summon 1 Dark Mimic LV3 from your hand or Deck."
+    ],
+    "lv3": [
+      "If destroyed by battle and sent to the Graveyard: draw 1 card, but draw 2 instead if it was Special Summoned by the effect of Dark Mimic LV1."
+    ]
+  },
+  "behavior": {
+    "standbyCost": "LV1 is sent to the physical owner's team Graveyard at activation; LV3 is selected at resolution only from the active controller's private hand/Deck.",
+    "origin": "LV1 summon origin is persisted with UID + zone epoch; leaving and re-entering clears the 2-card draw bonus.",
+    "draw": "Uses the engine hand-flow draw primitive; draws go only to the active seat's private Deck/hand; insufficient Deck causes normal team deck-out without partial draw.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "handLimit": 6,
+      "handCheck": "End Phase",
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "extraDeckMax": 5
+    }
+  },
+  "baseline": {
+    "engineCertifiedCards": 969,
+    "catalogRevision": "3af4ee461ba728be019de373b6c9652c3a7fd21b94fd475aac6af22b5127ca99"
+  },
+  "expected": {
+    "adapterBehaviorVerifiedCards": 2,
+    "newEngineCertifications": 0,
+    "inventoryGrants": 0
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  }
+}
