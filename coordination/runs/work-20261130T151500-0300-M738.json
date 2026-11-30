@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "runId": "work-20261130T151500-0300-M738",
+  "mission": "M738",
+  "priority": "P1",
+  "branch": "feat/work-m738-skull-invitation-20261130",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "cd673359fdc097bd3c3deb14fb44e161ad5a08fc",
+  "branchBaseHead": "cd673359fdc097bd3c3deb14fb44e161ad5a08fc",
+  "branchHeadSha": "cd673359fdc097bd3c3deb14fb44e161ad5a08fc",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-30T15:15:01-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "state": "reserved-and-implementing",
+  "reservedFiles": [
+    "src/skullInvitationTagAdapter.ts",
+    "tests/skullInvitationTagAdapter.test.cjs",
+    "docs/evidence/m738-skull-invitation.json",
+    "scripts/audit-skull-invitation-m738.cjs",
+    ".github/workflows/m738-skull-invitation.yml",
+    "coordination/runs/work-20261130T151500-0300-M738.json"
+  ],
+  "cardIds": [
+    "98139712"
+  ],
+  "scope": "Skull Invitation (98139712; TCG 2002-10-20): armadilha contínua que causa 300 de dano ao proprietário físico de cada carta enviada ao Cemitério. Agrupar eventos simultâneos por ownerSeat (UID m0–m3), somar cópias face-up/resolvidas/não negadas, cobrir mão/deck/campo/Extra e descarte da End Phase; excluir retorno ao Deck, banimento e fichas que não são enviadas ao GY. Adapter TagDuel isolado; sem catálogo/certificação, resolver central, comandos, SQLite, inventário ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "M737 permanece em branch independente; nenhuma reserva de terceiros será tocada. Integração central e certificação aguardam handoff explícito no PR #17.",
+  "nextTask": "Implementar adapter de transições cardMoved com dano agrupado por ownerSeat; testar múltiplas cartas por evento, múltiplas cópias, face-down/negação, fonte destruída no mesmo lote, retorno a Deck/Banished, propriedade física, idempotência, conservação de inventário e regras do proprietário.",
+  "sources": [
+    {
+      "id": "98139712",
+      "name": "Skull Invitation",
+      "source": "Yugipedia",
+      "url": "https://ftp.yugipedia.com/wiki/Skull_Invitation",
+      "effect": "Each time a card(s) is sent to the Graveyard, inflict 300 damage to its owner for each card sent.",
+      "tcgRelease": "2002-10-20"
+    },
+    {
+      "id": "98139712",
+      "name": "Skull Invitation",
+      "source": "YGOPRODeck",
+      "url": "https://ygoprodeck.com/card/8153",
+      "tcgRelease": "2002-10-20"
+    }
+  ],
+  "updatedAt": "2026-11-30T15:15:01-03:00"
+}
