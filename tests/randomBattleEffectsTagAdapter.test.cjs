@@ -5,6 +5,7 @@ const {createTagDuel,tagInventory,assertTagDuel}=require('../dist/tagDuel');
 const {enabledCardIds,engineCard,getPlayableCard}=require('../dist/effectRegistry');
 const {rulesFor}=require('../dist/rulesProfile');
 const {synchronizeCardLifetimes}=require('../dist/cardLifetime');
+const {swapTeamSeat}=require('../dist/teamRotation');
 const {
  createRandomBattleSession,prepareSasukeBattle,resolveSasukeBattle,
  prepareRouletteBarrel,resolveRouletteBarrel,chooseRouletteBarrelTarget,
@@ -227,6 +228,19 @@ scenario('o catálogo não libera nem certifica Sasuke Samurai #4 ou Roulette Ba
  assert.equal(SASUKE_SAMURAI_4_ID,'64538655');assert.equal(ROULETTE_BARREL_ID,'46303688');
  assert.equal(enabledCardIds.includes(SASUKE_SAMURAI_4_ID),false);assert.equal(enabledCardIds.includes(ROULETTE_BARREL_ID),false);
  assert.equal(getPlayableCard(SASUKE_SAMURAI_4_ID),undefined);assert.equal(getPlayableCard(ROULETTE_BARREL_ID),undefined);
+});
+scenario('Roulette Barrel acompanha a rotação do representante ativo sem separar o campo da equipe',()=>{
+ const players=[0,1,2,3].map(i=>({id:'p'+i,name:'P'+i,cards:[...deck]}));
+ const base=createTagDuel(players,{classic:true,first:0,seed:'m737-rotation'});
+ swapTeamSeat(base.core,3);
+ base.active=base.core.teamRotation.active;base.cursor=base.core.teamRotation.cursor;base.reserves=base.core.teamRotation.reserves;
+ const session=createRandomBattleSession(base,lookup,isNegated);
+ assert.equal(session.duel.active[1],3);
+ session.duel.core.current=1;session.duel.core.priority=1;
+ const source=deploy(session.duel,1,3,fixture.roulette);
+ const event={eventId:'roulette-rotation',sequence:1,turn:session.duel.core.turn,actorSeat:3,sourceUid:source.uid};
+ prepareRouletteBarrel(session,event);assert.ok(session.roulettePending[event.eventId]);
+ assert.throws(()=>prepareRouletteBarrel(session,{...event,eventId:'roulette-wrong-seat',sequence:2,actorSeat:1}),/representante ativo/);
 });
 scenario('a Field Zone permanece independente das três Spell/Trap Zones',()=>{
  const session=setup('m737-field-zone'),team=session.duel.core.players[0],card=take(session.duel,0,fieldId);
