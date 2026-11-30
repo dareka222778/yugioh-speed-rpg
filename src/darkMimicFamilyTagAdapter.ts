@@ -186,14 +186,14 @@ function duplicate(session:DarkMimicSession,event:{eventId:string}):DarkMimicRes
 function validEvent(session:DarkMimicSession,event:{eventId:string;sequence:number;turn:number},current=false,activeSeat?:number):void{
  validId(event?.eventId,'Evento');
  if(!Number.isSafeInteger(event.sequence)||event.sequence<1||event.sequence<=session.lastSequence||
-  !Number.isSafeInteger(event.turn))throw new Error('Evento Dark Mimic inválido ou fora de sequência.');
+  !Number.isSafeInteger(event.turn)||(activeSeat!==undefined&&!validSeat(activeSeat)))throw new Error('Evento Dark Mimic inválido ou fora de sequência.');
  if(current&&(event.turn!==session.duel.core.turn||activeSeat!==session.duel.cursor||
   session.duel.core.current!==activeSeat%2||session.duel.active[activeSeat%2]!==activeSeat||session.duel.core.turnEnding))
   throw new Error('Evento fora do assento/turno ativo.');
 }
 function result(eventId:string,activationEventId:string,kind:DarkMimicResult['kind'],cardUid:string,
  status:DarkMimicResult['status'],activeSeat:MimicSeat,drawCount?:number):DarkMimicResult{
- return {eventId,activationEventId,kind,cardUid,status,activeSeat,...drawCount===undefined?{}:{drawCount},replayed:false};
+ return {eventId,activationEventId,kind,cardUid,status,activeSeat,...(drawCount===undefined?{}:{drawCount}),replayed:false};
 }
 function commit(session:DarkMimicSession,event:{eventId:string;sequence:number},activationEventId:string,
  value:DarkMimicResult):DarkMimicResult{
@@ -225,6 +225,7 @@ export function prepareDarkMimicFlip(session:DarkMimicSession,event:MimicFlipEve
  if(prior){if(prior.kind!=='flip-draw'||prior.fingerprint!==fp)throw new Error('Flip reutilizado com payload diferente.');return JSON.parse(JSON.stringify(prior));}
  if(Object.hasOwn(session.completed,event.eventId))throw new Error('Flip já resolvido.');
  validEvent(session,event);validId(event.sourceUid,'Fonte');
+ if(event.turn!==session.duel.core.turn)throw new Error('Flip fora do turno atual.');
  const found=findMonster(session.duel,event.sourceUid);session.lastSequence=event.sequence;
  if(!found||!found.monster.faceUp||effectOf(session,found.monster)!=='dark-mimic-lv1'||
   session.isNegated(session.duel.core,event.sourceUid)){assertSession(session);return undefined;}
@@ -235,7 +236,7 @@ export function prepareDarkMimicFlip(session:DarkMimicSession,event:MimicFlipEve
 }
 export function resolveDarkMimicFlip(session:DarkMimicSession,event:MimicFlipResolution):DarkMimicResult{
  assertSession(session);const cached=duplicate(session,event);if(cached)return cached;
- validEvent(session,event);validId(event.activationEventId,'Ativação');
+ validEvent(session,event,false,event.activeSeat);validId(event.activationEventId,'Ativação');
  const plan=session.pending[event.activationEventId];if(!plan||plan.kind!=='flip-draw')throw new Error('Ativação FLIP inexistente.');
  const beforeInv=inventorySnapshot(session.duel),beforePrivate=privateSnapshot(session.duel);
  let status:DarkMimicResult['status']='drawn-1';
@@ -273,7 +274,7 @@ export function prepareDarkMimicStandby(session:DarkMimicSession,event:MimicStan
 }
 export function resolveDarkMimicStandby(session:DarkMimicSession,event:MimicStandbyResolution):DarkMimicResult{
  assertSession(session);const cached=duplicate(session,event);if(cached)return cached;
- validEvent(session,event);validId(event.activationEventId,'Ativação');
+ validEvent(session,event,false,event.activeSeat);validId(event.activationEventId,'Ativação');
  const plan=session.pending[event.activationEventId];if(!plan||plan.kind!=='standby-summon')throw new Error('Ativação de Standby inexistente.');
  const beforeInv=inventorySnapshot(session.duel),beforePrivate=privateSnapshot(session.duel);
  let status:DarkMimicResult['status']='no-target',summonedUid=plan.sourceUid;
@@ -284,6 +285,7 @@ export function resolveDarkMimicStandby(session:DarkMimicSession,event:MimicStan
  else if(!event.targetUid||!event.sourceZone)status='no-target';
  else{
   validId(event.targetUid,'Alvo');
+  if(event.sourceZone!=='hand'&&event.sourceZone!=='deck')throw new Error('Zona privada de Invocação inválida.');
   const held=heldForSeat(session.duel,plan.activeSeat),list=held[event.sourceZone],index=list.findIndex(c=>c.uid===event.targetUid&&c.id===DARK_MIMIC_LV3_ID);
   if(index<0||physicalSeat(event.targetUid)!==plan.activeSeat)status='no-target';
   else if(session.duel.core.players[plan.team].monsters.length>=3)status='no-zone';
@@ -311,6 +313,7 @@ export function prepareDarkMimicBattleDestroyed(session:DarkMimicSession,event:M
  if(prior){if(prior.kind!=='battle-draw'||prior.fingerprint!==fp)throw new Error('Battle trigger reutilizado com payload diferente.');return JSON.parse(JSON.stringify(prior));}
  if(Object.hasOwn(session.completed,event.eventId))throw new Error('Battle trigger já resolvido.');
  validEvent(session,event);validId(event.sourceUid,'Fonte');
+ if(event.turn!==session.duel.core.turn)throw new Error('Gatilho de batalha fora do turno atual.');
  if(event.battleDestroyed!==true||event.sentToGrave!==true)throw new Error('LV3 só compra quando destruído em batalha e enviado ao Cemitério.');
  const found=findMonster(session.duel,event.sourceUid);
  if(!found||effectOf(session,found.monster)!=='dark-mimic-lv3')throw new Error('Fonte não é Dark Mimic LV3 no campo.');
@@ -326,7 +329,7 @@ export function prepareDarkMimicBattleDestroyed(session:DarkMimicSession,event:M
 }
 export function resolveDarkMimicBattleDestroyed(session:DarkMimicSession,event:MimicBattleResolution):DarkMimicResult{
  assertSession(session);const cached=duplicate(session,event);if(cached)return cached;
- validEvent(session,event);validId(event.activationEventId,'Ativação');
+ validEvent(session,event,false,event.activeSeat);validId(event.activationEventId,'Ativação');
  const plan=session.pending[event.activationEventId];if(!plan||plan.kind!=='battle-draw')throw new Error('Ativação de batalha inexistente.');
  const beforeInv=inventorySnapshot(session.duel),beforePrivate=privateSnapshot(session.duel);
  let status:DarkMimicResult['status']='drawn-1';

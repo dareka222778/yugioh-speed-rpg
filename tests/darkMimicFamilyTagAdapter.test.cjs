@@ -87,7 +87,7 @@ function battleResolution(event,activeSeat,overrides={}){
 function summonByLv1(session,id='summon-origin'){
  const source=deploy(session,0,0,fixture.lv1),event=standbyEvent(session,id,source);
  adapter.prepareDarkMimicStandby(session,event);
- const target=take(session.duel,2,fixture.lv3,['deck']);
+ const target=holder(session.duel,2).deck.find(c=>c.id===fixture.lv3);assert.ok(target);
  const resolution=standbyResolution(event,2,{targetUid:target.uid,sourceZone:'deck'});
  const result=adapter.resolveDarkMimicStandby(session,resolution);
  assert.equal(result.status,'summoned');
@@ -97,7 +97,7 @@ function summonByLv1(session,id='summon-origin'){
 function battleDraw(session,id,monster){
  const event=battleEvent(session,id,monster);
  adapter.prepareDarkMimicBattleDestroyed(session,event);
- assert.equal(sendMonsterToGrave(session.duel.core,monster.uid,true,'battle'),true);
+ assert.equal(sendMonsterToGrave(session.duel.core,monster.uid,true,'destroy'),true);
  synchronizeCardLifetimes(session.duel.core);
  return {event,resultEvent:battleResolution(event,session.duel.active[0])};
 }
@@ -136,7 +136,7 @@ check('Standby envia LV1 como custo ao Cemitério do proprietário físico antes
 check('LV1 pode invocar LV3 do Deck privado do assento ativo e marca a origem persistente',()=>{
  const session=setup(),source=deploy(session,0,0,fixture.lv1),event=standbyEvent(session,'standby-deck',source);
  adapter.prepareDarkMimicStandby(session,event);
- const target=take(session.duel,2,fixture.lv3,['deck']),before=snapshot(session.duel),inv=inventory(session.duel);
+ const target=holder(session.duel,2).deck.find(c=>c.id===fixture.lv3);assert.ok(target);const before=snapshot(session.duel),inv=inventory(session.duel);
  const result=adapter.resolveDarkMimicStandby(session,standbyResolution(event,2,{targetUid:target.uid,sourceZone:'deck'}));
  assert.equal(result.status,'summoned');assertInventory(inv,session.duel);
  assert.equal(session.duel.core.players[0].monsters.some(m=>m.uid===target.uid),true);
@@ -159,14 +159,15 @@ check('LV1 também invoca LV3 da mão privada ativa',()=>{
 });
 check('A mão/deck do parceiro inativo nunca é pesquisada pelo efeito de Standby',()=>{
  const session=setup(),source=deploy(session,2,0,fixture.lv1),event=standbyEvent(session,'partner-private',source);
- adapter.prepareDarkMimicStandby(session,event);const partner=take(session.duel,0,fixture.lv3,['deck']);
+ adapter.prepareDarkMimicStandby(session,event);const partner=holder(session.duel,0).deck.find(c=>c.id===fixture.lv3);assert.ok(partner);
  const before=snapshot(session.duel),result=adapter.resolveDarkMimicStandby(session,standbyResolution(event,2,{targetUid:partner.uid,sourceZone:'deck'}));
  assert.equal(result.status,'no-target');assertNoPrivate(before,session.duel);
 });
 check('Sem LV3 disponível o custo já pago permanece e nenhum monstro é concedido',()=>{
  const session=setup(),source=deploy(session,2,0,fixture.lv1),event=standbyEvent(session,'no-lv3',source);
- adapter.prepareDarkMimicStandby(session,event);const before=inventory(session.duel);
- const result=adapter.resolveDarkMimicStandby(session,standbyResolution(event,2));
+ adapter.prepareDarkMimicStandby(session,event);const held=holder(session.duel,2),missingIndex=held.deck.findIndex(c=>c.id===fixture.lv3);
+ const [missing]=held.deck.splice(missingIndex,1);session.duel.core.players[0].grave.push(missing);synchronizeCardLifetimes(session.duel.core);
+ const before=inventory(session.duel);const result=adapter.resolveDarkMimicStandby(session,standbyResolution(event,2));
  assert.equal(result.status,'no-target');assertInventory(before,session.duel);
  assert.ok(session.duel.core.players[0].grave.some(c=>c.uid===source.uid));
 });
@@ -191,7 +192,7 @@ check('Standby fora do assento ativo/turno correto é rejeitado',()=>{
 });
 check('Negação após pagar o custo impede a Invocação, mas não devolve LV1',()=>{
  const session=setup(),source=deploy(session,2,0,fixture.lv1),event=standbyEvent(session,'standby-chain-negated',source);
- adapter.prepareDarkMimicStandby(session,event);const target=take(session.duel,2,fixture.lv3,['deck']);
+ adapter.prepareDarkMimicStandby(session,event);const target=holder(session.duel,2).deck.find(c=>c.id===fixture.lv3);assert.ok(target);
  const result=adapter.resolveDarkMimicStandby(session,standbyResolution(event,2,{targetUid:target.uid,sourceZone:'deck',effectNegated:true}));
  assert.equal(result.status,'effect-negated');assert.ok(session.duel.core.players[0].grave.some(c=>c.uid===source.uid));
  assert.ok(holder(session.duel,2).deck.some(c=>c.uid===target.uid));
@@ -200,7 +201,7 @@ check('Zona de Monstro cheia na resolução impede a Invocação sem consumir o 
  const session=setup(),source=deploy(session,2,0,fixture.lv1),event=standbyEvent(session,'no-monster-zone',source);
  adapter.prepareDarkMimicStandby(session,event);
  deploy(session,2,0,fixture.other);deploy(session,0,0,fixture.other);deploy(session,2,0,fixture.other);
- const target=take(session.duel,2,fixture.lv3,['deck']),before=snapshot(session.duel);
+ const target=holder(session.duel,2).deck.find(c=>c.id===fixture.lv3);assert.ok(target);const before=snapshot(session.duel);
  assert.equal(adapter.resolveDarkMimicStandby(session,standbyResolution(event,2,{targetUid:target.uid,sourceZone:'deck'})).status,'no-zone');
  assert.deepEqual(snapshot(session.duel),before);
 });
@@ -256,7 +257,7 @@ check('Negação do gatilho de batalha impede a compra',()=>{
 });
 check('Deck com menos de duas cartas causa derrota sem compra parcial',()=>{
  const session=setup(),{monster}=summonByLv1(session,'deckout-origin'),held=holder(session.duel,2);
- held.deck.splice(2);const before=snapshot(session.duel);
+ held.deck.splice(1);const before=snapshot(session.duel);
  const {resultEvent}=battleDraw(session,'deckout-battle',monster);
  const result=adapter.resolveDarkMimicBattleDestroyed(session,resultEvent);
  assert.equal(result.status,'deck-out');assert.equal(session.duel.core.phase,'finished');
