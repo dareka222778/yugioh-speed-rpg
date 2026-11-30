@@ -1,0 +1,32 @@
+name: M740 Cipher Soldier Damage Calculation
+on:
+  push:
+    branches: [feat/work-m740-cipher-soldier-damage-calculation-20261130]
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - src/cipherSoldierDamageCalculationTagAdapter.ts
+      - tests/cipherSoldierDamageCalculationTagAdapter.test.cjs
+      - scripts/audit-cipher-soldier-m740.cjs
+      - docs/evidence/m740-cipher-soldier.json
+      - .github/workflows/m740-cipher-soldier.yml
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/cipherSoldierDamageCalculationTagAdapter.test.cjs
+      - run: node scripts/audit-cipher-soldier-m740.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m740-cipher-soldier-evidence
+          path: artifacts/m740-cipher-soldier-results.json
