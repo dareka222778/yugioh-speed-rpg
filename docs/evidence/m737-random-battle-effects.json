@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "mission": "M737",
+  "title": "Sasuke Samurai #4 + Roulette Barrel — deterministic TagDuel random effects",
+  "cards": [
+    {
+      "id": "64538655",
+      "name": "Sasuke Samurai #4",
+      "passcode": "64538655",
+      "kind": "monster",
+      "attribute": "WIND",
+      "race": "Warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1200,
+      "firstOcgRelease": "2004-08-05",
+      "firstTcgRelease": "2004-11-20",
+      "effect": "If this card battles a monster, toss a coin and call heads or tails before damage calculation. If you call it right, destroy the opponent's monster with this effect.",
+      "sources": [
+        "https://ygoprodeck.com/card/5449"
+      ]
+    },
+    {
+      "id": "46303688",
+      "name": "Roulette Barrel",
+      "passcode": "46303688",
+      "kind": "monster",
+      "attribute": "LIGHT",
+      "race": "Machine",
+      "level": 4,
+      "atk": 1000,
+      "def": 2000,
+      "firstTcgRelease": "2003-10-10",
+      "effect": "Once per turn: roll a six-sided die twice, choose one result, and destroy one face-up monster on the field whose Level equals that result.",
+      "sources": [
+        "https://ftp.yugipedia.com/wiki/Roulette_Barrel"
+      ]
+    }
+  ],
+  "scope": "Adapters isolados TagDuel 2v2. Sasuke declara cara/coroa antes do cálculo de dano e só destrói o monstro adversário se o resultado HMAC corresponder; alvo e fonte são vinculados por UID/epoch, sem movimentação de carta pelo adapter. Roulette Barrel aceita uma ativação por cópia/epoch/turno na Main Phase, rola dois dados persistidos, apresenta alvos face-up do Level escolhido e retorna apenas um plano de destruição. O resolvedor central continua responsável por destruição, triggers, dano e persistência transacional.",
+  "testFile": "tests/randomBattleEffectsTagAdapter.test.cjs",
+  "scenarioCount": 29,
+  "randomness": {
+    "algorithm": "hmac-sha256-v1",
+    "source": "DuelRandom persistido no estado do duelo",
+    "rejectionSampling": true,
+    "seedReturned": false,
+    "MathRandomUsed": false
+  },
+  "rules": {
+    "mainDeck": "20–30 por assento físico",
+    "hand": "limite 6; descarte somente na End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "extraDeckMax": 5,
+    "fieldZoneIndependent": true
+  },
+  "physicalIntegrity": {
+    "preserveUidAndCardId": true,
+    "preservePhysicalOwnerSeat": true,
+    "preservePrivateHands": true,
+    "zoneEpochChecked": true,
+    "inventoryGrants": 0
+  },
+  "certification": {
+    "status": "adapter-behavior-verified",
+    "newEngineCertifications": 0,
+    "enabledRegistryChanged": false,
+    "releaseAllowlistChanged": false,
+    "adapterBehaviorVerifiedAfterFocusedCI": 0,
+    "adapterBehaviorVerified": 2
+  },
+  "integration": {
+    "status": "adapter-only",
+    "centralResolverChanged": false,
+    "monsterEffectsChanged": false,
+    "effectRegistryChanged": false,
+    "cardMetadataChanged": false,
+    "cardCertificationsChanged": false,
+    "commandsChanged": false,
+    "sqliteChanged": false,
+    "playerDataChanged": false,
+    "discordLiveValidation": false
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "O host precisa abrir a janela de efeito de batalha de Sasuke antes da transição damage -> calculation e apresentar o resultado privado/público correto sem expor a semente.",
+    "O host precisa chamar Roulette Barrel na Main Phase, persistir pending/receipts/usedTurn na mesma transação do duelo e encaminhar a destruição ao resolvedor central.",
+    "O adapter retorna planos e não destrói monstros, move cartas ou concede inventário.",
+    "Não houve validação live no gateway Discord nem merge/deploy."
+  ],
+  "verification": {
+    "focusedWorkflowRun": 46489073784,
+    "focusedScenarios": 29,
+    "focusedPassed": 29,
+    "focusedFailed": 0,
+    "audit": "passed",
+    "additionalScenariosAdded": 4,
+    "rerunRequired": false
+  }
+}

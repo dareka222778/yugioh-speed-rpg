@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "runId": "work-20261130T145121-0300-M737",
+  "mission": "M737",
+  "priority": "P1",
+  "branch": "feat/work-m737-battle-retaliation-20261130",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "46286009c28669553514e1fc9fb7ee24cb602ee0",
+  "branchBaseHead": "46286009c28669553514e1fc9fb7ee24cb602ee0",
+  "branchHeadSha": "eb1cd748621656dbbf6b9f1fba7a932ac7e0b623",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-30T14:51:21-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 23,
+  "effectiveWorkMeasured": true,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "state": "implementation-complete; 25 behavior scenarios; focused CI queued after fixing 1 rotation-fixture failure; adapter-only; no certification or inventory grants",
+  "reservedFiles": [
+    "src/randomBattleEffectsTagAdapter.ts",
+    "tests/randomBattleEffectsTagAdapter.test.cjs",
+    "docs/evidence/m737-random-battle-effects.json",
+    "scripts/audit-random-battle-effects-m737.cjs",
+    ".github/workflows/m737-random-battle-effects.yml",
+    "coordination/runs/work-20261130T145121-0300-M737.json"
+  ],
+  "cardIds": [
+    "64538655",
+    "46303688"
+  ],
+  "scope": "Família de efeitos aleatórios determinísticos: Sasuke Samurai #4 (64538655) — quando batalha um monstro, seu controlador declara cara/coroa antes do cálculo; sorteio correto destrói o monstro adversário por efeito. Roulette Barrel (46303688) — uma vez por turno na Main Phase, rola dado de seis lados duas vezes, escolhe um resultado e destrói um monstro face-up com Level correspondente. Usar DuelRandom persistido (HMAC-SHA256), replay/idempotência, alvo e UID/zone epoch; sem Math.random, sem revelar seed.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "passed on prior commit",
+    "build": "passed on prior commit",
+    "focused": "24/25 passed; remaining active-seat rotation fixture corrected; rerun 46488684126 queued",
+    "audit": "not run on current HEAD",
+    "fullRepositoryRegression": "prior M736 run 7,408/7,411; 3 M696-reserved failures",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": {
+    "number": 649,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/649",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "mergeable": true
+  },
+  "handoff": "Comentário 7288211602 no PR #17 solicita transferência cooperativa dos arquivos centrais e checkpoint; sem liberação explícita. M737 não toca os arquivos centrais.",
+  "nextTask": "Aguardar CI focada 46488684126 (typecheck/build/test/audit). Corrigir somente falhas M737; após passar, abrir próximo lote independente sem tocar M738 ou arquivos centrais até handoff.",
+  "sources": [
+    {
+      "id": "64538655",
+      "name": "Sasuke Samurai #4",
+      "attribute": "WIND",
+      "type": "Warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1200,
+      "ocgRelease": "2004-08-05",
+      "tcgRelease": "2004-11-20",
+      "effect": "If this card battles a monster, toss a coin and call heads or tails before damage calculation. If you call it right, destroy the opponent's monster with this effect.",
+      "url": "https://ygoprodeck.com/card/5449"
+    },
+    {
+      "id": "46303688",
+      "name": "Roulette Barrel",
+      "attribute": "LIGHT",
+      "type": "Machine",
+      "level": 4,
+      "atk": 1000,
+      "def": 2000,
+      "tcgRelease": "2003-10-10",
+      "effect": "Once per turn: You can roll a six-sided die twice, choose 1 result, and destroy 1 face-up monster on the field whose Level is equal to that result.",
+      "url": "https://ftp.yugipedia.com/wiki/Roulette_Barrel"
+    }
+  ],
+  "updatedAt": "2026-11-30T15:50:32-03:00",
+  "resumedAt": "2026-11-30T15:27:42-03:00",
+  "effectiveWorkMinutesThisSession": 23,
+  "blocksCompleted": [
+    "Implementado adapter determinístico para Sasuke Samurai #4 e Roulette Barrel usando DuelRandom HMAC persistido.",
+    "Sasuke: chamada cara/coroa antes do cálculo, alvo vinculado por UID/epoch, negação e replay tratados; ativação negada cancela sem consumir RNG.",
+    "Roulette: dois dados HMAC, escolha de Level/alvo face-up, once-per-turn por cópia/epoch, ativação negada libera uso e efeito negado mantém uso.",
+    "Conservação de UID/identidade física/mãos privadas, sem concessão de inventário; validação de Deck 20–30, mão 6 End Phase, zonas 3+3, Field Zone e Extra 5.",
+    "25 cenários comportamentais e auditoria do catálogo; duas falhas anteriores corrigidas (tipagem HMAC, contador de ataque e rotação real).",
+    "PR #649 draft aberto; branch diverge 28 commits à frente e 2 atrás do shared HEAD 6c29a60; mergeable true, sem merge."
+  ],
+  "scopeReleasedToAuxiliary": []
+}
