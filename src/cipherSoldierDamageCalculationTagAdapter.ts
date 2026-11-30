@@ -108,7 +108,7 @@ function defaultLookup(id:string):'cipher-soldier'|undefined{
 }
 function defaultRaceLookup(core:TagDuel['core'],uid:string):string|undefined{
  const monster=core.players.flatMap(player=>player.monsters).find(item=>item.uid===uid);
- return monster?getDuelCard(monster.id)?.race:undefined;
+ return monster?(getDuelCard(monster.id)?.race??undefined):undefined;
 }
 function assertRules(duel:TagDuel):void{
  if(!duel||duel.mode!=='tag-classic'||!duel.core?.teamRotation)throw new Error('Cipher Soldier exige TagDuel clássico 2v2.');
