@@ -19,4 +19,4 @@ assert.equal(evidence.physicalIntegrity.inventoryGrants,0);
 assert.equal(enabledCardIds.includes('19153634'),false);
 assert.equal(getPlayableCard('19153634'),undefined);
 assert.ok(evidence.cards[0].firstTcgRelease<'2004-10-01');
-console.log('M736 evidence validated: 1 historical candidate, 25 behavior scenarios, 0 certifications, 0 inventory grants.');
+console.log('M736 evidence validated: 1 historical candidate, 26 behavior scenarios, 0 certifications, 0 inventory grants.');
