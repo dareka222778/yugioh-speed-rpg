@@ -286,7 +286,7 @@ export function prepareTargetedEffect(session:SpiritReaperFamilySession,event:Re
  validId(event.targetUid,'Alvo');
  const located=findMonster(session.duel,event.targetUid);session.lastSequence=event.sequence;
  if(!located||!located.monster.faceUp||!isFamilyMonster(session,located.monster)||
-  session.isNegated(session.duel,event.targetUid)){assertSession(session);return undefined;}
+  session.isNegated(session.duel.core,event.targetUid)){assertSession(session);return undefined;}
  const targetOwnerSeat=assertPhysicalOwner(session.duel,event.targetUid,located.monster.owner);
  const targetBinding=bindTarget(session.duel.core,event.targetUid);
  if(!targetBinding||targetBinding.zone!=='monsters')throw new Error('Vínculo de alvo M734 ausente.');
