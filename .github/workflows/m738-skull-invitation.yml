@@ -1,0 +1,45 @@
+name: M738 Skull Invitation TagDuel adapter
+on:
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - src/skullInvitationTagAdapter.ts
+      - tests/skullInvitationTagAdapter.test.cjs
+      - docs/evidence/m738-skull-invitation.json
+      - scripts/audit-skull-invitation-m738.cjs
+      - .github/workflows/m738-skull-invitation.yml
+  push:
+    branches: [feat/work-m738-skull-invitation-20261130]
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/skullInvitationTagAdapter.test.cjs
+      - run: node scripts/audit-skull-invitation-m738.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m738-skull-invitation-evidence
+          path: artifacts/m738-skull-invitation-results.json
+          if-no-files-found: ignore
+          retention-days: 14
+  repository-regression:
+    needs: focused
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run audit:tag-classic

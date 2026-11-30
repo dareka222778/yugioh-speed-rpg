@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "mission": "M738",
+  "title": "Skull Invitation — TagDuel continuous graveyard-send damage",
+  "card": {
+    "id": "98139712",
+    "name": "Skull Invitation",
+    "kind": "trap",
+    "property": "continuous",
+    "firstTcgRelease": "2002-10-20",
+    "effect": "Each time a card(s) is sent to the Graveyard, inflict 300 damage to its owner for each card sent.",
+    "sources": [
+      "https://ftp.yugipedia.com/wiki/Skull_Invitation",
+      "https://ygoprodeck.com/card/8153"
+    ]
+  },
+  "scope": "Adapter isolado que consome transições cardMoved para o Cemitério. Agrupa cartas enviadas no mesmo lote, calcula 300 de dano por carta para o ownerTeam derivado do UID físico m0–m3, soma múltiplas cópias face-up/resolvidas/não negadas, preserva mãos/decks privados e encerra por LP zero. Não expõe nomes de cartas movidas de zonas privadas.",
+  "testFile": "tests/skullInvitationTagAdapter.test.cjs",
+  "scenarioCount": 15,
+  "fixturePolicy": "Os testes usam uma Armadilha habilitada como fixture física e lookup injetável para representar Skull Invitation; o passcode histórico 98139712 permanece fora do catálogo e da certificação.",
+  "rules": {
+    "mainDeck": "20–30 por assento físico",
+    "hand": "6; descarte somente na End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "extraDeckMax": 5,
+    "fieldZoneIndependent": true
+  },
+  "physicalIntegrity": {
+    "preserveUidAndCardId": true,
+    "physicalOwnerSeatFromUid": true,
+    "preservePrivateHands": true,
+    "inventoryGrants": 0,
+    "simultaneousBatching": true,
+    "idempotentReceipts": true
+  },
+  "certification": {
+    "status": "not-certified",
+    "newCertifications": 0,
+    "enabledRegistryChanged": false,
+    "releaseAllowlistChanged": false
+  },
+  "integration": {
+    "status": "adapter-only",
+    "centralResolverChanged": false,
+    "commandsChanged": false,
+    "databaseChanged": false,
+    "discordLiveValidation": false
+  },
+  "deployment": {
+    "status": "not-deployed",
+    "productionChanged": false
+  },
+  "limitations": [
+    "O host ainda precisa chamar o adapter após cada transição do motor e antes de publicar a nova pontuação de LP.",
+    "O adaptador conta movimentos cuja zona final observável é o Cemitério; cartas que entram e saem do Cemitério dentro de uma única transição exigem um journal de movimentos intermediários.",
+    "A carta não está no catálogo engine-v9 nem na lista de certificações; nenhum efeito foi habilitado ou certificado nesta execução."
+  ]
+}
