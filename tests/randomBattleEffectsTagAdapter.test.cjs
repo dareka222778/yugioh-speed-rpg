@@ -18,8 +18,8 @@ for(let level=1;level<=6;level++){
 }
 const sasukeFixture=enabledCardIds.find(id=>engineCard(id)?.kind==='monster'&&!Array.from(byLevel.values()).includes(id));
 const rouletteFixture=byLevel.get(4);
-assert.ok(sasukeFixture);assert.ok(rouletteFixture);assert.ok(fieldId);assert.notEqual(sasukeFixture,rouletteFixture);
 const fieldId=enabledCardIds.find(id=>engineCard(id)?.field);
+assert.ok(sasukeFixture);assert.ok(rouletteFixture);assert.ok(fieldId);assert.notEqual(sasukeFixture,rouletteFixture);
 const spellIds=[...enabledCardIds.filter(id=>engineCard(id)?.kind==='spell'&&id!==fieldId).slice(0,5),fieldId];
 const trapIds=enabledCardIds.filter(id=>engineCard(id)?.kind==='trap').slice(0,6);
 assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);
