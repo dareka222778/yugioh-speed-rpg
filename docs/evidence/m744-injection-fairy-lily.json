@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "mission": "M744",
+  "card": {
+    "id": "79575620",
+    "name": "Injection Fairy Lily",
+    "konamiCid": 5031,
+    "attribute": "EARTH",
+    "race": "Spellcaster",
+    "level": 3,
+    "atk": 400,
+    "def": 1500,
+    "firstTcgRelease": "2003-06-06",
+    "firstTcgPrinting": "LOD-100"
+  },
+  "sources": {
+    "official": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5031&ope=2&request_locale=en",
+    "passcode": "https://www.yugiohcardguide.com/single/injection-fairy-lily.html",
+    "costRules": "https://www.yugioh-card.com/eu/play/understanding-card-text/part-4-the-clues-on-your-cards/"
+  },
+  "officialText": "Once per battle, during damage calculation, if this card battles (Quick Effect): You can pay 2000 LP; this card gains 3000 ATK during that damage calculation only.",
+  "behavior": {
+    "timing": "Quick Effect during Damage Calculation when the card is either attacker or defender, in either player's turn",
+    "cost": {
+      "lp": 2000,
+      "paidAtActivation": true,
+      "refundedOnNegation": false,
+      "exactLpPaymentAllowed": true
+    },
+    "effect": {
+      "atkBonus": 3000,
+      "duration": "current damage calculation only"
+    },
+    "restriction": "once per battle per physical UID+epoch",
+    "targeting": false
+  },
+  "tagDuelModel": "Classic 2v2. The controlling team pays from shared team LP; actorSeat must be that team's currently active physical seat. Cost receipt is immutable and applied by the host once; adapter does not mutate LP or permanent stats. The host must end the Duel if payment reduces LP to zero.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "testPlan": {
+    "plannedScenarios": 48,
+    "verificationStatus": "pending CI",
+    "coverage": [
+      "attacking/defending",
+      "either player's turn",
+      "damage calculation window",
+      "once per battle",
+      "LP below/equal/above cost",
+      "activation/effect negation without refund",
+      "cost receipt replay/tampering",
+      "source/opponent removal",
+      "zone epoch",
+      "control change",
+      "seat rotation",
+      "shared LP team",
+      "temporary ATK only",
+      "no targets",
+      "inventory and private hand conservation",
+      "deck/zone/hand owner rules"
+    ]
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "integration": {
+    "centralResolver": false,
+    "monsterEffects": false,
+    "cardMetadata": false,
+    "cardCertifications": false,
+    "effectRegistry": false,
+    "commands": false,
+    "sqlite": false,
+    "playerData": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  }
+}
