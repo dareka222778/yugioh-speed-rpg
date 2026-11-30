@@ -1,7 +1,7 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "b63788c24140a2a8c882ab8748ad75b2d32141d1",
+  "observedHead": "2a41929421e709c0385c6e339eb98b40b1e93fc6",
   "updatedAt": "2026-11-30T19:45:09-03:00",
   "activeReservations": [
     {
@@ -1614,7 +1614,7 @@
       ],
       "scope": "Adapter isolado para Cipher Soldier/Kinetic Soldier (79853073, Konami CID 5034): Trigger Effect obrigatório e não-alvo durante Damage Calculation quando esta carta batalha um Warrior, tanto atacando quanto sendo atacada; +2000 ATK e DEF apenas no cálculo atual. Binding de batalha/epoch, rotação 2v2 e assento ativo do controlador, negação na ativação/resolução, alteração de raça, saída/reentrada de participantes, replay/ordem de eventos, ausência de mutação permanente de stats, inventário e mãos privados invariantes. Sem resolver central, cardMetadata, cardCertifications, effectRegistry, comandos, SQLite, dados de jogadores, concessões ou produção.",
       "startedAt": "2026-11-30T19:45:09-03:00",
-      "baseHead": "b63788c24140a2a8c882ab8748ad75b2d32141d1"
+      "baseHead": "2a41929421e709c0385c6e339eb98b40b1e93fc6"
     }
   ],
   "handoffRequests": [
@@ -2407,8 +2407,8 @@
     "priority": "P1",
     "branch": "feat/work-m740-cipher-soldier-damage-calculation-20261130",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "b63788c24140a2a8c882ab8748ad75b2d32141d1",
-    "branchBaseHead": null,
+    "sharedBaseHead": "2a41929421e709c0385c6e339eb98b40b1e93fc6",
+    "branchBaseHead": "2a41929421e709c0385c6e339eb98b40b1e93fc6",
     "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
@@ -2516,8 +2516,8 @@
     "priority": "P1",
     "branch": "feat/work-m740-cipher-soldier-damage-calculation-20261130",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "b63788c24140a2a8c882ab8748ad75b2d32141d1",
-    "branchBaseHead": null,
+    "sharedBaseHead": "2a41929421e709c0385c6e339eb98b40b1e93fc6",
+    "branchBaseHead": "2a41929421e709c0385c6e339eb98b40b1e93fc6",
     "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
@@ -3887,8 +3887,8 @@
       "priority": "P1",
       "branch": "feat/work-m740-cipher-soldier-damage-calculation-20261130",
       "sharedBranch": "feat/rea-engine-recovery-20261026",
-      "sharedBaseHead": "b63788c24140a2a8c882ab8748ad75b2d32141d1",
-      "branchBaseHead": null,
+      "sharedBaseHead": "2a41929421e709c0385c6e339eb98b40b1e93fc6",
+      "branchBaseHead": "2a41929421e709c0385c6e339eb98b40b1e93fc6",
       "branchHeadSha": null,
       "testedSha": null,
       "conditionalHeadUpdate": true,
@@ -4093,5 +4093,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "b63788c24140a2a8c882ab8748ad75b2d32141d1"
+  "conditionalExpectedHead": "2a41929421e709c0385c6e339eb98b40b1e93fc6"
 }
