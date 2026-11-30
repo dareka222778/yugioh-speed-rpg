@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "fb9c18038f781288cb595b246d4b223585f8e2c9",
-  "updatedAt": "2026-11-30T20:15:09-03:00",
+  "observedHead": "8d5afc3e426ec081e13eba085e06785fa292a245",
+  "updatedAt": "2026-11-30T20:31:56-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1671,6 +1671,27 @@
       "scope": "Adapter isolado para Muka Muka (46657337, Konami CID 4522): efeito contínuo que adiciona 300 ATK/DEF por carta na mão do controlador. No modelo TagDuel 2v2, avaliar explicitamente a mão privada do assento físico ativo da equipe que controla a carta, recalculando após draw/discard e rotação; não misturar a mão do parceiro nem do adversário. Cobrir face-up/down, posição ATK/DEF, negação, mudança de controle, UID/epoch, conservação e limites de Deck 20–30, mão 6 com descarte na End Phase, zonas 3+3 e Extra 5. A semântica de 'mão do controlador' no Tag Duel fica documentada como convenção do projeto, pendente de confirmação central. Sem alterar resolver, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
       "startedAt": "2026-11-30T20:15:09-03:00",
       "baseHead": "fb9c18038f781288cb595b246d4b223585f8e2c9"
+    },
+    {
+      "runId": "work-20261130T203156-0300-M743",
+      "mission": "M743",
+      "branch": "feat/work-m743-stealth-bird-flip-burn-20261130",
+      "state": "reserved-and-implementing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "baseHead": "8d5afc3e426ec081e13eba085e06785fa292a245",
+      "cardIds": [
+        "03510565"
+      ],
+      "reservedFiles": [
+        "src/stealthBirdTagAdapter.ts",
+        "tests/stealthBirdTagAdapter.test.cjs",
+        "docs/evidence/m743-stealth-bird.json",
+        "scripts/audit-stealth-bird-m743.cjs",
+        ".github/workflows/m743-stealth-bird.yml",
+        "coordination/runs/work-20261130T203156-0300-M743.json"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Stealth Bird (03510565; Konami CID 5882): efeito Ignition uma vez por turno para mudar a própria carta face-up para face-down Defense na Main Phase; Trigger obrigatório após Flip Summon para causar 1000 de dano ao time adversário. Uso por UID+epoch, assento físico ativo, LP compartilhado por equipe, negação, remoção da fonte após ativação, rotação 2v2, replay, conservação de inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção."
     }
   ],
   "handoffRequests": [
@@ -2330,7 +2351,8 @@
   ],
   "notes": [
     "2026-11-30T20:03:53-03:00: M740 liberado após CI focada verde; regressão ampla falhou apenas em três testes reservados por M696. M741 reservado para The Bistro Butcher (71107816), condicionado ao HEAD c7347a5694d91b0f13946d8174afd08f6cd39884.",
-    "2026-11-30T20:15:09-03:00: M741 PR #651 em draft; 29/30 cenários na revisão anterior, correção enviada em f317 e CI completa em andamento. M742 reservado para Muka Muka (46657337), sem sobreposição, condicionado ao HEAD fb9c18038f781288cb595b246d4b223585f8e2c9."
+    "2026-11-30T20:15:09-03:00: M741 PR #651 em draft; 29/30 cenários na revisão anterior, correção enviada em f317 e CI completa em andamento. M742 reservado para Muka Muka (46657337), sem sobreposição, condicionado ao HEAD fb9c18038f781288cb595b246d4b223585f8e2c9.",
+    "2026-11-30T20:31:56-03:00: M743 reservado condicionalmente ao HEAD 8d5afc3e426ec081e13eba085e06785fa292a245; Stealth Bird (03510565) é candidato distinto. M741/M742 preservados; nenhuma integração central autorizada."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -2466,40 +2488,40 @@
   "nextExecution": {
     "scheduledAt": "2026-11-30T22:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
-    "task": "Validar CI M741/M742, reconciliar handoff central e continuar expansão comportamental.",
+    "task": "Validar CI M743 e o estado M741/M742; continuar expansão comportamental sem tocar reservas alheias.",
     "status": "scheduled"
   },
   "currentWorkRun": {
     "schema": 1,
-    "runId": "work-20261130T201509-0300-M742",
-    "mission": "M742",
+    "runId": "work-20261130T203156-0300-M743",
+    "mission": "M743",
     "priority": "P1",
-    "branch": "feat/work-m742-muka-muka-hand-stat-20261130",
+    "branch": "feat/work-m743-stealth-bird-flip-burn-20261130",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "fb9c18038f781288cb595b246d4b223585f8e2c9",
+    "sharedBaseHead": "8d5afc3e426ec081e13eba085e06785fa292a245",
     "branchBaseHead": null,
     "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-30T20:15:09-03:00",
+    "startedAt": "2026-11-30T20:31:56-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": true,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
-    "state": "reserved-and-preparing",
+    "state": "reserved-and-implementing",
     "reservedFiles": [
-      "src/mukaMukaTagAdapter.ts",
-      "tests/mukaMukaTagAdapter.test.cjs",
-      "docs/evidence/m742-muka-muka.json",
-      "scripts/audit-muka-muka-m742.cjs",
-      ".github/workflows/m742-muka-muka.yml",
-      "coordination/runs/work-20261130T201509-0300-M742.json"
+      "src/stealthBirdTagAdapter.ts",
+      "tests/stealthBirdTagAdapter.test.cjs",
+      "docs/evidence/m743-stealth-bird.json",
+      "scripts/audit-stealth-bird-m743.cjs",
+      ".github/workflows/m743-stealth-bird.yml",
+      "coordination/runs/work-20261130T203156-0300-M743.json"
     ],
     "cardIds": [
-      "46657337"
+      "03510565"
     ],
-    "scope": "Adapter isolado para Muka Muka (46657337, Konami CID 4522): efeito contínuo que adiciona 300 ATK/DEF por carta na mão do controlador. No modelo TagDuel 2v2, avaliar explicitamente a mão privada do assento físico ativo da equipe que controla a carta, recalculando após draw/discard e rotação; não misturar a mão do parceiro nem do adversário. Cobrir face-up/down, posição ATK/DEF, negação, mudança de controle, UID/epoch, conservação e limites de Deck 20–30, mão 6 com descarte na End Phase, zonas 3+3 e Extra 5. A semântica de 'mão do controlador' no Tag Duel fica documentada como convenção do projeto, pendente de confirmação central. Sem alterar resolver, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
+    "scope": "Adapter TagDuel clássico 2v2 isolado para Stealth Bird (03510565; Konami CID 5882): efeito Ignition uma vez por turno para mudar a própria carta face-up para face-down Defense na Main Phase; Trigger obrigatório após Flip Summon para causar 1000 de dano ao time adversário. Uso por UID+epoch, assento físico ativo, LP compartilhado por equipe, negação, remoção da fonte após ativação, rotação 2v2, replay, conservação de inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2542,62 +2564,66 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Integração/certificação exige liberação explícita dos arquivos centrais já solicitada no PR #17, comentário 7294255614. Nenhum arquivo central será alterado antes da transferência.",
-    "nextTask": "Implementar função pura de ATK/DEF dinâmico e 24+ cenários; validar se a mão do assento ativo é a interpretação do projeto para 'controller's hand'; abrir PR draft somente após CI focada.",
+    "handoff": "M741 e M742 continuam em reservas próprias e não serão tocados. O handoff dos arquivos centrais segue pendente no PR #17; M743 permanecerá adapter-only até liberação explícita.",
+    "nextTask": "Implementar adapter de flip-down/Flip Summon, 30+ cenários comportamentais e auditoria; depois validar CI e escolher a próxima família sem sobreposição.",
     "sources": [
       {
-        "id": "46657337",
-        "name": "Muka Muka",
-        "konamiCid": 4522,
-        "attribute": "EARTH",
-        "race": "Rock",
-        "level": 2,
-        "atk": 600,
-        "def": 300,
-        "firstTcgRelease": "2002-06-26",
-        "effect": "Gains 300 ATK/DEF for each card in your hand.",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4522&ope=2&request_locale=en"
+        "id": "03510565",
+        "name": "Stealth Bird",
+        "konamiCid": 5882,
+        "attribute": "DARK",
+        "race": "Winged Beast",
+        "level": 3,
+        "atk": 700,
+        "def": 1700,
+        "firstTcgRelease": "2004-03-01",
+        "effect": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Inflict 1000 damage to your opponent.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5882&request_locale=en"
+      },
+      {
+        "kind": "official-database",
+        "finding": "Identity, stats, exact effect text and IOC-068 TCG release 2004-03-01 verified in Konami Card Database."
       }
     ],
     "blocksCompleted": [
-      "Auditoria de candidatos: 46657337 não consta em cardCertifications nem nas reservas ativas; sem PR aberto identificado para esta carta.",
-      "Texto, estatísticas e lançamento TCG confirmados no banco oficial Konami (CID 4522).",
-      "Reserva M742 criada em arquivos próprios; sem sobreposição com M741 ou reservas de terceiros."
+      "HEAD compartilhado confirmado em 8d5afc3e426ec081e13eba085e06785fa292a245; coordination/state.json lido e checkpoint M740/M741/M742 conferido.",
+      "M741 e M742 permanecem ativos em arquivos próprios; 03510565 não consta em cardCertifications, cardMetadata nem reservas ativas.",
+      "Candidato verificado na base oficial Konami: Stealth Bird, CID 5882, 700/1700, texto de flip-down e dano de 1000 após Flip Summon."
     ],
     "scopeReleasedToAuxiliary": []
   },
   "preparedNextRun": null,
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-20261130T201509-0300-M742",
-    "mission": "M742",
+    "runId": "work-20261130T203156-0300-M743",
+    "mission": "M743",
     "priority": "P1",
-    "branch": "feat/work-m742-muka-muka-hand-stat-20261130",
+    "branch": "feat/work-m743-stealth-bird-flip-burn-20261130",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "fb9c18038f781288cb595b246d4b223585f8e2c9",
+    "sharedBaseHead": "8d5afc3e426ec081e13eba085e06785fa292a245",
     "branchBaseHead": null,
     "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-30T20:15:09-03:00",
+    "startedAt": "2026-11-30T20:31:56-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": true,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
-    "state": "reserved-and-preparing",
+    "state": "reserved-and-implementing",
     "reservedFiles": [
-      "src/mukaMukaTagAdapter.ts",
-      "tests/mukaMukaTagAdapter.test.cjs",
-      "docs/evidence/m742-muka-muka.json",
-      "scripts/audit-muka-muka-m742.cjs",
-      ".github/workflows/m742-muka-muka.yml",
-      "coordination/runs/work-20261130T201509-0300-M742.json"
+      "src/stealthBirdTagAdapter.ts",
+      "tests/stealthBirdTagAdapter.test.cjs",
+      "docs/evidence/m743-stealth-bird.json",
+      "scripts/audit-stealth-bird-m743.cjs",
+      ".github/workflows/m743-stealth-bird.yml",
+      "coordination/runs/work-20261130T203156-0300-M743.json"
     ],
     "cardIds": [
-      "46657337"
+      "03510565"
     ],
-    "scope": "Adapter isolado para Muka Muka (46657337, Konami CID 4522): efeito contínuo que adiciona 300 ATK/DEF por carta na mão do controlador. No modelo TagDuel 2v2, avaliar explicitamente a mão privada do assento físico ativo da equipe que controla a carta, recalculando após draw/discard e rotação; não misturar a mão do parceiro nem do adversário. Cobrir face-up/down, posição ATK/DEF, negação, mudança de controle, UID/epoch, conservação e limites de Deck 20–30, mão 6 com descarte na End Phase, zonas 3+3 e Extra 5. A semântica de 'mão do controlador' no Tag Duel fica documentada como convenção do projeto, pendente de confirmação central. Sem alterar resolver, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
+    "scope": "Adapter TagDuel clássico 2v2 isolado para Stealth Bird (03510565; Konami CID 5882): efeito Ignition uma vez por turno para mudar a própria carta face-up para face-down Defense na Main Phase; Trigger obrigatório após Flip Summon para causar 1000 de dano ao time adversário. Uso por UID+epoch, assento físico ativo, LP compartilhado por equipe, negação, remoção da fonte após ativação, rotação 2v2, replay, conservação de inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2640,27 +2666,31 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Integração/certificação exige liberação explícita dos arquivos centrais já solicitada no PR #17, comentário 7294255614. Nenhum arquivo central será alterado antes da transferência.",
-    "nextTask": "Implementar função pura de ATK/DEF dinâmico e 24+ cenários; validar se a mão do assento ativo é a interpretação do projeto para 'controller's hand'; abrir PR draft somente após CI focada.",
+    "handoff": "M741 e M742 continuam em reservas próprias e não serão tocados. O handoff dos arquivos centrais segue pendente no PR #17; M743 permanecerá adapter-only até liberação explícita.",
+    "nextTask": "Implementar adapter de flip-down/Flip Summon, 30+ cenários comportamentais e auditoria; depois validar CI e escolher a próxima família sem sobreposição.",
     "sources": [
       {
-        "id": "46657337",
-        "name": "Muka Muka",
-        "konamiCid": 4522,
-        "attribute": "EARTH",
-        "race": "Rock",
-        "level": 2,
-        "atk": 600,
-        "def": 300,
-        "firstTcgRelease": "2002-06-26",
-        "effect": "Gains 300 ATK/DEF for each card in your hand.",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4522&ope=2&request_locale=en"
+        "id": "03510565",
+        "name": "Stealth Bird",
+        "konamiCid": 5882,
+        "attribute": "DARK",
+        "race": "Winged Beast",
+        "level": 3,
+        "atk": 700,
+        "def": 1700,
+        "firstTcgRelease": "2004-03-01",
+        "effect": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Inflict 1000 damage to your opponent.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5882&request_locale=en"
+      },
+      {
+        "kind": "official-database",
+        "finding": "Identity, stats, exact effect text and IOC-068 TCG release 2004-03-01 verified in Konami Card Database."
       }
     ],
     "blocksCompleted": [
-      "Auditoria de candidatos: 46657337 não consta em cardCertifications nem nas reservas ativas; sem PR aberto identificado para esta carta.",
-      "Texto, estatísticas e lançamento TCG confirmados no banco oficial Konami (CID 4522).",
-      "Reserva M742 criada em arquivos próprios; sem sobreposição com M741 ou reservas de terceiros."
+      "HEAD compartilhado confirmado em 8d5afc3e426ec081e13eba085e06785fa292a245; coordination/state.json lido e checkpoint M740/M741/M742 conferido.",
+      "M741 e M742 permanecem ativos em arquivos próprios; 03510565 não consta em cardCertifications, cardMetadata nem reservas ativas.",
+      "Candidato verificado na base oficial Konami: Stealth Bird, CID 5882, 700/1700, texto de flip-down e dano de 1000 após Flip Summon."
     ],
     "scopeReleasedToAuxiliary": []
   },
@@ -4057,6 +4087,107 @@
         "coordination/runs/work-20261130T194509-0300-M740.json"
       ],
       "releasedAt": "2026-11-30T20:03:53-03:00"
+    },
+    {
+      "schema": 1,
+      "runId": "work-20261130T203156-0300-M743",
+      "mission": "M743",
+      "priority": "P1",
+      "branch": "feat/work-m743-stealth-bird-flip-burn-20261130",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedBaseHead": "8d5afc3e426ec081e13eba085e06785fa292a245",
+      "branchBaseHead": null,
+      "branchHeadSha": null,
+      "testedSha": null,
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-30T20:31:56-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": true,
+      "minimumEffectiveWorkMinutes": 60,
+      "minimumWorkTargetMet": false,
+      "state": "reserved-and-implementing",
+      "reservedFiles": [
+        "src/stealthBirdTagAdapter.ts",
+        "tests/stealthBirdTagAdapter.test.cjs",
+        "docs/evidence/m743-stealth-bird.json",
+        "scripts/audit-stealth-bird-m743.cjs",
+        ".github/workflows/m743-stealth-bird.yml",
+        "coordination/runs/work-20261130T203156-0300-M743.json"
+      ],
+      "cardIds": [
+        "03510565"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Stealth Bird (03510565; Konami CID 5882): efeito Ignition uma vez por turno para mudar a própria carta face-up para face-down Defense na Main Phase; Trigger obrigatório após Flip Summon para causar 1000 de dano ao time adversário. Uso por UID+epoch, assento físico ativo, LP compartilhado por equipe, negação, remoção da fonte após ativação, rotação 2v2, replay, conservação de inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "counts": {
+        "engineCertifiedCards": 969,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 0,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "typecheck": "pending",
+        "build": "pending",
+        "focused": "pending",
+        "audit": "pending",
+        "fullRegression": "not run",
+        "discordLive": false
+      },
+      "integration": {
+        "centralResolverModified": false,
+        "duelEngineCurrentModified": false,
+        "monsterEffectsModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "effectRegistryModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "pullRequest": null,
+      "handoff": "M741 e M742 continuam em reservas próprias e não serão tocados. O handoff dos arquivos centrais segue pendente no PR #17; M743 permanecerá adapter-only até liberação explícita.",
+      "nextTask": "Implementar adapter de flip-down/Flip Summon, 30+ cenários comportamentais e auditoria; depois validar CI e escolher a próxima família sem sobreposição.",
+      "sources": [
+        {
+          "id": "03510565",
+          "name": "Stealth Bird",
+          "konamiCid": 5882,
+          "attribute": "DARK",
+          "race": "Winged Beast",
+          "level": 3,
+          "atk": 700,
+          "def": 1700,
+          "firstTcgRelease": "2004-03-01",
+          "effect": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Inflict 1000 damage to your opponent.",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5882&request_locale=en"
+        },
+        {
+          "kind": "official-database",
+          "finding": "Identity, stats, exact effect text and IOC-068 TCG release 2004-03-01 verified in Konami Card Database."
+        }
+      ],
+      "blocksCompleted": [
+        "HEAD compartilhado confirmado em 8d5afc3e426ec081e13eba085e06785fa292a245; coordination/state.json lido e checkpoint M740/M741/M742 conferido.",
+        "M741 e M742 permanecem ativos em arquivos próprios; 03510565 não consta em cardCertifications, cardMetadata nem reservas ativas.",
+        "Candidato verificado na base oficial Konami: Stealth Bird, CID 5882, 700/1700, texto de flip-down e dano de 1000 após Flip Summon."
+      ],
+      "scopeReleasedToAuxiliary": []
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -4163,5 +4294,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "fb9c18038f781288cb595b246d4b223585f8e2c9"
+  "conditionalExpectedHead": "8d5afc3e426ec081e13eba085e06785fa292a245"
 }
