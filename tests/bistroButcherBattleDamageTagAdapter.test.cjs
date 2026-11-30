@@ -141,14 +141,14 @@ scenario('ataque direto também dispara após dano de batalha positivo',()=>{
  const session=setup(),source=deploy(session,0,0);
  const event=eventFor(session,source,null,{eventId:'direct-1',amount:1});
  assert.equal(adapter.prepareBistroButcherDraw(session,event,source.uid).status,'triggered');
- assert.equal(adapter.resolveBistroButcherDraw(session,event.eventId).drawCount,2);
+ assert.equal(resolve(session,event.eventId).drawCount,2);
 });
 
 scenario('dano positivo contra monstro defensor dispara mesmo que o defensor esteja virado para baixo',()=>{
  const session=setup(),source=deploy(session,0,0),defender=deploy(session,1,1,{id:fixture.enemy,faceUp:false,position:'def'});
  const event=eventFor(session,source,defender,{eventId:'face-down-defender'});
  assert.equal(adapter.prepareBistroButcherDraw(session,event,source.uid).status,'triggered');
- assert.equal(adapter.resolveBistroButcherDraw(session,event.eventId).drawCount,2);
+ assert.equal(resolve(session,event.eventId).drawCount,2);
 });
 
 scenario('dano zero não dispara',()=>{
@@ -197,7 +197,7 @@ scenario('o evento rejeita turno obsoleto e assento ativo incorreto',()=>{
 scenario('o evento exige dano de batalha positivo e identificadores seguros',()=>{
  const session=setup(),source=deploy(session,0,0),defender=deploy(session,1,1,{id:fixture.enemy});
  const event=eventFor(session,source,defender,{eventId:'invalid-amount'});
- assert.throws(()=>adapter.prepareBistroButcherDraw(session,{...event,amount:-1},source.uid),/não disparar|inválido/);
+ assert.equal(adapter.prepareBistroButcherDraw(session,{...event,amount:-1},source.uid).status,'not-triggered');
  assert.throws(()=>adapter.prepareBistroButcherDraw(session,{...event,eventId:'bad id'},source.uid),/ID de evento/);
 });
 
@@ -223,12 +223,18 @@ scenario('reutilizar ID de evento com payload divergente é rejeitado',()=>{
  assert.throws(()=>adapter.prepareBistroButcherDraw(session,{...event,amount:event.amount+1},source.uid),/fatos diferentes/);
 });
 
+scenario('efeito já negado na ativação não cria plano nem compra',()=>{
+ const session=setup(0,()=>true),source=deploy(session,0,0),defender=deploy(session,1,1,{id:fixture.enemy});
+ const event=eventFor(session,source,defender,{eventId:'negated-at-activation'});
+ assert.equal(adapter.prepareBistroButcherDraw(session,event,source.uid).status,'not-triggered');
+});
+
 scenario('negação da ativação não compra cartas',()=>{
  const session=setup(),source=deploy(session,0,0),defender=deploy(session,1,1,{id:fixture.enemy});
  const event=eventFor(session,source,defender,{eventId:'negated-activation'});
  adapter.prepareBistroButcherDraw(session,event,source.uid);
  const before=session.duel.core.players[1].hand.length;
- const result=adapter.resolveBistroButcherDraw(session,event.eventId,{negatedActivation:true});
+ const result=resolve(session,event.eventId,{negatedActivation:true});
  assert.equal(result.status,'activation-negated');assert.equal(session.duel.core.players[1].hand.length,before);
 });
 
@@ -237,7 +243,7 @@ scenario('negação do efeito não compra cartas',()=>{
  const event=eventFor(session,source,defender,{eventId:'negated-effect'});
  adapter.prepareBistroButcherDraw(session,event,source.uid);
  const before=session.duel.core.players[1].hand.length;
- const result=adapter.resolveBistroButcherDraw(session,event.eventId,{negatedEffect:true});
+ const result=resolve(session,event.eventId,{negatedEffect:true});
  assert.equal(result.status,'effect-negated');assert.equal(session.duel.core.players[1].hand.length,before);
 });
 
@@ -246,7 +252,7 @@ scenario('a fonte sair do campo depois da ativação não apaga o gatilho',()=>{
  const event=eventFor(session,source,defender,{eventId:'source-leaves'});
  adapter.prepareBistroButcherDraw(session,event,source.uid);
  moveSourceToGrave(session.duel,0,source.uid);
- const result=adapter.resolveBistroButcherDraw(session,event.eventId);
+ const result=resolve(session,event.eventId);
  assert.equal(result.status,'drawn');assert.equal(result.drawCount,2);
 });
 
@@ -255,8 +261,9 @@ scenario('troca de controle após ativação mantém o oponente original como de
  const event=eventFor(session,source,defender,{eventId:'control-change'});
  adapter.prepareBistroButcherDraw(session,event,source.uid);
  session.duel.core.players[0].monsters=session.duel.core.players[0].monsters.filter(m=>m.uid!==source.uid);
+ source.owner=1;
  session.duel.core.players[1].monsters.push(source);
- const result=adapter.resolveBistroButcherDraw(session,event.eventId);
+ const result=resolve(session,event.eventId);
  assert.equal(result.status,'drawn');
  assert.equal(session.duel.core.players[1].hand.length,7);
 });
@@ -268,7 +275,7 @@ scenario('mudança do assento ativo oponente antes da resolução impede entrega
  swapTeamSeat(session.duel.core,3);
  session.duel.active[1]=session.duel.core.teamRotation.active[1];
  session.duel.reserves=session.duel.core.teamRotation.reserves;
- const result=adapter.resolveBistroButcherDraw(session,event.eventId);
+ const result=resolve(session,event.eventId);
  assert.equal(result.status,'active-seat-changed');assert.equal(result.drawCount,0);
 });
 
@@ -279,7 +286,7 @@ scenario('Deck adversário com uma carta compra apenas uma e sinaliza deck-out p
  synchronizeCardLifetimes(session.duel.core);
  const event=eventFor(session,source,defender,{eventId:'one-left'});
  adapter.prepareBistroButcherDraw(session,event,source.uid);
- const result=adapter.resolveBistroButcherDraw(session,event.eventId);
+ const result=resolve(session,event.eventId);
  assert.equal(result.status,'partial-draw');assert.equal(result.drawCount,1);assert.equal(result.deckOutPending,true);
 });
 
@@ -290,7 +297,7 @@ scenario('Deck adversário vazio não concede cartas e sinaliza deck-out pendent
  synchronizeCardLifetimes(session.duel.core);
  const event=eventFor(session,source,defender,{eventId:'empty-deck'});
  adapter.prepareBistroButcherDraw(session,event,source.uid);
- const result=adapter.resolveBistroButcherDraw(session,event.eventId);
+ const result=resolve(session,event.eventId);
  assert.equal(result.status,'deck-empty');assert.equal(result.drawCount,0);assert.equal(result.deckOutPending,true);
 });
 
@@ -300,7 +307,7 @@ scenario('a mão pode passar de seis; o descarte continua reservado à End Phase
  opponent.hand.push(opponent.deck.shift());
  const event=eventFor(session,source,defender,{eventId:'hand-overflow'});
  adapter.prepareBistroButcherDraw(session,event,source.uid);
- const result=adapter.resolveBistroButcherDraw(session,event.eventId);
+ const result=resolve(session,event.eventId);
  assert.equal(result.drawCount,2);assert.equal(opponent.hand.length,8);
  assert.equal(session.duel.core.phase,'battle');
 });
@@ -309,7 +316,7 @@ scenario('2v2 roteia as duas compras para a mão privada do assento adversário 
  const session=setup(2),source=deploy(session,0,0,{id:fixture.bistro}),defender=deploy(session,1,1,{id:fixture.enemy});
  const before=hands(session.duel),event=eventFor(session,source,defender,{eventId:'private-opponent',activeSeat:2});
  adapter.prepareBistroButcherDraw(session,event,source.uid);
- const result=adapter.resolveBistroButcherDraw(session,event.eventId);
+ const result=resolve(session,event.eventId);
  assert.equal(result.activeSeat,3);
  assert.equal(result.drawnUids.length,2);
  assert.ok(result.drawnUids.every(uid=>uid.startsWith('m3:')));
@@ -325,9 +332,9 @@ scenario('replay após resolução não compra novamente',()=>{
  const session=setup(),source=deploy(session,0,0),defender=deploy(session,1,1,{id:fixture.enemy});
  const event=eventFor(session,source,defender,{eventId:'resolve-replay'});
  adapter.prepareBistroButcherDraw(session,event,source.uid);
- const first=adapter.resolveBistroButcherDraw(session,event.eventId);
+ const first=resolve(session,event.eventId);
  const hand=session.duel.core.players[1].hand.length;
- const replay=adapter.resolveBistroButcherDraw(session,event.eventId);
+ const replay=resolve(session,event.eventId);
  assert.equal(first.drawCount,2);assert.equal(replay.status,'duplicate');assert.equal(replay.drawCount,0);
  assert.equal(session.duel.core.players[1].hand.length,hand);
 });
@@ -336,7 +343,7 @@ scenario('resultado público nunca contém UIDs nem identidade das cartas compra
  const session=setup(),source=deploy(session,0,0),defender=deploy(session,1,1,{id:fixture.enemy});
  const event=eventFor(session,source,defender,{eventId:'public-private'});
  adapter.prepareBistroButcherDraw(session,event,source.uid);
- const result=adapter.resolveBistroButcherDraw(session,event.eventId);
+ const result=resolve(session,event.eventId);
  const publicResult=adapter.publicBistroButcherResult(result);
  assert.equal('drawnUids' in publicResult,false);
  assert.equal('sourceUid' in publicResult,false);
