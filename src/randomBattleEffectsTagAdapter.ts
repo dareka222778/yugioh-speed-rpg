@@ -155,7 +155,11 @@ export function createRandomBattleSession(input:TagDuel,lookup:RandomBattleLooku
  isNegated:RandomBattleNegationCheck=monsterEffectsNegated):RandomBattleSession{
  if(typeof lookup!=='function'||typeof isNegated!=='function')throw new Error('Consultas de efeito aleatório inválidas.');
  assertRandomBattleRules(input);
- const duel=structuredClone(input);assertDuelRandom(duel.core.random);
+ const duel=structuredClone(input);
+ // structuredClone separates these convenience references from core.teamRotation;
+ // restore the canonical aliases before any 2v2 ownership/seat check.
+ duel.active=duel.core.teamRotation.active;duel.cursor=duel.core.teamRotation.cursor;duel.reserves=duel.core.teamRotation.reserves;
+ assertDuelRandom(duel.core.random);
  const session:RandomBattleSession={duel,lookup,isNegated,lastSequence:0,seen:Object.create(null),
   sasukePending:Object.create(null),sasukeReceipts:Object.create(null),roulettePending:Object.create(null),
   rouletteRolls:Object.create(null),rouletteReceipts:Object.create(null),usedTurn:Object.create(null)};
