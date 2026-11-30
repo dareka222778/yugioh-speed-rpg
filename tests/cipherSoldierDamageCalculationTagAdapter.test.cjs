@@ -22,7 +22,7 @@ const fieldSpells=enabled.filter(id=>getDuelCard(id)?.kind==='spell'&&getDuelCar
 assert.ok(machines.length>=2&&warriors.length>=1&&monsters.length>=13);
 assert.ok(spells.length>=3&&traps.length>=3&&fieldSpells.length>=1);
 const machineId=machines[0],otherMachineId=machines[1],warriorId=warriors[0];
-const filler=monsters.filter(id=>id!==machineId&&id!==otherMachineId&&id!==warriorId).slice(0,11);
+const filler=monsters.filter(id=>id!==machineId&&id!==otherMachineId&&id!==warriorId).slice(0,10);
 const deck=[machineId,otherMachineId,warriorId,...filler,...spells.slice(0,3),...traps.slice(0,3),fieldSpells[0]];
 assert.equal(deck.length,20);
 const lookup=id=>id===machineId?'cipher-soldier':undefined;
