@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "runId": "work-20261130T001327-0300-M733",
+  "mission": "M733",
+  "priority": "P1",
+  "branch": "feat/work-m733-abyss-soldier-bounce-20261130",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+  "branchBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+  "branchHeadSha": "2af2971ab5987468aaa9ef29a217cfb48bd2cb1a",
+  "resumedAt": "2026-11-30T00:29:31-03:00",
+  "endedAt": "2026-11-30T00:46:11-03:00",
+  "effectiveWorkMinutes": 16,
+  "effectiveWorkMeasured": true,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "conditionalHeadUpdate": true,
+  "state": "blocked-duplicate-handoff-pending; reservation released",
+  "blocksCompleted": [
+    "Releitura da coordenação e verificação do HEAD real compartilhado 4d4b734dc2a72a7a618f1916ad8248ea5286010d.",
+    "Inspeção do branch M733: HEAD real 2af2971ab5987468aaa9ef29a217cfb48bd2cb1a; branch já continha adapter/testes, mas não havia run file nem PR próprio.",
+    "Identificação de sobreposição: PRs #438 (M490) e #318 (M370) continuam abertos para Abyss Soldier, ID 18318842 e os mesmos caminhos src/abyssSoldierTagAdapter.ts e tests/abyssSoldierTagAdapter.test.cjs.",
+    "Pedido de handoff cooperativo publicado no PR #438 (comentário 7268171576); aguardando confirmação explícita.",
+    "Nenhum arquivo do branch M733 foi alterado; nenhuma duplicação foi publicada, testada ou certificada.",
+    "Reserva própria M733 liberada; reservas de M732 e demais agentes preservadas."
+  ],
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "focused": "not run",
+    "typecheck": "not run",
+    "build": "not run",
+    "audit": "not run",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "pullRequest": null,
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "scopeReleasedToAuxiliary": [
+    "src/abyssSoldierTagAdapter.ts",
+    "tests/abyssSoldierTagAdapter.test.cjs",
+    "docs/evidence/m733-abyss-soldier.json",
+    "scripts/audit-abyss-soldier-m733.cjs",
+    ".github/workflows/m733-abyss-soldier.yml",
+    "coordination/runs/work-20261130T001327-0300-M733.json"
+  ],
+  "handoff": "M733 bloqueado por duplicação com M490/M370; PR #438 recebeu pedido cooperativo. Aguardar liberação explícita antes de retomar Abyss Soldier."
+}
