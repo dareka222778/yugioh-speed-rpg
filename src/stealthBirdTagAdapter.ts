@@ -337,13 +337,13 @@ export function resolveStealthBirdFlipSummon(
  }
  if(trigger.status==='negated'||options.activationNegated===true||options.effectNegated===true){
   return {status:'negated',sourceUid:trigger.sourceUid,controllerTeam:trigger.controllerTeam,
-   opponentTeam:1-trigger.controllerTeam,turn,damage:0,sourceBinding:trigger.sourceBinding,
+   opponentTeam:(1-trigger.controllerTeam) as Team,turn,damage:0,sourceBinding:trigger.sourceBinding,
    fingerprint:fingerprint(['negated',trigger.fingerprint,turn,options])};
  }
  return {status:'resolved',sourceUid:trigger.sourceUid,controllerTeam:trigger.controllerTeam,
-  opponentTeam:1-trigger.controllerTeam,turn,damage:STEALTH_BIRD_FLIP_DAMAGE,
+  opponentTeam:(1-trigger.controllerTeam) as Team,turn,damage:STEALTH_BIRD_FLIP_DAMAGE,
   sourceBinding:trigger.sourceBinding,
-  fingerprint:fingerprint(['resolved',trigger.fingerprint,trigger.controllerTeam,1-trigger.controllerTeam,turn,STEALTH_BIRD_FLIP_DAMAGE])};
+  fingerprint:fingerprint(['resolved',trigger.fingerprint,trigger.controllerTeam,(1-trigger.controllerTeam) as Team,turn,STEALTH_BIRD_FLIP_DAMAGE])};
 }
 
 export function createExactStealthBirdLookup():StealthBirdLookup{
