@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "runId": "work-20261130T001327-0300-M733",
+  "mission": "M733",
+  "card": {
+    "name": "Abyss Soldier",
+    "id": "18318842",
+    "konamiCid": 5927,
+    "officialEffect": "Once per turn: You can discard 1 WATER monster to the Graveyard to target 1 card on the field; return it to the hand."
+  },
+  "scope": "Isolated TagDuel 2v2 adapter only; no central resolver/catalog/engine certification/commands/SQLite/player persistence.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "invariants": {
+    "oncePerTurnPerPhysicalCopy": true,
+    "discardWaterFromActivePrivateHand": true,
+    "costPaidBeforeResponse": true,
+    "targetAtActivation": true,
+    "targetZoneEpochBound": true,
+    "sourceLeavingFieldDoesNotCancel": true,
+    "negationKeepsCost": true,
+    "returnToPhysicalOwnerPrivateHand": true,
+    "inactivePartnerHandPreserved": true,
+    "fieldZoneSeparate": true,
+    "handOverflowOnlyAtEndPhase": true,
+    "inventoryConserved": true
+  },
+  "scenarioNames": [
+    "identidade, CID e texto Once Per Turn do Abyss Soldier",
+    "descarta exatamente um WATER da mão privada ativa como custo antes da resposta",
+    "carta controlada pela equipe adversária retorna à mão privada do proprietário físico inativo",
+    "Field Zone é alvo válido e retorna ao proprietário sem ocupar a backrow",
+    "o efeito resolve se o Abyss Soldier deixa o campo após a ativação",
+    "negação da ativação preserva o custo e não devolve o alvo",
+    "alvo que muda de zona antes da resolução não é devolvido uma segunda vez",
+    "Once Per Turn é por cópia física e continua consumido mesmo após resolução",
+    "mão pode passar de seis durante a resolução; descarte só ocorre na End Phase"
+  ],
+  "behavioralScenarioCount": 9,
+  "counts": {
+    "engineCertifiedCardsBefore": 969,
+    "engineCertifiedCardsAfter": 969,
+    "newEngineCertifiedCards": 0,
+    "newCardBehaviorsCertified": 0,
+    "adapterBehaviorVerifiedCards": 1,
+    "inventoryGrants": 0
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  }
+}
