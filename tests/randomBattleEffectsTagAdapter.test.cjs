@@ -166,6 +166,16 @@ scenario('Sasuke: payload divergente e sequência repetida são rejeitados',()=>
  assert.throws(()=>prepareSasukeBattle(session,{...event,call:'tails'}),/payload diferente/);
  assert.throws(()=>resolveSasukeBattle(session,{...event,sequence:1}),/fora de sequência/);
 });
+scenario('mão 7 na Main Phase permanece intacta até a checagem da End Phase',()=>{
+ const session=setup('m737-hand-end-phase');deploy(session.duel,0,0,fixture.roulette);
+ const player=session.duel.core.players[0];
+ while(player.hand.length<7){const card=player.deck.pop();assert.ok(card);player.hand.push(card);}
+ assertTagDuel(session.duel);
+ const event={eventId:'roulette-hand-seven',sequence:1,turn:session.duel.core.turn,actorSeat:session.duel.active[0],
+  sourceUid:session.duel.core.players[0].monsters[0].uid};
+ prepareRouletteBarrel(session,event);
+ assert.equal(session.duel.core.players[0].hand.length,7);
+});
 scenario('Roulette: dois dados HMAC e escolha de alvo do Level correspondente',()=>{
  const {session,source,event}=deployRoulette('m737-roulette-hit'),before=snapshot(session.duel),beforeHands=hands(session.duel);
  const counter=session.duel.core.random.counter;prepareRouletteBarrel(session,event);
