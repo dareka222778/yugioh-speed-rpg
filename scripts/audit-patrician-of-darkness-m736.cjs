@@ -6,7 +6,7 @@ const {enabledCardIds,getPlayableCard}=require('../dist/effectRegistry');
 assert.equal(evidence.mission,'M736');
 assert.equal(evidence.cards.length,1);
 assert.equal(evidence.cards[0].id,'19153634');
-assert.equal(evidence.scenarioCount,25);
+assert.equal(evidence.scenarioCount,26);
 assert.equal(report.scenarioCount,evidence.scenarioCount);
 assert.equal(report.completed,evidence.scenarioCount);
 assert.equal(report.failed,0);
