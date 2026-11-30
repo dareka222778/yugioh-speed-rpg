@@ -289,14 +289,17 @@ export function chooseRouletteBarrelTarget(session:RandomBattleSession,event:Rou
  if(event.turn!==plan.turn||event.actorSeat!==plan.actorSeat||event.sourceUid!==plan.sourceUid||
   !plan.dice.includes(event.chosenResult))throw new Error('Resultado de dado Roulette inválido.');
  const options=plan.targetOptionsByResult[String(event.chosenResult)]??[];
+ const legalNow=options.filter(uid=>{
+  const target=findOnField(session.duel,uid),binding=plan.targetBindings[uid];
+  return !!target&&target.monster.faceUp&&engineCard(target.monster.id)?.level===event.chosenResult&&
+   canAffectMonster(session.duel.core,uid,'monster')&&!!binding&&targetBindingValid(session.duel.core,binding);
+ });
  let destroyTargetUid:string|null=null;
  if(event.targetUid){
   if(!options.includes(event.targetUid))throw new Error('Alvo Roulette não corresponde ao resultado escolhido.');
-  const target=findOnField(session.duel,event.targetUid),binding=plan.targetBindings[event.targetUid];
-  if(!target||!target.monster.faceUp||engineCard(target.monster.id)?.level!==event.chosenResult||!canAffectMonster(session.duel.core,event.targetUid,'monster')||
-   !binding||!targetBindingValid(session.duel.core,binding))throw new Error('Alvo Roulette deixou o campo ou mudou de identidade.');
+  if(!legalNow.includes(event.targetUid))throw new Error('Alvo Roulette deixou o campo ou mudou de identidade.');
   destroyTargetUid=event.targetUid;
- }else if(options.length)throw new Error('Escolha um monstro face-up do Level indicado pelo dado.');
+ }else if(legalNow.length)throw new Error('Escolha um monstro face-up do Level indicado pelo dado.');
  const before=inventorySnapshot(session.duel),hands=handSnapshot(session.duel);
  const result:RouletteResult={eventId:event.eventId,sourceUid:event.sourceUid,dice:[...plan.dice],chosenResult:event.chosenResult,
   destroyTargetUid,negated:false,replayed:false};
