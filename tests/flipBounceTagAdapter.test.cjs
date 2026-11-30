@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {test,after}=require('node:test');
 const tag=require('../dist/tagDuel');
-const {getDuelCard,getEnabledCardIds}=require('../dist/effectRegistry');
+const {getDuelCard,getPlayableCard,getEnabledCardIds}=require('../dist/effectRegistry');
 const {synchronizeCardLifetimes}=require('../dist/cardLifetime');
 const {createTokenGroup}=require('../dist/tokens');
 const {
@@ -19,9 +19,9 @@ const spells=enabled.filter(id=>getDuelCard(id)?.kind==='spell'&&!getDuelCard(id
 const traps=enabled.filter(id=>getDuelCard(id)?.kind==='trap');
 const fieldSpells=enabled.filter(id=>getDuelCard(id)?.kind==='spell'&&getDuelCard(id)?.field);
 assert.ok(normal.length>=14,'A suíte exige 14 Monstros Normais habilitados.');
-assert.ok(spells.length>=3&&traps.length>=3,'A suíte exige três Magias e três Armadilhas.');
+assert.ok(spells.length>=3&&traps.length>=3&&fieldSpells.length>=1,'A suíte exige Magias, Armadilhas e uma Magia de Campo.');
 const hanePlaceholder=normal[0],penguinPlaceholder=normal[1],targetPlaceholder=normal[2];
-const deck=[...normal.slice(0,14),...spells.slice(0,3),...traps.slice(0,3)];
+const deck=[...normal.slice(0,13),...spells.slice(0,3),...traps.slice(0,3),fieldSpells[0]];
 assert.equal(deck.length,20);
 const lookup=id=>id===hanePlaceholder?'hane-hane':id===penguinPlaceholder?'penguin-soldier':undefined;
 const adapter=createFlipBounceAdapter(lookup);
@@ -100,8 +100,8 @@ scenario('as identidades oficiais são exatas, pré-corte e ainda não estão ad
  assert.equal(defaultFlipBounceEffect(HANE_HANE_ID),'hane-hane');
  assert.equal(defaultFlipBounceEffect(PENGUIN_SOLDIER_ID),'penguin-soldier');
  assert.equal(defaultFlipBounceEffect('00000000'),undefined);
- assert.equal(getDuelCard(HANE_HANE_ID),undefined);
- assert.equal(getDuelCard(PENGUIN_SOLDIER_ID),undefined);
+ assert.equal(getPlayableCard(HANE_HANE_ID),undefined);
+ assert.equal(getPlayableCard(PENGUIN_SOLDIER_ID),undefined);
  assert.equal(enabled.includes(HANE_HANE_ID),false);
  assert.equal(enabled.includes(PENGUIN_SOLDIER_ID),false);
  assert.equal(exact(HANE_HANE_ID),'hane-hane');
@@ -301,6 +301,8 @@ scenario('assento que não representa a equipe controladora não pode ativar a e
 scenario('alvo fora do campo é rejeitado antes de criar a cadeia',()=>{
  const duel=game(),source=deploy(duel,0,0,{id:penguinPlaceholder}),session=adapter.createSession(duel);
  const absent=take(session.duel,1,targetPlaceholder);
+ session.duel.core.players[1].grave.push({uid:absent.uid,id:absent.id});
+ synchronizeCardLifetimes(session.duel.core);
  assert.throws(()=>adapter.activateFlipBounce(session,{kind:'flip',activationId:'absent',eventId:'absent-event',actorSeat:0,sourceUid:source.uid,targetUids:[absent.uid]}),/não está em uma Monster Zone/i);
 });
 

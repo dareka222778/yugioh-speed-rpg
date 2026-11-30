@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const {enabledCardIds,getDuelCard}=require('../dist/effectRegistry');
+const {enabledCardIds,getPlayableCard}=require('../dist/effectRegistry');
 const evidence=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/evidence/m739-flip-bounce.json'),'utf8'));
 const results=JSON.parse(fs.readFileSync(path.join(__dirname,'../artifacts/m739-flip-bounce-results.json'),'utf8'));
 assert.equal(evidence.mission,'M739');
@@ -19,7 +19,7 @@ assert.equal(results.certification,'not-certified');
 assert.equal(results.integration,'isolated-adapter-only');
 for(const id of ['07089711','93920745']){
  assert.equal(enabledCardIds.includes(id),false,'A carta permanece fora do catálogo engine-v9: '+id);
- assert.equal(getDuelCard(id),undefined,'A carta não recebe metadata/certificação nesta etapa: '+id);
+ assert.equal(getPlayableCard(id),undefined,'A carta permanece desabilitada no engine nesta etapa: '+id);
 }
 const source=fs.readFileSync(path.join(__dirname,'../src/flipBounceTagAdapter.ts'),'utf8');
 assert.equal(source.includes('Math.random'),false);
