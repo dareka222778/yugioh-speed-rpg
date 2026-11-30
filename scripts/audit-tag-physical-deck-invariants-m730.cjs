@@ -7,7 +7,7 @@ const source=fs.readFileSync(path.join(root,'src/duelIntegrity.ts'),'utf8');
 const tests=fs.readFileSync(path.join(root,'tests/tagDuelPhysicalDeckInvariantsM730.test.cjs'),'utf8');
 const evidence=JSON.parse(fs.readFileSync(path.join(root,'docs/evidence/m730-tag-physical-deck-invariants.json'),'utf8'));
 assert.match(source,/function assertTagPhysicalDeckSizes/);
-assert.match(source,/if\\(s\\.rulesVersion!==RULES_VERSION\\)return/);
+assert.match(source,/if\(s\.rulesVersion!==RULES_VERSION\)return/);
 assert.match(source,/rules\.mainDeckMin/);
 assert.match(source,/rules\.mainDeckMax/);
 assert.match(source,/rules\.extraDeckMax/);
