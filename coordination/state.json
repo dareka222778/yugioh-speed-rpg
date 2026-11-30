@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
-  "updatedAt": "2026-11-30T00:04:51-03:00",
+  "observedHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+  "updatedAt": "2026-11-30T00:13:27-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1570,6 +1570,48 @@
       "scope": "3-Hump Lacooda (86988864; Konami CID 6032): efeito Ignition opcional. Se houver três cópias face-up no lado/equipe do ativador, tributar quaisquer duas como custo para comprar três cartas. O efeito pode ser ativado por uma cópia que também será tributada ou pela que permanece; após pagar custo, a saída/negação do monstro-fonte não cancela o efeito. Compra deve ir para o deck privado do assento ativo, sem revelar mão/deck dos parceiros. Adapter isolado; sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17.",
       "state": "reserved-and-preparing"
+    },
+    {
+      "runId": "work-20261130T001327-0300-M733",
+      "mission": "M733",
+      "priority": "P1",
+      "branch": "feat/work-m733-abyss-soldier-bounce-20261130",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+      "branchBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+      "branchHeadSha": "ed796a255695e1ea6ad5726f15be663a338888ac",
+      "state": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-30T00:13:27-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "reservedFiles": [
+        "src/abyssSoldierTagAdapter.ts",
+        "tests/abyssSoldierTagAdapter.test.cjs",
+        "docs/evidence/m733-abyss-soldier.json",
+        "scripts/audit-abyss-soldier-m733.cjs",
+        ".github/workflows/m733-abyss-soldier.yml",
+        "coordination/runs/work-20261130T001327-0300-M733.json"
+      ],
+      "cardIds": [
+        "18318842"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Abyss Soldier (18318842; Konami CID 5927): uma vez por turno, descartar 1 monstro WATER da mão privada do assento ativo como custo, escolher 1 carta no campo e devolvê-la à mão do proprietário físico. Preservar UID/epoch, custo mesmo se o efeito for negado, retorno à mão privada do dono, mão 6 somente na End Phase, deck 20–30, Extra 5, zonas 3+3 e Field Zone separada. Sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "nextTask": "Implementar adapter e testes determinísticos; confirmar a identidade de WATER e o retorno à mão privada do proprietário físico em TagDuel.",
+      "nextWindow": "2026-11-30T04:30:00-03:00",
+      "handoff": "Sem conflito com reservas ativas; arquivos e card ID 18318842 estão livres. Integração central/certificação aguardam handoff do PR #17."
     }
   ],
   "handoffRequests": [
@@ -35278,9 +35320,132 @@
     "task": "Verificar novo HEAD/coordenação/CI e handoffs; revisar M732 se o auxiliar concluiu; corrigir regressões M730 apenas em arquivos liberados; prosseguir para a próxima família sem tocar reservas de terceiros.",
     "status": "scheduled; mission ID assigned at start"
   },
-  "currentWorkRun": null,
-  "preparedNextRun": null,
-  "workPrincipalRun": null,
+  "currentWorkRun": {
+    "runId": "work-20261130T001327-0300-M733",
+    "mission": "M733",
+    "priority": "P1",
+    "branch": "feat/work-m733-abyss-soldier-bounce-20261130",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+    "branchBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+    "branchHeadSha": "ed796a255695e1ea6ad5726f15be663a338888ac",
+    "state": "reserved-and-implementing",
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-11-30T00:13:27-03:00",
+    "endedAt": null,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
+    "reservedFiles": [
+      "src/abyssSoldierTagAdapter.ts",
+      "tests/abyssSoldierTagAdapter.test.cjs",
+      "docs/evidence/m733-abyss-soldier.json",
+      "scripts/audit-abyss-soldier-m733.cjs",
+      ".github/workflows/m733-abyss-soldier.yml",
+      "coordination/runs/work-20261130T001327-0300-M733.json"
+    ],
+    "cardIds": [
+      "18318842"
+    ],
+    "scope": "Adapter TagDuel clássico 2v2 isolado para Abyss Soldier (18318842; Konami CID 5927): uma vez por turno, descartar 1 monstro WATER da mão privada do assento ativo como custo, escolher 1 carta no campo e devolvê-la à mão do proprietário físico. Preservar UID/epoch, custo mesmo se o efeito for negado, retorno à mão privada do dono, mão 6 somente na End Phase, deck 20–30, Extra 5, zonas 3+3 e Field Zone separada. Sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "nextTask": "Implementar adapter e testes determinísticos; confirmar a identidade de WATER e o retorno à mão privada do proprietário físico em TagDuel.",
+    "nextWindow": "2026-11-30T04:30:00-03:00",
+    "handoff": "Sem conflito com reservas ativas; arquivos e card ID 18318842 estão livres. Integração central/certificação aguardam handoff do PR #17."
+  },
+  "preparedNextRun": {
+    "runId": "work-20261130T001327-0300-M733",
+    "mission": "M733",
+    "priority": "P1",
+    "branch": "feat/work-m733-abyss-soldier-bounce-20261130",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+    "branchBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+    "branchHeadSha": "ed796a255695e1ea6ad5726f15be663a338888ac",
+    "state": "reserved-and-implementing",
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-11-30T00:13:27-03:00",
+    "endedAt": null,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
+    "reservedFiles": [
+      "src/abyssSoldierTagAdapter.ts",
+      "tests/abyssSoldierTagAdapter.test.cjs",
+      "docs/evidence/m733-abyss-soldier.json",
+      "scripts/audit-abyss-soldier-m733.cjs",
+      ".github/workflows/m733-abyss-soldier.yml",
+      "coordination/runs/work-20261130T001327-0300-M733.json"
+    ],
+    "cardIds": [
+      "18318842"
+    ],
+    "scope": "Adapter TagDuel clássico 2v2 isolado para Abyss Soldier (18318842; Konami CID 5927): uma vez por turno, descartar 1 monstro WATER da mão privada do assento ativo como custo, escolher 1 carta no campo e devolvê-la à mão do proprietário físico. Preservar UID/epoch, custo mesmo se o efeito for negado, retorno à mão privada do dono, mão 6 somente na End Phase, deck 20–30, Extra 5, zonas 3+3 e Field Zone separada. Sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "nextTask": "Implementar adapter e testes determinísticos; confirmar a identidade de WATER e o retorno à mão privada do proprietário físico em TagDuel.",
+    "nextWindow": "2026-11-30T04:30:00-03:00",
+    "handoff": "Sem conflito com reservas ativas; arquivos e card ID 18318842 estão livres. Integração central/certificação aguardam handoff do PR #17."
+  },
+  "workPrincipalRun": {
+    "runId": "work-20261130T001327-0300-M733",
+    "mission": "M733",
+    "priority": "P1",
+    "branch": "feat/work-m733-abyss-soldier-bounce-20261130",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+    "branchBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+    "branchHeadSha": "ed796a255695e1ea6ad5726f15be663a338888ac",
+    "state": "reserved-and-implementing",
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-11-30T00:13:27-03:00",
+    "endedAt": null,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
+    "reservedFiles": [
+      "src/abyssSoldierTagAdapter.ts",
+      "tests/abyssSoldierTagAdapter.test.cjs",
+      "docs/evidence/m733-abyss-soldier.json",
+      "scripts/audit-abyss-soldier-m733.cjs",
+      ".github/workflows/m733-abyss-soldier.yml",
+      "coordination/runs/work-20261130T001327-0300-M733.json"
+    ],
+    "cardIds": [
+      "18318842"
+    ],
+    "scope": "Adapter TagDuel clássico 2v2 isolado para Abyss Soldier (18318842; Konami CID 5927): uma vez por turno, descartar 1 monstro WATER da mão privada do assento ativo como custo, escolher 1 carta no campo e devolvê-la à mão do proprietário físico. Preservar UID/epoch, custo mesmo se o efeito for negado, retorno à mão privada do dono, mão 6 somente na End Phase, deck 20–30, Extra 5, zonas 3+3 e Field Zone separada. Sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "nextTask": "Implementar adapter e testes determinísticos; confirmar a identidade de WATER e o retorno à mão privada do proprietário físico em TagDuel.",
+    "nextWindow": "2026-11-30T04:30:00-03:00",
+    "handoff": "Sem conflito com reservas ativas; arquivos e card ID 18318842 estão livres. Integração central/certificação aguardam handoff do PR #17."
+  },
   "workPrincipalRuns": [
     {
       "runId": "work-20261128T134520-0300-M707",
@@ -36011,6 +36176,48 @@
       ],
       "scope": "3-Hump Lacooda (86988864; Konami CID 6032): efeito Ignition opcional. Se houver três cópias face-up no lado/equipe do ativador, tributar quaisquer duas como custo para comprar três cartas. O efeito pode ser ativado por uma cópia que também será tributada ou pela que permanece; após pagar custo, a saída/negação do monstro-fonte não cancela o efeito. Compra deve ir para o deck privado do assento ativo, sem revelar mão/deck dos parceiros. Adapter isolado; sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
+    },
+    {
+      "runId": "work-20261130T001327-0300-M733",
+      "mission": "M733",
+      "priority": "P1",
+      "branch": "feat/work-m733-abyss-soldier-bounce-20261130",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+      "branchBaseHead": "ed796a255695e1ea6ad5726f15be663a338888ac",
+      "branchHeadSha": "ed796a255695e1ea6ad5726f15be663a338888ac",
+      "state": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-30T00:13:27-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "reservedFiles": [
+        "src/abyssSoldierTagAdapter.ts",
+        "tests/abyssSoldierTagAdapter.test.cjs",
+        "docs/evidence/m733-abyss-soldier.json",
+        "scripts/audit-abyss-soldier-m733.cjs",
+        ".github/workflows/m733-abyss-soldier.yml",
+        "coordination/runs/work-20261130T001327-0300-M733.json"
+      ],
+      "cardIds": [
+        "18318842"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Abyss Soldier (18318842; Konami CID 5927): uma vez por turno, descartar 1 monstro WATER da mão privada do assento ativo como custo, escolher 1 carta no campo e devolvê-la à mão do proprietário físico. Preservar UID/epoch, custo mesmo se o efeito for negado, retorno à mão privada do dono, mão 6 somente na End Phase, deck 20–30, Extra 5, zonas 3+3 e Field Zone separada. Sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "nextTask": "Implementar adapter e testes determinísticos; confirmar a identidade de WATER e o retorno à mão privada do proprietário físico em TagDuel.",
+      "nextWindow": "2026-11-30T04:30:00-03:00",
+      "handoff": "Sem conflito com reservas ativas; arquivos e card ID 18318842 estão livres. Integração central/certificação aguardam handoff do PR #17."
     }
   ]
 }
