@@ -12,7 +12,7 @@ export type PatricianSeat=0|1|2|3;
 export type PatricianLookup=(id:string)=>{kind:'monster';effect:'patrician-of-darkness'}|undefined;
 export type PatricianNegationCheck=(duel:TagDuel['core'],uid:string)=>boolean;
 export type PatricianAttackEvent={eventId:string;sequence:number;turn:number;chooserSeat:PatricianSeat;attackerUid:string};
-export type PatricianResolution={eventId:string;sequence:number;turn:number;chooserSeat:PatricianSeat;targetUid:string};
+export type PatricianResolution={eventId:string;sequence:number;turn:number;chooserSeat:PatricianSeat;attackerUid:string;targetUid:string};
 export type PatricianPlan={
  eventId:string;sequence:number;turn:number;chooserSeat:PatricianSeat;sourceUid:string;sourceBinding:TargetBinding;
  attackerUid:string;attackerBinding:TargetBinding;attackerTeam:PatricianTeam;defenderTeam:PatricianTeam;
@@ -60,6 +60,7 @@ function assertHandsUnchanged(before:string[],duel:TagDuel):void{
  if(JSON.stringify(before)!==JSON.stringify(handSnapshot(duel)))throw new Error('O adapter alterou uma mão privada.');
 }
 export function assertPatricianRules(duel:TagDuel):void{
+ if(duel.mode!=='tag-classic')throw new Error('O adapter exige TagDuel clássico 2v2.');
  assertTagDuel(duel);
  const rules=rulesFor(duel.core);
  if(rules.mainDeckMin!==20||rules.mainDeckMax!==30||rules.handLimit!==6||rules.handCheck!=='end'||

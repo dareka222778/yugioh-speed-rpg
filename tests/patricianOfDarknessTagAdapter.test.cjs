@@ -20,7 +20,7 @@ function unique(kind,count){
 }
 const monsterIds=unique('monster',9),spellIds=unique('spell',6),trapIds=unique('trap',6);
 assert.equal(monsterIds.length,9);assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);
-const deck=[...monsterIds.slice(1,9),...spellIds,...trapIds];
+const deck=[...monsterIds.slice(0,8),...spellIds,...trapIds];
 assert.equal(deck.length,20);
 const fixture={patrician:monsterIds[0],attacker:monsterIds[1],targetA:monsterIds[2],targetB:monsterIds[3],other:monsterIds[4]};
 const adapterLookup=id=>id===fixture.patrician?{kind:'monster',effect:'patrician-of-darkness'}:undefined;
@@ -69,7 +69,7 @@ function attackEvent(duel,id,window,sequence=1){
  return {eventId:id,sequence,turn:duel.core.turn,chooserSeat:window.chooserSeat,attackerUid:window.attackerUid};
 }
 function resolution(duel,id,window,targetUid,sequence=2){
- return {eventId:id,sequence,turn:duel.core.turn,chooserSeat:window.chooserSeat,targetUid};
+ return {eventId:id,sequence,turn:duel.core.turn,chooserSeat:window.chooserSeat,attackerUid:window.attackerUid,targetUid};
 }
 function snapshot(duel){
  return new Map(tagInventory(duel).filter(card=>card.entityKind!=='token').map(card=>[card.uid,card.id]));
@@ -146,58 +146,59 @@ scenario('o alvo escolhido deve pertencer à equipe defensora',()=>{
  const wrong=deploy(duel.duel,0,0,fixture.other),target=deploy(duel.duel,1,3,fixture.targetA);
  const window=beginAttack(duel.duel,0,attacker),event=attackEvent(duel.duel,'wrong-target',window);
  const plan=preparePatricianAttackTarget(duel,event);assert.ok(plan);
+ const before=snapshot(duel.duel),beforeHands=hands(duel.duel);
  assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'wrong-target',window,wrong.uid)),/Alvo não oferecido/);
- assert.ok(target.uid);
+ assertConserved(before,beforeHands,duel.duel);assert.ok(target.uid);
 });
 scenario('um alvo fora do campo é rejeitado',()=>{
  const {duel}=patricianSetup('m736-target-not-field',0),attacker=deploy(duel.duel,0,0,fixture.attacker);
  deploy(duel.duel,1,3,fixture.targetA);const window=beginAttack(duel.duel,0,attacker),event=attackEvent(duel.duel,'target-not-field',window);
- preparePatricianAttackTarget(duel,event);
- assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'target-not-field',window,'m3:missing')),/Alvo não oferecido/);
+ preparePatricianAttackTarget(duel,event);const before=snapshot(duel.duel),beforeHands=hands(duel.duel);
+ assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'target-not-field',window,'m3:missing')),/Alvo não oferecido/);assertConserved(before,beforeHands,duel.duel);
 });
 scenario('alvo que sai do campo antes da resolução é rejeitado',()=>{
  const {duel}=patricianSetup('m736-target-gone',0),attacker=deploy(duel.duel,0,0,fixture.attacker);
  const target=deploy(duel.duel,1,3,fixture.targetA),window=beginAttack(duel.duel,0,attacker),event=attackEvent(duel.duel,'target-gone',window);
- preparePatricianAttackTarget(duel,event);moveToGrave(duel.duel,1,target.uid);
- assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'target-gone',window,target.uid)),/Alvo deixou/);
+ preparePatricianAttackTarget(duel,event);moveToGrave(duel.duel,1,target.uid);const before=snapshot(duel.duel),beforeHands=hands(duel.duel);
+ assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'target-gone',window,target.uid)),/Alvo deixou/);assertConserved(before,beforeHands,duel.duel);
 });
 scenario('UID que sai e retorna ao campo não reutiliza a identidade de zona antiga',()=>{
  const {duel}=patricianSetup('m736-target-epoch',0),attacker=deploy(duel.duel,0,0,fixture.attacker);
  const target=deploy(duel.duel,1,3,fixture.targetA),window=beginAttack(duel.duel,0,attacker),event=attackEvent(duel.duel,'target-epoch',window);
- preparePatricianAttackTarget(duel,event);moveToGrave(duel.duel,1,target.uid);reenterField(duel.duel,1,target.uid);
- assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'target-epoch',window,target.uid)),/Alvo deixou/);
+ preparePatricianAttackTarget(duel,event);moveToGrave(duel.duel,1,target.uid);reenterField(duel.duel,1,target.uid);const before=snapshot(duel.duel),beforeHands=hands(duel.duel);
+ assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'target-epoch',window,target.uid)),/Alvo deixou/);assertConserved(before,beforeHands,duel.duel);
 });
 scenario('Patrician que sai do campo antes da escolha invalida o plano',()=>{
  const {duel,source}=patricianSetup('m736-source-gone',0),attacker=deploy(duel.duel,0,0,fixture.attacker);
  deploy(duel.duel,1,3,fixture.targetA);const window=beginAttack(duel.duel,0,attacker),event=attackEvent(duel.duel,'source-gone',window);
- preparePatricianAttackTarget(duel,event);moveToGrave(duel.duel,1,source.uid);
- assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'source-gone',window,source.uid)),/Patrician saiu/);
+ preparePatricianAttackTarget(duel,event);moveToGrave(duel.duel,1,source.uid);const before=snapshot(duel.duel),beforeHands=hands(duel.duel);
+ assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'source-gone',window,source.uid)),/Patrician saiu/);assertConserved(before,beforeHands,duel.duel);
 });
 scenario('Patrician negado após a preparação invalida a escolha',()=>{
  const {duel,source}=patricianSetup('m736-source-negated',0),attacker=deploy(duel.duel,0,0,fixture.attacker);
  deploy(duel.duel,1,3,fixture.targetA);const window=beginAttack(duel.duel,0,attacker),event=attackEvent(duel.duel,'source-negated',window);
- preparePatricianAttackTarget(duel,event);negated.add(source.uid);
- assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'source-negated',window,source.uid)),/Patrician saiu/);
+ preparePatricianAttackTarget(duel,event);negated.add(source.uid);const before=snapshot(duel.duel),beforeHands=hands(duel.duel);
+ assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'source-negated',window,source.uid)),/Patrician saiu/);assertConserved(before,beforeHands,duel.duel);
  negated.delete(source.uid);
 });
 scenario('atacante que sai do campo antes da escolha invalida o plano',()=>{
  const {duel}=patricianSetup('m736-attacker-gone',0),attacker=deploy(duel.duel,0,0,fixture.attacker);
  deploy(duel.duel,1,3,fixture.targetA);const window=beginAttack(duel.duel,0,attacker),event=attackEvent(duel.duel,'attacker-gone',window);
- preparePatricianAttackTarget(duel,event);moveToGrave(duel.duel,0,attacker.uid);
- assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'attacker-gone',window,attacker.uid)),/Atacante mudou/);
+ preparePatricianAttackTarget(duel,event);moveToGrave(duel.duel,0,attacker.uid);const before=snapshot(duel.duel),beforeHands=hands(duel.duel);
+ assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'attacker-gone',window,attacker.uid)),/Atacante mudou/);assertConserved(before,beforeHands,duel.duel);
 });
 scenario('a declaração de ataque não pode mudar entre preparação e escolha',()=>{
  const {duel}=patricianSetup('m736-attack-changed',0),attacker=deploy(duel.duel,0,0,fixture.attacker);
  const target=deploy(duel.duel,1,3,fixture.targetA),other=deploy(duel.duel,1,1,fixture.targetB);
  const window=beginAttack(duel.duel,0,attacker),event=attackEvent(duel.duel,'attack-changed',window);
- preparePatricianAttackTarget(duel,event);duel.duel.core.pending.target=other.uid;
- assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'attack-changed',window,target.uid)),/declaração de ataque mudou/);
+ preparePatricianAttackTarget(duel,event);duel.duel.core.pending.target=other.uid;const before=snapshot(duel.duel),beforeHands=hands(duel.duel);
+ assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'attack-changed',window,target.uid)),/declaração de ataque mudou/);assertConserved(before,beforeHands,duel.duel);
 });
 scenario('a troca do representante defensor invalida a escolha iniciada pelo assento anterior',()=>{
  const {duel}=patricianSetup('m736-seat-rotated',0),attacker=deploy(duel.duel,0,0,fixture.attacker);
  deploy(duel.duel,1,3,fixture.targetA);const window=beginAttack(duel.duel,0,attacker),event=attackEvent(duel.duel,'seat-rotated',window);
- preparePatricianAttackTarget(duel,event);swapTeamSeat(duel.duel.core,3);
- assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'seat-rotated',window,fixture.targetA)),/representante ativo/);
+ preparePatricianAttackTarget(duel,event);swapTeamSeat(duel.duel.core,3);const before=snapshot(duel.duel),beforeHands=hands(duel.duel);
+ assert.throws(()=>resolvePatricianAttackTarget(duel,resolution(duel.duel,'seat-rotated',window,fixture.targetA)),/representante ativo/);assertConserved(before,beforeHands,duel.duel);
 });
 scenario('ID de evento repetido com payload diferente é rejeitado',()=>{
  const {duel}=patricianSetup('m736-replay-payload',0),attacker=deploy(duel.duel,0,0,fixture.attacker);

@@ -25,7 +25,7 @@
   ],
   "scope": "Adapter isolado para a escolha do alvo de cada ataque adversário quando Patrician está face-up e não negado. O representante ativo da equipe defensora escolhe qualquer monstro do campo compartilhado da equipe; o adapter só grava pending.target. O resolvedor central continua responsável por cálculo de dano, destruição, contadores e gatilhos.",
   "testFile": "tests/patricianOfDarknessTagAdapter.test.cjs",
-  "scenarioCount": 25,
+  "scenarioCount": 26,
   "fixturePolicy": "Testes usam um monstro habilitado como fixture físico e lookup injetável para exercer a identidade/effect de Patrician. O ID histórico 19153634 permanece fora do catálogo e do registro habilitado.",
   "rules": {
     "mainDeck": "20–30 por assento físico",
