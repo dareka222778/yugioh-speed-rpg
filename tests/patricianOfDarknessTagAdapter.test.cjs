@@ -30,7 +30,7 @@ let scenarioCount=0,completed=0,inventoryConservationChecks=0;
 function scenario(name,fn){scenarioCount++;test(name,()=>{fn();completed++;});}
 function setup(seed='m736-patrician',first=0){
  const players=[0,1,2,3].map(i=>({id:'p'+i,name:'P'+i,cards:[...deck]}));
- return adapter.createSession(createTagDuel(players,{classic:true,first,seed}),adapterLookup,isNegated);
+ return createPatricianSession(createTagDuel(players,{classic:true,first,seed}),adapterLookup,isNegated);
 }
 function holder(duel,seat){
  const team=seat%2;return seat===duel.active[team]?duel.core.players[team]:duel.reserves[seat];
