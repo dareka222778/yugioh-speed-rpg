@@ -63,11 +63,12 @@
     "inventoryGrants": 0
   },
   "certification": {
-    "status": "pending-focused-ci",
+    "status": "adapter-behavior-verified",
     "newEngineCertifications": 0,
     "enabledRegistryChanged": false,
     "releaseAllowlistChanged": false,
-    "adapterBehaviorVerifiedAfterFocusedCI": 0
+    "adapterBehaviorVerifiedAfterFocusedCI": 0,
+    "adapterBehaviorVerified": 2
   },
   "integration": {
     "status": "adapter-only",
@@ -93,12 +94,12 @@
     "Não houve validação live no gateway Discord nem merge/deploy."
   ],
   "verification": {
-    "focusedWorkflowRun": 46488684126,
-    "focusedScenarios": 25,
-    "focusedPassed": 25,
+    "focusedWorkflowRun": 46489073784,
+    "focusedScenarios": 29,
+    "focusedPassed": 29,
     "focusedFailed": 0,
     "audit": "passed",
     "additionalScenariosAdded": 4,
-    "rerunRequired": true
+    "rerunRequired": false
   }
 }
