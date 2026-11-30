@@ -242,7 +242,7 @@ scenario('seis cartas no Extra Deck físico excedem o limite cinco',()=>{
 scenario('Field Zone permanece independente das três Spell/Trap Zones',()=>{
  const duel=game(),source=deploy(duel,0,0);
  const field=take(duel,0,fieldSpellIds[0]);
- duel.core.players[0].field={...field,faceUp:true,activated:true};
+ duel.core.players[0].field={...field,faceUp:true,setTurn:0};
  for(let i=0;i<3;i++){
   const card=take(duel,0,spellIds[i]);
   duel.core.players[0].backrow.push({...card,faceUp:false,setTurn:0});
