@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "runId": "work-20261130T142949-0300-M736",
+  "mission": "M736",
+  "priority": "P1",
+  "branch": "feat/work-m736-patrician-of-darkness-20261130",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "0c30abb69fea6e1e1e9209ea729b8541c9a769fb",
+  "branchBaseHead": "0c30abb69fea6e1e1e9209ea729b8541c9a769fb",
+  "branchHeadSha": "0c30abb69fea6e1e1e9209ea729b8541c9a769fb",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-30T14:29:49-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "state": "reserved-and-preparing",
+  "reservedFiles": [
+    "src/patricianOfDarknessTagAdapter.ts",
+    "tests/patricianOfDarknessTagAdapter.test.cjs",
+    "docs/evidence/m736-patrician-of-darkness.json",
+    "scripts/audit-patrician-of-darkness-m736.cjs",
+    ".github/workflows/m736-patrician-of-darkness.yml",
+    "coordination/runs/work-20261130T142949-0300-M736.json"
+  ],
+  "cardIds": [
+    "19153634"
+  ],
+  "scope": "Patrician of Darkness (19153634; LOD-058, lançamento TCG 2003-06-06): efeito contínuo que permite ao controlador escolher o alvo dos ataques do adversário. Modelar no TagDuel 2v2: o campo de monstros é compartilhado por equipe; o representante ativo da equipe defensora escolhe um monstro legal da equipe defensora para receber o ataque; ataque direto continua possível quando não há monstros defensores. Exigir Patrician face-up e não negado; validar atacante da equipe adversária, seleção de alvo, fallback direto, UID/zone epoch e rotação de assentos. Adapter isolado; sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção. Card ID ausente do catálogo engine-v9 e de cardMetadata no checkpoint.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Sem ID ou caminho em reserva ativa/PR aberto no checkpoint. PR #592 cobre Staunch Defender/Dark Spirit com outros IDs e arquivos; M736 mantém adapter próprio. Integração central e certificação aguardam handoff explícito no PR #17.",
+  "nextTask": "Implementar adapter e suíte determinística para Patrician: face-up/face-down/negação, ataques por equipe, escolha de alvo compartilhado, ausência de alvo e ataque direto, UID/epoch, replay, privacidade, inventário e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone / Extra 5.",
+  "source": {
+    "name": "Patrician of Darkness",
+    "passcode": "19153634",
+    "set": "LOD-058",
+    "releaseDate": "2003-06-06",
+    "effect": "You choose the attack targets for your opponent's attacks.",
+    "url": "https://ftp.yugipedia.com/wiki/Patrician_of_Darkness"
+  },
+  "updatedAt": "2026-11-30T14:37:54-03:00"
+}
