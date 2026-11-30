@@ -5,7 +5,7 @@ const {createTagDuel,tagInventory,assertTagDuel}=require('../dist/tagDuel');
 const {enabledCardIds,engineCard,getPlayableCard}=require('../dist/effectRegistry');
 const {rulesFor}=require('../dist/rulesProfile');
 const {synchronizeCardLifetimes}=require('../dist/cardLifetime');
-const {swapTeamSeat}=require('../dist/teamRotation');
+const {advanceTeamSeats}=require('../dist/teamRotation');
 const {
  createRandomBattleSession,prepareSasukeBattle,resolveSasukeBattle,cancelSasukeBattleActivation,
  prepareRouletteBarrel,resolveRouletteBarrel,chooseRouletteBarrelTarget,cancelRouletteActivation,
@@ -258,7 +258,8 @@ scenario('o catálogo não libera nem certifica Sasuke Samurai #4 ou Roulette Ba
 scenario('Roulette Barrel acompanha a rotação do representante ativo sem separar o campo da equipe',()=>{
  const players=[0,1,2,3].map(i=>({id:'p'+i,name:'P'+i,cards:[...deck]}));
  const base=createTagDuel(players,{classic:true,first:0,seed:'m737-rotation'});
- swapTeamSeat(base.core,3);
+ advanceTeamSeats(base.core);advanceTeamSeats(base.core);advanceTeamSeats(base.core);
+ base.core.current=1;base.core.priority=1;
  base.active=base.core.teamRotation.active;base.cursor=base.core.teamRotation.cursor;base.reserves=base.core.teamRotation.reserves;
  const session=createRandomBattleSession(base,lookup,isNegated);
  assert.equal(session.duel.active[1],3);
