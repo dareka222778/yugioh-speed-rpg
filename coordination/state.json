@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "46286009c28669553514e1fc9fb7ee24cb602ee0",
-  "updatedAt": "2026-11-30T14:51:21-03:00",
+  "observedHead": "cd673359fdc097bd3c3deb14fb44e161ad5a08fc",
+  "updatedAt": "2026-11-30T15:15:01-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1623,6 +1623,32 @@
       ],
       "scope": "Família de efeitos aleatórios determinísticos: Sasuke Samurai #4 (64538655) — quando batalha um monstro, seu controlador declara cara/coroa antes do cálculo; sorteio correto destrói o monstro adversário por efeito. Roulette Barrel (46303688) — uma vez por turno na Main Phase, rola dado de seis lados duas vezes, escolhe um resultado e destrói um monstro face-up com Level correspondente. Usar DuelRandom persistido (HMAC-SHA256), replay/idempotência, alvo e UID/zone epoch; sem Math.random, sem revelar seed.",
       "nextTask": "Implementar adapter isolado com eventos de batalha para Sasuke Samurai #4 e Main Phase para Roulette Barrel; testar coin/dice determinísticos, chamadas corretas/incorretas, dois resultados e escolha legal, once-per-turn, negation, stale UID/epoch, replay, inventário, mãos privadas e regras."
+    },
+    {
+      "runId": "work-20261130T151500-0300-M738",
+      "mission": "M738",
+      "priority": "P1",
+      "branch": "feat/work-m738-skull-invitation-20261130",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedBaseHead": "cd673359fdc097bd3c3deb14fb44e161ad5a08fc",
+      "branchBaseHead": "cd673359fdc097bd3c3deb14fb44e161ad5a08fc",
+      "branchHeadSha": "512d31ac1941f5d553235c744a99b324edf43aad",
+      "state": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-30T15:15:01-03:00",
+      "reservedFiles": [
+        "src/skullInvitationTagAdapter.ts",
+        "tests/skullInvitationTagAdapter.test.cjs",
+        "docs/evidence/m738-skull-invitation.json",
+        "scripts/audit-skull-invitation-m738.cjs",
+        ".github/workflows/m738-skull-invitation.yml",
+        "coordination/runs/work-20261130T151500-0300-M738.json"
+      ],
+      "cardIds": [
+        "98139712"
+      ],
+      "scope": "Skull Invitation (98139712; TCG 2002-10-20): armadilha contínua que causa 300 de dano ao proprietário físico de cada carta enviada ao Cemitério. Agrupar eventos simultâneos por ownerSeat (UID m0–m3), somar cópias face-up/resolvidas/não negadas, cobrir mão/deck/campo/Extra e descarte da End Phase; excluir retorno ao Deck, banimento e fichas que não são enviadas ao GY. Adapter TagDuel isolado; sem catálogo/certificação, resolver central, comandos, SQLite, inventário ou produção.",
+      "nextTask": "Implementar adapter de transições cardMoved com dano agrupado por ownerSeat; testar múltiplas cartas por evento, múltiplas cópias, face-down/negação, fonte destruída no mesmo lote, retorno a Deck/Banished, propriedade física, idempotência, conservação de inventário e regras do proprietário."
     }
   ],
   "handoffRequests": [
