@@ -7,16 +7,16 @@
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedBaseHead": "46286009c28669553514e1fc9fb7ee24cb602ee0",
   "branchBaseHead": "46286009c28669553514e1fc9fb7ee24cb602ee0",
-  "branchHeadSha": "46286009c28669553514e1fc9fb7ee24cb602ee0",
+  "branchHeadSha": "eb1cd748621656dbbf6b9f1fba7a932ac7e0b623",
   "testedSha": null,
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-30T14:51:21-03:00",
   "endedAt": null,
-  "effectiveWorkMinutes": 0,
-  "effectiveWorkMeasured": false,
+  "effectiveWorkMinutes": 23,
+  "effectiveWorkMeasured": true,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
-  "state": "reserved-and-preparing",
+  "state": "implementation-complete; 25 behavior scenarios; focused CI queued after fixing 1 rotation-fixture failure; adapter-only; no certification or inventory grants",
   "reservedFiles": [
     "src/randomBattleEffectsTagAdapter.ts",
     "tests/randomBattleEffectsTagAdapter.test.cjs",
@@ -47,11 +47,11 @@
     "inventoryGrants": 0
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
-    "fullRegression": "not run",
+    "typecheck": "passed on prior commit",
+    "build": "passed on prior commit",
+    "focused": "24/25 passed; remaining active-seat rotation fixture corrected; rerun 46488684126 queued",
+    "audit": "not run on current HEAD",
+    "fullRepositoryRegression": "prior M736 run 7,408/7,411; 3 M696-reserved failures",
     "discordLive": false
   },
   "integration": {
@@ -70,9 +70,16 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
-  "handoff": "IDs 64538655/46303688 não constam do catálogo engine-v9 nem de reservas/PRs abertos no checkpoint. A integração central e certificação aguardam handoff explícito no PR #17; nenhum arquivo central será alterado.",
-  "nextTask": "Implementar adapter isolado com eventos de batalha para Sasuke Samurai #4 e Main Phase para Roulette Barrel; testar coin/dice determinísticos, chamadas corretas/incorretas, dois resultados e escolha legal, once-per-turn, negation, stale UID/epoch, replay, inventário, mãos privadas e regras.",
+  "pullRequest": {
+    "number": 649,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/649",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "mergeable": true
+  },
+  "handoff": "Comentário 7288211602 no PR #17 solicita transferência cooperativa dos arquivos centrais e checkpoint; sem liberação explícita. M737 não toca os arquivos centrais.",
+  "nextTask": "Aguardar CI focada 46488684126 (typecheck/build/test/audit). Corrigir somente falhas M737; após passar, abrir próximo lote independente sem tocar M738 ou arquivos centrais até handoff.",
   "sources": [
     {
       "id": "64538655",
@@ -100,5 +107,16 @@
       "url": "https://ftp.yugipedia.com/wiki/Roulette_Barrel"
     }
   ],
-  "updatedAt": "2026-11-30T14:51:21-03:00"
+  "updatedAt": "2026-11-30T15:50:32-03:00",
+  "resumedAt": "2026-11-30T15:27:42-03:00",
+  "effectiveWorkMinutesThisSession": 23,
+  "blocksCompleted": [
+    "Implementado adapter determinístico para Sasuke Samurai #4 e Roulette Barrel usando DuelRandom HMAC persistido.",
+    "Sasuke: chamada cara/coroa antes do cálculo, alvo vinculado por UID/epoch, negação e replay tratados; ativação negada cancela sem consumir RNG.",
+    "Roulette: dois dados HMAC, escolha de Level/alvo face-up, once-per-turn por cópia/epoch, ativação negada libera uso e efeito negado mantém uso.",
+    "Conservação de UID/identidade física/mãos privadas, sem concessão de inventário; validação de Deck 20–30, mão 6 End Phase, zonas 3+3, Field Zone e Extra 5.",
+    "25 cenários comportamentais e auditoria do catálogo; duas falhas anteriores corrigidas (tipagem HMAC, contador de ataque e rotação real).",
+    "PR #649 draft aberto; branch diverge 28 commits à frente e 2 atrás do shared HEAD 6c29a60; mergeable true, sem merge."
+  ],
+  "scopeReleasedToAuxiliary": []
 }
