@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "runId": "work-20261130T194509-0300-M740",
+  "mission": "M740",
+  "priority": "P1",
+  "branch": "feat/work-m740-cipher-soldier-damage-calculation-20261130",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "b63788c24140a2a8c882ab8748ad75b2d32141d1",
+  "branchBaseHead": null,
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-30T19:45:09-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": true,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "state": "reserved-and-implementing",
+  "reservedFiles": [
+    "src/cipherSoldierDamageCalculationTagAdapter.ts",
+    "tests/cipherSoldierDamageCalculationTagAdapter.test.cjs",
+    "docs/evidence/m740-cipher-soldier.json",
+    "scripts/audit-cipher-soldier-m740.cjs",
+    ".github/workflows/m740-cipher-soldier.yml",
+    "coordination/runs/work-20261130T194509-0300-M740.json"
+  ],
+  "cardIds": [
+    "79853073"
+  ],
+  "scope": "Adapter isolado para Cipher Soldier/Kinetic Soldier (79853073, Konami CID 5034): Trigger Effect obrigatório e não-alvo durante Damage Calculation quando esta carta batalha um Warrior, tanto atacando quanto sendo atacada; +2000 ATK e DEF apenas no cálculo atual. Binding de batalha/epoch, rotação 2v2 e assento ativo do controlador, negação na ativação/resolução, alteração de raça, saída/reentrada de participantes, replay/ordem de eventos, ausência de mutação permanente de stats, inventário e mãos privados invariantes. Sem resolver central, cardMetadata, cardCertifications, effectRegistry, comandos, SQLite, dados de jogadores, concessões ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Handoff solicitado no PR #17, comentário 7294255614; aguardando liberação explícita dos caminhos centrais e SHA. Nenhum arquivo central será alterado antes da transferência.",
+  "nextTask": "Implementar e testar o adaptador de Trigger Effect obrigatório no Damage Calculation; após CI, verificar novo HEAD/coordenação e preparar próxima família não reservada.",
+  "sources": [
+    {
+      "id": "79853073",
+      "name": "Cipher Soldier (Kinetic Soldier na época do corte)",
+      "konamiCid": 5034,
+      "attribute": "EARTH",
+      "race": "Machine",
+      "level": 3,
+      "atk": 1350,
+      "def": 1800,
+      "firstTcgRelease": "2004-02-10",
+      "effect": "If this card battles a Warrior-Type monster, during damage calculation: This card gains 2000 ATK and DEF during that damage calculation only.",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5034&ope=2&request_locale=en"
+    },
+    {
+      "kind": "official-ocg-ruling",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=5034&ope=4&request_locale=ja",
+      "finding": "Mandatory field Trigger Effect; non-targeting; activates during damage calculation whether Cipher Soldier attacks or is attacked."
+    },
+    {
+      "kind": "repository-proposal",
+      "path": "catalog/proposed/m32-supported-combat-fusion.json",
+      "finding": "Candidate mechanics were previously held because continuous-stat modelling did not represent the official damage-calculation Trigger timing."
+    }
+  ],
+  "blocksCompleted": [
+    "M739 foi encerrado sem publicação: os dois candidatos estavam certificados; nenhum card duplicado será acrescentado.",
+    "Verificada a proposta Cipher Soldier: não consta em cardCertifications nem nos módulos importados; proposta ainda não aprovada para engine.",
+    "Confirmada na FAQ oficial OCG a natureza de Trigger Effect obrigatório, não-alvo, no Damage Calculation, em ambas as direções de batalha.",
+    "Solicitada transferência cooperativa dos arquivos centrais no PR #17; comentário 7294255614, aguardando resposta."
+  ],
+  "scopeReleasedToAuxiliary": []
+}
