@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "mission": "M736",
+  "title": "Patrician of Darkness — TagDuel continuous attack-target choice",
+  "cards": [
+    {
+      "id": "19153634",
+      "name": "Patrician of Darkness",
+      "passcode": "19153634",
+      "konamiDatabaseId": null,
+      "kind": "monster",
+      "race": "Zombie",
+      "attribute": "DARK",
+      "level": 5,
+      "atk": 2000,
+      "def": 1400,
+      "firstTcgRelease": "2003-06-06",
+      "firstOcgRelease": "2001-11-29",
+      "effect": "You choose the attack targets for your opponent's attacks.",
+      "sources": [
+        "https://ftp.yugipedia.com/wiki/Patrician_of_Darkness",
+        "https://www.yugiohcardguide.com/single/patrician-of-darkness.html"
+      ]
+    }
+  ],
+  "scope": "Adapter isolado para a escolha do alvo de cada ataque adversário quando Patrician está face-up e não negado. O representante ativo da equipe defensora escolhe qualquer monstro do campo compartilhado da equipe; o adapter só grava pending.target. O resolvedor central continua responsável por cálculo de dano, destruição, contadores e gatilhos.",
+  "testFile": "tests/patricianOfDarknessTagAdapter.test.cjs",
+  "scenarioCount": 25,
+  "fixturePolicy": "Testes usam um monstro habilitado como fixture físico e lookup injetável para exercer a identidade/effect de Patrician. O ID histórico 19153634 permanece fora do catálogo e do registro habilitado.",
+  "rules": {
+    "mainDeck": "20–30 por assento físico",
+    "hand": "6; descarte somente na End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "extraDeckMax": 5,
+    "fieldZoneIndependent": true
+  },
+  "physicalIntegrity": {
+    "preserveUidAndCardId": true,
+    "preservePhysicalOwnerSeat": true,
+    "preservePrivateHands": true,
+    "inventoryGrants": 0,
+    "zoneEpochChecked": true
+  },
+  "certification": {
+    "status": "not-certified",
+    "newCertifications": 0,
+    "enabledRegistryChanged": false,
+    "releaseAllowlistChanged": false
+  },
+  "integration": {
+    "status": "adapter-only",
+    "centralResolverChanged": false,
+    "commandsChanged": false,
+    "databaseChanged": false,
+    "discordLiveValidation": false
+  },
+  "deployment": {
+    "status": "not-deployed",
+    "productionChanged": false
+  },
+  "limitations": [
+    "O host deve chamar o adapter na janela de declaração de ataque e apresentar targetOptions ao representante ativo da equipe defensora.",
+    "O resolvedor central ainda precisa consumir pending.target e continuar o fluxo de batalha; o adapter não calcula dano, destruição ou gatilhos.",
+    "A carta não está no catálogo engine-v9 nem em cardMetadata no checkpoint; esta execução não altera catálogo/certificação."
+  ]
+}
