@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a",
-  "updatedAt": "2026-11-29T23:32:04-03:00",
+  "observedHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+  "updatedAt": "2026-11-30T00:04:51-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1544,79 +1544,32 @@
       "inventoryGrants": 0
     },
     {
-      "runId": "work-20261129T233204-0300-M730",
-      "mission": "M730",
+      "runId": "work-20261130T000451-0300-M732",
+      "mission": "M732",
       "priority": "P1",
-      "branch": "feat/work-m730-tag-physical-deck-invariants-20261129",
-      "sharedBranch": "feat/rea-engine-recovery-20261026",
-      "sharedBaseHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a",
-      "branchBaseHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a",
-      "branchHeadSha": null,
-      "state": "reserved-and-implementing",
+      "branch": "feat/aux-work-m732-three-hump-lacooda-20261130",
+      "sharedBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+      "branchBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+      "branchHeadSha": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+      "status": "reserved-and-preparing; branch created for auxiliary",
       "conditionalHeadUpdate": true,
-      "startedAt": "2026-11-29T23:32:04-03:00",
-      "endedAt": null,
-      "effectiveWorkMinutes": 0,
-      "effectiveWorkMeasured": false,
-      "minimumEffectiveWorkMinutes": 60,
-      "reservedFiles": [
-        "src/duelIntegrity.ts",
-        "tests/tagDuelPhysicalDeckInvariantsM730.test.cjs",
-        "docs/evidence/m730-tag-physical-deck-invariants.json",
-        "scripts/audit-tag-physical-deck-invariants-m730.cjs",
-        ".github/workflows/m730-tag-physical-deck-invariants.yml",
-        "coordination/runs/work-20261129T233204-0300-M730.json"
-      ],
-      "scope": "Endurecer o contrato engine-v9 do TagDuel 2v2 por proprietário físico: Deck Principal 20–30 e Extra Deck máximo 5 contados em todas as zonas (incluindo Fusão já invocada), preservando UID/ownerSeat; regressões para mão 6 somente na End Phase, zonas 3+3 e Field Zone separada. Sem catálogo/certificação de cartas, comandos, SQLite, dados persistentes, inventário concedido ou produção.",
-      "ownerRules": {
-        "mainDeckMin": 20,
-        "mainDeckMax": 30,
-        "extraDeckMax": 5,
-        "monsterZones": 3,
-        "spellTrapZones": 3,
-        "fieldZoneSeparate": true,
-        "handLimit": 6,
-        "handCheck": "End Phase"
-      },
-      "counts": {
-        "engineCertifiedCards": 969,
-        "newEngineCertifiedCards": 0,
-        "adapterBehaviorVerifiedCards": 0,
-        "inventoryGrants": 0
-      },
-      "tests": {
-        "focused": "pending",
-        "typecheck": "pending",
-        "build": "pending",
-        "audit": "pending",
-        "fullRegression": "pending",
-        "discordLive": false
-      },
-      "integration": {
-        "centralResolverModified": false,
-        "monsterEffectsModified": false,
-        "effectRegistryModified": false,
-        "cardMetadataModified": false,
-        "cardCertificationsModified": false,
-        "commandsModified": false,
-        "sqliteModified": false,
-        "playerDataModified": false
-      },
-      "production": {
-        "discordLive": false,
-        "merge": false,
-        "deploy": false,
-        "backupVerified": false
-      },
-      "pullRequest": null,
-      "scopeReleasedToAuxiliary": [],
-      "handoff": "Pedido cooperativo de liberação dos arquivos centrais no PR #17 (comentário 7267243773) e de confirmação/transferência test-only M696 no PR #619 (comentário 7267244211); ambos aguardam resposta explícita. Nenhum caminho reservado por terceiros será alterado.",
-      "nextTask": "Implementar e validar invariantes físicos do TagDuel; depois revalidar M726/M728/M729/M731 e aguardar handoff para integração/certificação central.",
+      "startedAt": "2026-11-30T00:04:51-03:00",
+      "nextTask": "Implementar adapter TagDuel isolado para 3-Hump Lacooda (86988864): exigir três cópias face-up sob controle da equipe, permitir escolher duas como custo de Tributo, resolver compra de três cartas para o deck privado do assento ativo, e testar custo antes da resposta, fonte tributada ou não, resposta/negação, deck com menos de três, rotação 2v2, cemitérios do proprietário físico, UID/epoch, mãos privadas, inventário e regras do proprietário.",
       "nextWindow": "2026-11-30T04:30:00-03:00",
-      "blocksCompleted": [
-        "HEAD compartilhado, PRs, CI e coordenação auditados; 969 certificações confirmadas no workflow de marco 1000."
+      "reservedFiles": [
+        "src/threeHumpLacoodaTagAdapter.ts",
+        "tests/threeHumpLacoodaTagAdapter.test.cjs",
+        "docs/evidence/m732-three-hump-lacooda.json",
+        "scripts/audit-three-hump-lacooda-m732.cjs",
+        ".github/workflows/m732-three-hump-lacooda.yml",
+        "coordination/runs/work-20261130T000451-0300-M732.json"
       ],
-      "conditionalExpectedHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a"
+      "cardIds": [
+        "86988864"
+      ],
+      "scope": "3-Hump Lacooda (86988864; Konami CID 6032): efeito Ignition opcional. Se houver três cópias face-up no lado/equipe do ativador, tributar quaisquer duas como custo para comprar três cartas. O efeito pode ser ativado por uma cópia que também será tributada ou pela que permanece; após pagar custo, a saída/negação do monstro-fonte não cancela o efeito. Compra deve ir para o deck privado do assento ativo, sem revelar mão/deck dos parceiros. Adapter isolado; sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
+      "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17.",
+      "state": "reserved-and-preparing"
     }
   ],
   "handoffRequests": [
@@ -35203,280 +35156,131 @@
     "2026-11-29T23:32:04-03:00 - M730 reservado P1 por CAS no HEAD e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a; escopo isolado em feat/work-m730-tag-physical-deck-invariants-20261129. CI do shared branch confirmou 969 certificações e falha global restrita a três casos M696; handoffs solicitados nos PRs #17 e #619. Nenhuma reserva de terceiro removida."
   ],
   "lastWorkRun": {
-    "runId": "work-20261129T183000-0300-M726",
-    "mission": "M726",
+    "schema": 1,
+    "runId": "work-20261129T233204-0300-M730",
+    "mission": "M730",
     "priority": "P1",
-    "branch": "feat/work-m726-relinquished-absorption-20261129",
-    "sharedBaseHead": "b97202a4cff6c24db9609ea71bf21ffd5d9c5a97",
-    "branchBaseHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
-    "branchHeadSha": "f784d78f558862bb9a2d125f0c23f6cd503b1cbf",
-    "testedSha": "5f890fc545e4b801ba154d37839cd939fcecdcfa",
-    "status": "released-to-auxiliary; PR #643 draft open; focused CI 18/18 green; full regression 7400/7403 with 3 unrelated failures",
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-29T18:32:52-03:00",
-    "endedAt": "2026-11-29T19:43:42-03:00",
-    "effectiveWorkMinutes": 14,
+    "branch": "feat/work-m730-tag-physical-deck-invariants-20261129",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "originalReservationStartedAt": "2026-11-29T23:32:04-03:00",
+    "resumedAt": "2026-11-29T23:59:57-03:00",
+    "endedAt": "2026-11-30T00:04:51-03:00",
+    "effectiveWorkMinutes": 5,
     "effectiveWorkMeasured": true,
-    "pr": 643,
-    "prDraft": true,
-    "prMerged": false,
-    "focusedTests": "18/18 passed (run 46318896159)",
-    "typecheck": "passed",
-    "build": "passed",
-    "audit": "passed",
-    "fullRegression": "failed 7400/7403; three failures in tests/ragingFlameSpriteTagAdapter.test.cjs, outside M726 scope",
-    "engineCertifiedCards": 969,
-    "adapterBehaviorVerifiedCards": 2,
-    "newEngineCertifiedCards": 0,
-    "inventoryGrants": 0,
-    "discordLive": false,
-    "productionTouched": false,
-    "merge": false,
-    "deploy": false,
-    "backupVerified": false,
-    "scopeReleasedToAuxiliary": [
-      "src/relinquishedTagAdapter.ts",
-      "tests/relinquishedTagAdapter.test.cjs",
-      "docs/evidence/m726-relinquished-absorption.json",
-      "scripts/audit-relinquished-m726.cjs",
-      ".github/workflows/m726-relinquished-absorption.yml",
-      "coordination/runs/work-20261129T183000-0300-M726.json"
+    "minimumEffectiveWorkMinutes": 60,
+    "minimumWorkTargetMet": false,
+    "sharedBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+    "branchBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+    "branchHeadSha": "b15a2788c76a7c06e33427ce324bf808206f2218",
+    "testedSha": "b15a2788c76a7c06e33427ce324bf808206f2218",
+    "conditionalHeadUpdate": true,
+    "scope": "Enforcement de Deck Principal 20–30 e Extra Deck 5 por proprietário físico em TagDuel 2v2 através das zonas públicas/privadas; preserva UID e regras 3+3, Field Zone separada, mão 6 na End Phase.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "blocksCompleted": [
+      "Leitura do coordination/state.json e auditoria do checkpoint M730.",
+      "Verificação do HEAD da branch compartilhada (059a3b5e7427b7fb12aa75752890327d1fca8808), branches e PRs.",
+      "Auditoria do PR #645: quatro commits, cinco arquivos, draft aberto; nenhuma autorização para merge/deploy.",
+      "Diagnóstico do primeiro CI: typecheck/build/testes comportamentais passaram; auditoria falhou por regex escapada incorretamente.",
+      "Correção do matcher da auditoria em commit seguro b15a2788c76a7c06e33427ce324bf808206f2218 usando update_ref com expected_sha 0d3201ce04f1e14e2fdb015e6c9532afcdd35e8f.",
+      "Nova CI focada verde: oito cenários, typecheck, build e auditoria passaram (run 46344588966).",
+      "Regressão completa executada e falhou 7384/7393: cinco fixtures 2v2 legadas violam novo limite mínimo, três falhas na suíte M696 reservada, uma asserção preexistente sobre resolvedor arquivado.",
+      "PR #645 atualizado para documentar resultados reais; permanece draft.",
+      "Branch auxiliar M732 criada a partir do HEAD compartilhado para 3-Hump Lacooda (86988864), sem alterar arquivos de terceiros."
     ],
-    "centralFilesReleased": [],
-    "nextTask": "M731: The Legendary Fisherman (03643300) Umi immunity/attack targeting adapter; isolated and independently reserved."
+    "counts": {
+      "engineCertifiedCards": 969,
+      "newEngineCertifiedCards": 0,
+      "adapterBehaviorVerifiedCards": 0,
+      "inventoryGrants": 0
+    },
+    "tests": {
+      "focused": "passed 8/8 (run 46344588966)",
+      "typecheck": "passed",
+      "build": "passed",
+      "audit": "passed",
+      "fullRegression": "failed: 7384/7393 passed, 9 failed; five legacy TagDuel fixtures now violate the physical 20-card minimum, three failures in reserved M696 tests, one pre-existing archived-resolver assertion",
+      "discordLive": false
+    },
+    "pullRequest": {
+      "number": 645,
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/645",
+      "state": "open",
+      "draft": true,
+      "merged": false
+    },
+    "production": {
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
+    },
+    "integration": {
+      "centralResolverModified": false,
+      "monsterEffectsModified": false,
+      "effectRegistryModified": false,
+      "cardMetadataModified": false,
+      "cardCertificationsModified": false,
+      "commandsModified": false,
+      "sqliteModified": false,
+      "playerDataModified": false
+    },
+    "scopeReleasedToAuxiliary": [
+      "src/duelIntegrity.ts",
+      "tests/tagDuelPhysicalDeckInvariantsM730.test.cjs",
+      "docs/evidence/m730-tag-physical-deck-invariants.json",
+      "scripts/audit-tag-physical-deck-invariants-m730.cjs",
+      ".github/workflows/m730-tag-physical-deck-invariants.yml",
+      "coordination/runs/work-20261129T233204-0300-M730.json"
+    ],
+    "nextAuxiliaryRun": {
+      "runId": "work-20261130T000451-0300-M732",
+      "mission": "M732",
+      "priority": "P1",
+      "branch": "feat/aux-work-m732-three-hump-lacooda-20261130",
+      "sharedBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+      "branchBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+      "branchHeadSha": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+      "status": "reserved-and-preparing; branch created for auxiliary",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-30T00:04:51-03:00",
+      "nextTask": "Implementar adapter TagDuel isolado para 3-Hump Lacooda (86988864): exigir três cópias face-up sob controle da equipe, permitir escolher duas como custo de Tributo, resolver compra de três cartas para o deck privado do assento ativo, e testar custo antes da resposta, fonte tributada ou não, resposta/negação, deck com menos de três, rotação 2v2, cemitérios do proprietário físico, UID/epoch, mãos privadas, inventário e regras do proprietário.",
+      "nextWindow": "2026-11-30T04:30:00-03:00",
+      "reservedFiles": [
+        "src/threeHumpLacoodaTagAdapter.ts",
+        "tests/threeHumpLacoodaTagAdapter.test.cjs",
+        "docs/evidence/m732-three-hump-lacooda.json",
+        "scripts/audit-three-hump-lacooda-m732.cjs",
+        ".github/workflows/m732-three-hump-lacooda.yml",
+        "coordination/runs/work-20261130T000451-0300-M732.json"
+      ],
+      "cardIds": [
+        "86988864"
+      ],
+      "scope": "3-Hump Lacooda (86988864; Konami CID 6032): efeito Ignition opcional. Se houver três cópias face-up no lado/equipe do ativador, tributar quaisquer duas como custo para comprar três cartas. O efeito pode ser ativado por uma cópia que também será tributada ou pela que permanece; após pagar custo, a saída/negação do monstro-fonte não cancela o efeito. Compra deve ir para o deck privado do assento ativo, sem revelar mão/deck dos parceiros. Adapter isolado; sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
+      "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
+    },
+    "nextTask": "M732: implementar e validar o adapter isolado de 3-Hump Lacooda na branch auxiliar; em paralelo, resolver compatibilidade dos cinco fixtures legados M730 sem tocar arquivos M696 reservados.",
+    "nextWindow": "2026-11-30T04:30:00-03:00",
+    "handoff": "Handoff central solicitado no PR #17 e transferência test-only M696 solicitada no PR #619; sem resposta explícita. Reservas de terceiros preservadas. Não integrar nem certificar centralmente até liberação."
   },
   "nextExecution": {
     "scheduledAt": "2026-11-30T04:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
-    "task": "Retomar após M730: verificar novo HEAD/coordenação, CI e handoffs; prosseguir com próxima família sem tocar reservas de terceiros.",
+    "task": "Verificar novo HEAD/coordenação/CI e handoffs; revisar M732 se o auxiliar concluiu; corrigir regressões M730 apenas em arquivos liberados; prosseguir para a próxima família sem tocar reservas de terceiros.",
     "status": "scheduled; mission ID assigned at start"
   },
-  "currentWorkRun": {
-    "runId": "work-20261129T233204-0300-M730",
-    "mission": "M730",
-    "priority": "P1",
-    "branch": "feat/work-m730-tag-physical-deck-invariants-20261129",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a",
-    "branchBaseHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a",
-    "branchHeadSha": null,
-    "state": "reserved-and-implementing",
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-29T23:32:04-03:00",
-    "endedAt": null,
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": false,
-    "minimumEffectiveWorkMinutes": 60,
-    "reservedFiles": [
-      "src/duelIntegrity.ts",
-      "tests/tagDuelPhysicalDeckInvariantsM730.test.cjs",
-      "docs/evidence/m730-tag-physical-deck-invariants.json",
-      "scripts/audit-tag-physical-deck-invariants-m730.cjs",
-      ".github/workflows/m730-tag-physical-deck-invariants.yml",
-      "coordination/runs/work-20261129T233204-0300-M730.json"
-    ],
-    "scope": "Endurecer o contrato engine-v9 do TagDuel 2v2 por proprietário físico: Deck Principal 20–30 e Extra Deck máximo 5 contados em todas as zonas (incluindo Fusão já invocada), preservando UID/ownerSeat; regressões para mão 6 somente na End Phase, zonas 3+3 e Field Zone separada. Sem catálogo/certificação de cartas, comandos, SQLite, dados persistentes, inventário concedido ou produção.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
-    "counts": {
-      "engineCertifiedCards": 969,
-      "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 0,
-      "inventoryGrants": 0
-    },
-    "tests": {
-      "focused": "pending",
-      "typecheck": "pending",
-      "build": "pending",
-      "audit": "pending",
-      "fullRegression": "pending",
-      "discordLive": false
-    },
-    "integration": {
-      "centralResolverModified": false,
-      "monsterEffectsModified": false,
-      "effectRegistryModified": false,
-      "cardMetadataModified": false,
-      "cardCertificationsModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
-    "production": {
-      "discordLive": false,
-      "merge": false,
-      "deploy": false,
-      "backupVerified": false
-    },
-    "pullRequest": null,
-    "scopeReleasedToAuxiliary": [],
-    "handoff": "Pedido cooperativo de liberação dos arquivos centrais no PR #17 (comentário 7267243773) e de confirmação/transferência test-only M696 no PR #619 (comentário 7267244211); ambos aguardam resposta explícita. Nenhum caminho reservado por terceiros será alterado.",
-    "nextTask": "Implementar e validar invariantes físicos do TagDuel; depois revalidar M726/M728/M729/M731 e aguardar handoff para integração/certificação central.",
-    "nextWindow": "2026-11-30T04:30:00-03:00",
-    "blocksCompleted": [
-      "HEAD compartilhado, PRs, CI e coordenação auditados; 969 certificações confirmadas no workflow de marco 1000."
-    ],
-    "conditionalExpectedHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a"
-  },
-  "preparedNextRun": {
-    "runId": "work-20261129T233204-0300-M730",
-    "mission": "M730",
-    "priority": "P1",
-    "branch": "feat/work-m730-tag-physical-deck-invariants-20261129",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a",
-    "branchBaseHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a",
-    "branchHeadSha": null,
-    "state": "reserved-and-implementing",
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-29T23:32:04-03:00",
-    "endedAt": null,
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": false,
-    "minimumEffectiveWorkMinutes": 60,
-    "reservedFiles": [
-      "src/duelIntegrity.ts",
-      "tests/tagDuelPhysicalDeckInvariantsM730.test.cjs",
-      "docs/evidence/m730-tag-physical-deck-invariants.json",
-      "scripts/audit-tag-physical-deck-invariants-m730.cjs",
-      ".github/workflows/m730-tag-physical-deck-invariants.yml",
-      "coordination/runs/work-20261129T233204-0300-M730.json"
-    ],
-    "scope": "Endurecer o contrato engine-v9 do TagDuel 2v2 por proprietário físico: Deck Principal 20–30 e Extra Deck máximo 5 contados em todas as zonas (incluindo Fusão já invocada), preservando UID/ownerSeat; regressões para mão 6 somente na End Phase, zonas 3+3 e Field Zone separada. Sem catálogo/certificação de cartas, comandos, SQLite, dados persistentes, inventário concedido ou produção.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
-    "counts": {
-      "engineCertifiedCards": 969,
-      "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 0,
-      "inventoryGrants": 0
-    },
-    "tests": {
-      "focused": "pending",
-      "typecheck": "pending",
-      "build": "pending",
-      "audit": "pending",
-      "fullRegression": "pending",
-      "discordLive": false
-    },
-    "integration": {
-      "centralResolverModified": false,
-      "monsterEffectsModified": false,
-      "effectRegistryModified": false,
-      "cardMetadataModified": false,
-      "cardCertificationsModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
-    "production": {
-      "discordLive": false,
-      "merge": false,
-      "deploy": false,
-      "backupVerified": false
-    },
-    "pullRequest": null,
-    "scopeReleasedToAuxiliary": [],
-    "handoff": "Pedido cooperativo de liberação dos arquivos centrais no PR #17 (comentário 7267243773) e de confirmação/transferência test-only M696 no PR #619 (comentário 7267244211); ambos aguardam resposta explícita. Nenhum caminho reservado por terceiros será alterado.",
-    "nextTask": "Implementar e validar invariantes físicos do TagDuel; depois revalidar M726/M728/M729/M731 e aguardar handoff para integração/certificação central.",
-    "nextWindow": "2026-11-30T04:30:00-03:00",
-    "blocksCompleted": [
-      "HEAD compartilhado, PRs, CI e coordenação auditados; 969 certificações confirmadas no workflow de marco 1000."
-    ],
-    "conditionalExpectedHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a",
-    "status": "in-progress"
-  },
-  "workPrincipalRun": {
-    "runId": "work-20261129T233204-0300-M730",
-    "mission": "M730",
-    "priority": "P1",
-    "branch": "feat/work-m730-tag-physical-deck-invariants-20261129",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a",
-    "branchBaseHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a",
-    "branchHeadSha": null,
-    "state": "reserved-and-implementing",
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-29T23:32:04-03:00",
-    "endedAt": null,
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": false,
-    "minimumEffectiveWorkMinutes": 60,
-    "reservedFiles": [
-      "src/duelIntegrity.ts",
-      "tests/tagDuelPhysicalDeckInvariantsM730.test.cjs",
-      "docs/evidence/m730-tag-physical-deck-invariants.json",
-      "scripts/audit-tag-physical-deck-invariants-m730.cjs",
-      ".github/workflows/m730-tag-physical-deck-invariants.yml",
-      "coordination/runs/work-20261129T233204-0300-M730.json"
-    ],
-    "scope": "Endurecer o contrato engine-v9 do TagDuel 2v2 por proprietário físico: Deck Principal 20–30 e Extra Deck máximo 5 contados em todas as zonas (incluindo Fusão já invocada), preservando UID/ownerSeat; regressões para mão 6 somente na End Phase, zonas 3+3 e Field Zone separada. Sem catálogo/certificação de cartas, comandos, SQLite, dados persistentes, inventário concedido ou produção.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
-    "counts": {
-      "engineCertifiedCards": 969,
-      "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 0,
-      "inventoryGrants": 0
-    },
-    "tests": {
-      "focused": "pending",
-      "typecheck": "pending",
-      "build": "pending",
-      "audit": "pending",
-      "fullRegression": "pending",
-      "discordLive": false
-    },
-    "integration": {
-      "centralResolverModified": false,
-      "monsterEffectsModified": false,
-      "effectRegistryModified": false,
-      "cardMetadataModified": false,
-      "cardCertificationsModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
-    "production": {
-      "discordLive": false,
-      "merge": false,
-      "deploy": false,
-      "backupVerified": false
-    },
-    "pullRequest": null,
-    "scopeReleasedToAuxiliary": [],
-    "handoff": "Pedido cooperativo de liberação dos arquivos centrais no PR #17 (comentário 7267243773) e de confirmação/transferência test-only M696 no PR #619 (comentário 7267244211); ambos aguardam resposta explícita. Nenhum caminho reservado por terceiros será alterado.",
-    "nextTask": "Implementar e validar invariantes físicos do TagDuel; depois revalidar M726/M728/M729/M731 e aguardar handoff para integração/certificação central.",
-    "nextWindow": "2026-11-30T04:30:00-03:00",
-    "blocksCompleted": [
-      "HEAD compartilhado, PRs, CI e coordenação auditados; 969 certificações confirmadas no workflow de marco 1000."
-    ],
-    "conditionalExpectedHead": "e7b9d4bc8f25a1e5a41d73fa7e223ede1b6bc66a"
-  },
+  "currentWorkRun": null,
+  "preparedNextRun": null,
+  "workPrincipalRun": null,
   "workPrincipalRuns": [
     {
       "runId": "work-20261128T134520-0300-M707",
@@ -35986,6 +35790,123 @@
       "adapterBehaviorVerifiedCards": 1,
       "newEngineCertifiedCards": 0,
       "inventoryGrants": 0
+    },
+    {
+      "schema": 1,
+      "runId": "work-20261129T233204-0300-M730",
+      "mission": "M730",
+      "priority": "P1",
+      "branch": "feat/work-m730-tag-physical-deck-invariants-20261129",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "originalReservationStartedAt": "2026-11-29T23:32:04-03:00",
+      "resumedAt": "2026-11-29T23:59:57-03:00",
+      "endedAt": "2026-11-30T00:04:51-03:00",
+      "effectiveWorkMinutes": 5,
+      "effectiveWorkMeasured": true,
+      "minimumEffectiveWorkMinutes": 60,
+      "minimumWorkTargetMet": false,
+      "sharedBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+      "branchBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+      "branchHeadSha": "b15a2788c76a7c06e33427ce324bf808206f2218",
+      "testedSha": "b15a2788c76a7c06e33427ce324bf808206f2218",
+      "conditionalHeadUpdate": true,
+      "scope": "Enforcement de Deck Principal 20–30 e Extra Deck 5 por proprietário físico em TagDuel 2v2 através das zonas públicas/privadas; preserva UID e regras 3+3, Field Zone separada, mão 6 na End Phase.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "blocksCompleted": [
+        "Leitura do coordination/state.json e auditoria do checkpoint M730.",
+        "Verificação do HEAD da branch compartilhada (059a3b5e7427b7fb12aa75752890327d1fca8808), branches e PRs.",
+        "Auditoria do PR #645: quatro commits, cinco arquivos, draft aberto; nenhuma autorização para merge/deploy.",
+        "Diagnóstico do primeiro CI: typecheck/build/testes comportamentais passaram; auditoria falhou por regex escapada incorretamente.",
+        "Correção do matcher da auditoria em commit seguro b15a2788c76a7c06e33427ce324bf808206f2218 usando update_ref com expected_sha 0d3201ce04f1e14e2fdb015e6c9532afcdd35e8f.",
+        "Nova CI focada verde: oito cenários, typecheck, build e auditoria passaram (run 46344588966).",
+        "Regressão completa executada e falhou 7384/7393: cinco fixtures 2v2 legadas violam novo limite mínimo, três falhas na suíte M696 reservada, uma asserção preexistente sobre resolvedor arquivado.",
+        "PR #645 atualizado para documentar resultados reais; permanece draft.",
+        "Branch auxiliar M732 criada a partir do HEAD compartilhado para 3-Hump Lacooda (86988864), sem alterar arquivos de terceiros."
+      ],
+      "counts": {
+        "engineCertifiedCards": 969,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 0,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "focused": "passed 8/8 (run 46344588966)",
+        "typecheck": "passed",
+        "build": "passed",
+        "audit": "passed",
+        "fullRegression": "failed: 7384/7393 passed, 9 failed; five legacy TagDuel fixtures now violate the physical 20-card minimum, three failures in reserved M696 tests, one pre-existing archived-resolver assertion",
+        "discordLive": false
+      },
+      "pullRequest": {
+        "number": 645,
+        "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/645",
+        "state": "open",
+        "draft": true,
+        "merged": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "integration": {
+        "centralResolverModified": false,
+        "monsterEffectsModified": false,
+        "effectRegistryModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "scopeReleasedToAuxiliary": [
+        "src/duelIntegrity.ts",
+        "tests/tagDuelPhysicalDeckInvariantsM730.test.cjs",
+        "docs/evidence/m730-tag-physical-deck-invariants.json",
+        "scripts/audit-tag-physical-deck-invariants-m730.cjs",
+        ".github/workflows/m730-tag-physical-deck-invariants.yml",
+        "coordination/runs/work-20261129T233204-0300-M730.json"
+      ],
+      "nextAuxiliaryRun": {
+        "runId": "work-20261130T000451-0300-M732",
+        "mission": "M732",
+        "priority": "P1",
+        "branch": "feat/aux-work-m732-three-hump-lacooda-20261130",
+        "sharedBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+        "branchBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+        "branchHeadSha": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+        "status": "reserved-and-preparing; branch created for auxiliary",
+        "conditionalHeadUpdate": true,
+        "startedAt": "2026-11-30T00:04:51-03:00",
+        "nextTask": "Implementar adapter TagDuel isolado para 3-Hump Lacooda (86988864): exigir três cópias face-up sob controle da equipe, permitir escolher duas como custo de Tributo, resolver compra de três cartas para o deck privado do assento ativo, e testar custo antes da resposta, fonte tributada ou não, resposta/negação, deck com menos de três, rotação 2v2, cemitérios do proprietário físico, UID/epoch, mãos privadas, inventário e regras do proprietário.",
+        "nextWindow": "2026-11-30T04:30:00-03:00",
+        "reservedFiles": [
+          "src/threeHumpLacoodaTagAdapter.ts",
+          "tests/threeHumpLacoodaTagAdapter.test.cjs",
+          "docs/evidence/m732-three-hump-lacooda.json",
+          "scripts/audit-three-hump-lacooda-m732.cjs",
+          ".github/workflows/m732-three-hump-lacooda.yml",
+          "coordination/runs/work-20261130T000451-0300-M732.json"
+        ],
+        "cardIds": [
+          "86988864"
+        ],
+        "scope": "3-Hump Lacooda (86988864; Konami CID 6032): efeito Ignition opcional. Se houver três cópias face-up no lado/equipe do ativador, tributar quaisquer duas como custo para comprar três cartas. O efeito pode ser ativado por uma cópia que também será tributada ou pela que permanece; após pagar custo, a saída/negação do monstro-fonte não cancela o efeito. Compra deve ir para o deck privado do assento ativo, sem revelar mão/deck dos parceiros. Adapter isolado; sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
+        "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
+      },
+      "nextTask": "M732: implementar e validar o adapter isolado de 3-Hump Lacooda na branch auxiliar; em paralelo, resolver compatibilidade dos cinco fixtures legados M730 sem tocar arquivos M696 reservados.",
+      "nextWindow": "2026-11-30T04:30:00-03:00",
+      "handoff": "Handoff central solicitado no PR #17 e transferência test-only M696 solicitada no PR #619; sem resposta explícita. Reservas de terceiros preservadas. Não integrar nem certificar centralmente até liberação."
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -36063,6 +35984,33 @@
         "72989439"
       ],
       "scope": "Chaos Sorcerer (09596126) e Black Luster Soldier - Envoy of the Beginning (72989439): procedimento LIGHT+DARK no GY compartilhado, banimento com target binding e diferença de alvo face-up, bloqueio de ataque, opção de segundo ataque BLS. Adapter TagDuel 2v2 isolado; sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, inventário concedido ou produção."
+    },
+    {
+      "runId": "work-20261130T000451-0300-M732",
+      "mission": "M732",
+      "priority": "P1",
+      "branch": "feat/aux-work-m732-three-hump-lacooda-20261130",
+      "sharedBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+      "branchBaseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+      "branchHeadSha": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+      "status": "reserved-and-preparing; branch created for auxiliary",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-11-30T00:04:51-03:00",
+      "nextTask": "Implementar adapter TagDuel isolado para 3-Hump Lacooda (86988864): exigir três cópias face-up sob controle da equipe, permitir escolher duas como custo de Tributo, resolver compra de três cartas para o deck privado do assento ativo, e testar custo antes da resposta, fonte tributada ou não, resposta/negação, deck com menos de três, rotação 2v2, cemitérios do proprietário físico, UID/epoch, mãos privadas, inventário e regras do proprietário.",
+      "nextWindow": "2026-11-30T04:30:00-03:00",
+      "reservedFiles": [
+        "src/threeHumpLacoodaTagAdapter.ts",
+        "tests/threeHumpLacoodaTagAdapter.test.cjs",
+        "docs/evidence/m732-three-hump-lacooda.json",
+        "scripts/audit-three-hump-lacooda-m732.cjs",
+        ".github/workflows/m732-three-hump-lacooda.yml",
+        "coordination/runs/work-20261130T000451-0300-M732.json"
+      ],
+      "cardIds": [
+        "86988864"
+      ],
+      "scope": "3-Hump Lacooda (86988864; Konami CID 6032): efeito Ignition opcional. Se houver três cópias face-up no lado/equipe do ativador, tributar quaisquer duas como custo para comprar três cartas. O efeito pode ser ativado por uma cópia que também será tributada ou pela que permanece; após pagar custo, a saída/negação do monstro-fonte não cancela o efeito. Compra deve ir para o deck privado do assento ativo, sem revelar mão/deck dos parceiros. Adapter isolado; sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
+      "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ]
 }
