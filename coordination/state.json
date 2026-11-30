@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "ee896e37cd1655e0d0871fb6c3403790ad36aa9f",
-  "updatedAt": "2026-11-30T19:29:26-03:00",
+  "observedHead": "bf535fdb9c729aa6660faa62360993839fe3e6e5",
+  "updatedAt": "2026-11-30T19:30:00-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1613,7 +1613,8 @@
         "coordination/runs/work-20261130T192926-0300-M739.json"
       ],
       "scope": "Adapter TagDuel clássico 2v2 isolado para Hane-Hane (07089711 / Konami CID 4547) e Penguin Soldier (93920745 / Konami CID 4608): gatilho FLIP; Hane-Hane devolve exatamente 1 monstro e Penguin Soldier devolve 1–2 monstros escolhidos no campo. Bindings UID/zone epoch, seleção antes da cadeia, resolução parcial sem retarget, retorno à mão/Extra Deck do proprietário físico, ficha desaparece, preservação de mãos privadas, propriedade, inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados de jogadores, concessões ou produção.",
-      "startedAt": "2026-11-30T19:29:26-03:00"
+      "startedAt": "2026-11-30T19:29:26-03:00",
+      "baseHead": "bf535fdb9c729aa6660faa62360993839fe3e6e5"
     }
   ],
   "handoffRequests": [
@@ -2402,8 +2403,8 @@
     "priority": "P1",
     "branch": "feat/work-m739-flip-bounce-family-20261130",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "ee896e37cd1655e0d0871fb6c3403790ad36aa9f",
-    "branchBaseHead": null,
+    "sharedBaseHead": "bf535fdb9c729aa6660faa62360993839fe3e6e5",
+    "branchBaseHead": "bf535fdb9c729aa6660faa62360993839fe3e6e5",
     "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
@@ -2514,8 +2515,8 @@
     "priority": "P1",
     "branch": "feat/work-m739-flip-bounce-family-20261130",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "ee896e37cd1655e0d0871fb6c3403790ad36aa9f",
-    "branchBaseHead": null,
+    "sharedBaseHead": "bf535fdb9c729aa6660faa62360993839fe3e6e5",
+    "branchBaseHead": "bf535fdb9c729aa6660faa62360993839fe3e6e5",
     "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
@@ -3766,8 +3767,8 @@
       "priority": "P1",
       "branch": "feat/work-m739-flip-bounce-family-20261130",
       "sharedBranch": "feat/rea-engine-recovery-20261026",
-      "sharedBaseHead": "ee896e37cd1655e0d0871fb6c3403790ad36aa9f",
-      "branchBaseHead": null,
+      "sharedBaseHead": "bf535fdb9c729aa6660faa62360993839fe3e6e5",
+      "branchBaseHead": "bf535fdb9c729aa6660faa62360993839fe3e6e5",
       "branchHeadSha": null,
       "testedSha": null,
       "conditionalHeadUpdate": true,
@@ -3975,5 +3976,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "ee896e37cd1655e0d0871fb6c3403790ad36aa9f"
+  "conditionalExpectedHead": "bf535fdb9c729aa6660faa62360993839fe3e6e5"
 }
