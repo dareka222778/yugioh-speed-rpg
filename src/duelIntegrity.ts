@@ -16,7 +16,7 @@ import {economicOperationIssues} from './economicOperations';
  */
 import {getDuelCard as getCard} from './effectRegistry';
 import {assertDuelRandom} from './duelRandom';
-import {CARD_DEFINITIONS_VERSION,RULES_PROFILE,rulesFor,supportedRulesVersion} from './rulesProfile';
+import {CARD_DEFINITIONS_VERSION,RULES_PROFILE,RULES_VERSION,rulesFor,supportedRulesVersion} from './rulesProfile';
 import {matchesMonsterSelector} from './cardSelectors';
 import {assertRitualFlow} from './ritualSummon';
 import {getMonsterEffect,getMonsterDefinition} from './monsterEffects';
@@ -37,6 +37,8 @@ export function assertDuelState(value:unknown):asserts value is DuelState{
  * Fusion monsters remain part of their owner's Extra Deck quota after leaving it.
  */
 function assertTagPhysicalDeckSizes(s:DuelState):void{
+ // Only the current classic profile opts into this stronger invariant; saved legacy profiles remain immutable.
+ if(s.rulesVersion!==RULES_VERSION)return;
  const rules=rulesFor(s),main=[0,0,0,0],extra=[0,0,0,0];
  for(const ref of duelCards(s)){
   if(ref.entityKind==='token')continue;

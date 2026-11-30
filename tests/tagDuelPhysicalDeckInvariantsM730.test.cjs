@@ -65,6 +65,13 @@ test('TagDuel baseline preserves four physical Main Decks 20–30 and Extra Deck
  }
 });
 
+test('legacy saved rules profiles keep their historical validation behavior',()=>{
+ const duel=setup();
+ duel.core.rulesVersion='speed-rpg-v2';
+ heldFor(duel,3).deck.pop();
+ assert.doesNotThrow(()=>assertDuelState(duel.core));
+});
+
 test('each of the four physical seats must retain at least twenty Main Deck cards across all zones',()=>{
  for(let seat=0;seat<4;seat++){
   const duel=setup();

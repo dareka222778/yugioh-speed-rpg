@@ -15,7 +15,8 @@
     "spellTrapZones": 3,
     "fieldZoneSeparate": true,
     "handLimit": 6,
-    "handCheck": "End Phase"
+    "handCheck": "End Phase",
+    "rulesVersion": "speed-rpg-classic-v1"
   },
   "invariants": {
     "physicalSeatFromImmutableUid": true,
@@ -25,10 +26,12 @@
     "handOverflowOnlyAtEndPhase": true,
     "threePlusThreeZones": true,
     "fieldZoneSeparate": true,
-    "inventoryConserved": true
+    "inventoryConserved": true,
+    "legacyRulesProfilesPreserved": true
   },
   "scenarioNames": [
     "TagDuel baseline preserves four physical Main Decks 20–30 and Extra Deck 5",
+    "legacy saved rules profiles keep their historical validation behavior",
     "each of the four physical seats must retain at least twenty Main Deck cards across all zones",
     "the thirty-first Main Deck card is rejected for its physical owner",
     "a Fusion monster already in the Graveyard still counts toward its owner Extra Deck cap",
@@ -36,7 +39,7 @@
     "three Monster Zones and three Spell/Trap Zones are enforced while Field Zone stays separate",
     "hand size six is enforced only at End Phase and discard conserves every physical card"
   ],
-  "behavioralScenarioCount": 7,
+  "behavioralScenarioCount": 8,
   "counts": {
     "engineCertifiedCardsBefore": 969,
     "engineCertifiedCardsAfter": 969,
