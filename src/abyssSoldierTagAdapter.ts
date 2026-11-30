@@ -12,7 +12,7 @@ export const ABYSS_SOLDIER_KONAMI_CID=5927;
 type Team=0|1;
 type Seat=0|1|2|3;
 type FieldZone='monsters'|'backrow'|'field';
-export type AbyssSoldierCardInfo={kind:'monster'|'spell'|'trap';attribute?:string;fusion?:boolean;effect?:string};
+export type AbyssSoldierCardInfo={kind:'monster'|'spell'|'trap';attribute?:string|null;fusion?:boolean;field?:boolean;effect?:string};
 export type AbyssSoldierLookup=(id:string)=>AbyssSoldierCardInfo|undefined;
 export type AbyssSoldierNegationCheck=(duel:DuelState,uid:string)=>boolean;
 type Held={deck:CardRef[];hand:CardRef[];extra?:CardRef[]};
@@ -55,7 +55,7 @@ export type AbyssSoldierResolution={
  teamLifePoints:[number,number];
  status:'resolved'|'effect-negated'|'target-moved'|'duplicate';
  replayed:boolean;
- originalStatus?:'resolved'|'effect-negated'|'target-moved';
+ originalStatus?:Exclude<AbyssSoldierResolution['status'],'duplicate'>;
 };
 export type AbyssSoldierSession={
  duel:TagDuel;
@@ -87,7 +87,7 @@ export const defaultAbyssSoldierLookup:AbyssSoldierLookup=id=>{
  if(id===ABYSS_SOLDIER_ID)return {kind:'monster',attribute:'WATER',effect:'abyss-soldier'};
  const card=getDuelCard(id);
  if(!card)return undefined;
- return {kind:card.kind as AbyssSoldierCardInfo['kind'],attribute:card.attribute,fusion:!!card.fusion};
+ return {kind:card.kind as AbyssSoldierCardInfo['kind'],attribute:card.attribute??undefined,fusion:!!card.fusion,field:!!card.field};
 };
 
 function physicalSeat(uid:string):Seat{
@@ -287,7 +287,7 @@ export function resolveAbyssSoldier(
 ):{session:AbyssSoldierSession;result:AbyssSoldierResolution}{
  assertSession(input);
  const prior=input.receipts[activationId];
- if(prior)return {session:input,result:{...prior,status:'duplicate',replayed:true,originalStatus:prior.status}};
+ if(prior)return {session:input,result:{...prior,status:'duplicate',replayed:true,originalStatus:prior.status as Exclude<AbyssSoldierResolution['status'],'duplicate'>}};
  const activation=input.pending[activationId];
  if(!activation)throw new Error('Ativação Abyss Soldier desconhecida.');
  const duel=structuredClone(input.duel),next:AbyssSoldierSession={...input,duel,pending:{...input.pending},receipts:{...input.receipts},used:{...input.used}};
