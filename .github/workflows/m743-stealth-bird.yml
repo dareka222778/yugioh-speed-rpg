@@ -1,0 +1,32 @@
+name: M743 Stealth Bird flip and burn adapter
+on:
+  push:
+    branches: [feat/work-m743-stealth-bird-flip-burn-20261130]
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - src/stealthBirdTagAdapter.ts
+      - tests/stealthBirdTagAdapter.test.cjs
+      - docs/evidence/m743-stealth-bird.json
+      - scripts/audit-stealth-bird-m743.cjs
+      - .github/workflows/m743-stealth-bird.yml
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/stealthBirdTagAdapter.test.cjs
+      - run: node scripts/audit-stealth-bird-m743.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m743-stealth-bird-evidence
+          path: artifacts/m743-stealth-bird-*.json
