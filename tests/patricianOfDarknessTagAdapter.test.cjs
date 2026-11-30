@@ -86,7 +86,8 @@ function beginAttack(duel,attackerTeam,attacker,targetUid=null){
  applyAction(duel,{kind:'battle'});
  applyAction(duel,{kind:'pass'});
  applyAction(duel,{kind:'pass'});
- applyAction(duel,{kind:'attack',card:attacker.uid,...targetUid?{target:targetUid}:{}});
+ const declaredTarget=targetUid??duel.core.players[defenderTeam].monsters[0]?.uid;
+ applyAction(duel,{kind:'attack',card:attacker.uid,...declaredTarget?{target:declaredTarget}:{}});
  return {chooserSeat:duel.active[defenderTeam],attackerUid:attacker.uid};
 }
 function attackEvent(duel,id,window,sequence=1){
@@ -134,7 +135,7 @@ scenario('Patrician face-down não substitui a escolha normal de alvo',()=>{
  const attacker=deploy(duel.duel,0,0,fixture.attacker),target=deploy(duel.duel,1,3,fixture.targetA);
  const window=beginAttack(duel.duel,0,attacker);
  assert.equal(preparePatricianAttackTarget(duel,attackEvent(duel.duel,'face-down',window)),undefined);
- assert.ok(source.uid);assert.equal(duel.duel.core.pending.target,undefined);assert.ok(target.uid);
+ assert.ok(source.uid);assert.equal(duel.duel.core.pending.target,target.uid);
 });
 scenario('Patrician negado não impõe escolha de alvo',()=>{
  const duel=setup('m736-negated'),source=deploy(duel.duel,1,1,fixture.patrician);negated.add(source.uid);
