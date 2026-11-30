@@ -103,8 +103,9 @@ scenario('Cipher Soldier usa o passcode correto, é elegível pelo corte e ainda
 
 scenario('efeito obrigatório não-alvo dispara quando Cipher Soldier ataca um Warrior',()=>{
  const duel=game(),source=deploy(duel,0,0,{id:machineId}),opponent=deploy(duel,1,1,{id:warriorId});
- const session=sessionFor(duel),event=setBattle(session.duel,source,opponent);
+ const before=inventory(duel),session=sessionFor(duel),event=setBattle(session.duel,source,opponent);
  const prepared=prepareCipherSoldierDamageCalculation(session,event);
+ assertConserved(before,session.duel);
  assert.equal(prepared.status,'triggered');assert.equal(prepared.plan.mandatory,true);assert.equal(prepared.plan.targeting,false);
  assert.equal(prepared.plan.atkBonus,2000);assert.equal(prepared.plan.defBonus,2000);
  assert.equal('targets' in prepared.plan,false);
@@ -112,8 +113,9 @@ scenario('efeito obrigatório não-alvo dispara quando Cipher Soldier ataca um W
 
 scenario('efeito também dispara quando um Warrior ataca Cipher Soldier',()=>{
  const duel=game(),source=deploy(duel,1,1,{id:machineId}),opponent=deploy(duel,0,0,{id:warriorId});
- const session=sessionFor(duel),event=setBattle(session.duel,source,opponent,{sourceAttacks:false});
+ const before=inventory(duel),session=sessionFor(duel),event=setBattle(session.duel,source,opponent,{sourceAttacks:false});
  assert.equal(prepareCipherSoldierDamageCalculation(session,event).status,'triggered');
+ assertConserved(before,session.duel);
 });
 
 scenario('o bônus de ATK e DEF é aplicado apenas ao cálculo atual e não altera stats persistentes',()=>{
@@ -224,11 +226,12 @@ scenario('raça alterada após o trigger impede aplicar bônus se já não for W
 
 scenario('o mesmo Cipher Soldier pode disparar novamente em outra batalha do mesmo turno',()=>{
  const duel=game(),source=deploy(duel,0,0,{id:machineId}),a=deploy(duel,1,1,{id:warriorId}),b=deploy(duel,3,1,{id:warriorId});
- const session=sessionFor(duel),first=setBattle(session.duel,source,a,{eventId:'first',battleId:'battle-first',sequence:1});
+ const before=inventory(duel),session=sessionFor(duel),first=setBattle(session.duel,source,a,{eventId:'first',battleId:'battle-first',sequence:1});
  prepareCipherSoldierDamageCalculation(session,first);assert.equal(resolve(session,first).status,'applied');
  const second=setBattle(session.duel,source,b,{eventId:'second',battleId:'battle-second',sequence:3});
  assert.equal(prepareCipherSoldierDamageCalculation(session,second).status,'triggered');
  assert.equal(resolve(session,second).status,'applied');
+ assertConserved(before,session.duel);
 });
 
 scenario('prepare e resolve repetidos são idempotentes e não duplicam bônus',()=>{
@@ -268,8 +271,9 @@ scenario('não há Trigger Effect quando os participantes pertencem à mesma equ
 
 scenario('Cipher Soldier controlado por equipe adversária usa o assento ativo do controlador, não o dono físico',()=>{
  const duel=game(),source=deploy(duel,3,0,{id:machineId}),opponent=deploy(duel,1,1,{id:warriorId});
- const session=sessionFor(duel),event=setBattle(session.duel,source,opponent,{actorSeat:0});
+ const before=inventory(duel),session=sessionFor(duel),event=setBattle(session.duel,source,opponent,{actorSeat:0});
  assert.equal(prepareCipherSoldierDamageCalculation(session,event).status,'triggered');
+ assertConserved(before,session.duel);
 });
 
 scenario('assento de controle incorreto é rejeitado sem alterar mãos ou inventário',()=>{
