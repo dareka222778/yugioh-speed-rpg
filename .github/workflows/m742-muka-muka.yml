@@ -1,0 +1,32 @@
+name: M742 Muka Muka hand-stat adapter
+on:
+  push:
+    branches: [feat/work-m742-muka-muka-hand-stat-20261130]
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - src/mukaMukaTagAdapter.ts
+      - tests/mukaMukaTagAdapter.test.cjs
+      - docs/evidence/m742-muka-muka.json
+      - scripts/audit-muka-muka-m742.cjs
+      - .github/workflows/m742-muka-muka.yml
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/mukaMukaTagAdapter.test.cjs
+      - run: node scripts/audit-muka-muka-m742.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m742-muka-muka-evidence
+          path: artifacts/m742-muka-muka-results.json

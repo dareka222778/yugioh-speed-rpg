@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "mission": "M742",
+  "title": "Muka Muka — continuous ATK/DEF scaling from the controller's hand",
+  "card": {
+    "id": "46657337",
+    "konamiCid": 4522,
+    "name": "Muka Muka",
+    "attribute": "EARTH",
+    "race": "Rock",
+    "level": 2,
+    "atk": 600,
+    "def": 300,
+    "firstTcgRelease": "2002-06-26",
+    "effect": "Gains 300 ATK/DEF for each card in your hand.",
+    "officialCardUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4522&ope=2&request_locale=en"
+  },
+  "ruling": {
+    "type": "continuous-effect",
+    "formula": "base ATK/DEF + 300 × controller hand count",
+    "faceUpOnly": true,
+    "positionIndependent": true,
+    "teamDuelConvention": "The current active physical seat's private hand represents the controlling team's hand in this adapter; inactive partner and opponent hands are excluded.",
+    "needsCentralConfirmation": true
+  },
+  "scenarioCount": 25,
+  "rules": {
+    "mainDeck": "20–30 per physical seat",
+    "hand": "limit 6; discard only in End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneIndependent": true,
+    "extraDeckMax": 5,
+    "tagDuel": "classic 2v2 with four physical owners"
+  },
+  "integrity": {
+    "pureRecalculation": true,
+    "sourceBoundByUidAndEpoch": true,
+    "controllerTeamResolvedFromCurrentField": true,
+    "activeSeatHandOnly": true,
+    "inactivePartnerHandExcluded": true,
+    "opponentHandExcluded": true,
+    "privateHandUIDsExcludedFromPublicResult": true,
+    "inventoryConserved": true,
+    "inventoryGrants": 0,
+    "handOverflowNotAutoDiscarded": true,
+    "rotationRecalculated": true,
+    "controlChangeRecalculated": true
+  },
+  "certification": {
+    "engineCertifiedCardsBefore": 969,
+    "newEngineCertifications": 0,
+    "adapterBehaviorVerifiedCards": 1,
+    "status": "adapter-behavior-verified-not-engine-certified",
+    "enabledRegistryChanged": false,
+    "releaseAllowlistChanged": false
+  },
+  "integration": {
+    "status": "isolated-adapter-only",
+    "duelEngineCurrentChanged": false,
+    "monsterEffectsChanged": false,
+    "cardMetadataChanged": false,
+    "cardCertificationsChanged": false,
+    "effectRegistryChanged": false,
+    "commandsChanged": false,
+    "sqliteChanged": false,
+    "playerDataChanged": false,
+    "discordLiveValidation": false
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "A mão do controlador em TagDuel 2v2 é modelada como a mão privada do assento físico ativo da equipe; esta convenção precisa de confirmação do mantenedor antes da integração central.",
+    "O adapter recalcula ATK/DEF sob demanda; o host deve chamá-lo nos pontos de cálculo de batalha e exibição de stats.",
+    "A carta permanece fora do effectRegistry e das certificações até integração central com handoff explícito.",
+    "Nenhum comando Discord, SQLite, dado persistente, inventário concedido, merge ou deploy foi alterado."
+  ],
+  "sources": [
+    {
+      "kind": "official-konami-card-database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4522&ope=2&request_locale=en",
+      "finding": "Card identity, EARTH Rock Level 2, 600/300 stats, effect text and 2002-06-26 TCG printing."
+    }
+  ]
+}
