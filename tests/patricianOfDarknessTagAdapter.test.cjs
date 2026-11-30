@@ -69,8 +69,13 @@ function reenterField(duel,team,uid){
  synchronizeCardLifetimes(duel.core);
 }
 function applyAction(duel,action){
- const next=stepTagDuel(duel,tagDecisionMember(duel).id,action);
- Object.assign(duel,next);
+ const member=tagDecisionMember(duel).id;
+ try{
+  const next=stepTagDuel(duel,member,action);
+  Object.assign(duel,next);
+ }catch(error){
+  throw new Error(`Fixture action ${action.kind} as ${member} failed: ${error.message}`);
+ }
 }
 function beginAttack(duel,attackerTeam,attacker,targetUid=null){
  const defenderTeam=1-attackerTeam;
