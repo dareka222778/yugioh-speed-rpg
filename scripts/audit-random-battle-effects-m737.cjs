@@ -20,7 +20,7 @@ for(const id of ['64538655','46303688']){
 }
 const source=fs.readFileSync(path.join(__dirname,'../src/randomBattleEffectsTagAdapter.ts'),'utf8');
 assert.equal(source.includes('Math.random'),false,'Sorteios do efeito não podem usar Math.random.');
-assert.equal(source.includes('randomIndex(session.duel.core.random'),true,'O sorteio deve usar o fluxo HMAC persistido.');
+assert.equal(source.includes('randomIndex(randomStream(session.duel)'),true,'O sorteio deve usar o fluxo HMAC persistido.');
 console.log(JSON.stringify({
  mission:'M737',scenarioCount:results.scenarioCount,completed:results.completed,
  inventoryConservationChecks:results.inventoryConservationChecks,inventoryGrants:0,
