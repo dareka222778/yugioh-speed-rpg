@@ -82,9 +82,9 @@ function setup({first=0,sourceTeam=1,faceUp=true,resolved=true}={}){
  return {duel,sourceUid,sourceTeam};
 }
 function apply(f,choices={}) {
- return applyRemoveBrainwashing(f.duel,f.sourceUid,lookup,{
-  cardId:TRAP_FIXTURE,overflowChoices:choices
- });
+ const options={cardId:TRAP_FIXTURE,overflowChoices:choices};
+ if(Object.keys(choices).length)options.expectedStateFingerprint=removeBrainwashingStateFingerprint(f.duel);
+ return applyRemoveBrainwashing(f.duel,f.sourceUid,lookup,options);
 }
 function inventory(duel){
  return tag.tagInventory(duel).filter(card=>card.entityKind!=='token')
