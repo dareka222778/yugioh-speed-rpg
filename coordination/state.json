@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "31d7c7675eefbdae9cd217a94d3875c287b79d2a",
-  "updatedAt": "2026-12-01T14:41:41.306Z",
+  "observedHead": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
+  "updatedAt": "2026-12-01T14:56:19.000Z",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1824,6 +1824,27 @@
         "06850209"
       ],
       "scope": "Pacote TagDuel clássico 2v2 isolado: A Deal with Dark Ruler (06850209/CID 5722) valida evento de monstro Level 8+ sob controle da equipe enviado ao GY no turno atual e invoca Berserk Dragon da mão/Deck físico do proprietário do Quick-Play; Berserk Dragon (85605684/CID 5700) só pode ser Invocado-Especialmente por esse método, ataca cada monstro adversário uma vez por UID/epoch e perde 500 ATK em cada End Phase da equipe. Preserva mãos/decks por assento e campo 3+3 compartilhado."
+    },
+    {
+      "runId": "work-20261201T115619-0300-M755",
+      "mission": "M755",
+      "branch": "feat/work-m755-remove-brainwashing-tagduel-20261201",
+      "state": "reserved-and-implementing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "sharedBaseHead": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
+      "reservedFiles": [
+        "src/removeBrainwashingTagAdapter.ts",
+        "tests/removeBrainwashingTagAdapter.test.cjs",
+        "docs/evidence/m755-remove-brainwashing.json",
+        "scripts/audit-remove-brainwashing-m755.cjs",
+        ".github/workflows/m755-remove-brainwashing.yml",
+        "coordination/runs/work-20261201T115619-0300-M755.json"
+      ],
+      "cardIds": [
+        "94739788"
+      ],
+      "scope": "Adapter isolado TagDuel clássico 2v2 para Remove Brainwashing (94739788/CID 5682): Trap Contínua sem alvo que devolve monstros ao time do proprietário físico (UID m0–m3) enquanto face-up; respeita imunidade a Trap, Blindly Loyal Goblin/Mataza face-up, tokens por owner do ledger, overflow em campo 3 zonas com escolha da equipe controladora e destruição ao GY físico. Sem alterar resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção."
     }
   ],
   "handoffRequests": [
@@ -2570,6 +2591,38 @@
         "src/tagDuel.ts"
       ],
       "reason": "Solicitada transferência test-only e guard Extra Deck 5 por assento para os três erros da regressão global; nenhum arquivo M696 será alterado antes da liberação."
+    },
+    {
+      "requestId": "handoff-20261201T115619-M755-central",
+      "runId": "work-20261201T115619-0300-M755",
+      "mission": "M755",
+      "prNumber": 17,
+      "commentId": 7315246798,
+      "requestedAt": "2026-12-01T11:56:19-03:00",
+      "status": "requested-awaiting-explicit-release",
+      "paths": [
+        "src/duelEngineCurrent.ts",
+        "src/effectRegistry.ts",
+        "src/cardMetadata.ts",
+        "src/effectDefinitions.ts",
+        "src/cardCertifications.ts",
+        "src/releasedCardIds.ts"
+      ],
+      "reason": "Integração futura de Remove Brainwashing; adapter isolado até handoff explícito do responsável pela frente central."
+    },
+    {
+      "requestId": "handoff-20261201T115619-M755-M651",
+      "runId": "work-20261201T115619-0300-M755",
+      "mission": "M755",
+      "prNumber": 587,
+      "commentId": 7315247714,
+      "requestedAt": "2026-12-01T11:56:19-03:00",
+      "status": "coordination-requested-awaiting-confirmation",
+      "paths": [
+        "src/controlChangeTagAdapter.ts",
+        "tests/controlChangeTagAdapter.test.cjs"
+      ],
+      "reason": "Coordenação para evitar sobreposição sem tocar nos arquivos reservados pelo M651; Remove Brainwashing ficará em adapter e testes próprios."
     }
   ],
   "notes": [
@@ -2582,7 +2635,8 @@
     "2026-12-01T10:45:53-03:00: M750 implementado em branch própria e PR draft #659 criado; 68 cenários e workflow focado ainda queued, sem certificação/merge. Reserva M750 liberada ao auxiliar. M751 Armed Dragon LV3/LV5/LV7 reservado com IDs não certificados e branch própria; sem sobreposição.",
     "2026-12-01T10:53:13-03:00: M752 reservado com CAS sobre HEAD 8b4634cdb30c289164e802493398a29078a0cdee; arquivos e IDs disjuntos de M751 e das demais reservas ativas.",
     "2026-12-01T10:12:00-03:00: M753 reservado por CAS no HEAD 1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7; ID 14318794 sem duplicação ou reserva conflitante.",
-    "2026-12-01T14:41:41.306Z: M753 liberado ao auxiliar após CI focada verde (1 adapter comportamental verificado); npm test global 7404/7407 com três falhas M696 em PR #619; soak ainda em andamento. M754 reservado com CAS observado no HEAD 31d7c7675eefbdae9cd217a94d3875c287b79d2a; pacote Berserk Dragon/A Deal with Dark Ruler, sem sobreposição."
+    "2026-12-01T14:41:41.306Z: M753 liberado ao auxiliar após CI focada verde (1 adapter comportamental verificado); npm test global 7404/7407 com três falhas M696 em PR #619; soak ainda em andamento. M754 reservado com CAS observado no HEAD 31d7c7675eefbdae9cd217a94d3875c287b79d2a; pacote Berserk Dragon/A Deal with Dark Ruler, sem sobreposição.",
+    "2026-12-01T11:56:19-03:00: M755 reservado por CAS no HEAD 4edb7650a4d35973ae27c18a6a8e9cabba361dd8; Remove Brainwashing (94739788) e exceções de controle face-up confirmadas no banco oficial. Handoff central solicitado no PR #17 e coordenação M651 no PR #587; branch isolada criada."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -2701,43 +2755,40 @@
     "scheduledAt": "2026-12-01T13:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
-    "task": "Continuar M751 em sua branch; revisar PR #661/soak M753; implementar e testar o pacote M754 em branch própria; integração central e correções M696 somente após handoff explícito."
+    "task": "Retomar M755: validar adapter/CI focada, tratar regressão M696 somente após handoff e manter integração central bloqueada até liberação explícita."
   },
   "currentWorkRun": {
     "schema": 1,
-    "runId": "work-20261201T104408-0300-M751",
-    "mission": "M751",
+    "runId": "work-20261201T115619-0300-M755",
+    "mission": "M755",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "1f8e7894f7f8dc007660b41c9fae57597322624f",
-    "branch": "feat/work-m751-armed-dragon-level-up-20261201",
-    "baseSha": "1f8e7894f7f8dc007660b41c9fae57597322624f",
-    "branchHeadSha": "1f8e7894f7f8dc007660b41c9fae57597322624f",
+    "sharedHeadAtStart": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
+    "branch": "feat/work-m755-remove-brainwashing-tagduel-20261201",
+    "baseSha": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
+    "branchHeadSha": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T10:44:08-03:00",
+    "startedAt": "2026-12-01T11:56:19-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/armedDragonTagAdapter.ts",
-      "tests/armedDragonTagAdapter.test.cjs",
-      "docs/evidence/m751-armed-dragon.json",
-      "scripts/audit-armed-dragon-m751.cjs",
-      ".github/workflows/m751-armed-dragon.yml",
-      "coordination/runs/work-20261201T104408-0300-M751.json"
+      "src/removeBrainwashingTagAdapter.ts",
+      "tests/removeBrainwashingTagAdapter.test.cjs",
+      "docs/evidence/m755-remove-brainwashing.json",
+      "scripts/audit-remove-brainwashing-m755.cjs",
+      ".github/workflows/m755-remove-brainwashing.yml"
     ],
     "cardIds": [
-      "00980973",
-      "46384672",
-      "73879377"
+      "94739788"
     ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para Armed Dragon LV3 (00980973/CID 6105), LV5 (46384672/CID 6106) e LV7 (73879377/CID 6107): LV3 evolui na Standby Phase; LV5 descarta monstro da mão para destruir monstro face-up adversário com ATK até o ATK descartado e evolui na End Phase após destruição real por batalha; LV7 descarta monstro e destrói todos os monstros face-up adversários com ATK até o ATK descartado. Sem integração central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "scope": "Adapter isolado TagDuel clássico 2v2 para Remove Brainwashing (94739788/CID 5682): Trap Contínua sem alvo que devolve monstros ao time do proprietário físico (UID m0–m3) enquanto face-up; respeita imunidade a Trap, Blindly Loyal Goblin/Mataza face-up, tokens por owner do ledger, overflow em campo 3 zonas com escolha da equipe controladora e destruição ao GY físico. Sem alterar resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2781,93 +2832,74 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "PR #17 continua sem liberação explícita para os arquivos centrais; M751 ficará adapter-only.",
-    "nextTask": "Implementar LV3 Standby Level Up, LV5 discard-target + End Phase Level Up e LV7 discard mass-destruction; 50+ cenários e CI focada.",
+    "handoff": "Solicitado handoff central no PR #17 (comentário 7315246798) e coordenação com M651 no PR #587 (comentário 7315247714). Nenhum arquivo reservado ou central será alterado antes de liberação explícita.",
+    "nextTask": "Implementar o adapter de Trap Contínua, plano de overflow e testes reais de TagDuel; depois typecheck/build/CI focada e regressão global.",
     "nextWindow": "2026-12-01T13:30:00-03:00",
     "sources": [
       {
-        "id": "00980973",
-        "name": "Armed Dragon LV3",
-        "konamiCid": 6105,
-        "attribute": "WIND",
-        "race": "Dragon",
-        "level": 3,
-        "atk": 1200,
-        "def": 900,
-        "firstOcgRelease": "2004-05-27",
-        "firstTcgRelease": "2004-10-01",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6105&ope=2&request_locale=en"
+        "id": "94739788",
+        "name": "Remove Brainwashing",
+        "konamiCid": 5682,
+        "kind": "Continuous Trap",
+        "firstTcgRelease": "2003-10-10",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5682&request_locale=en"
       },
       {
-        "id": "46384672",
-        "name": "Armed Dragon LV5",
-        "konamiCid": 6106,
-        "attribute": "WIND",
-        "race": "Dragon",
-        "level": 5,
-        "atk": 2400,
-        "def": 1700,
-        "firstOcgRelease": "2004-05-27",
-        "firstTcgRelease": "2004-10-01",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6106&ope=2&request_locale=en"
+        "id": "35215622",
+        "name": "Blindly Loyal Goblin",
+        "konamiCid": 5714,
+        "firstTcgRelease": "2003-12-01",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5714&request_locale=en"
       },
       {
-        "id": "73879377",
-        "name": "Armed Dragon LV7",
-        "konamiCid": 6107,
-        "attribute": "WIND",
-        "race": "Dragon",
-        "level": 7,
-        "atk": 2800,
-        "def": 1000,
-        "firstOcgRelease": "2004-05-27",
-        "firstTcgRelease": "2004-10-01",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6107&ope=2&request_locale=en"
+        "id": "22609617",
+        "name": "Mataza the Zapper",
+        "konamiCid": 5898,
+        "firstTcgRelease": "2004-03-01",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5898&request_locale=en"
       }
     ],
     "blocksCompleted": [
-      "Preflight: HEAD e91d2a27a6235f9221ce44987a9339abd26c10d8; IDs 00980973/46384672/73879377 ausentes de certificações, metadata, reservas, branches e PRs.",
-      "Família Armed Dragon LV3/LV5/LV7 confirmada com OCG 2004-05-27, dentro do corte histórico; TCG 2004-10-01, fora do corte.",
-      "Branch isolada criada; implementação comportamental ainda em andamento."
+      "Preflight: shared HEAD 4edb7650a4d35973ae27c18a6a8e9cabba361dd8; coordination state read; M755 card ID absent from metadata, certificates, active reservations, branches and PRs.",
+      "Official Konami database verified Remove Brainwashing text/CID 5682 and TCG printing MFC-101 dated 2003-10-10; control-lock texts verified for Blindly Loyal Goblin and Mataza.",
+      "Cooperative handoff requested on PR #17 for central integration; coordination with M651 requested on PR #587. Reserved M754 and all third-party paths preserved.",
+      "Created isolated M755 branch from the observed shared HEAD."
     ],
     "scopeReleasedToAuxiliary": []
   },
   "preparedNextRun": null,
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-20261201T104408-0300-M751",
-    "mission": "M751",
+    "runId": "work-20261201T115619-0300-M755",
+    "mission": "M755",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "1f8e7894f7f8dc007660b41c9fae57597322624f",
-    "branch": "feat/work-m751-armed-dragon-level-up-20261201",
-    "baseSha": "1f8e7894f7f8dc007660b41c9fae57597322624f",
-    "branchHeadSha": "1f8e7894f7f8dc007660b41c9fae57597322624f",
+    "sharedHeadAtStart": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
+    "branch": "feat/work-m755-remove-brainwashing-tagduel-20261201",
+    "baseSha": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
+    "branchHeadSha": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T10:44:08-03:00",
+    "startedAt": "2026-12-01T11:56:19-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/armedDragonTagAdapter.ts",
-      "tests/armedDragonTagAdapter.test.cjs",
-      "docs/evidence/m751-armed-dragon.json",
-      "scripts/audit-armed-dragon-m751.cjs",
-      ".github/workflows/m751-armed-dragon.yml",
-      "coordination/runs/work-20261201T104408-0300-M751.json"
+      "src/removeBrainwashingTagAdapter.ts",
+      "tests/removeBrainwashingTagAdapter.test.cjs",
+      "docs/evidence/m755-remove-brainwashing.json",
+      "scripts/audit-remove-brainwashing-m755.cjs",
+      ".github/workflows/m755-remove-brainwashing.yml"
     ],
     "cardIds": [
-      "00980973",
-      "46384672",
-      "73879377"
+      "94739788"
     ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para Armed Dragon LV3 (00980973/CID 6105), LV5 (46384672/CID 6106) e LV7 (73879377/CID 6107): LV3 evolui na Standby Phase; LV5 descarta monstro da mão para destruir monstro face-up adversário com ATK até o ATK descartado e evolui na End Phase após destruição real por batalha; LV7 descarta monstro e destrói todos os monstros face-up adversários com ATK até o ATK descartado. Sem integração central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "scope": "Adapter isolado TagDuel clássico 2v2 para Remove Brainwashing (94739788/CID 5682): Trap Contínua sem alvo que devolve monstros ao time do proprietário físico (UID m0–m3) enquanto face-up; respeita imunidade a Trap, Blindly Loyal Goblin/Mataza face-up, tokens por owner do ledger, overflow em campo 3 zonas com escolha da equipe controladora e destruição ao GY físico. Sem alterar resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2911,54 +2943,38 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "PR #17 continua sem liberação explícita para os arquivos centrais; M751 ficará adapter-only.",
-    "nextTask": "Implementar LV3 Standby Level Up, LV5 discard-target + End Phase Level Up e LV7 discard mass-destruction; 50+ cenários e CI focada.",
+    "handoff": "Solicitado handoff central no PR #17 (comentário 7315246798) e coordenação com M651 no PR #587 (comentário 7315247714). Nenhum arquivo reservado ou central será alterado antes de liberação explícita.",
+    "nextTask": "Implementar o adapter de Trap Contínua, plano de overflow e testes reais de TagDuel; depois typecheck/build/CI focada e regressão global.",
     "nextWindow": "2026-12-01T13:30:00-03:00",
     "sources": [
       {
-        "id": "00980973",
-        "name": "Armed Dragon LV3",
-        "konamiCid": 6105,
-        "attribute": "WIND",
-        "race": "Dragon",
-        "level": 3,
-        "atk": 1200,
-        "def": 900,
-        "firstOcgRelease": "2004-05-27",
-        "firstTcgRelease": "2004-10-01",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6105&ope=2&request_locale=en"
+        "id": "94739788",
+        "name": "Remove Brainwashing",
+        "konamiCid": 5682,
+        "kind": "Continuous Trap",
+        "firstTcgRelease": "2003-10-10",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5682&request_locale=en"
       },
       {
-        "id": "46384672",
-        "name": "Armed Dragon LV5",
-        "konamiCid": 6106,
-        "attribute": "WIND",
-        "race": "Dragon",
-        "level": 5,
-        "atk": 2400,
-        "def": 1700,
-        "firstOcgRelease": "2004-05-27",
-        "firstTcgRelease": "2004-10-01",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6106&ope=2&request_locale=en"
+        "id": "35215622",
+        "name": "Blindly Loyal Goblin",
+        "konamiCid": 5714,
+        "firstTcgRelease": "2003-12-01",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5714&request_locale=en"
       },
       {
-        "id": "73879377",
-        "name": "Armed Dragon LV7",
-        "konamiCid": 6107,
-        "attribute": "WIND",
-        "race": "Dragon",
-        "level": 7,
-        "atk": 2800,
-        "def": 1000,
-        "firstOcgRelease": "2004-05-27",
-        "firstTcgRelease": "2004-10-01",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6107&ope=2&request_locale=en"
+        "id": "22609617",
+        "name": "Mataza the Zapper",
+        "konamiCid": 5898,
+        "firstTcgRelease": "2004-03-01",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5898&request_locale=en"
       }
     ],
     "blocksCompleted": [
-      "Preflight: HEAD e91d2a27a6235f9221ce44987a9339abd26c10d8; IDs 00980973/46384672/73879377 ausentes de certificações, metadata, reservas, branches e PRs.",
-      "Família Armed Dragon LV3/LV5/LV7 confirmada com OCG 2004-05-27, dentro do corte histórico; TCG 2004-10-01, fora do corte.",
-      "Branch isolada criada; implementação comportamental ainda em andamento."
+      "Preflight: shared HEAD 4edb7650a4d35973ae27c18a6a8e9cabba361dd8; coordination state read; M755 card ID absent from metadata, certificates, active reservations, branches and PRs.",
+      "Official Konami database verified Remove Brainwashing text/CID 5682 and TCG printing MFC-101 dated 2003-10-10; control-lock texts verified for Blindly Loyal Goblin and Mataza.",
+      "Cooperative handoff requested on PR #17 for central integration; coordination with M651 requested on PR #587. Reserved M754 and all third-party paths preserved.",
+      "Created isolated M755 branch from the observed shared HEAD."
     ],
     "scopeReleasedToAuxiliary": []
   },
@@ -5457,6 +5473,116 @@
         "Nenhuma nova certificação engine-v9 até integração e regressão central aprovadas.",
         "Sem concessões de inventário, teste live do Discord, merge ou deploy."
       ]
+    },
+    {
+      "schema": 1,
+      "runId": "work-20261201T115619-0300-M755",
+      "mission": "M755",
+      "owner": "Work principal",
+      "priority": "P1",
+      "state": "reserved-and-implementing",
+      "repository": "dareka222778/yugioh-speed-rpg",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedHeadAtStart": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
+      "branch": "feat/work-m755-remove-brainwashing-tagduel-20261201",
+      "baseSha": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
+      "branchHeadSha": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
+      "testedSha": null,
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-01T11:56:19-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "minimumWorkTargetMet": false,
+      "reservedFiles": [
+        "src/removeBrainwashingTagAdapter.ts",
+        "tests/removeBrainwashingTagAdapter.test.cjs",
+        "docs/evidence/m755-remove-brainwashing.json",
+        "scripts/audit-remove-brainwashing-m755.cjs",
+        ".github/workflows/m755-remove-brainwashing.yml"
+      ],
+      "cardIds": [
+        "94739788"
+      ],
+      "scope": "Adapter isolado TagDuel clássico 2v2 para Remove Brainwashing (94739788/CID 5682): Trap Contínua sem alvo que devolve monstros ao time do proprietário físico (UID m0–m3) enquanto face-up; respeita imunidade a Trap, Blindly Loyal Goblin/Mataza face-up, tokens por owner do ledger, overflow em campo 3 zonas com escolha da equipe controladora e destruição ao GY físico. Sem alterar resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "counts": {
+        "engineCertifiedCards": 969,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 0,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "typecheck": "pending",
+        "build": "pending",
+        "focused": "pending",
+        "audit": "pending",
+        "fullRegression": "not run",
+        "discordLive": false
+      },
+      "integration": {
+        "adapterOnly": true,
+        "centralResolverModified": false,
+        "duelEngineCurrentModified": false,
+        "monsterEffectsModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "effectRegistryModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "pullRequest": null,
+      "handoff": "Solicitado handoff central no PR #17 (comentário 7315246798) e coordenação com M651 no PR #587 (comentário 7315247714). Nenhum arquivo reservado ou central será alterado antes de liberação explícita.",
+      "nextTask": "Implementar o adapter de Trap Contínua, plano de overflow e testes reais de TagDuel; depois typecheck/build/CI focada e regressão global.",
+      "nextWindow": "2026-12-01T13:30:00-03:00",
+      "sources": [
+        {
+          "id": "94739788",
+          "name": "Remove Brainwashing",
+          "konamiCid": 5682,
+          "kind": "Continuous Trap",
+          "firstTcgRelease": "2003-10-10",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5682&request_locale=en"
+        },
+        {
+          "id": "35215622",
+          "name": "Blindly Loyal Goblin",
+          "konamiCid": 5714,
+          "firstTcgRelease": "2003-12-01",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5714&request_locale=en"
+        },
+        {
+          "id": "22609617",
+          "name": "Mataza the Zapper",
+          "konamiCid": 5898,
+          "firstTcgRelease": "2004-03-01",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5898&request_locale=en"
+        }
+      ],
+      "blocksCompleted": [
+        "Preflight: shared HEAD 4edb7650a4d35973ae27c18a6a8e9cabba361dd8; coordination state read; M755 card ID absent from metadata, certificates, active reservations, branches and PRs.",
+        "Official Konami database verified Remove Brainwashing text/CID 5682 and TCG printing MFC-101 dated 2003-10-10; control-lock texts verified for Blindly Loyal Goblin and Mataza.",
+        "Cooperative handoff requested on PR #17 for central integration; coordination with M651 requested on PR #587. Reserved M754 and all third-party paths preserved.",
+        "Created isolated M755 branch from the observed shared HEAD."
+      ],
+      "scopeReleasedToAuxiliary": []
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -5563,5 +5689,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "31d7c7675eefbdae9cd217a94d3875c287b79d2a"
+  "conditionalExpectedHead": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8"
 }
