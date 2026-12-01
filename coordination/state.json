@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
-  "updatedAt": "2026-12-01-03:00",
+  "observedHead": "1f8e7894f7f8dc007660b41c9fae57597322624f",
+  "updatedAt": "2026-12-01T10:45:53-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -2509,7 +2509,7 @@
     "2026-11-30T20:42:08-03:00: M744 reservado condicionalmente ao HEAD aa29f0aecbd75279df35e05fda8616a6f7645c8b; Injection Fairy Lily (79575620) distinta e sem certificação/metadata. M740/M743 preservados.",
     "2026-12-01T00:32:10-03:00: M745 reservado condicionalmente ao HEAD 8c60bd8f692bfc25cd287f0d1181d2556ab30fea; Amazoness Swords Woman (94004268) + Reflect Bounder (02851070), ambas não certificadas e sem reserva ativa. Solicitada transferência test-only M696 no PR #619; sem tocar reservas de terceiros.",
     "2026-12-01T06:22:00-03:00: M750 reservado condicionalmente ao HEAD ce9971473f6cce50eca997fa1025faaca7eb98f8; Mystic Swordsman LV2/LV4/LV6 sem certificação/metadata/reserva. M749 preservado em PR #658; M750 isolado até handoff central.",
-    "2026-12-01-03:00: M750 implementado em branch própria e PR draft #659 criado; 68 cenários e workflow focado ainda queued, sem certificação/merge. Reserva M750 liberada ao auxiliar. M751 Armed Dragon LV3/LV5/LV7 reservado com IDs não certificados e branch própria; sem sobreposição."
+    "2026-12-01T10:45:53-03:00: M750 implementado em branch própria e PR draft #659 criado; 68 cenários e workflow focado ainda queued, sem certificação/merge. Reserva M750 liberada ao auxiliar. M751 Armed Dragon LV3/LV5/LV7 reservado com IDs não certificados e branch própria; sem sobreposição."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -2528,7 +2528,7 @@
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-01T06:22:00-03:00",
     "resumedAt": "2026-12-01T10:25:59-03:00",
-    "endedAt": "2026-12-01-03:00",
+    "endedAt": "2026-12-01T10:45:53-03:00",
     "effectiveWorkMinutes": 16,
     "effectiveWorkMeasured": true,
     "minimumEffectiveWorkMinutes": 60,
@@ -2651,13 +2651,13 @@
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
+    "sharedHeadAtStart": "1f8e7894f7f8dc007660b41c9fae57597322624f",
     "branch": "feat/work-m751-armed-dragon-level-up-20261201",
-    "baseSha": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
-    "branchHeadSha": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
+    "baseSha": "1f8e7894f7f8dc007660b41c9fae57597322624f",
+    "branchHeadSha": "1f8e7894f7f8dc007660b41c9fae57597322624f",
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01-03:00",
+    "startedAt": "2026-12-01T10:44:08-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
@@ -2781,13 +2781,13 @@
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
+    "sharedHeadAtStart": "1f8e7894f7f8dc007660b41c9fae57597322624f",
     "branch": "feat/work-m751-armed-dragon-level-up-20261201",
-    "baseSha": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
-    "branchHeadSha": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
+    "baseSha": "1f8e7894f7f8dc007660b41c9fae57597322624f",
+    "branchHeadSha": "1f8e7894f7f8dc007660b41c9fae57597322624f",
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01-03:00",
+    "startedAt": "2026-12-01T10:44:08-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
@@ -4786,7 +4786,7 @@
       "priority": "P1",
       "state": "released-to-auxiliary-awaiting-CI",
       "startedAt": "2026-12-01T06:22:00-03:00",
-      "endedAt": "2026-12-01-03:00",
+      "endedAt": "2026-12-01T10:45:53-03:00",
       "effectiveWorkMinutes": 16,
       "effectiveWorkMeasured": true,
       "minimumEffectiveWorkMinutes": 60,
@@ -4945,13 +4945,13 @@
       "state": "reserved-and-implementing",
       "repository": "dareka222778/yugioh-speed-rpg",
       "sharedBranch": "feat/rea-engine-recovery-20261026",
-      "sharedHeadAtStart": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
+      "sharedHeadAtStart": "1f8e7894f7f8dc007660b41c9fae57597322624f",
       "branch": "feat/work-m751-armed-dragon-level-up-20261201",
-      "baseSha": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
-      "branchHeadSha": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
+      "baseSha": "1f8e7894f7f8dc007660b41c9fae57597322624f",
+      "branchHeadSha": "1f8e7894f7f8dc007660b41c9fae57597322624f",
       "testedSha": null,
       "conditionalHeadUpdate": true,
-      "startedAt": "2026-12-01-03:00",
+      "startedAt": "2026-12-01T10:44:08-03:00",
       "endedAt": null,
       "effectiveWorkMinutes": 0,
       "effectiveWorkMeasured": false,
@@ -5170,5 +5170,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "e91d2a27a6235f9221ce44987a9339abd26c10d8"
+  "conditionalExpectedHead": "1f8e7894f7f8dc007660b41c9fae57597322624f"
 }
