@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mission": "M745",
-  "status": "awaiting-focused-ci-after-epoch-fixture-correction",
+  "status": "adapter-behavior-verified; focused CI green; engine-v9 certification not granted",
   "scope": "Isolated TagDuel classic 2v2 adapter only; no resolver, catalogue, certification, commands, database, player data, inventory grant, merge or deployment.",
   "cards": [
     {
@@ -51,5 +51,18 @@
     "merge": false,
     "deploy": false,
     "backupVerified": false
+  },
+  "verification": {
+    "workflowRun": 46579419030,
+    "workflowUrl": "https://github.com/dareka222778/yugioh-speed-rpg/actions/runs/46579419030",
+    "testedSha": "06edd204853033377af1a9d8c2b371f88fb8a52c",
+    "focusedScenarios": 59,
+    "focusedPassed": 59,
+    "focusedFailed": 0,
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "passed",
+    "fullRegression": "not run",
+    "discordLive": false
   }
 }
