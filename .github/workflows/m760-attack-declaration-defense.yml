@@ -1,0 +1,62 @@
+name: M760 attack declaration defense adapters
+on:
+  push:
+    branches: [feat/work-m760-attack-declaration-defense-20261201]
+    paths:
+      - 'src/attackDeclarationDefenseTagAdapter.ts'
+      - 'tests/attackDeclarationDefenseTagAdapter.test.cjs'
+      - 'docs/evidence/m760-attack-declaration-defense.json'
+      - 'scripts/audit-attack-declaration-defense-m760.cjs'
+      - '.github/workflows/m760-attack-declaration-defense.yml'
+      - 'coordination/runs/work-202612011648-0300-M760.json'
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - 'src/attackDeclarationDefenseTagAdapter.ts'
+      - 'tests/attackDeclarationDefenseTagAdapter.test.cjs'
+      - 'docs/evidence/m760-attack-declaration-defense.json'
+      - 'scripts/audit-attack-declaration-defense-m760.cjs'
+      - '.github/workflows/m760-attack-declaration-defense.yml'
+      - 'coordination/runs/work-202612011648-0300-M760.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: m760-attack-declaration-defense-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/attackDeclarationDefenseTagAdapter.test.cjs
+      - name: Audit scope, certificates, and no-admission boundary
+        env:
+          M760_BASE_SHA: dedebc3308311b67f2a5b2a2b786b4afb1c38a33
+        run: node scripts/audit-attack-declaration-defense-m760.cjs
+  full-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Full test suite (reported independently from focused adapter gate)
+        run: npm test
+      - name: Classic TagDuel audit
+        run: npm run audit:tag-classic

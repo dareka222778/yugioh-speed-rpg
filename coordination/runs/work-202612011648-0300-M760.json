@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "runId": "work-202612011648-0300-M760",
+  "mission": "M760",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "focused CI green; PR draft published; full regression running",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "branch": "feat/work-m760-attack-declaration-defense-20261201",
+  "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "branchHeadSha": "653e21c69fc419af8fadedbd8d9ff29e0681597d",
+  "testedSha": "653e21c69fc419af8fadedbd8d9ff29e0681597d",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T16:48:10-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/attackDeclarationDefenseTagAdapter.ts",
+    "tests/attackDeclarationDefenseTagAdapter.test.cjs",
+    "docs/evidence/m760-attack-declaration-defense.json",
+    "scripts/audit-attack-declaration-defense-m760.cjs",
+    ".github/workflows/m760-attack-declaration-defense.yml",
+    "coordination/runs/work-202612011648-0300-M760.json"
+  ],
+  "cardIds": [
+    "36361633",
+    "98427577"
+  ],
+  "scope": "Adapter isolado TagDuel 2v2 para Threatening Roar e Scrap-Iron Scarecrow; bloqueio de ataques no turno corrente, negação de ataque individual e rearmamento face-down no turno posterior.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "20/20 passed",
+    "audit": "passed; 959 explicit certificates, 969 allowlist IDs, no admission, zero grants",
+    "fullRegression": "running separately; prior M696 failures are outside this scope",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "continuousEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": {
+    "number": 665,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/665",
+    "draft": true,
+    "merged": false
+  },
+  "handoff": "Integração central aguarda handoff explícito no PR #17; nenhum arquivo central será alterado.",
+  "nextTask": "Acompanhar regressão integral separadamente; liberar reserva M760 ao auxiliar e registrar M761 como próxima família após finalizar a sessão.",
+  "nextWindow": "2026-12-01T17:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6278&ope=2&request_locale=en",
+      "supports": [
+        "Threatening Roar identity",
+        "CID 6278",
+        "Normal Trap classification",
+        "official text"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=7694&ope=2&request_locale=en",
+      "supports": [
+        "Scrap-Iron Scarecrow identity",
+        "CID 7694",
+        "Normal Trap classification",
+        "official text"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Card Guide",
+      "url": "https://www.yugiohcardguide.com/single/threatening-roar.html",
+      "supports": [
+        "passcode 36361633"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Wiki",
+      "url": "https://yugioh.fandom.com/wiki/Scrap-Iron_Scarecrow",
+      "supports": [
+        "passcode 98427577",
+        "effect wording"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: passcodes 36361633 e 98427577 ausentes de metadata/certificações e sem reservas ativas; CIDs oficiais 6278 e 7694 verificados.",
+    "No SHA 653e21c: npm run check e build passaram; 20/20 cenários passaram; auditoria confirmou 959 certificados explícitos, 969 IDs de allowlist, dois passcodes não admitidos e zero concessões de inventário."
+  ],
+  "limitations": [
+    "Os passcodes reais continuam fora do catálogo; fixtures Trap já habilitadas validam o contrato do adapter, não certificam as cartas no motor.",
+    "O host precisa registrar o evento resolvido de Threatening Roar e aplicar a transição de Scrap-Iron Scarecrow para face-down com setTurn do turno corrente.",
+    "A negação por Jinzo/Royal Decree ou outro efeito precisa ser fornecida em negatedSourceUids até o handoff central.",
+    "Sem integração ao resolver, comandos Discord, validação live, merge, deploy ou backup de produção."
+  ]
+}
