@@ -42,7 +42,7 @@
     "inventoryGrants": 0
   },
   "tests": {
-    "plannedFocusedScenarios": 18,
+    "plannedFocusedScenarios": 20,
     "typecheck": "pending",
     "build": "pending",
     "focused": "pending",
@@ -52,7 +52,7 @@
   },
   "limitations": [
     "O passcode 94739788 continua fora do catálogo e das certificações; o fixture de Trap dos testes não o admite.",
-    "A política de overflow exige escolha explícita da equipe que recebe o monstro; o chamador deve apresentar a escolha antes de persistir o estado.",
+    "A política de overflow exige escolha explícita da equipe que recebe o monstro; a escolha fica vinculada por SHA-256 ao snapshot exato do duelo e é rejeitada após qualquer mudança de estado.",
     "Sem integração com resolver central, comandos, SQLite ou gateway Discord ao vivo."
   ]
 }
