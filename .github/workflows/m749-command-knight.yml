@@ -1,0 +1,32 @@
+name: M749 Command Knight aura adapter
+on:
+  push:
+    branches: [feat/work-m749-command-knight-aura-20261201]
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - src/commandKnightTagAdapter.ts
+      - tests/commandKnightTagAdapter.test.cjs
+      - docs/evidence/m749-command-knight.json
+      - scripts/audit-command-knight-m749.cjs
+      - .github/workflows/m749-command-knight.yml
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/commandKnightTagAdapter.test.cjs
+      - run: node scripts/audit-command-knight-m749.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m749-command-knight-evidence
+          path: artifacts/m749-command-knight-*.json
