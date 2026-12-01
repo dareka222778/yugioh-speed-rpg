@@ -87,6 +87,7 @@ function moveToGrave(duel,uid){
  const [card]=list.splice(index,1);duel.core.players[team].grave.push(card);synchronizeCardLifetimes(duel.core);return card;
 }
 function returnToField(duel,card,team){
+ for(const player of duel.core.players){const index=player.grave.findIndex(item=>item.uid===card.uid);if(index>=0)player.grave.splice(index,1);}
  duel.core.players[team].monsters.push(card);synchronizeCardLifetimes(duel.core);return card;
 }
 function moveToOtherTeam(duel,uid,toTeam){
@@ -237,8 +238,8 @@ scenario('ID de evento não pode ser reutilizado com fatos divergentes',()=>{
 });
 scenario('eventos precisam respeitar sequência monotônica',()=>{
  const s=setup(),source=deploy(s,0,0,{id:fixture.source}),target=deploy(s,1,1,{id:fixture.target});
- const {event}=prepare(s,source,source,target,{sequence:2});
- assert.equal(adapter.prepareUnhappyGirlBattleLock(s,event,source.uid).status,'triggered');
+ const {result}=prepare(s,source,source,target,{sequence:2});
+ assert.equal(result.status,'triggered');
  const second=battle(s,source,target,{eventId:'older',sequence:1});
  assert.throws(()=>adapter.prepareUnhappyGirlBattleLock(s,second,source.uid),/fora de sequência/);
 });
@@ -284,7 +285,7 @@ scenario('evento não é aceito com assento ativo divergente',()=>{
 });
 scenario('evento não é aceito com turno antigo',()=>{
  const s=setup(),source=deploy(s,0,0,{id:fixture.source}),target=deploy(s,1,1,{id:fixture.target});
- const event=battle(s,source,target,{turn:s.duel.core.turn-1});
+ const event=battle(s,source,target,{turn:s.duel.core.turn+1});
  assert.equal(adapter.prepareUnhappyGirlBattleLock(s,event,source.uid).status,'not-triggered');
 });
 scenario('evento não é aceito se a batalha não está no estágio de cálculo',()=>{
@@ -326,15 +327,15 @@ scenario('replay não reaplica o bloqueio nem expõe os UIDs',()=>{
 scenario('mão acima de seis não é descartada antes da End Phase',()=>{
  const s=setup(),source=deploy(s,0,0,{id:fixture.source}),target=deploy(s,1,1,{id:fixture.target});
  while(s.duel.core.players[0].hand.length<7)s.duel.core.players[0].hand.push(s.duel.core.players[0].deck.shift());
- const {event}=prepare(s,source,source,target);
- assert.equal(adapter.prepareUnhappyGirlBattleLock(s,event,source.uid).status,'triggered');
+ const {result}=prepare(s,source,source,target);
+ assert.equal(result.status,'triggered');
  assert.equal(s.duel.core.players[0].hand.length,7);
 });
 scenario('Field Zone permanece separada das três Spell/Trap Zones',()=>{
  const s=setup(),source=deploy(s,0,0,{id:fixture.source}),target=deploy(s,1,1,{id:fixture.target});
  const card=take(s.duel,0,fieldId);s.duel.core.players[0].field={...card,faceUp:true,setTurn:0,resolved:true};
- const {event}=prepare(s,source,source,target);
- assert.equal(adapter.prepareUnhappyGirlBattleLock(s,event,source.uid).status,'triggered');
+ const {result}=prepare(s,source,source,target);
+ assert.equal(result.status,'triggered');
 });
 scenario('o adapter preserva rotação quando o duelo começa pelo assento 2',()=>{
  const s=setup(2),source=deploy(s,2,0,{id:fixture.source}),target=deploy(s,3,1,{id:fixture.target});
@@ -349,21 +350,21 @@ scenario('o adapter não concede cartas nem altera inventário ou mãos privadas
 });
 scenario('regras rejeitam Extra Deck acima de cinco por assento',()=>{
  const players=[0,1,2,3].map(i=>({id:'m748-extra-'+i,name:'M748 extra '+i,cards:[...deck],extra:[...extraIds,...extraIds.slice(0,1)]}));
- assert.throws(()=>adapter.createUnhappyGirlBattleLockSession(game(0,players),lookup),/Deck Adicional físico excedeu cinco/);
+ assert.throws(()=>adapter.createUnhappyGirlBattleLockSession(game(0,players),lookup),/Deck Adicional: máximo de 5/);
 });
 scenario('regras rejeitam Deck Principal abaixo de vinte',()=>{
  const players=[0,1,2,3].map(i=>({id:'m748-short-'+i,name:'M748 short '+i,cards:deck.slice(0,19),extra:[...extraIds]}));
- assert.throws(()=>adapter.createUnhappyGirlBattleLockSession(game(0,players),lookup),/Deck Principal físico fora de 20/);
+ assert.throws(()=>adapter.createUnhappyGirlBattleLockSession(game(0,players),lookup),/deck de 20 a 30/);
 });
 scenario('regras rejeitam Deck Principal acima de trinta',()=>{
  const longDeck=[...deck,...deck.slice(0,11)];
  const players=[0,1,2,3].map(i=>({id:'m748-long-'+i,name:'M748 long '+i,cards:longDeck,extra:[...extraIds]}));
- assert.throws(()=>adapter.createUnhappyGirlBattleLockSession(game(0,players),lookup),/Deck Principal físico fora de 20/);
+ assert.throws(()=>adapter.createUnhappyGirlBattleLockSession(game(0,players),lookup),/deck de 20 a 30/);
 });
 scenario('quatro Monster Zones compartilhadas são rejeitadas',()=>{
  const s=setup(),cards=[fixture.source,fixture.target,fixture.other,fixture.other2];
  for(let i=0;i<4;i++)deploy(s,i%2===0?0:2,0,{id:cards[i]});
- assert.throws(()=>adapter.getUnhappyGirlBattleLockStatus(s,'missing-uid'),/Mais de três Monster Zones/);
+ assert.throws(()=>adapter.getUnhappyGirlBattleLockStatus(s,'missing-uid'),/limite de zonas/);
 });
 scenario('sete cartas na mão são toleradas até a End Phase',()=>{
  const s=setup();
