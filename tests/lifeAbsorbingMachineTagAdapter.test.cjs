@@ -16,7 +16,7 @@ function event(eventId,team,seat,turn,amount,kind='cost'){
   return {eventId,team,seat,turn,amount,kind};
 }
 function input(overrides={}){
-  return {controllerTeam:0,sourceUid:'life-absorbing-machine-1',sourceFaceUp:true,sourceNegated:false,standbyWindow:true,paidEvents:[],...overrides};
+  return {controllerTeam:0,sourceUid:'life-absorbing-machine-1',sourceFaceUp:true,sourceNegated:false,standbyWindow:true,standbyEventId:'standby-turn-3',resolvedReceiptIds:[],paidEvents:[],...overrides};
 }
 
 test('Life Absorbing Machine ID correto e regras de duelo 2v2 preservadas',()=>{
@@ -167,4 +167,72 @@ test('adapter é puro: não altera LP, inventário ou dados privados dos quatro 
   resolveLifeAbsorbingMachine(duel,input({paidEvents:[event('cost',0,0,1,1000)]}));
   assert.equal(JSON.stringify(duel),before);
   assert.deepEqual(tagInventory(duel).map(card=>[card.uid,card.id]).sort(),inventory);
+});
+
+
+test('a mesma cópia não recupera LP duas vezes no mesmo evento de Standby',()=>{
+  const duel=makeDuel(0,3);
+  const paidEvents=[event('cost-once',0,0,1,1000)];
+  const first=resolveLifeAbsorbingMachine(duel,input({paidEvents}));
+  const replay=resolveLifeAbsorbingMachine(duel,input({paidEvents,resolvedReceiptIds:[first.receiptId]}));
+  assert.equal(first.applied,true);
+  assert.equal(first.lpGain,500);
+  assert.equal(replay.applied,false);
+  assert.equal(replay.reason,'already-resolved');
+  assert.equal(replay.lpGain,0);
+  assert.equal(replay.receiptId,first.receiptId);
+});
+
+test('duas cópias têm recibos distintos e podem acumular no mesmo Standby',()=>{
+  const duel=makeDuel(0,3);
+  const paidEvents=[event('cost-two-copies',0,0,1,800)];
+  const first=resolveLifeAbsorbingMachine(duel,input({sourceUid:'copy-a',paidEvents}));
+  const second=resolveLifeAbsorbingMachine(duel,input({sourceUid:'copy-b',paidEvents,resolvedReceiptIds:[first.receiptId]}));
+  assert.notEqual(first.receiptId,second.receiptId);
+  assert.equal(first.lpGain,400);
+  assert.equal(second.lpGain,400);
+});
+
+test('não recupera custo pago no turno da equipe adversária nem em turno futuro',()=>{
+  const duel=makeDuel(0,3);
+  const result=resolveLifeAbsorbingMachine(duel,input({paidEvents:[
+    event('team-previous',0,0,1,500),
+    event('opponent-turn',1,1,2,1000)
+  ]}));
+  assert.deepEqual(result.paymentEventIds,['team-previous']);
+  assert.equal(result.lpGain,250);
+});
+
+test('rejeita recibos duplicados, IDs vazios e janelas sem identidade',()=>{
+  const duel=makeDuel(0,3);
+  assert.throws(()=>resolveLifeAbsorbingMachine(duel,input({resolvedReceiptIds:['same','same']})),/Recibo de Standby duplicado/);
+  assert.throws(()=>resolveLifeAbsorbingMachine(duel,input({resolvedReceiptIds:['']})),/Recibo de Standby inválido/);
+  assert.throws(()=>resolveLifeAbsorbingMachine(duel,input({standbyEventId:''})),/ID da janela de Standby/);
+});
+
+test('rejeita somas de custo que excedem o inteiro seguro',()=>{
+  const duel=makeDuel(0,3);
+  assert.throws(()=>resolveLifeAbsorbingMachine(duel,input({paidEvents:[
+    event('huge-a',0,0,1,Number.MAX_SAFE_INTEGER),
+    event('huge-b',0,2,1,1)
+  ]})),/excede o limite seguro/);
+});
+
+test('a janela de Standby precisa estar na fase de resolução principal do host',()=>{
+  const duel=makeDuel(0,3);
+  duel.core.phase='battle';
+  const result=resolveLifeAbsorbingMachine(duel,input({paidEvents:[event('cost',0,0,1,1000)]}));
+  assert.equal(result.applied,false);
+  assert.equal(result.reason,'not-standby-window');
+  assert.equal(result.lpGain,0);
+});
+
+test('um custo ímpar é recuperado separadamente e arredondado para cima',()=>{
+  const duel=makeDuel(0,3);
+  const result=resolveLifeAbsorbingMachine(duel,input({paidEvents:[
+    event('odd-a',0,0,1,1),
+    event('odd-b',0,2,1,3)
+  ]}));
+  assert.deepEqual(result.gainBreakdown.map(x=>x.amountRecovered),[1,2]);
+  assert.equal(result.lpGain,3);
 });
