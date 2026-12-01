@@ -10,7 +10,7 @@ const allowed=new Set([
  'docs/evidence/m755-remove-brainwashing.json',
  '.github/workflows/m755-remove-brainwashing.yml'
 ]);
-const changed=execFileSync('git',['diff','--name-only','HEAD^','HEAD'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+const changed=execFileSync('git',['diff','--name-only','65452e135e8b953362494852fd5ee3ad985b9246...HEAD'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
 const unexpected=changed.filter(path=>!allowed.has(path));
 if(unexpected.length)throw new Error('Arquivos fora do escopo M755: '+unexpected.join(', '));
 for(const path of ['src/cardMetadata.ts','src/cardCertifications.ts','src/effectRegistry.ts','src/duelEngineCurrent.ts','src/monsterEffects.ts']){
