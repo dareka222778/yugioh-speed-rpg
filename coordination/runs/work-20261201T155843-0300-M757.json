@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "runId": "work-20261201T155843-0300-M757",
+  "mission": "M757",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "implementation-committed; focused CI pending",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
+  "branch": "feat/work-m757-anti-spell-fragrance-20261201",
+  "baseSha": "cc1694b7e9427c3139370bbb00bbc524e2d96a29",
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T15:58:43-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/antiSpellFragranceTagAdapter.ts",
+    "tests/antiSpellFragranceTagAdapter.test.cjs",
+    "docs/evidence/m757-anti-spell-fragrance.json",
+    "scripts/audit-anti-spell-fragrance-m757.cjs",
+    ".github/workflows/m757-anti-spell-fragrance.yml",
+    "coordination/runs/work-20261201T155843-0300-M757.json"
+  ],
+  "cardIds": [
+    "58921041"
+  ],
+  "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "continuousEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Solicitado no PR #17 (comentário 7322167678) para futura integração central; aguardando liberação explícita e checkpoint/backup.",
+  "nextTask": "Executar CI focada; corrigir qualquer falha; preparar próxima família sem sobreposição; não tocar no resolver central até handoff.",
+  "nextWindow": "2026-12-01T17:30:00-03:00",
+  "blocksCompleted": [
+    "Preflight e contagem direta de certificados (959) versus allowlist (969).",
+    "Implementado adapter read-only com gate para Magias da mão, Set em turno próprio/adversário, Quick-Play e Field Spell.",
+    "Adicionados 20 cenários Node test: negação, remoção, múltiplas fontes, turnos 2v2, mão privada, conservação e limites do proprietário.",
+    "Criada auditoria de não-admissão e CI focada + regressão completa reportada separadamente."
+  ],
+  "limitations": [
+    "Adapter isolado e somente de consulta: não altera resolver central, card registry, catálogo, certificações, allowlist, comandos Discord, SQLite ou dados persistentes.",
+    "O passcode real permanece fora do catálogo; os testes injetam a identidade mecânica por meio de um Trap fixture já habilitado. Isso verifica o contrato do adapter, não certifica a carta no motor.",
+    "O host deve fornecer setTeamAtSet quando um efeito Setar uma Magia por uma equipe diferente da equipe ativa no turno; sem histórico de setter persistido, o fallback infere o jogador do turno.",
+    "O adapter não decide janela geral de ativação, custos, Quick-Play timing ou legalidade de cadeia; isso continua no resolver central.",
+    "Sem validação live do Discord, merge, deploy ou backup de produção."
+  ]
+}
