@@ -189,7 +189,8 @@ test('overflow asks the regaining team to choose a monster and does not partiall
  const before=structuredClone(f.duel);
  const pending=apply(f);
  assert.deepEqual(pending.result.pendingChoice,{
-  returningUid:incoming,choosingTeam:0,choices:[evictA,...f.duel.core.players[0].monsters.slice(1).map(m=>m.uid)]
+  returningUid:incoming,choosingTeam:0,choices:[evictA,...f.duel.core.players[0].monsters.slice(1).map(m=>m.uid)],
+  stateFingerprint:removeBrainwashingStateFingerprint(f.duel)
  });
  assert.deepEqual(pending.duel,before);
 });
