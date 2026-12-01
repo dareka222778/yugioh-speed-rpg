@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mission": "M745",
-  "status": "awaiting-focused-ci",
+  "status": "awaiting-focused-ci-after-epoch-fixture-correction",
   "scope": "Isolated TagDuel classic 2v2 adapter only; no resolver, catalogue, certification, commands, database, player data, inventory grant, merge or deployment.",
   "cards": [
     {
@@ -26,7 +26,8 @@
     "amazoness": "Positive battle damage that would be assigned to this face-up source's team is replaced by equal damage to the opposing shared LP pool.",
     "reflectBounder": "Mandatory non-targeting pre-damage-calculation trigger uses the attacker's ATK snapshot; the source is destroyed only after damage calculation if the same physical instance remains on the field.",
     "replayProtection": "Event IDs, sequence checks, UID/zone/epoch bindings and idempotent receipts.",
-    "privacy": "No hand contents or physical UIDs in public result projections."
+    "privacy": "No hand contents or physical UIDs in public result projections.",
+    "epochRegression": "The test captures the actual initial epoch and asserts that the old UID/zone/epoch binding is invalid after the same physical card leaves and returns."
   },
   "ownerRules": {
     "mainDeckMin": 20,
@@ -39,10 +40,11 @@
     "handCheck": "End Phase"
   },
   "certification": {
-    "engineCertifiedCardsBefore": 959,
+    "engineCertifiedCardsBefore": 969,
     "newEngineCertifiedCards": 0,
     "adapterBehaviorVerifiedCardsAfterGreenCI": 2,
-    "enginePromotion": "not granted"
+    "enginePromotion": "not granted",
+    "engineCertifiedCardsAfterGreenCI": 969
   },
   "production": {
     "discordLive": false,

@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const tag=require('../dist/tagDuel');
 const {getDuelCard,getEnabledCardIds}=require('../dist/effectRegistry');
-const {synchronizeCardLifetimes}=require('../dist/cardLifetime');
+const {targetBindingValid,synchronizeCardLifetimes}=require('../dist/cardLifetime');
 const {swapTeamSeat}=require('../dist/teamRotation');
 const adapter=require('../dist/battleLpRetaliationTagAdapter');
 
@@ -381,7 +381,9 @@ scenario('uma instância que sai e retorna não é confundida com a instância o
  s.duel.core.players[1].monsters.push(returned);synchronizeCardLifetimes(s.duel.core);
  adapter.resolveReflectBounderDamage(s,e.eventId);
  const after=adapter.completeReflectBounderDamageCalculation(s,e.eventId);
- assert.equal(before.epoch,0);assert.equal(after.status,'source-no-longer-on-field');
+ assert.ok(Number.isSafeInteger(before.epoch));
+ assert.equal(targetBindingValid(s.duel.core,before),false,'o binding anterior deve ficar obsoleto após sair e retornar');
+ assert.equal(after.status,'source-no-longer-on-field');
  assert.equal(s.duel.core.players[1].monsters.some(m=>m.uid===source.uid),true);
 });
 scenario('Reflect Bounder continua resolvendo o ATK snapshot se o atacante sair do campo',()=>{
