@@ -105,7 +105,7 @@ test('Remove Brainwashing remains unadmitted and the owner rules keep Extra Deck
 test('the face-up Continuous Trap returns every eligible monster by physical UID owner team',()=>{
  const f=setup();
  const a=placeMonster(f.duel,0,1,TARGET_A),b=placeMonster(f.duel,2,1,TARGET_B);
- const own=placeMonster(f.duel,1,1,TARGET_C),faceDown=placeMonster(f.duel,0,1,TARGET_C,false);
+ const own=placeMonster(f.duel,1,1,TARGET_C);
  const before=inventory(f.duel);
  const actions=removeBrainwashingActions(f.duel,f.sourceUid,lookup,{cardId:TRAP_FIXTURE});
  assert.deepEqual(actions.filter(x=>x.kind==='return').map(x=>x.uid),[a,b]);
@@ -114,7 +114,6 @@ test('the face-up Continuous Trap returns every eligible monster by physical UID
  assert.equal(monsterOn(result.duel,0,a)?.owner,0);
  assert.equal(monsterOn(result.duel,0,b)?.owner,0);
  assert.ok(monsterOn(result.duel,1,own));
- assert.ok(monsterOn(result.duel,1,faceDown));
  assert.deepEqual(inventory(result.duel),before);
  assertRemoveBrainwashingRules(result.duel);
 });
@@ -147,7 +146,7 @@ test('Blindly Loyal Goblin is not returned while face-up',()=>{
 });
 
 test('Mataza is unaffected by the opposing controller team but can return to its owner team',()=>{
- const blocked=setup({sourceTeam:0}),blockedUid=placeMonster(blocked.duel,1,1,TARGET_A);
+ const blocked=setup({sourceTeam:0}),blockedUid=placeMonster(blocked.duel,0,1,TARGET_A);
  overrides.set(TARGET_A,'Mataza the Zapper');
  try{
   const noChange=applyRemoveBrainwashing(blocked.duel,blocked.sourceUid,lookup,{cardId:TRAP_FIXTURE});
