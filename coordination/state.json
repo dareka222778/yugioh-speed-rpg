@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
-  "updatedAt": "2026-12-01T01:00:09-03:00",
+  "observedHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+  "updatedAt": "2026-12-01T01:50:05-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1736,6 +1736,29 @@
       ],
       "scope": "Adapter TagDuel clássico 2v2 isolado para Amazoness Swords Woman (94004268) e Reflect Bounder (02851070): redirecionamento de dano de batalha que o controlador de Amazoness Swords Woman receberia para a equipe adversária; Reflect Bounder, se estava face-up em Ataque no início da Damage Step e foi atacado, causa dano igual ao ATK snapshot do atacante antes do cálculo e, se o dano for aplicado, destrói a própria instância após o cálculo. Ledger eventId/battleId/sequence, assento físico ativo, LP compartilhado, negação, fonte removida/reentrada, ownerSeat/UID/epoch, idempotência, mãos privadas e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção.",
       "headSha": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76"
+    },
+    {
+      "runId": "work-20261201T015005-0300-M747",
+      "mission": "M747",
+      "branch": "feat/work-m747-negation-suite-20261201",
+      "state": "reserved-and-preparing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "baseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+      "cardIds": [
+        "33950246",
+        "49868263"
+      ],
+      "reservedFiles": [
+        "src/royalCommandRyuSenshiTagAdapter.ts",
+        "tests/royalCommandRyuSenshiTagAdapter.test.cjs",
+        "docs/evidence/m747-royal-command-ryu-senshi.json",
+        "scripts/audit-royal-command-ryu-senshi-m747.cjs",
+        ".github/workflows/m747-royal-command-ryu-senshi.yml",
+        "coordination/runs/work-20261201T015005-0300-M747.json"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Royal Command (33950246/CID 5262) e Ryu Senshi (49868263/CID 5319): bloqueio/negação de efeitos de monstros FLIP por Continuous Trap; Ryu Senshi paga 1000 LP compartilhados para negar o efeito de uma Normal Trap ativada e, enquanto face-up, nega/destrói Spell Cards que o alvejem. Eventos com chain/event IDs, UID/zone/epoch, assento físico/controlador, negação, idempotência, mãos privadas e conservação do inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção.",
+      "headSha": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2"
     }
   ],
   "handoffRequests": [
@@ -4583,5 +4606,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76"
+  "conditionalExpectedHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2"
 }
