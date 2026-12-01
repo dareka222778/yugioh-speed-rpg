@@ -92,7 +92,7 @@ function cardIsFusion(id:string):boolean{
 }
 function cardLevel(id:string):number|null{
   const value=engineCard(id)?.level;
-  return Number.isSafeInteger(value)?Number(value):null;
+  return typeof value==='number'&&Number.isSafeInteger(value)?value:null;
 }
 
 /** Check physical Main Deck 20–30, Extra Deck 5 and 3+3 zones without applying hand cleanup. */
@@ -104,13 +104,13 @@ export function assertLpFusionSummonRules(duel:TagDuel):void{
   const extraUids=new Set<string>();
   const illegalFusionZones:PhysicalCard[]=[];
   for(const player of duel.core.players){
-    for(const card of player.extra??[])extraUids.add(card.uid);
+    for(const card of player.extra??[]){if(getDuelCard(card.id)?.fusion!==true)throw new Error('Carta não-Fusion encontrada no Extra Deck.');extraUids.add(card.uid);}
     for(const card of [...player.deck,...player.hand,...player.backrow,...(player.field?[player.field]:[])]){
       if(getDuelCard(card.id)?.fusion===true)illegalFusionZones.push(card as PhysicalCard);
     }
   }
   for(const [seat,held] of Object.entries(duel.reserves)){
-    for(const card of held.extra??[])extraUids.add(card.uid);
+    for(const card of held.extra??[]){if(getDuelCard(card.id)?.fusion!==true)throw new Error('Carta não-Fusion encontrada no Extra Deck.');extraUids.add(card.uid);}
     for(const card of [...held.deck,...held.hand]){
       if(getDuelCard(card.id)?.fusion===true)illegalFusionZones.push(card as PhysicalCard);
     }
@@ -143,7 +143,7 @@ export function magicalScientistSummonDecision(
   assertLpFusionSummonRules(duel);
   if(!event||typeof event!=='object')throw new Error('Evento de Magical Scientist inválido.');
   assertTeam(event.team);
-  const base={team:event.team,turn:duel.core.turn,recordId:event.activationId,sourceUid:event.sourceUid,cleanupKind:'return-to-extra' as const,costLP:1000,costTiming:'activation' as const,cannotAttackDirectly:false};
+  const base={canSummon:false,team:event.team,turn:duel.core.turn,recordId:event.activationId,sourceUid:event.sourceUid,cleanupKind:'return-to-extra' as const,costLP:1000,costTiming:'activation' as const,cannotAttackDirectly:false};
   if(typeof event.activationId!=='string'||!event.activationId.trim())throw new Error('Activation ID obrigatório para Magical Scientist.');
   if(!Number.isSafeInteger(event.turn)||event.turn!==duel.core.turn)return {...base,canActivate:false,reason:'wrong-turn-or-priority',cannotAttackDirectly:false};
   if(!mainPhaseOpen(duel,event.team))return {...base,canActivate:false,reason:duel.core.phase!=='main'?'wrong-phase':'wrong-turn-or-priority',cannotAttackDirectly:false};
@@ -169,7 +169,7 @@ export function magicalScientistSummonDecision(
   if(level>6)return {...base,canActivate:false,reason:'fusion-level-too-high',cannotAttackDirectly:false};
   const ownerSeat=physicalSeat(fusion.uid);
   if(ownerSeat===null||ownerSeat!==activeSeat)return {...base,canActivate:false,reason:'fusion-not-in-active-extra',cannotAttackDirectly:false};
-  return {...base,canActivate:true,reason:'ready',activationId:event.activationId,fusionUid:fusion.uid,fusionCardId:fusion.id,ownerSeat,fusionLevel:level,cannotAttackDirectly:true};
+  return {...base,canSummon:true,canActivate:true,reason:'ready',activationId:event.activationId,fusionUid:fusion.uid,fusionCardId:fusion.id,ownerSeat,fusionLevel:level,cannotAttackDirectly:true};
 }
 
 /** Summoner of Illusions: FLIP trigger; tribute one other team monster, then summon any Fusion from the active teammate's Extra Deck. */
@@ -179,7 +179,7 @@ export function summonerOfIllusionsDecision(
   assertLpFusionSummonRules(duel);
   if(!event||typeof event!=='object')throw new Error('Evento de Summoner of Illusions inválido.');
   assertTeam(event.controllerTeam);
-  const base={team:event.controllerTeam,turn:duel.core.turn,recordId:event.flipEventId,sourceUid:event.sourceUid,cleanupKind:'destroy-to-grave' as const,tributeTiming:'resolution' as const,costLP:0 as const};
+  const base={canSummon:false,team:event.controllerTeam,turn:duel.core.turn,recordId:event.flipEventId,sourceUid:event.sourceUid,cleanupKind:'destroy-to-grave' as const,tributeTiming:'resolution' as const,costLP:0 as const};
   if(event.window!=='flip-trigger')return {...base,canResolve:false,reason:'wrong-window'};
   if(typeof event.flipEventId!=='string'||!event.flipEventId.trim())throw new Error('Flip Event ID obrigatório para Summoner of Illusions.');
   if(!Number.isSafeInteger(event.turn)||event.turn!==duel.core.turn)return {...base,canResolve:false,reason:'stale-turn'};
@@ -205,14 +205,14 @@ export function summonerOfIllusionsDecision(
   if(!cardIsFusion(fusion.id))return {...base,canResolve:false,reason:'not-fusion'};
   const ownerSeat=physicalSeat(fusion.uid);
   if(ownerSeat===null||ownerSeat!==activeSeat)return {...base,canResolve:false,reason:'fusion-not-in-active-extra'};
-  return {...base,canResolve:true,reason:'ready',flipEventId:event.flipEventId,tributeUid:tribute.uid,fusionUid:fusion.uid,fusionCardId:fusion.id,ownerSeat};
+  return {...base,canSummon:true,canResolve:true,reason:'ready',flipEventId:event.flipEventId,tributeUid:tribute.uid,fusionUid:fusion.uid,fusionCardId:fusion.id,ownerSeat};
 }
 
 export function createTemporaryFusionRecord(
   duel:TagDuel,plan:FusionPlanBase,summonedBinding:TargetBinding
 ):TemporaryFusionRecord{
   assertLpFusionSummonRules(duel);
-  if(!plan?.canSummon||!plan.fusionUid||!plan.fusionCardId||plan.ownerSeat===undefined)throw new Error('Plano de Fusion Summon não está pronto.');
+  if(!plan?.canSummon||!plan.fusionUid||!plan.fusionCardId||plan.ownerSeat===undefined||plan.turn!==duel.core.turn)throw new Error('Plano de Fusion Summon não está pronto ou pertence a outro turno.');
   assertTeam(plan.team);assertBinding(summonedBinding,plan.fusionUid,'monsters');
   if(!bindingValidReadOnly(duel,summonedBinding))throw new Error('Binding da Fusion invocada está obsoleto.');
   const summoned=duel.core.players[plan.team].monsters.find(card=>card.uid===plan.fusionUid);
