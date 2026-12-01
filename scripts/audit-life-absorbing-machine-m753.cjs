@@ -29,11 +29,13 @@ assert.deepEqual({
 },{mainDeckMin:20,mainDeckMax:30,extraDeckMax:5,monsterZones:3,spellTrapZones:3,handLimit:6,handCheck:'end'});
 assert.ok(central.includes('field?:Backrow|null'),'field zone must remain separate');
 assert.ok(!adapter.includes('Math.random('),'ledger must not invent randomness');
+assert.ok(adapter.includes('resolvedReceiptIds') && adapter.includes('already-resolved'),'Standby replay guard is required');
+assert.ok(adapter.includes('Math.ceil(event.amount / 2)'),'each paid cost must be recovered separately');
 assert.ok(!adapter.includes('better-sqlite3')&&!adapter.includes('discord.js'));
 assert.ok(!/inventory\s*\.(?:push|add|grant)/i.test(adapter));
-assert.ok(tests.split("test(").length-1>=12,'focused suite too small');
+assert.ok(tests.split("test(").length-1>=19,'focused suite too small');
 assert.equal(evidence.counts.engineCertifiedCards,969);
 assert.equal(evidence.counts.newEngineCertifiedCards,0);
 assert.equal(evidence.counts.inventoryGrants,0);
 assert.equal(evidence.integration.adapterOnly,true);
-console.log('M753 audit passed: 1 isolated behavior adapter; 969 engine-certified; 0 new certifications; 0 inventory grants.');
+console.log('M753 audit passed: isolated Life Absorbing Machine adapter; per-cost rounding and Standby replay guard; 969 engine-certified; 0 new certifications; 0 inventory grants.');
