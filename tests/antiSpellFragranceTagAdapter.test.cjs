@@ -90,7 +90,7 @@ function placeRoyalDecree(duel,team=1,seat=team){
 }
 function advanceTurn(duel){
  const nextCursor=(duel.cursor+1)%4;
- const team=(nextCursor%2) as 0|1;
+ const team=nextCursor%2;
  if(duel.active[team]!==nextCursor){
   const outgoing=duel.active[team],player=duel.core.players[team];
   duel.reserves[outgoing]={deck:player.deck,hand:player.hand,extra:player.extra??[]};
@@ -258,7 +258,9 @@ test('the owner rule rejects fewer than twenty main-deck cards and more than fiv
  const short=setup(),seat0=holder(short,0);seat0.deck.pop();
  assert.throws(()=>assertAntiSpellFragranceRules(short,fixtureCardId),/Deck Principal físico/);
  const overflow=setup(),held=overflow.reserves[2],extra=held.extra[0];
- held.extra.push({...extra,uid:'m2:manual-extra-overflow'});
+ const extraCard={...extra,uid:'m2:manual-extra-overflow'};
+ held.extra.push(extraCard);
+ if(overflow.core.teamRotation.reserves[2]!==held)overflow.core.teamRotation.reserves[2].extra.push(extraCard);
  assert.throws(()=>assertAntiSpellFragranceRules(overflow,fixtureCardId),/Deck Adicional físico/);
 });
 test('three monster zones are accepted and a fourth is rejected',()=>{
