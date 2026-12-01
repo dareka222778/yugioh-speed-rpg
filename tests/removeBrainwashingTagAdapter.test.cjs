@@ -7,7 +7,7 @@ const {synchronizeCardLifetimes}=require('../dist/cardLifetime');
 const {createTokenGroup}=require('../dist/tokens');
 const {
  REMOVE_BRAINWASHING_ID,assertRemoveBrainwashingRules,assertPhysicalExtraDeckCounts,
- removeBrainwashingActions,applyRemoveBrainwashing
+ removeBrainwashingActions,applyRemoveBrainwashing,removeBrainwashingStateFingerprint
 }=require('../dist/removeBrainwashingTagAdapter');
 
 const TRAP_FIXTURE='56120475'; // supported Trap fixture, renamed only in the test lookup
@@ -280,6 +280,20 @@ test('stale and unrelated overflow choices are rejected',()=>{
  assert.throws(()=>apply(f,{[incoming]:'m0:not-on-field'}),/overflow/);
  const roomy=setup({sourceTeam:1}),target=placeMonster(roomy.duel,0,1,TARGET_A);
  assert.throws(()=>apply(roomy,{[target]:'m0:not-on-field'}),/sem evento/);
+});
+
+test('overflow choice is rejected after any state change since the prompt',()=>{
+ const f=setup({sourceTeam:1});
+ const evict=placeMonster(f.duel,0,0,TARGET_A);
+ placeMonster(f.duel,2,0,TARGET_B);
+ placeMonster(f.duel,0,0,TARGET_C);
+ const incoming=placeMonster(f.duel,0,1,TARGET_A);
+ const pending=apply(f);
+ const fingerprint=pending.result.pendingChoice.stateFingerprint;
+ f.duel.core.turn++;
+ assert.throws(()=>applyRemoveBrainwashing(f.duel,f.sourceUid,lookup,{
+  cardId:TRAP_FIXTURE,overflowChoices:{[incoming]:evict},expectedStateFingerprint:fingerprint
+ }),/Estado mudou/);
 });
 
 test('an evicted monster also sends its attached Equip cards to their physical owners Graveyard',()=>{
