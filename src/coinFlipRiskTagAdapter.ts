@@ -105,7 +105,7 @@ function assertClassicTagDuel(duel: TagDuel): void {
     rules.spellTrapZones !== 3 ||
     rules.handLimit !== 6 ||
     rules.handCheck !== 'end' ||
-    rules.fieldZoneSeparate !== true
+    duel.core.players.some(player => !Array.isArray(player.backrow) || !Object.prototype.hasOwnProperty.call(player, 'field'))
   ) {
     throw new Error('Perfil de regras incompatível com o proprietário.');
   }
@@ -244,7 +244,7 @@ export function resolveJiraiGumoAttack(duel: TagDuel, input: JiraiGumoInput): Ji
     lpLost: 0,
     lossIsDamage: false as const,
     attackContinues: true as const
-  };
+  } as const;
   let reason: JiraiGumoResolution['reason'] | null = null;
   if (!input.attackDeclared) reason = 'attack-not-declared';
   else if (!input.sourceFaceUp) reason = 'source-not-face-up';

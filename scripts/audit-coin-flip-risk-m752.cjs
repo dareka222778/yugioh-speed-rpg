@@ -9,6 +9,7 @@ const metadata = fs.readFileSync('src/cardMetadata.ts','utf8');
 const certifications = fs.readFileSync('src/cardCertifications.ts','utf8');
 const registry = fs.readFileSync('src/effectRegistry.ts','utf8');
 const central = fs.readFileSync('src/duelEngineCurrent.ts','utf8');
+const engineTypes = fs.readFileSync('src/duelEngineCurrent.ts','utf8');
 const rules = require('../dist/rulesProfile.js').RULES_PROFILE;
 
 assert.deepEqual(evidence.cards.map(card => card.id), ['71625222','94773007','36562627']);
@@ -27,12 +28,13 @@ assert.deepEqual({
   mainDeckMin:rules.mainDeckMin,mainDeckMax:rules.mainDeckMax,
   extraDeckMax:rules.extraDeckMax,monsterZones:rules.monsterZones,
   spellTrapZones:rules.spellTrapZones,handLimit:rules.handLimit,
-  handCheck:rules.handCheck,fieldZoneSeparate:rules.fieldZoneSeparate
+  handCheck:rules.handCheck
 }, {
   mainDeckMin:20,mainDeckMax:30,extraDeckMax:5,monsterZones:3,
-  spellTrapZones:3,handLimit:6,handCheck:'end',fieldZoneSeparate:true
+  spellTrapZones:3,handLimit:6,handCheck:'end'
 });
 assert.ok(!adapter.includes('Math.random('), 'coin toss precisa vir do PRNG injetado');
+assert.ok(engineTypes.includes('field?:Backrow|null'), 'campo separado precisa existir no modelo de jogador');
 assert.ok(!adapter.includes('better-sqlite3') && !adapter.includes('discord.js'));
 assert.ok(!/inventory\\s*\\.(?:push|add|grant)/i.test(adapter));
 assert.ok(tests.split("test(").length - 1 >= 23, 'suíte focada insuficiente');

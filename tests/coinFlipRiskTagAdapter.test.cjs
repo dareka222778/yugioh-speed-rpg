@@ -73,6 +73,7 @@ test('o fixture clássico preserva 20–30 cartas, 3+3 zonas, Extra 5 e mão 6 n
   assert.equal(rules.handCheck, 'end');
   assert.equal(duel.core.players.length, 2);
   assert.equal(duel.members.length, 4);
+  assert.ok(duel.core.players.every(player => Object.prototype.hasOwnProperty.call(player, 'field')));
 });
 
 test('coinSideFromRoll usa o PRNG injetado sem Math.random', () => {
