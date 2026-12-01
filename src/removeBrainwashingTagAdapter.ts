@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import type {DuelState,Monster} from './duelEngine';
 import type {TagDuel} from './tagDuel';
 import {assertTagDuel,tagInventory} from './tagDuel';
@@ -18,13 +19,16 @@ export type RemoveBrainwashingLookup=(id:string)=>RemoveBrainwashingCardInfo|und
 export type RemoveBrainwashingAction=
  |{kind:'return';uid:string;fromTeam:Team;toTeam:Team;ownerSeat:Seat}
  |{kind:'overflow';uid:string;fromTeam:Team;toTeam:Team;ownerSeat:Seat;choosingTeam:Team;choices:string[]};
-export type RemoveBrainwashingPendingChoice={returningUid:string;choosingTeam:Team;choices:string[]};
+export type RemoveBrainwashingPendingChoice={returningUid:string;choosingTeam:Team;choices:string[];stateFingerprint:string};
 export type RemoveBrainwashingResult={
  sourceUid:string;controllerTeam:Team|null;active:boolean;applied:boolean;
  returnedUids:string[];destroyedUids:string[];blockedUids:string[];
  pendingChoice?:RemoveBrainwashingPendingChoice
 };
 
+export function removeBrainwashingStateFingerprint(duel:TagDuel):string{
+ return createHash('sha256').update(JSON.stringify(duel)).digest('hex');
+}
 function physicalSeat(uid:string):Seat|null{
  const match=/^m([0-3]):/.exec(uid);
  return match?Number(match[1]) as Seat:null;
@@ -201,7 +205,7 @@ function sendMonsterToPhysicalOwnerGrave(core:DuelState,controller:Team,uid:stri
  */
 export function applyRemoveBrainwashing(
  input:TagDuel,sourceUid:string,lookup:RemoveBrainwashingLookup,
- options:{cardId?:string;overflowChoices?:Record<string,string>}={}
+ options:{cardId?:string;overflowChoices?:Record<string,string>;expectedStateFingerprint?:string}={}
 ):{duel:TagDuel;result:RemoveBrainwashingResult}{
  assertRemoveBrainwashingRules(input);
  const cardId=options.cardId??REMOVE_BRAINWASHING_ID;
@@ -213,6 +217,10 @@ export function applyRemoveBrainwashing(
  if(!source)return {duel:structuredClone(input),result:base};
  const choices=options.overflowChoices??{};
  if(!choices||typeof choices!=='object'||Array.isArray(choices))throw new Error('Mapa de overflow inválido.');
+ const fingerprint=removeBrainwashingStateFingerprint(input);
+ if(Object.keys(choices).length&&(typeof options.expectedStateFingerprint!=='string'||options.expectedStateFingerprint!==fingerprint)){
+  throw new Error('Estado mudou desde a escolha de overflow; refaça a seleção.');
+ }
  const before=inventorySnapshot(input),next=structuredClone(input);
  const blocked=blockedTargets(input,source.team,lookup),returned:string[]=[],destroyed:string[]=[];
  const usedChoices=new Set<string>();
@@ -223,7 +231,7 @@ export function applyRemoveBrainwashing(
    const selected=choices[action.uid];
    if(typeof selected!=='string'||!selected){
     return {duel:structuredClone(input),result:{...base,blockedUids:blocked,pendingChoice:{
-     returningUid:action.uid,choosingTeam:action.choosingTeam,choices:[...action.choices]
+     returningUid:action.uid,choosingTeam:action.choosingTeam,choices:[...action.choices],stateFingerprint:fingerprint
     }}};
    }
    if(!action.choices.includes(selected))throw new Error('Escolha de overflow inválida ou obsoleta.');
