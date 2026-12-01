@@ -38,6 +38,7 @@ export type UnhappyGirlPrepareResult=
 export type UnhappyGirlLockStatus=Readonly<{
  locked:boolean;activeSourceCount:number;canDeclareAttack:boolean;canManuallyChangePosition:boolean;
 }>;
+export type UnhappyGirlBattleProtection=Readonly<{preventDestruction:boolean;applyBattleDamage:true}>;
 type Receipt<T>={fingerprint:string;result:T};
 type ActiveLock=UnhappyGirlBattleLockPlan;
 
@@ -261,6 +262,11 @@ export function resolveUnhappyGirlBattleLock(session:UnhappyGirlBattleLockSessio
  assertConserved(before,hands,session.duel);assertSession(session);return result;
 }
 
+/** Battle protection never suppresses the ordinary battle-damage calculation. */
+export function getUnhappyGirlBattleProtection(session:UnhappyGirlBattleLockSession,sourceUid:string):UnhappyGirlBattleProtection{
+ return {preventDestruction:preventsUnhappyGirlBattleDestruction(session,sourceUid,'battle'),applyBattleDamage:true};
+}
+
 /** A lock follows the exact physical monster, not a replacement that reuses its UID after leaving. */
 export function getUnhappyGirlBattleLockStatus(session:UnhappyGirlBattleLockSession,targetUid:string):UnhappyGirlLockStatus{
  assertSession(session);assertText(targetUid,'UID de monstro bloqueado');
@@ -274,7 +280,8 @@ export function canUnhappyGirlTargetDeclareAttack(session:UnhappyGirlBattleLockS
 export function canUnhappyGirlTargetChangePosition(session:UnhappyGirlBattleLockSession,targetUid:string,
  byCardEffect=false):boolean{
  if(typeof byCardEffect!=='boolean')throw new Error('Origem da mudança de posição M748 inválida.');
- return byCardEffect||getUnhappyGirlBattleLockStatus(session,targetUid).canManuallyChangePosition;
+ const status=getUnhappyGirlBattleLockStatus(session,targetUid);
+ return byCardEffect||status.canManuallyChangePosition;
 }
 export function publicUnhappyGirlBattleLockResult(result:UnhappyGirlBattleLockResult){
  return {eventId:result.eventId,status:result.status,locked:result.locked,replayed:result.replayed,

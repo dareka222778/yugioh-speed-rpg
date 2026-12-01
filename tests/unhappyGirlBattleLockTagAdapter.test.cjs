@@ -99,6 +99,10 @@ scenario('The Unhappy Girl face-up em Ataque não é destruída em batalha',()=>
  const s=setup(),source=deploy(s,0,0,{id:fixture.source});
  assert.equal(adapter.preventsUnhappyGirlBattleDestruction(s,source.uid,'battle'),true);
 });
+scenario('a proteção mantém o cálculo de dano de batalha normal',()=>{
+ const s=setup(),source=deploy(s,0,0,{id:fixture.source});
+ assert.deepEqual(adapter.getUnhappyGirlBattleProtection(s,source.uid),{preventDestruction:true,applyBattleDamage:true});
+});
 scenario('a proteção não impede destruição por efeito de carta',()=>{
  const s=setup(),source=deploy(s,0,0,{id:fixture.source});
  assert.equal(adapter.preventsUnhappyGirlBattleDestruction(s,source.uid,'effect'),false);
@@ -364,6 +368,14 @@ scenario('regras rejeitam Deck Principal acima de trinta',()=>{
 scenario('quatro Monster Zones compartilhadas são rejeitadas',()=>{
  const s=setup(),cards=[fixture.source,fixture.target,fixture.other,fixture.other2];
  for(let i=0;i<4;i++)deploy(s,i%2===0?0:2,0,{id:cards[i]});
+ assert.throws(()=>adapter.getUnhappyGirlBattleLockStatus(s,'missing-uid'),/limite de zonas/);
+});
+scenario('quatro Spell/Trap Zones compartilhadas são rejeitadas',()=>{
+ const s=setup();
+ for(let i=0;i<4;i++){
+  const card=take(s.duel,0,trapIds[i]);
+  s.duel.core.players[0].backrow.push({...card,faceUp:false,setTurn:0,resolved:false});
+ }
  assert.throws(()=>adapter.getUnhappyGirlBattleLockStatus(s,'missing-uid'),/limite de zonas/);
 });
 scenario('sete cartas na mão são toleradas até a End Phase',()=>{

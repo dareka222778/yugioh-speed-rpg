@@ -20,7 +20,7 @@
   ],
   "behavior": {
     "minimumScenarios": 35,
-    "authoredScenarios": 45,
+    "authoredScenarios": 53,
     "battleProtection": "Prevents battle destruction only while the same physical source is face-up Attack and not negated; effect destruction remains unaffected.",
     "postBattleLock": "Locks only the opposing monster that completed a battle with the source; blocks attack declarations and manual position changes, but allows card-effect position changes.",
     "lifetime": "Source and target are bound by UID, zone and epoch; leaving and returning does not revive an old lock.",
