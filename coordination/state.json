@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "65452e135e8b953362494852fd5ee3ad985b9246",
-  "updatedAt": "2026-12-01T15:55:09-03:00",
+  "observedHead": "1ec00f310c5312a98854c08915361eeee48bf85d",
+  "updatedAt": "2026-12-01T16:00:00-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1865,6 +1865,27 @@
         ".github/workflows/m756-rivalry-of-warlords.yml"
       ],
       "scope": "Adapter isolado TagDuel clássico 2v2 para Rivalry of Warlords (90846359): restrição de um único Type por equipe compartilhada; escolhas independentes de Type ao resolver a Trap; envio dos monstros face-up incompatíveis ao Cemitério do proprietário físico; respeita imunidade a Trap, fichas pelo token ledger, face-down, limites 3+3 e restrição de Summon/Flip Summon. Sem catálogo, certificações, comandos, SQLite, dados persistentes, concessões ou produção."
+    },
+    {
+      "runId": "work-20261201T155843-0300-M757",
+      "mission": "M757",
+      "branch": "feat/work-m757-anti-spell-fragrance-20261201",
+      "state": "reserved-and-implementing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "sharedBaseHead": "1ec00f310c5312a98854c08915361eeee48bf85d",
+      "cardIds": [
+        "58921041"
+      ],
+      "reservedFiles": [
+        "src/antiSpellFragranceTagAdapter.ts",
+        "tests/antiSpellFragranceTagAdapter.test.cjs",
+        "docs/evidence/m757-anti-spell-fragrance.json",
+        "scripts/audit-anti-spell-fragrance-m757.cjs",
+        ".github/workflows/m757-anti-spell-fragrance.yml",
+        "coordination/runs/work-20261201T155843-0300-M757.json"
+      ],
+      "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção."
     }
   ],
   "handoffRequests": [
@@ -2643,6 +2664,25 @@
         "tests/controlChangeTagAdapter.test.cjs"
       ],
       "reason": "Coordenação para evitar sobreposição sem tocar nos arquivos reservados pelo M651; Remove Brainwashing ficará em adapter e testes próprios."
+    },
+    {
+      "requestId": "handoff-20261201T155843-M757",
+      "runId": "work-20261201T155843-0300-M757",
+      "mission": "M757",
+      "targetPR": 17,
+      "commentId": 7322167678,
+      "requestedAt": "2026-12-01T15:58:43-03:00",
+      "status": "requested-awaiting-explicit-release",
+      "files": [
+        "src/duelEngineCurrent.ts",
+        "src/continuousEffects.ts",
+        "src/effectRegistry.ts",
+        "src/cardMetadata.ts",
+        "src/effectDefinitions.ts",
+        "src/cardCertifications.ts",
+        "src/releasedCardIds.ts"
+      ],
+      "reason": "Integrar Anti-Spell Fragrance somente após adapter/CI e liberação explícita; nenhum arquivo central será alterado antes do handoff."
     }
   ],
   "notes": [
@@ -2657,7 +2697,8 @@
     "2026-12-01T10:12:00-03:00: M753 reservado por CAS no HEAD 1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7; ID 14318794 sem duplicação ou reserva conflitante.",
     "2026-12-01T14:41:41.306Z: M753 liberado ao auxiliar após CI focada verde (1 adapter comportamental verificado); npm test global 7404/7407 com três falhas M696 em PR #619; soak ainda em andamento. M754 reservado com CAS observado no HEAD 31d7c7675eefbdae9cd217a94d3875c287b79d2a; pacote Berserk Dragon/A Deal with Dark Ruler, sem sobreposição.",
     "2026-12-01T11:56:19-03:00: M755 reservado por CAS no HEAD 4edb7650a4d35973ae27c18a6a8e9cabba361dd8; Remove Brainwashing (94739788) e exceções de controle face-up confirmadas no banco oficial. Handoff central solicitado no PR #17 e coordenação M651 no PR #587; branch isolada criada.",
-    "2026-12-01T15:55:09-03:00: M756 reservado por CAS no HEAD 65452e135e8b953362494852fd5ee3ad985b9246; Rivalry of Warlords (90846359) ausente de metadata/certificações, reservas, branches e PRs. Escopo isolado; M755 segue ativo e seu CI focado 20/20 verde."
+    "2026-12-01T15:55:09-03:00: M756 reservado por CAS no HEAD 65452e135e8b953362494852fd5ee3ad985b9246; Rivalry of Warlords (90846359) ausente de metadata/certificações, reservas, branches e PRs. Escopo isolado; M755 segue ativo e seu CI focado 20/20 verde.",
+    "M757 preflight: cardCertifications.ts contém 959 certificados explícitos; releasedCardIds.ts contém 969 permissões, que não equivalem a certificação. Tratar 959 como contagem certificada até reconciliação."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -2773,43 +2814,44 @@
     ]
   },
   "nextExecution": {
-    "scheduledAt": "2026-12-01T13:30:00-03:00",
+    "scheduledAt": "2026-12-01T17:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
-    "task": "Retomar M755: validar adapter/CI focada, tratar regressão M696 somente após handoff e manter integração central bloqueada até liberação explícita."
+    "task": "Retomar M757: validar CI focada e avançar próxima família sem sobreposição; integração central somente após handoff explícito."
   },
   "currentWorkRun": {
     "schema": 1,
-    "runId": "work-20261201T115619-0300-M755",
-    "mission": "M755",
+    "runId": "work-20261201T155843-0300-M757",
+    "mission": "M757",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
-    "branch": "feat/work-m755-remove-brainwashing-tagduel-20261201",
-    "baseSha": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
-    "branchHeadSha": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
+    "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
+    "branch": "feat/work-m757-anti-spell-fragrance-20261201",
+    "baseSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
+    "branchHeadSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T11:56:19-03:00",
+    "startedAt": "2026-12-01T15:58:43-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/removeBrainwashingTagAdapter.ts",
-      "tests/removeBrainwashingTagAdapter.test.cjs",
-      "docs/evidence/m755-remove-brainwashing.json",
-      "scripts/audit-remove-brainwashing-m755.cjs",
-      ".github/workflows/m755-remove-brainwashing.yml"
+      "src/antiSpellFragranceTagAdapter.ts",
+      "tests/antiSpellFragranceTagAdapter.test.cjs",
+      "docs/evidence/m757-anti-spell-fragrance.json",
+      "scripts/audit-anti-spell-fragrance-m757.cjs",
+      ".github/workflows/m757-anti-spell-fragrance.yml",
+      "coordination/runs/work-20261201T155843-0300-M757.json"
     ],
     "cardIds": [
-      "94739788"
+      "58921041"
     ],
-    "scope": "Adapter isolado TagDuel clássico 2v2 para Remove Brainwashing (94739788/CID 5682): Trap Contínua sem alvo que devolve monstros ao time do proprietário físico (UID m0–m3) enquanto face-up; respeita imunidade a Trap, Blindly Loyal Goblin/Mataza face-up, tokens por owner do ledger, overflow em campo 3 zonas com escolha da equipe controladora e destruição ao GY físico. Sem alterar resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2821,7 +2863,7 @@
       "handCheck": "End Phase"
     },
     "counts": {
-      "engineCertifiedCards": 969,
+      "engineCertifiedCards": 959,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
       "inventoryGrants": 0
@@ -2831,14 +2873,14 @@
       "build": "pending",
       "focused": "pending",
       "audit": "pending",
-      "fullRegression": "not run",
+      "fullRegression": "not-run",
       "discordLive": false
     },
     "integration": {
       "adapterOnly": true,
       "centralResolverModified": false,
       "duelEngineCurrentModified": false,
-      "monsterEffectsModified": false,
+      "continuousEffectsModified": false,
       "cardMetadataModified": false,
       "cardCertificationsModified": false,
       "effectRegistryModified": false,
@@ -2853,40 +2895,33 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Solicitado handoff central no PR #17 (comentário 7315246798) e coordenação com M651 no PR #587 (comentário 7315247714). Nenhum arquivo reservado ou central será alterado antes de liberação explícita.",
-    "nextTask": "Implementar o adapter de Trap Contínua, plano de overflow e testes reais de TagDuel; depois typecheck/build/CI focada e regressão global.",
-    "nextWindow": "2026-12-01T13:30:00-03:00",
+    "handoff": "Solicitado no PR #17, comentário 7322167678, para os arquivos centrais necessários à futura integração. Aguardando liberação explícita; M661/M755/M756 e seus arquivos permanecem intocados.",
+    "nextTask": "Implementar o gate de Anti-Spell Fragrance e testes 2v2 para Spell da mão/Set, Set em turno próprio/adversário, negação, fonte removida e privacidade; executar typecheck/build/CI focada e auditoria.",
+    "nextWindow": "2026-12-01T17:30:00-03:00",
     "sources": [
       {
-        "id": "94739788",
-        "name": "Remove Brainwashing",
-        "konamiCid": 5682,
+        "id": "58921041",
+        "name": "Anti-Spell Fragrance",
+        "konamiCid": 5008,
         "kind": "Continuous Trap",
-        "firstTcgRelease": "2003-10-10",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5682&request_locale=en"
-      },
-      {
-        "id": "35215622",
-        "name": "Blindly Loyal Goblin",
-        "konamiCid": 5714,
-        "firstTcgRelease": "2003-12-01",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5714&request_locale=en"
-      },
-      {
-        "id": "22609617",
-        "name": "Mataza the Zapper",
-        "konamiCid": 5898,
-        "firstTcgRelease": "2004-03-01",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5898&request_locale=en"
+        "firstTcgRelease": "2003-11-18",
+        "officialEffect": "Both players must Set Spell Cards before activating them, and cannot activate them until their next turn after Setting them.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5008&ope=2&request_locale=en"
       }
     ],
     "blocksCompleted": [
-      "Preflight: shared HEAD 4edb7650a4d35973ae27c18a6a8e9cabba361dd8; coordination state read; M755 card ID absent from metadata, certificates, active reservations, branches and PRs.",
-      "Official Konami database verified Remove Brainwashing text/CID 5682 and TCG printing MFC-101 dated 2003-10-10; control-lock texts verified for Blindly Loyal Goblin and Mataza.",
-      "Cooperative handoff requested on PR #17 for central integration; coordination with M651 requested on PR #587. Reserved M754 and all third-party paths preserved.",
-      "Created isolated M755 branch from the observed shared HEAD."
+      "Preflight: shared HEAD 1ec00f310c5312a98854c08915361eeee48bf85d; branch, state, branches, PRs e CI reais inspecionados.",
+      "Anti-Spell Fragrance 58921041 ausente de metadata, certificados, allowlist e reservas; nenhuma branch/PR concorrente encontrada; primeiro lançamento TCG 2003-11-18 confirmado.",
+      "Contagem revalidada diretamente: cardCertifications.ts=959; releasedCardIds.ts=969. A allowlist não é certificação; 41 certificações faltam até 1.000.",
+      "M755 permanece em branch/PR #662 com CI focada verde; M756 tem reserva ativa P1 para 90846359, sem branch criada. Escopo M757 usa apenas caminhos próprios.",
+      "Handoff cooperativo para integração central solicitado no PR #17; nenhuma alteração central antes da liberação explícita."
     ],
-    "scopeReleasedToAuxiliary": []
+    "scopeReleasedToAuxiliary": [],
+    "limitations": [
+      "O adapter não certifica nem admite o passcode; novas certificações engine-v9 permanecem 0 até integração e testes do motor autorizados.",
+      "Sem comandos Discord, gateway ao vivo, alteração de SQLite/dados de jogadores, concessões, merge, deploy ou backup de produção nesta sessão.",
+      "A contagem explícita de certificados no HEAD observado é 959, embora a allowlist tenha 969 IDs e o corpo antigo da PR #12 informe 965."
+    ]
   },
   "preparedNextRun": {
     "schema": 1,
@@ -2956,36 +2991,37 @@
   },
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-20261201T115619-0300-M755",
-    "mission": "M755",
+    "runId": "work-20261201T155843-0300-M757",
+    "mission": "M757",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
-    "branch": "feat/work-m755-remove-brainwashing-tagduel-20261201",
-    "baseSha": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
-    "branchHeadSha": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
+    "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
+    "branch": "feat/work-m757-anti-spell-fragrance-20261201",
+    "baseSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
+    "branchHeadSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T11:56:19-03:00",
+    "startedAt": "2026-12-01T15:58:43-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/removeBrainwashingTagAdapter.ts",
-      "tests/removeBrainwashingTagAdapter.test.cjs",
-      "docs/evidence/m755-remove-brainwashing.json",
-      "scripts/audit-remove-brainwashing-m755.cjs",
-      ".github/workflows/m755-remove-brainwashing.yml"
+      "src/antiSpellFragranceTagAdapter.ts",
+      "tests/antiSpellFragranceTagAdapter.test.cjs",
+      "docs/evidence/m757-anti-spell-fragrance.json",
+      "scripts/audit-anti-spell-fragrance-m757.cjs",
+      ".github/workflows/m757-anti-spell-fragrance.yml",
+      "coordination/runs/work-20261201T155843-0300-M757.json"
     ],
     "cardIds": [
-      "94739788"
+      "58921041"
     ],
-    "scope": "Adapter isolado TagDuel clássico 2v2 para Remove Brainwashing (94739788/CID 5682): Trap Contínua sem alvo que devolve monstros ao time do proprietário físico (UID m0–m3) enquanto face-up; respeita imunidade a Trap, Blindly Loyal Goblin/Mataza face-up, tokens por owner do ledger, overflow em campo 3 zonas com escolha da equipe controladora e destruição ao GY físico. Sem alterar resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2997,7 +3033,7 @@
       "handCheck": "End Phase"
     },
     "counts": {
-      "engineCertifiedCards": 969,
+      "engineCertifiedCards": 959,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
       "inventoryGrants": 0
@@ -3007,14 +3043,14 @@
       "build": "pending",
       "focused": "pending",
       "audit": "pending",
-      "fullRegression": "not run",
+      "fullRegression": "not-run",
       "discordLive": false
     },
     "integration": {
       "adapterOnly": true,
       "centralResolverModified": false,
       "duelEngineCurrentModified": false,
-      "monsterEffectsModified": false,
+      "continuousEffectsModified": false,
       "cardMetadataModified": false,
       "cardCertificationsModified": false,
       "effectRegistryModified": false,
@@ -3029,40 +3065,33 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Solicitado handoff central no PR #17 (comentário 7315246798) e coordenação com M651 no PR #587 (comentário 7315247714). Nenhum arquivo reservado ou central será alterado antes de liberação explícita.",
-    "nextTask": "Implementar o adapter de Trap Contínua, plano de overflow e testes reais de TagDuel; depois typecheck/build/CI focada e regressão global.",
-    "nextWindow": "2026-12-01T13:30:00-03:00",
+    "handoff": "Solicitado no PR #17, comentário 7322167678, para os arquivos centrais necessários à futura integração. Aguardando liberação explícita; M661/M755/M756 e seus arquivos permanecem intocados.",
+    "nextTask": "Implementar o gate de Anti-Spell Fragrance e testes 2v2 para Spell da mão/Set, Set em turno próprio/adversário, negação, fonte removida e privacidade; executar typecheck/build/CI focada e auditoria.",
+    "nextWindow": "2026-12-01T17:30:00-03:00",
     "sources": [
       {
-        "id": "94739788",
-        "name": "Remove Brainwashing",
-        "konamiCid": 5682,
+        "id": "58921041",
+        "name": "Anti-Spell Fragrance",
+        "konamiCid": 5008,
         "kind": "Continuous Trap",
-        "firstTcgRelease": "2003-10-10",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5682&request_locale=en"
-      },
-      {
-        "id": "35215622",
-        "name": "Blindly Loyal Goblin",
-        "konamiCid": 5714,
-        "firstTcgRelease": "2003-12-01",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5714&request_locale=en"
-      },
-      {
-        "id": "22609617",
-        "name": "Mataza the Zapper",
-        "konamiCid": 5898,
-        "firstTcgRelease": "2004-03-01",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5898&request_locale=en"
+        "firstTcgRelease": "2003-11-18",
+        "officialEffect": "Both players must Set Spell Cards before activating them, and cannot activate them until their next turn after Setting them.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5008&ope=2&request_locale=en"
       }
     ],
     "blocksCompleted": [
-      "Preflight: shared HEAD 4edb7650a4d35973ae27c18a6a8e9cabba361dd8; coordination state read; M755 card ID absent from metadata, certificates, active reservations, branches and PRs.",
-      "Official Konami database verified Remove Brainwashing text/CID 5682 and TCG printing MFC-101 dated 2003-10-10; control-lock texts verified for Blindly Loyal Goblin and Mataza.",
-      "Cooperative handoff requested on PR #17 for central integration; coordination with M651 requested on PR #587. Reserved M754 and all third-party paths preserved.",
-      "Created isolated M755 branch from the observed shared HEAD."
+      "Preflight: shared HEAD 1ec00f310c5312a98854c08915361eeee48bf85d; branch, state, branches, PRs e CI reais inspecionados.",
+      "Anti-Spell Fragrance 58921041 ausente de metadata, certificados, allowlist e reservas; nenhuma branch/PR concorrente encontrada; primeiro lançamento TCG 2003-11-18 confirmado.",
+      "Contagem revalidada diretamente: cardCertifications.ts=959; releasedCardIds.ts=969. A allowlist não é certificação; 41 certificações faltam até 1.000.",
+      "M755 permanece em branch/PR #662 com CI focada verde; M756 tem reserva ativa P1 para 90846359, sem branch criada. Escopo M757 usa apenas caminhos próprios.",
+      "Handoff cooperativo para integração central solicitado no PR #17; nenhuma alteração central antes da liberação explícita."
     ],
-    "scopeReleasedToAuxiliary": []
+    "scopeReleasedToAuxiliary": [],
+    "limitations": [
+      "O adapter não certifica nem admite o passcode; novas certificações engine-v9 permanecem 0 até integração e testes do motor autorizados.",
+      "Sem comandos Discord, gateway ao vivo, alteração de SQLite/dados de jogadores, concessões, merge, deploy ou backup de produção nesta sessão.",
+      "A contagem explícita de certificados no HEAD observado é 959, embora a allowlist tenha 969 IDs e o corpo antigo da PR #12 informe 965."
+    ]
   },
   "workPrincipalRuns": [
     {
@@ -5669,6 +5698,110 @@
         "Created isolated M755 branch from the observed shared HEAD."
       ],
       "scopeReleasedToAuxiliary": []
+    },
+    {
+      "schema": 1,
+      "runId": "work-20261201T155843-0300-M757",
+      "mission": "M757",
+      "owner": "Work principal",
+      "priority": "P1",
+      "state": "reserved-and-implementing",
+      "repository": "dareka222778/yugioh-speed-rpg",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
+      "branch": "feat/work-m757-anti-spell-fragrance-20261201",
+      "baseSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
+      "branchHeadSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
+      "testedSha": null,
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-01T15:58:43-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "minimumWorkTargetMet": false,
+      "reservedFiles": [
+        "src/antiSpellFragranceTagAdapter.ts",
+        "tests/antiSpellFragranceTagAdapter.test.cjs",
+        "docs/evidence/m757-anti-spell-fragrance.json",
+        "scripts/audit-anti-spell-fragrance-m757.cjs",
+        ".github/workflows/m757-anti-spell-fragrance.yml",
+        "coordination/runs/work-20261201T155843-0300-M757.json"
+      ],
+      "cardIds": [
+        "58921041"
+      ],
+      "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "counts": {
+        "engineCertifiedCards": 959,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 0,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "typecheck": "pending",
+        "build": "pending",
+        "focused": "pending",
+        "audit": "pending",
+        "fullRegression": "not-run",
+        "discordLive": false
+      },
+      "integration": {
+        "adapterOnly": true,
+        "centralResolverModified": false,
+        "duelEngineCurrentModified": false,
+        "continuousEffectsModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "effectRegistryModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "pullRequest": null,
+      "handoff": "Solicitado no PR #17, comentário 7322167678, para os arquivos centrais necessários à futura integração. Aguardando liberação explícita; M661/M755/M756 e seus arquivos permanecem intocados.",
+      "nextTask": "Implementar o gate de Anti-Spell Fragrance e testes 2v2 para Spell da mão/Set, Set em turno próprio/adversário, negação, fonte removida e privacidade; executar typecheck/build/CI focada e auditoria.",
+      "nextWindow": "2026-12-01T17:30:00-03:00",
+      "sources": [
+        {
+          "id": "58921041",
+          "name": "Anti-Spell Fragrance",
+          "konamiCid": 5008,
+          "kind": "Continuous Trap",
+          "firstTcgRelease": "2003-11-18",
+          "officialEffect": "Both players must Set Spell Cards before activating them, and cannot activate them until their next turn after Setting them.",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5008&ope=2&request_locale=en"
+        }
+      ],
+      "blocksCompleted": [
+        "Preflight: shared HEAD 1ec00f310c5312a98854c08915361eeee48bf85d; branch, state, branches, PRs e CI reais inspecionados.",
+        "Anti-Spell Fragrance 58921041 ausente de metadata, certificados, allowlist e reservas; nenhuma branch/PR concorrente encontrada; primeiro lançamento TCG 2003-11-18 confirmado.",
+        "Contagem revalidada diretamente: cardCertifications.ts=959; releasedCardIds.ts=969. A allowlist não é certificação; 41 certificações faltam até 1.000.",
+        "M755 permanece em branch/PR #662 com CI focada verde; M756 tem reserva ativa P1 para 90846359, sem branch criada. Escopo M757 usa apenas caminhos próprios.",
+        "Handoff cooperativo para integração central solicitado no PR #17; nenhuma alteração central antes da liberação explícita."
+      ],
+      "scopeReleasedToAuxiliary": [],
+      "limitations": [
+        "O adapter não certifica nem admite o passcode; novas certificações engine-v9 permanecem 0 até integração e testes do motor autorizados.",
+        "Sem comandos Discord, gateway ao vivo, alteração de SQLite/dados de jogadores, concessões, merge, deploy ou backup de produção nesta sessão.",
+        "A contagem explícita de certificados no HEAD observado é 959, embora a allowlist tenha 969 IDs e o corpo antigo da PR #12 informe 965."
+      ]
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -5775,5 +5908,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "65452e135e8b953362494852fd5ee3ad985b9246"
+  "conditionalExpectedHead": "1ec00f310c5312a98854c08915361eeee48bf85d"
 }
