@@ -4,14 +4,14 @@
   "mission": "M760",
   "owner": "Work principal",
   "priority": "P1",
-  "state": "implementation-committed; focused CI pending",
+  "state": "focused CI green; PR draft published; full regression running",
   "repository": "dareka222778/yugioh-speed-rpg",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedHeadAtStart": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
   "branch": "feat/work-m760-attack-declaration-defense-20261201",
   "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
-  "branchHeadSha": null,
-  "testedSha": null,
+  "branchHeadSha": "653e21c69fc419af8fadedbd8d9ff29e0681597d",
+  "testedSha": "653e21c69fc419af8fadedbd8d9ff29e0681597d",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-12-01T16:48:10-03:00",
   "endedAt": null,
@@ -49,11 +49,11 @@
     "inventoryGrants": 0
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
-    "fullRegression": "not-run",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "20/20 passed",
+    "audit": "passed; 959 explicit certificates, 969 allowlist IDs, no admission, zero grants",
+    "fullRegression": "running separately; prior M696 failures are outside this scope",
     "discordLive": false
   },
   "integration": {
@@ -73,9 +73,14 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 665,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/665",
+    "draft": true,
+    "merged": false
+  },
   "handoff": "Integração central aguarda handoff explícito no PR #17; nenhum arquivo central será alterado.",
-  "nextTask": "Executar check/build, 20 cenários focados e auditoria; corrigir falhas; abrir PR draft após CI verde.",
+  "nextTask": "Acompanhar regressão integral separadamente; liberar reserva M760 ao auxiliar e registrar M761 como próxima família após finalizar a sessão.",
   "nextWindow": "2026-12-01T17:30:00-03:00",
   "sources": [
     {
@@ -115,7 +120,8 @@
     }
   ],
   "blocksCompleted": [
-    "Preflight: passcodes 36361633 e 98427577 ausentes de metadata/certificações e sem reservas ativas; CIDs oficiais 6278 e 7694 verificados."
+    "Preflight: passcodes 36361633 e 98427577 ausentes de metadata/certificações e sem reservas ativas; CIDs oficiais 6278 e 7694 verificados.",
+    "No SHA 653e21c: npm run check e build passaram; 20/20 cenários passaram; auditoria confirmou 959 certificados explícitos, 969 IDs de allowlist, dois passcodes não admitidos e zero concessões de inventário."
   ],
   "limitations": [
     "Os passcodes reais continuam fora do catálogo; fixtures Trap já habilitadas validam o contrato do adapter, não certificam as cartas no motor.",

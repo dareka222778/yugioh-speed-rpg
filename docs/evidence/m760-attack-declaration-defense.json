@@ -77,12 +77,12 @@
   "scenarioCount": 20,
   "verification": {
     "focusedScenarios": 20,
-    "focusedTestResult": "pending",
-    "typecheck": "pending",
-    "build": "pending",
-    "fullRegression": "not-run",
-    "audit": "pending",
-    "testedSha": null,
+    "focusedTestResult": "20/20 passed on 653e21c",
+    "typecheck": "passed",
+    "build": "passed",
+    "fullRegression": "running separately; unrelated M696 failures must not be attributed to M760",
+    "audit": "passed on SHA 653e21c",
+    "testedSha": "653e21c69fc419af8fadedbd8d9ff29e0681597d",
     "adapterBehaviorVerifiedCards": 0,
     "behaviorCertifiedCards": 0,
     "newEngineCertifiedCards": 0,
@@ -117,5 +117,11 @@
     "O host precisa registrar o evento resolvido de Threatening Roar e aplicar a transição de Scrap-Iron Scarecrow para face-down com setTurn do turno corrente.",
     "A negação por Jinzo/Royal Decree ou outro efeito precisa ser fornecida em negatedSourceUids até o handoff central.",
     "Sem integração ao resolver, comandos Discord, validação live, merge, deploy ou backup de produção."
-  ]
+  ],
+  "pr": {
+    "number": 665,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/665",
+    "draft": true,
+    "merged": false
+  }
 }
