@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8",
-  "updatedAt": "2026-12-01T14:56:19.000Z",
+  "observedHead": "65452e135e8b953362494852fd5ee3ad985b9246",
+  "updatedAt": "2026-12-01T15:55:09-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1845,6 +1845,26 @@
         "94739788"
       ],
       "scope": "Adapter isolado TagDuel clássico 2v2 para Remove Brainwashing (94739788/CID 5682): Trap Contínua sem alvo que devolve monstros ao time do proprietário físico (UID m0–m3) enquanto face-up; respeita imunidade a Trap, Blindly Loyal Goblin/Mataza face-up, tokens por owner do ledger, overflow em campo 3 zonas com escolha da equipe controladora e destruição ao GY físico. Sem alterar resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção."
+    },
+    {
+      "runId": "work-20261201T155500-0300-M756",
+      "mission": "M756",
+      "branch": "feat/work-m756-rivalry-of-warlords-tagduel-20261201",
+      "state": "reserved-and-preparing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "sharedBaseHead": "65452e135e8b953362494852fd5ee3ad985b9246",
+      "cardIds": [
+        "90846359"
+      ],
+      "reservedFiles": [
+        "src/rivalryOfWarlordsTagAdapter.ts",
+        "tests/rivalryOfWarlordsTagAdapter.test.cjs",
+        "docs/evidence/m756-rivalry-of-warlords.json",
+        "scripts/audit-rivalry-m756.cjs",
+        ".github/workflows/m756-rivalry-of-warlords.yml"
+      ],
+      "scope": "Adapter isolado TagDuel clássico 2v2 para Rivalry of Warlords (90846359): restrição de um único Type por equipe compartilhada; escolhas independentes de Type ao resolver a Trap; envio dos monstros face-up incompatíveis ao Cemitério do proprietário físico; respeita imunidade a Trap, fichas pelo token ledger, face-down, limites 3+3 e restrição de Summon/Flip Summon. Sem catálogo, certificações, comandos, SQLite, dados persistentes, concessões ou produção."
     }
   ],
   "handoffRequests": [
@@ -2636,7 +2656,8 @@
     "2026-12-01T10:53:13-03:00: M752 reservado com CAS sobre HEAD 8b4634cdb30c289164e802493398a29078a0cdee; arquivos e IDs disjuntos de M751 e das demais reservas ativas.",
     "2026-12-01T10:12:00-03:00: M753 reservado por CAS no HEAD 1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7; ID 14318794 sem duplicação ou reserva conflitante.",
     "2026-12-01T14:41:41.306Z: M753 liberado ao auxiliar após CI focada verde (1 adapter comportamental verificado); npm test global 7404/7407 com três falhas M696 em PR #619; soak ainda em andamento. M754 reservado com CAS observado no HEAD 31d7c7675eefbdae9cd217a94d3875c287b79d2a; pacote Berserk Dragon/A Deal with Dark Ruler, sem sobreposição.",
-    "2026-12-01T11:56:19-03:00: M755 reservado por CAS no HEAD 4edb7650a4d35973ae27c18a6a8e9cabba361dd8; Remove Brainwashing (94739788) e exceções de controle face-up confirmadas no banco oficial. Handoff central solicitado no PR #17 e coordenação M651 no PR #587; branch isolada criada."
+    "2026-12-01T11:56:19-03:00: M755 reservado por CAS no HEAD 4edb7650a4d35973ae27c18a6a8e9cabba361dd8; Remove Brainwashing (94739788) e exceções de controle face-up confirmadas no banco oficial. Handoff central solicitado no PR #17 e coordenação M651 no PR #587; branch isolada criada.",
+    "2026-12-01T15:55:09-03:00: M756 reservado por CAS no HEAD 65452e135e8b953362494852fd5ee3ad985b9246; Rivalry of Warlords (90846359) ausente de metadata/certificações, reservas, branches e PRs. Escopo isolado; M755 segue ativo e seu CI focado 20/20 verde."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -2867,7 +2888,72 @@
     ],
     "scopeReleasedToAuxiliary": []
   },
-  "preparedNextRun": null,
+  "preparedNextRun": {
+    "schema": 1,
+    "runId": "work-20261201T155500-0300-M756",
+    "mission": "M756",
+    "owner": "Work principal",
+    "priority": "P1",
+    "state": "reserved-and-preparing",
+    "repository": "dareka222778/yugioh-speed-rpg",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedHeadAtStart": "65452e135e8b953362494852fd5ee3ad985b9246",
+    "branch": "feat/work-m756-rivalry-of-warlords-tagduel-20261201",
+    "baseSha": "65452e135e8b953362494852fd5ee3ad985b9246",
+    "branchHeadSha": "65452e135e8b953362494852fd5ee3ad985b9246",
+    "testedSha": null,
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-12-01T15:55:09-03:00",
+    "endedAt": null,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
+    "minimumWorkTargetMet": false,
+    "reservedFiles": [
+      "src/rivalryOfWarlordsTagAdapter.ts",
+      "tests/rivalryOfWarlordsTagAdapter.test.cjs",
+      "docs/evidence/m756-rivalry-of-warlords.json",
+      "scripts/audit-rivalry-m756.cjs",
+      ".github/workflows/m756-rivalry-of-warlords.yml",
+      "coordination/runs/work-20261201T155500-0300-M756.json"
+    ],
+    "cardIds": [
+      "90846359"
+    ],
+    "scope": "Adapter isolado TagDuel clássico 2v2 para Rivalry of Warlords (90846359): restrição de um único Type por equipe compartilhada; escolhas independentes de Type ao resolver a Trap; envio dos monstros face-up incompatíveis ao Cemitério do proprietário físico; respeita imunidade a Trap, fichas pelo token ledger, face-down, limites 3+3 e restrição de Summon/Flip Summon. Sem catálogo, certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "counts": {
+      "engineCertifiedCards": 969,
+      "newEngineCertifiedCards": 0,
+      "adapterBehaviorVerifiedCards": 0,
+      "inventoryGrants": 0
+    },
+    "tests": {
+      "typecheck": "pending",
+      "build": "pending",
+      "focused": "pending",
+      "audit": "pending",
+      "fullRegression": "not run",
+      "discordLive": false
+    },
+    "production": {
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
+    },
+    "nextTask": "Implementar a família de restrição de Type de Rivalry of Warlords com escolhas por equipe, GY físico e validação de Summon/Flip Summon.",
+    "nextWindow": "2026-12-01T17:30:00-03:00"
+  },
   "workPrincipalRun": {
     "schema": 1,
     "runId": "work-20261201T115619-0300-M755",
@@ -5689,5 +5775,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "4edb7650a4d35973ae27c18a6a8e9cabba361dd8"
+  "conditionalExpectedHead": "65452e135e8b953362494852fd5ee3ad985b9246"
 }
