@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "5a84e97955f23ef967cfe853ced4ca61ec1b8767",
-  "updatedAt": "2026-12-01T19:31:53.559Z",
+  "observedHead": "fc66a946342dca2523e1920e0f30e8723007ba8a",
+  "updatedAt": "2026-12-01T19:34:44.177Z",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1870,7 +1870,7 @@
       "runId": "work-20261201T155843-0300-M757",
       "mission": "M757",
       "branch": "feat/work-m757-anti-spell-fragrance-20261201",
-      "state": "focused CI rerun running",
+      "state": "focused CI green; full regression pending",
       "priority": "P1",
       "conditionalHeadUpdate": true,
       "sharedBaseHead": "1ec00f310c5312a98854c08915361eeee48bf85d",
@@ -1886,7 +1886,7 @@
         "coordination/runs/work-20261201T155843-0300-M757.json"
       ],
       "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção.",
-      "headSha": "7e92b4dccc853680453f310575853f999cac2927"
+      "headSha": "2b65ceaaec882189236943c1b4a0c11ceb644481"
     },
     {
       "runId": "work-20261201T162029.4440300-M758",
@@ -2865,14 +2865,14 @@
     "mission": "M757",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "focused CI rerun running",
+    "state": "focused CI green; full regression pending",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
     "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
     "branch": "feat/work-m757-anti-spell-fragrance-20261201",
     "baseSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
-    "branchHeadSha": "7e92b4dccc853680453f310575853f999cac2927",
-    "testedSha": null,
+    "branchHeadSha": "2b65ceaaec882189236943c1b4a0c11ceb644481",
+    "testedSha": "5dbe289fbb0119c941dd267642258a89d8acf8cb",
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-01T15:58:43-03:00",
     "endedAt": null,
@@ -2909,11 +2909,11 @@
       "inventoryGrants": 0
     },
     "tests": {
-      "typecheck": "passed in prior CI",
-      "build": "passed in prior CI",
-      "focused": "queued/running on 7e92b4d",
-      "audit": "pending in same workflow",
-      "fullRegression": "running; prior baseline had unrelated M696 failures",
+      "typecheck": "passed",
+      "build": "passed",
+      "focused": "20/20 passed",
+      "audit": "passed on PR head SHA 5dbe289",
+      "fullRegression": "in progress; report separately",
       "discordLive": false
     },
     "integration": {
@@ -2936,7 +2936,7 @@
     },
     "pullRequest": null,
     "handoff": "Solicitado no PR #17, comentário 7322167678, para os arquivos centrais necessários à futura integração. Aguardando liberação explícita; M661/M755/M756 e seus arquivos permanecem intocados.",
-    "nextTask": "Aguardar focused CI M757; se verde, revisar auditoria e liberar reserva sem tocar M696/M758.",
+    "nextTask": "Aguardar resultado da regressão integral; se falhar apenas em M696, documentar como bloqueio externo, liberar M757 e preparar próxima família independente.",
     "nextWindow": "2026-12-01T17:30:00-03:00",
     "sources": [
       {
@@ -2962,7 +2962,7 @@
       "Sem comandos Discord, gateway ao vivo, alteração de SQLite/dados de jogadores, concessões, merge, deploy ou backup de produção nesta sessão.",
       "A contagem explícita de certificados no HEAD observado é 959, embora a allowlist tenha 969 IDs e o corpo antigo da PR #12 informe 965."
     ],
-    "lastCheckpoint": "Commit 7e92b4d corrigiu graveyard→grave e a ordem de validação física; CI focada em execução."
+    "lastCheckpoint": "5dbe289: check/build/20 tests/audit passed; commit 2b65ce records the checkpoint; full regression still running."
   },
   "preparedNextRun": {
     "schema": 1,
@@ -3036,14 +3036,14 @@
     "mission": "M757",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "focused CI rerun running",
+    "state": "focused CI green; full regression pending",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
     "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
     "branch": "feat/work-m757-anti-spell-fragrance-20261201",
     "baseSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
-    "branchHeadSha": "7e92b4dccc853680453f310575853f999cac2927",
-    "testedSha": null,
+    "branchHeadSha": "2b65ceaaec882189236943c1b4a0c11ceb644481",
+    "testedSha": "5dbe289fbb0119c941dd267642258a89d8acf8cb",
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-01T15:58:43-03:00",
     "endedAt": null,
@@ -3080,11 +3080,11 @@
       "inventoryGrants": 0
     },
     "tests": {
-      "typecheck": "passed in prior CI",
-      "build": "passed in prior CI",
-      "focused": "queued/running on 7e92b4d",
-      "audit": "pending in same workflow",
-      "fullRegression": "running; prior baseline had unrelated M696 failures",
+      "typecheck": "passed",
+      "build": "passed",
+      "focused": "20/20 passed",
+      "audit": "passed on PR head SHA 5dbe289",
+      "fullRegression": "in progress; report separately",
       "discordLive": false
     },
     "integration": {
@@ -3107,7 +3107,7 @@
     },
     "pullRequest": null,
     "handoff": "Solicitado no PR #17, comentário 7322167678, para os arquivos centrais necessários à futura integração. Aguardando liberação explícita; M661/M755/M756 e seus arquivos permanecem intocados.",
-    "nextTask": "Aguardar focused CI M757; se verde, revisar auditoria e liberar reserva sem tocar M696/M758.",
+    "nextTask": "Aguardar resultado da regressão integral; se falhar apenas em M696, documentar como bloqueio externo, liberar M757 e preparar próxima família independente.",
     "nextWindow": "2026-12-01T17:30:00-03:00",
     "sources": [
       {
@@ -3133,7 +3133,7 @@
       "Sem comandos Discord, gateway ao vivo, alteração de SQLite/dados de jogadores, concessões, merge, deploy ou backup de produção nesta sessão.",
       "A contagem explícita de certificados no HEAD observado é 959, embora a allowlist tenha 969 IDs e o corpo antigo da PR #12 informe 965."
     ],
-    "lastCheckpoint": "Commit 7e92b4d corrigiu graveyard→grave e a ordem de validação física; CI focada em execução."
+    "lastCheckpoint": "5dbe289: check/build/20 tests/audit passed; commit 2b65ce records the checkpoint; full regression still running."
   },
   "workPrincipalRuns": [
     {
@@ -6052,5 +6052,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "5a84e97955f23ef967cfe853ced4ca61ec1b8767"
+  "conditionalExpectedHead": "fc66a946342dca2523e1920e0f30e8723007ba8a"
 }
