@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "runId": "work-20261201T105313-0300-M752",
+  "mission": "M752",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "reserved-and-implementing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "8b4634cdb30c289164e802493398a29078a0cdee",
+  "branch": "feat/work-m752-coinflip-risk-tagduel-20261201",
+  "baseSha": "8b4634cdb30c289164e802493398a29078a0cdee",
+  "branchHeadSha": "8b4634cdb30c289164e802493398a29078a0cdee",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T10:53:13-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/coinFlipRiskTagAdapter.ts",
+    "tests/coinFlipRiskTagAdapter.test.cjs",
+    "docs/evidence/m752-coin-flip-risk.json",
+    "scripts/audit-coin-flip-risk-m752.cjs",
+    ".github/workflows/m752-coin-flip-risk.yml",
+    "coordination/runs/work-20261201T105313-0300-M752.json"
+  ],
+  "cardIds": [
+    "71625222",
+    "94773007"
+  ],
+  "scope": "Adapter isolado TagDuel clássico 2v2 para Time Wizard (71625222/CID 4022) e Jirai Gumo (94773007/CID 4373): resolução determinística de coin toss; Time Wizard destrói o campo da equipe adversária se a chamada estiver correta, ou o máximo possível do próprio campo e causa dano de metade do ATK face-up destruído se errar; Jirai Gumo perde metade dos LP da equipe (não dano) se errar, mantendo o ataque. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "PR #17 segue com pedidos cooperativos pendentes e sem liberação explícita dos arquivos centrais; M752 é isolado e não conflita com M751. Nenhuma edição central, certificação ou deploy será feita antes da transferência.",
+  "nextTask": "Implementar os dois efeitos com coin toss injetado/determinístico, regras de equipe 2v2, proteção contra replay, 40+ cenários, auditoria e CI focada; depois revisar HEAD e coordenação para escolher a próxima família sem sobreposição.",
+  "nextWindow": "2026-12-01T13:30:00-03:00",
+  "sources": [
+    {
+      "id": "71625222",
+      "name": "Time Wizard",
+      "konamiCid": 4022,
+      "attribute": "LIGHT",
+      "race": "Spellcaster",
+      "level": 2,
+      "atk": 500,
+      "def": 400,
+      "firstTcgRelease": "2002-06-26",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4022&ope=2&request_locale=en"
+    },
+    {
+      "id": "94773007",
+      "name": "Jirai Gumo",
+      "konamiCid": 4373,
+      "attribute": "EARTH",
+      "race": "Insect",
+      "level": 4,
+      "atk": 2200,
+      "def": 100,
+      "firstTcgRelease": "2002-06-26",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4373&ope=2&request_locale=en"
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: HEAD compartilhado 8b4634cdb30c289164e802493398a29078a0cdee confirmado; branch, PRs, coordenação e CI lidos.",
+    "Time Wizard e Jirai Gumo: IDs ausentes de cardMetadata/cardCertifications e sem reserva ativa, branch ou PR concorrente; ambos elegíveis pelo primeiro lançamento TCG em 2002-06-26.",
+    "CI/Discord/produção não presumidos; adapter permanece isolado até integração autorizada."
+  ],
+  "scopeReleasedToAuxiliary": [],
+  "limitations": [
+    "A certificação engine-v9 permanece em 969; a frente central está bloqueada por handoff explícito ainda não concedido no PR #17.",
+    "Nenhum teste foi executado nesta etapa de reserva; a validação ocorrerá na branch isolada via CI.",
+    "Discord live, merge e deploy não estão autorizados nem executados."
+  ]
+}
