@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "runId": "work-202612012054-0300-M762",
+  "mission": "M762",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "reserved-and-implementing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
+  "branch": "feat/work-m762-lp-fusion-summon-tag-20261201",
+  "baseSha": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
+  "branchHeadSha": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T20:54:53-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/lpFusionSummonTagAdapter.ts",
+    "tests/lpFusionSummonTagAdapter.test.cjs",
+    "docs/evidence/m762-lp-fusion-summon.json",
+    "scripts/audit-lp-fusion-summon-m762.cjs",
+    ".github/workflows/m762-lp-fusion-summon.yml",
+    "coordination/runs/work-202612012054-0300-M762.json"
+  ],
+  "cardIds": [
+    "34206604",
+    "14644902"
+  ],
+  "scope": "Família de Fusion summons via efeitos/custos: Magical Scientist (34206604/CID 5657) paga 1000 LP compartilhados para Special Summon de Fusion Level 6 ou menor do Extra Deck do assento físico ativo; não pode atacar diretamente e retorna ao Extra Deck no End Phase. Summoner of Illusions (14644902/CID 5249) resolve FLIP, tributa um outro monstro da equipe e Special Summon um Fusion do Extra Deck do assento físico ativo, destruído no End Phase. Binding UID/epoch para cleanup, zona 3+3, Extra 5, Main Deck 20–30, mão 6 apenas na End Phase, sem grants.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Sem conflito de arquivos com M728: Cyber-Stein (69015963) foi excluído deste escopo e sua reserva permanece intacta. Integração central continua pendente de handoff explícito no PR #17.",
+  "nextTask": "Implementar decisões read-only para pagamento de 1000 LP, tributo em campo compartilhado, escolha apenas do Extra Deck do assento ativo, Fusion Level <=6 no Scientist e retorno/destruição End Phase com UID/epoch.",
+  "nextWindow": "2026-12-01T22:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5657&ope=2&request_locale=en",
+      "supports": [
+        "Magical Scientist identity",
+        "CID 5657",
+        "official TCG effect text",
+        "TCG first print 2003-10-10"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5249&ope=2&request_locale=en",
+      "supports": [
+        "Summoner of Illusions identity",
+        "CID 5249",
+        "official effect text",
+        "TCG first print 2003-03-01"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "passcodes 34206604 and 14644902",
+        "TCG dates within 2004-09-30 cutoff"
+      ]
+    }
+  ],
+  "excludedCards": [
+    {
+      "name": "Cyber-Stein",
+      "id": "69015963",
+      "reason": "TCG first print 2005-07-22 is outside the 2004-09-30 historical cutoff; M728 reservation preserved and not touched."
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: Magical Scientist e Summoner of Illusions estão ausentes de metadata, effect definitions, registry, certificações, allowlist, branches, PRs e reservas. Fontes oficiais CID 5657/5249 e datas TCG 2003-10-10/2003-03-01 confirmadas."
+  ],
+  "limitations": [
+    "Os dois passcodes reais continuam fora do catálogo; testes usarão fixtures habilitadas e não certificarão os passcodes.",
+    "Sem integração ao resolver central, comandos Discord, validação live, merge ou deploy."
+  ]
+}

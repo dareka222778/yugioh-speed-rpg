@@ -4,18 +4,18 @@
   "mission": "M761",
   "owner": "Work principal",
   "priority": "P1",
-  "state": "reserved-and-implementing",
+  "state": "released-to-auxiliary; focused CI green; broad regression blocked by M696",
   "repository": "dareka222778/yugioh-speed-rpg",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedHeadAtStart": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
   "branch": "feat/work-m761-sasuke-samurai-effects-20261201",
   "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
-  "branchHeadSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
-  "testedSha": null,
+  "branchHeadSha": "a4ceb62b4b557e5265fcb9c2dc270c884303e98e",
+  "testedSha": "a4ceb62b4b557e5265fcb9c2dc270c884303e98e",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-12-01T20:40:42-03:00",
-  "endedAt": null,
-  "effectiveWorkMinutes": 0,
+  "endedAt": "2026-12-01T20:54:53-03:00",
+  "effectiveWorkMinutes": 15,
   "effectiveWorkMeasured": false,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
@@ -47,15 +47,15 @@
     "releasedAllowlistIds": 969,
     "newEngineCertifiedCards": 0,
     "adapterBehaviorVerifiedCards": 0,
-    "adapterBehaviorScenarios": 0,
+    "adapterBehaviorScenarios": 42,
     "inventoryGrants": 0
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
-    "fullRegression": "not-run",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "42/42 passed",
+    "audit": "passed; 959 explicit certificates, 969 allowlist IDs, both passcodes remain absent",
+    "fullRegression": "7424/7427; exactly 3 M696 failures in tests/ragingFlameSpriteTagAdapter.test.cjs",
     "discordLive": false
   },
   "integration": {
@@ -74,9 +74,17 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 666,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/666",
+    "draft": true,
+    "merged": false,
+    "mergeable": true,
+    "headSha": "a4ceb62b4b557e5265fcb9c2dc270c884303e98e",
+    "baseSha": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425"
+  },
   "handoff": "Integração central permanece pendente de transferência explícita no PR #17; nenhum arquivo central será alterado.",
-  "nextTask": "Implementar as duas políticas com eventos Damage Step/Spell-Trap activation e testes de custo/epoch/turno; executar check, build, 30+ cenários e auditoria.",
+  "nextTask": "M762: implementar Magical Scientist e Summoner of Illusions com Extra Deck do assento físico ativo, custo LP/tributo, Fusion Level <=6, restrição de ataque direto, cleanup End Phase por UID/epoch e testes 2v2.",
   "nextWindow": "2026-12-01T22:30:00-03:00",
   "sources": [
     {
@@ -115,10 +123,20 @@
     }
   ],
   "blocksCompleted": [
-    "Preflight: ambos passcodes ausentes de metadata, definições, registry, certificados e allowlist; sem reserva, branch ou PR conflitante. Fontes oficiais Konami CID 5412/5764 verificadas."
+    "Preflight: ambos passcodes ausentes de metadata, definições, registry, certificados e allowlist; sem reserva, branch ou PR conflitante. Fontes oficiais Konami CID 5412/5764 verificadas.",
+    "Implementados adapters read-only para Sasuke Samurai e Sasuke Samurai #2; 42 cenários cobrem Damage Step, face-down Defense, UID/epoch, Main Phase, 800 LP compartilhados, uso por cópia, lock Spell/Trap, negação, End Phase e 2v2.",
+    "npm run check e npm run build passaram; 42/42 testes focados passaram; auditoria confirmou 959 certificados, 969 allowlist, dois passcodes não admitidos e zero grants.",
+    "CI push e PR concluídas; full-regression 7424/7427, com três falhas M696 preexistentes. PR #666 atualizado e permanece draft/mergeable.",
+    "Reserva M761 liberada apenas para os seis caminhos próprios; nenhuma reserva de terceiro ou arquivo central foi alterado."
   ],
   "limitations": [
     "Os passcodes reais continuam fora do catálogo; fixtures habilitadas serão usadas para testar o contrato do adapter sem certificá-los.",
-    "Sem integração ao resolver, comandos Discord, validação live, merge ou deploy."
-  ]
+    "Sem integração ao resolver, comandos Discord, validação live, merge ou deploy.",
+    "A regressão ampla permanece bloqueada por três falhas na reserva M696: cartas físicas indisponíveis 54652250 e 86318356, mais uma expectativa de exceção no Extra Deck.",
+    "Sessão M761 teve aproximadamente 15 minutos ativos registrados; meta de 60 minutos não atingida."
+  ],
+  "workflowRuns": {
+    "push": 46773193498,
+    "pullRequest": 46773199711
+  }
 }
