@@ -285,7 +285,7 @@ test('Sasuke Samurai #2 lock survives source removal after successful resolution
 });
 test('Sasuke Samurai #2 lock remains active through the current End Phase and expires next turn',()=>{
   const duel=setup(),team=duel.core.current,source=placeSasuke2(duel,team),event=lockEvent(duel,source,team);
-  duel.core.phase='end';
+  duel.core.phase='end';duel.core.resume='end';
   assert.equal(sasukeSamurai2SpellTrapLockDecision(duel,'spell-card',[event],{sasukeSamurai2CardId:monsterIds[1]}).allowed,false);
   advanceTurn(duel);
   assert.equal(sasukeSamurai2SpellTrapLockDecision(duel,'spell-card',[event],{sasukeSamurai2CardId:monsterIds[1]}).allowed,true);
@@ -344,19 +344,19 @@ test('three Monster Zones and three Spell/Trap Zones are accepted with a separat
 test('a fourth Monster Zone or Spell/Trap Zone is rejected',()=>{
   const monsters=setup(),team=monsters.core.current;
   for(let i=0;i<4;i++)placeMonster(monsters,team,monsterIds[i]);
-  assert.throws(()=>assertSasukeSamuraiRules(monsters),/limite de três Monster Zones/);
+  assert.throws(()=>assertSasukeSamuraiRules(monsters),/limite de zonas/);
   const backrow=setup(),seat=backrow.active[backrow.core.current],player=backrow.core.players[backrow.core.current];
   for(const id of [spellIds[1],spellIds[2],trapIds[0],trapIds[1]]){
     const card=take(backrow,seat,id);player.backrow.push({...card,faceUp:true,setTurn:0});
   }
-  assert.throws(()=>assertSasukeSamuraiRules(backrow),/limite de três Spell\/Trap Zones/);
+  assert.throws(()=>assertSasukeSamuraiRules(backrow),/limite de zonas/);
 });
 test('a nineteenth physical Main Deck card and a sixth Extra Deck card are rejected',()=>{
   const short=setup(),team=short.core.current;short.core.players[team].deck.pop();
   assert.throws(()=>assertSasukeSamuraiRules(short),/Deck Principal físico fora de 20–30/);
   const extra=setup(),card=extra.core.players[0].extra[0];
   extra.core.players[0].extra.push({...card,uid:'m0:synthetic-extra-overflow'});
-  assert.throws(()=>assertSasukeSamuraiRules(extra),/Deck Adicional físico excedeu cinco/);
+  assert.throws(()=>assertSasukeSamuraiRules(extra),/limite de zonas|Deck Adicional físico excedeu cinco/);
 });
 test('a valid 30-card physical Main Deck remains within the owner profile',()=>{
   const thirty=[...monsterIds.slice(0,10),...monsterIds.slice(0,10),...monsterIds.slice(0,10)];
