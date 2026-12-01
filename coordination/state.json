@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "cc1694b7e9427c3139370bbb00bbc524e2d96a29",
-  "updatedAt": "2026-12-01T16:20:29.444-03:00",
+  "observedHead": "5a84e97955f23ef967cfe853ced4ca61ec1b8767",
+  "updatedAt": "2026-12-01T19:31:53.559Z",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1870,7 +1870,7 @@
       "runId": "work-20261201T155843-0300-M757",
       "mission": "M757",
       "branch": "feat/work-m757-anti-spell-fragrance-20261201",
-      "state": "reserved-and-implementing",
+      "state": "focused CI rerun running",
       "priority": "P1",
       "conditionalHeadUpdate": true,
       "sharedBaseHead": "1ec00f310c5312a98854c08915361eeee48bf85d",
@@ -1885,7 +1885,8 @@
         ".github/workflows/m757-anti-spell-fragrance.yml",
         "coordination/runs/work-20261201T155843-0300-M757.json"
       ],
-      "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção."
+      "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção.",
+      "headSha": "7e92b4dccc853680453f310575853f999cac2927"
     },
     {
       "runId": "work-20261201T162029.4440300-M758",
@@ -2864,13 +2865,13 @@
     "mission": "M757",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "reserved-and-implementing",
+    "state": "focused CI rerun running",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
     "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
     "branch": "feat/work-m757-anti-spell-fragrance-20261201",
     "baseSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
-    "branchHeadSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
+    "branchHeadSha": "7e92b4dccc853680453f310575853f999cac2927",
     "testedSha": null,
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-01T15:58:43-03:00",
@@ -2908,11 +2909,11 @@
       "inventoryGrants": 0
     },
     "tests": {
-      "typecheck": "pending",
-      "build": "pending",
-      "focused": "pending",
-      "audit": "pending",
-      "fullRegression": "not-run",
+      "typecheck": "passed in prior CI",
+      "build": "passed in prior CI",
+      "focused": "queued/running on 7e92b4d",
+      "audit": "pending in same workflow",
+      "fullRegression": "running; prior baseline had unrelated M696 failures",
       "discordLive": false
     },
     "integration": {
@@ -2935,7 +2936,7 @@
     },
     "pullRequest": null,
     "handoff": "Solicitado no PR #17, comentário 7322167678, para os arquivos centrais necessários à futura integração. Aguardando liberação explícita; M661/M755/M756 e seus arquivos permanecem intocados.",
-    "nextTask": "Implementar o gate de Anti-Spell Fragrance e testes 2v2 para Spell da mão/Set, Set em turno próprio/adversário, negação, fonte removida e privacidade; executar typecheck/build/CI focada e auditoria.",
+    "nextTask": "Aguardar focused CI M757; se verde, revisar auditoria e liberar reserva sem tocar M696/M758.",
     "nextWindow": "2026-12-01T17:30:00-03:00",
     "sources": [
       {
@@ -2960,7 +2961,8 @@
       "O adapter não certifica nem admite o passcode; novas certificações engine-v9 permanecem 0 até integração e testes do motor autorizados.",
       "Sem comandos Discord, gateway ao vivo, alteração de SQLite/dados de jogadores, concessões, merge, deploy ou backup de produção nesta sessão.",
       "A contagem explícita de certificados no HEAD observado é 959, embora a allowlist tenha 969 IDs e o corpo antigo da PR #12 informe 965."
-    ]
+    ],
+    "lastCheckpoint": "Commit 7e92b4d corrigiu graveyard→grave e a ordem de validação física; CI focada em execução."
   },
   "preparedNextRun": {
     "schema": 1,
@@ -3034,13 +3036,13 @@
     "mission": "M757",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "reserved-and-implementing",
+    "state": "focused CI rerun running",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
     "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
     "branch": "feat/work-m757-anti-spell-fragrance-20261201",
     "baseSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
-    "branchHeadSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
+    "branchHeadSha": "7e92b4dccc853680453f310575853f999cac2927",
     "testedSha": null,
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-01T15:58:43-03:00",
@@ -3078,11 +3080,11 @@
       "inventoryGrants": 0
     },
     "tests": {
-      "typecheck": "pending",
-      "build": "pending",
-      "focused": "pending",
-      "audit": "pending",
-      "fullRegression": "not-run",
+      "typecheck": "passed in prior CI",
+      "build": "passed in prior CI",
+      "focused": "queued/running on 7e92b4d",
+      "audit": "pending in same workflow",
+      "fullRegression": "running; prior baseline had unrelated M696 failures",
       "discordLive": false
     },
     "integration": {
@@ -3105,7 +3107,7 @@
     },
     "pullRequest": null,
     "handoff": "Solicitado no PR #17, comentário 7322167678, para os arquivos centrais necessários à futura integração. Aguardando liberação explícita; M661/M755/M756 e seus arquivos permanecem intocados.",
-    "nextTask": "Implementar o gate de Anti-Spell Fragrance e testes 2v2 para Spell da mão/Set, Set em turno próprio/adversário, negação, fonte removida e privacidade; executar typecheck/build/CI focada e auditoria.",
+    "nextTask": "Aguardar focused CI M757; se verde, revisar auditoria e liberar reserva sem tocar M696/M758.",
     "nextWindow": "2026-12-01T17:30:00-03:00",
     "sources": [
       {
@@ -3130,7 +3132,8 @@
       "O adapter não certifica nem admite o passcode; novas certificações engine-v9 permanecem 0 até integração e testes do motor autorizados.",
       "Sem comandos Discord, gateway ao vivo, alteração de SQLite/dados de jogadores, concessões, merge, deploy ou backup de produção nesta sessão.",
       "A contagem explícita de certificados no HEAD observado é 959, embora a allowlist tenha 969 IDs e o corpo antigo da PR #12 informe 965."
-    ]
+    ],
+    "lastCheckpoint": "Commit 7e92b4d corrigiu graveyard→grave e a ordem de validação física; CI focada em execução."
   },
   "workPrincipalRuns": [
     {
@@ -6049,5 +6052,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "cc1694b7e9427c3139370bbb00bbc524e2d96a29"
+  "conditionalExpectedHead": "5a84e97955f23ef967cfe853ced4ca61ec1b8767"
 }
