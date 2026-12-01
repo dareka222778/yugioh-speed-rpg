@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "fc66a946342dca2523e1920e0f30e8723007ba8a",
-  "updatedAt": "2026-12-01T19:34:44.177Z",
+  "observedHead": "d4e5cea2914f7a496fd0e7063b655633660c17df",
+  "updatedAt": "2026-12-01T19:37:55.557Z",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1867,28 +1867,6 @@
       "scope": "Adapter isolado TagDuel clássico 2v2 para Rivalry of Warlords (90846359): restrição de um único Type por equipe compartilhada; escolhas independentes de Type ao resolver a Trap; envio dos monstros face-up incompatíveis ao Cemitério do proprietário físico; respeita imunidade a Trap, fichas pelo token ledger, face-down, limites 3+3 e restrição de Summon/Flip Summon. Sem catálogo, certificações, comandos, SQLite, dados persistentes, concessões ou produção."
     },
     {
-      "runId": "work-20261201T155843-0300-M757",
-      "mission": "M757",
-      "branch": "feat/work-m757-anti-spell-fragrance-20261201",
-      "state": "focused CI green; full regression pending",
-      "priority": "P1",
-      "conditionalHeadUpdate": true,
-      "sharedBaseHead": "1ec00f310c5312a98854c08915361eeee48bf85d",
-      "cardIds": [
-        "58921041"
-      ],
-      "reservedFiles": [
-        "src/antiSpellFragranceTagAdapter.ts",
-        "tests/antiSpellFragranceTagAdapter.test.cjs",
-        "docs/evidence/m757-anti-spell-fragrance.json",
-        "scripts/audit-anti-spell-fragrance-m757.cjs",
-        ".github/workflows/m757-anti-spell-fragrance.yml",
-        "coordination/runs/work-20261201T155843-0300-M757.json"
-      ],
-      "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção.",
-      "headSha": "2b65ceaaec882189236943c1b4a0c11ceb644481"
-    },
-    {
       "runId": "work-20261201T162029.4440300-M758",
       "mission": "M758",
       "branch": "feat/work-m758-non-spellcasting-area-20261201",
@@ -1908,6 +1886,28 @@
         "coordination/runs/work-20261201T162029.4440300-M758.json"
       ],
       "scope": "Adapter isolado TagDuel clássico para Non-Spellcasting Area (23171610/CID 5735): determina, sem mutação, quando monstros face-up não-Efeito ficam imunes a efeitos de Magia. Distingue Normal, Fusion/Ritual não-Efeito, Effect Monsters, face-down, ambos os lados, fonte contínua ativa/negada/removida e preserva dados físicos e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem catálogo/certificação, resolver central, comandos, SQLite, concessões, Discord ou produção."
+    },
+    {
+      "runId": "work-202612011637-0300-M759",
+      "mission": "M759",
+      "owner": "Work principal",
+      "priority": "P1",
+      "state": "reserved-and-implementing",
+      "branch": "feat/work-m759-temporary-attack-locks-20261201",
+      "reservedFiles": [
+        "src/turnCountAttackLockTagAdapter.ts",
+        "tests/turnCountAttackLockTagAdapter.test.cjs",
+        "docs/evidence/m759-temporary-attack-locks.json",
+        "scripts/audit-temporary-attack-locks-m759.cjs",
+        ".github/workflows/m759-temporary-attack-locks.yml",
+        "coordination/runs/work-202612011637-0300-M759.json"
+      ],
+      "cardIds": [
+        "72302403",
+        "58775978"
+      ],
+      "scope": "Adapter isolado TagDuel clássico 2v2 para Swords of Revealing Light (72302403/CID 4354) e Nightmare's Steelcage (58775978/CID 5120): bloquear ataques conforme equipe controladora e duração em turnos da equipe adversária; Swords revela todos os monstros adversários se houver pelo menos um face-down na ativação; Steelcage impede ataques de todos os monstros. Considera múltiplas fontes, face-up/resolvida, remoção/negação, turnos alternados e expiração na End Phase; somente leitura, sem integração central, catálogo, certificações, comandos, SQLite, dados persistentes, concessões, Discord, merge ou deploy.",
+      "headSha": "d4e5cea2914f7a496fd0e7063b655633660c17df"
     }
   ],
   "handoffRequests": [
@@ -2738,145 +2738,27 @@
     "2026-12-01T11:56:19-03:00: M755 reservado por CAS no HEAD 4edb7650a4d35973ae27c18a6a8e9cabba361dd8; Remove Brainwashing (94739788) e exceções de controle face-up confirmadas no banco oficial. Handoff central solicitado no PR #17 e coordenação M651 no PR #587; branch isolada criada.",
     "2026-12-01T15:55:09-03:00: M756 reservado por CAS no HEAD 65452e135e8b953362494852fd5ee3ad985b9246; Rivalry of Warlords (90846359) ausente de metadata/certificações, reservas, branches e PRs. Escopo isolado; M755 segue ativo e seu CI focado 20/20 verde.",
     "M757 preflight: cardCertifications.ts contém 959 certificados explícitos; releasedCardIds.ts contém 969 permissões, que não equivalem a certificação. Tratar 959 como contagem certificada até reconciliação.",
-    "M758: Non-Spellcasting Area (23171610) reservado em branch isolada; passcode não está no catálogo/allowlist; integração aguarda handoff."
+    "M758: Non-Spellcasting Area (23171610) reservado em branch isolada; passcode não está no catálogo/allowlist; integração aguarda handoff.",
+    "M757 liberado: focused 20/20 e audit passaram no SHA 5dbe289; regressão integral encontrou três falhas M696 fora do escopo. PR #663 continua draft. M758 permanece ativo e intocado. M759 reservado para Swords of Revealing Light + Nightmare's Steelcage em branch própria."
   ],
   "lastWorkRun": {
-    "schema": 1,
-    "runId": "work-20261201T101200-0300-M753",
-    "mission": "M753",
-    "owner": "Work principal",
-    "priority": "P2",
-    "state": "released-to-auxiliary-awaiting-full-regression",
-    "repository": "dareka222778/yugioh-speed-rpg",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
-    "branch": "feat/work-m753-life-absorbing-machine-20261201",
-    "baseSha": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
-    "branchHeadSha": "ad0859a972b9304435e868df99e72a20c523a5fb",
-    "testedSha": "765c6d24e60abe16affdf9c191d71e0e5a484ebf",
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T10:12:00-03:00",
-    "endedAt": "2026-12-01T14:37:02.884Z",
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": false,
-    "minimumEffectiveWorkMinutes": 60,
-    "minimumWorkTargetMet": false,
-    "reservedFiles": [
-      "src/lifeAbsorbingMachineTagAdapter.ts",
-      "tests/lifeAbsorbingMachineTagAdapter.test.cjs",
-      "docs/evidence/m753-life-absorbing-machine.json",
-      "scripts/audit-life-absorbing-machine-m753.cjs",
-      ".github/workflows/m753-life-absorbing-machine.yml",
-      "coordination/runs/work-20261201T101200-0300-M753.json"
-    ],
-    "cardIds": [
-      "14318794"
-    ],
-    "scope": "Adapter isolado para Life Absorbing Machine (14318794/CID 5312): somar apenas custos de LP pagos no último turno da própria equipe, excluindo dano/perda/halving, e recuperar metade por custo durante a janela de Standby. Em TagDuel 2v2, a última vez da equipe é turno-2; o adaptador recebe ledger validado e não altera o resolver central.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
-    "counts": {
-      "engineCertifiedCards": 969,
-      "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 1,
-      "inventoryGrants": 0
-    },
-    "tests": {
-      "typecheck": "passed",
-      "build": "passed",
-      "focused": "passed",
-      "audit": "passed",
-      "fullRegression": "failed-unrelated-3-tests",
-      "extendedSoak": "in-progress",
-      "discordLive": false
-    },
-    "integration": {
-      "adapterOnly": true,
-      "centralResolverModified": false,
-      "duelEngineCurrentModified": false,
-      "monsterEffectsModified": false,
-      "cardMetadataModified": false,
-      "cardCertificationsModified": false,
-      "effectRegistryModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
-    "production": {
-      "discordLive": false,
-      "merge": false,
-      "deploy": false,
-      "backupVerified": false
-    },
-    "pullRequest": {
-      "number": 661,
-      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/661",
-      "state": "open",
-      "draft": true,
-      "mergeable": true
-    },
-    "handoff": "Solicitado no PR #17 para ledger/Standby central e no PR #619 para corrigir fixtures/guard Extra Deck do M696. Nenhum arquivo central ou reservado foi alterado.",
-    "nextTask": "Prosseguir no próximo lote independente de cartas não reservado; integrar M753 somente após handoff explícito do ledger de custos e janela de Standby.",
-    "nextWindow": "2026-12-01T13:30:00-03:00",
-    "sources": [
-      {
-        "id": "14318794",
-        "name": "Life Absorbing Machine",
-        "konamiCid": 5312,
-        "firstTcgRelease": "2003-06-06",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5312&ope=2&request_locale=en"
-      }
-    ],
-    "blocksCompleted": [
-      "M752 concluiu três adapters de coin flip em branch isolada; CI focada passou no SHA a3ebe8dab824f7a76a661c3821e1ef5e5606f1b1.",
-      "M753: card ID ausente de metadata/certificações e sem reserva ativa/PR concorrente; primeira aparição TCG em 2003-06-06 confirmada no banco oficial.",
-      "Implementado recibo idempotente por janela de Standby + UID da cópia; cópias distintas continuam acumulando.",
-      "Adicionados sete cenários: replay, duas cópias, turno adversário, recibos inválidos, overflow, fase e arredondamento individual.",
-      "CI focada, typecheck, build e auditoria passaram no SHA 765c6d24; 1 comportamento de adapter verificado.",
-      "PR draft #661 aberto; regressão global falhou em 3 testes externos ao M753; handoff solicitado no PR #619."
-    ],
-    "scopeReleasedToAuxiliary": [
-      "Monitorar o soak do PR #661 e a resposta de handoff nos PRs #17 e #619; não editar arquivos centrais sem liberação explícita."
-    ],
-    "limitations": [
-      "O adapter depende do ledger de custos fornecido pelo motor; não grava eventos nem integra o resolver central.",
-      "Nova certificação engine-v9 = 0 até integração e testes centrais autorizados.",
-      "Sem concessões de inventário, Discord live, merge ou deploy.",
-      "A meta de 60 minutos efetivos não foi medida nem atingida nesta execução; não contabilizar espera do CI como trabalho."
-    ]
-  },
-  "nextExecution": {
-    "scheduledAt": "2026-12-01T17:30:00-03:00",
-    "branch": "feat/rea-engine-recovery-20261026",
-    "status": "scheduled",
-    "task": "Retomar M757/M758, verificar CI focada e avançar próxima família sem sobreposição; integração central somente após handoff explícito."
-  },
-  "currentWorkRun": {
     "schema": 1,
     "runId": "work-20261201T155843-0300-M757",
     "mission": "M757",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "focused CI green; full regression pending",
+    "state": "completed-isolated-adapter; focused CI and audit green; full regression externally blocked by M696",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
     "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
     "branch": "feat/work-m757-anti-spell-fragrance-20261201",
-    "baseSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
-    "branchHeadSha": "2b65ceaaec882189236943c1b4a0c11ceb644481",
+    "baseSha": "cc1694b7e9427c3139370bbb00bbc524e2d96a29",
+    "branchHeadSha": "90c1283616abf95694e34ca845923256ea8e9c9a",
     "testedSha": "5dbe289fbb0119c941dd267642258a89d8acf8cb",
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-01T15:58:43-03:00",
-    "endedAt": null,
-    "effectiveWorkMinutes": 0,
+    "endedAt": "2026-12-01T16:36:43-03:00",
+    "effectiveWorkMinutes": 6,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
@@ -2913,13 +2795,134 @@
       "build": "passed",
       "focused": "20/20 passed",
       "audit": "passed on PR head SHA 5dbe289",
-      "fullRegression": "in progress; report separately",
+      "fullRegression": "failed only in 3 M696 Raging Flame Sprite tests; M757 focused suite remained green",
       "discordLive": false
     },
     "integration": {
       "adapterOnly": true,
       "centralResolverModified": false,
-      "duelEngineCurrentModified": false,
+      "continuousEffectsModified": false,
+      "cardMetadataModified": false,
+      "cardCertificationsModified": false,
+      "effectRegistryModified": false,
+      "commandsModified": false,
+      "sqliteModified": false,
+      "playerDataModified": false
+    },
+    "production": {
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
+    },
+    "pullRequest": {
+      "number": 663,
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/663",
+      "draft": true
+    },
+    "handoff": "Solicitado no PR #17 (comentário 7322167678) para futura integração central; aguardando liberação explícita e checkpoint/backup.",
+    "nextTask": "M759: desenvolver adapters isolados para Swords of Revealing Light (72302403) e Nightmare's Steelcage (58775978), duração por turnos da equipe adversária e bloqueio de ataque; não tocar em arquivos centrais sem handoff explícito.",
+    "nextWindow": "2026-12-01T17:30:00-03:00",
+    "blocksCompleted": [
+      "Preflight e contagem direta de certificados (959) versus allowlist (969).",
+      "Implementado adapter read-only com gate para Magias da mão, Set em turno próprio/adversário, Quick-Play e Field Spell.",
+      "Adicionados 20 cenários Node test: negação, remoção, múltiplas fontes, turnos 2v2, mão privada, conservação e limites do proprietário.",
+      "Criada auditoria de não-admissão e CI focada + regressão completa reportada separadamente.",
+      "CI encontrou quatro falhas focadas: Royal Decree ainda não está exposto pelo registry atual, remoção de fontes precisava preservar GY, fixture de mão 7 e espelhamento do Extra Deck. Corrigido por ledger explícito de fontes negadas e fixtures sem mutação de inventário.",
+      "Diagnóstico CI M757: 18/20 cenários focados passaram; falhas restantes eram um nome de zona incorreto no fixture (graveyard em vez de grave) e ordem de validação que deixava o core emitir erro genérico antes das regras físicas do adapter.",
+      "Reordenei a validação para aplicar primeiro Deck 20–30, Extra 5 e zonas 3+3 por assento físico, preservando assertTagDuel como validação integral final; corrigi o fixture de envio ao GY e a expectativa de erro de overflow.",
+      "A suíte focada M757 passou 20/20 no SHA 7e92b4d; auditoria falhou somente porque o checkout de pull_request usava o merge sintético e incluía mudanças de coordenação do branch base. Workflow alterado para testar/auditar o SHA real do PR; aguardando rerun.",
+      "No SHA 7e92b4d, npm run check e build passaram e a suíte focada passou 20/20.",
+      "O audit inicial falhou porque pull_request fazia checkout do merge sintético; ajustei o workflow para checkout do SHA real do PR.",
+      "No SHA 5dbe289, focused CI e audit de escopo/não-admissão passaram; o workflow M757 concluiu success.",
+      "A regressão integral falhou em exatamente 3 testes de tests/ragingFlameSpriteTagAdapter.test.cjs (M696): duas fixtures sem cartas físicas disponíveis e um limite de Extra Deck. Não alterei esse escopo reservado.",
+      "PR #663 permanece draft; nenhum merge, deploy, inventário, certificação nova ou validação live do Discord."
+    ],
+    "limitations": [
+      "Adapter isolado e somente de consulta: não altera resolver central, card registry, catálogo, certificações, allowlist, comandos Discord, SQLite ou dados persistentes.",
+      "O passcode real permanece fora do catálogo; os testes injetam a identidade mecânica por meio de um Trap fixture já habilitado. Isso verifica o contrato do adapter, não certifica a carta no motor.",
+      "O host deve fornecer setTeamAtSet quando um efeito Setar uma Magia por uma equipe diferente da equipe ativa no turno; sem histórico de setter persistido, o fallback infere o jogador do turno.",
+      "O adapter não decide janela geral de ativação, custos, Quick-Play timing ou legalidade de cadeia; isso continua no resolver central.",
+      "Sem validação live do Discord, merge, deploy ou backup de produção.",
+      "A execução deste ciclo durou aproximadamente 6 minutos de trabalho efetivo estimado; a meta de 60 minutos não foi atingida e não foi contada espera de CI.",
+      "O card passcode 58921041 permanece fora de metadata/certificações; portanto o adapter/teste não incrementa o total de cartas certificadas por comportamento."
+    ],
+    "scopeReleasedToAuxiliary": [
+      "src/antiSpellFragranceTagAdapter.ts",
+      "tests/antiSpellFragranceTagAdapter.test.cjs",
+      "docs/evidence/m757-anti-spell-fragrance.json",
+      "scripts/audit-anti-spell-fragrance-m757.cjs",
+      ".github/workflows/m757-anti-spell-fragrance.yml",
+      "coordination/runs/work-20261201T155843-0300-M757.json"
+    ]
+  },
+  "nextExecution": {
+    "scheduledAt": "2026-12-01T17:30:00-03:00",
+    "branch": "feat/rea-engine-recovery-20261026",
+    "status": "scheduled",
+    "task": "Continuar M759; validar CI focada e avançar próxima família sem sobreposição. M758 permanece reservado em branch própria; integração central somente após handoff explícito."
+  },
+  "currentWorkRun": {
+    "schema": 1,
+    "runId": "work-202612011637-0300-M759",
+    "mission": "M759",
+    "owner": "Work principal",
+    "priority": "P1",
+    "state": "reserved-and-implementing",
+    "repository": "dareka222778/yugioh-speed-rpg",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedHeadAtStart": "d4e5cea2914f7a496fd0e7063b655633660c17df",
+    "branch": "feat/work-m759-temporary-attack-locks-20261201",
+    "baseSha": "d4e5cea2914f7a496fd0e7063b655633660c17df",
+    "branchHeadSha": "d4e5cea2914f7a496fd0e7063b655633660c17df",
+    "testedSha": null,
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-12-01T16:37:55-03:00",
+    "endedAt": null,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
+    "minimumWorkTargetMet": false,
+    "reservedFiles": [
+      "src/turnCountAttackLockTagAdapter.ts",
+      "tests/turnCountAttackLockTagAdapter.test.cjs",
+      "docs/evidence/m759-temporary-attack-locks.json",
+      "scripts/audit-temporary-attack-locks-m759.cjs",
+      ".github/workflows/m759-temporary-attack-locks.yml",
+      "coordination/runs/work-202612011637-0300-M759.json"
+    ],
+    "cardIds": [
+      "72302403",
+      "58775978"
+    ],
+    "scope": "Adapter isolado TagDuel clássico 2v2 para Swords of Revealing Light (72302403/CID 4354) e Nightmare's Steelcage (58775978/CID 5120): bloquear ataques conforme equipe controladora e duração em turnos da equipe adversária; Swords revela todos os monstros adversários se houver pelo menos um face-down na ativação; Steelcage impede ataques de todos os monstros. Considera múltiplas fontes, face-up/resolvida, remoção/negação, turnos alternados e expiração na End Phase; somente leitura, sem integração central, catálogo, certificações, comandos, SQLite, dados persistentes, concessões, Discord, merge ou deploy.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "counts": {
+      "engineCertifiedCards": 959,
+      "newEngineCertifiedCards": 0,
+      "adapterBehaviorVerifiedCards": 0,
+      "inventoryGrants": 0
+    },
+    "tests": {
+      "typecheck": "pending",
+      "build": "pending",
+      "focused": "pending",
+      "audit": "pending",
+      "fullRegression": "not-run",
+      "discordLive": false
+    },
+    "integration": {
+      "adapterOnly": true,
+      "centralResolverModified": false,
       "continuousEffectsModified": false,
       "cardMetadataModified": false,
       "cardCertificationsModified": false,
@@ -2935,34 +2938,33 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Solicitado no PR #17, comentário 7322167678, para os arquivos centrais necessários à futura integração. Aguardando liberação explícita; M661/M755/M756 e seus arquivos permanecem intocados.",
-    "nextTask": "Aguardar resultado da regressão integral; se falhar apenas em M696, documentar como bloqueio externo, liberar M757 e preparar próxima família independente.",
+    "handoff": "Integração central continua aguardando handoff explícito no PR #17; nenhum arquivo central será alterado.",
+    "nextTask": "Implementar adapter de bloqueio de ataques por duração de turnos adversários; testar 2v2, expiração, fontes múltiplas, remoção/negação, revelação Swords, inventário privado e limites do proprietário; executar CI focada e auditoria.",
     "nextWindow": "2026-12-01T17:30:00-03:00",
     "sources": [
       {
-        "id": "58921041",
-        "name": "Anti-Spell Fragrance",
-        "konamiCid": 5008,
-        "kind": "Continuous Trap",
-        "firstTcgRelease": "2003-11-18",
-        "officialEffect": "Both players must Set Spell Cards before activating them, and cannot activate them until their next turn after Setting them.",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5008&ope=2&request_locale=en"
+        "id": "72302403",
+        "name": "Swords of Revealing Light",
+        "konamiCid": 4354,
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4354&ope=2&request_locale=en",
+        "passcodeSource": "https://www.yugiohcardguide.com/single/swords-of-revealing-light.html"
+      },
+      {
+        "id": "58775978",
+        "name": "Nightmare's Steelcage",
+        "konamiCid": 5120,
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5120&ope=2&request_locale=en",
+        "passcodeSource": "https://www.yugiohcardguide.com/single/nightmares-steelcage.html"
       }
     ],
     "blocksCompleted": [
-      "Preflight: shared HEAD 1ec00f310c5312a98854c08915361eeee48bf85d; branch, state, branches, PRs e CI reais inspecionados.",
-      "Anti-Spell Fragrance 58921041 ausente de metadata, certificados, allowlist e reservas; nenhuma branch/PR concorrente encontrada; primeiro lançamento TCG 2003-11-18 confirmado.",
-      "Contagem revalidada diretamente: cardCertifications.ts=959; releasedCardIds.ts=969. A allowlist não é certificação; 41 certificações faltam até 1.000.",
-      "M755 permanece em branch/PR #662 com CI focada verde; M756 tem reserva ativa P1 para 90846359, sem branch criada. Escopo M757 usa apenas caminhos próprios.",
-      "Handoff cooperativo para integração central solicitado no PR #17; nenhuma alteração central antes da liberação explícita."
+      "Preflight: ambos passcodes ausentes de metadata/certificações e sem reservas ativas; 959 certificados explícitos versus 969 IDs na allowlist."
     ],
-    "scopeReleasedToAuxiliary": [],
     "limitations": [
-      "O adapter não certifica nem admite o passcode; novas certificações engine-v9 permanecem 0 até integração e testes do motor autorizados.",
-      "Sem comandos Discord, gateway ao vivo, alteração de SQLite/dados de jogadores, concessões, merge, deploy ou backup de produção nesta sessão.",
-      "A contagem explícita de certificados no HEAD observado é 959, embora a allowlist tenha 969 IDs e o corpo antigo da PR #12 informe 965."
-    ],
-    "lastCheckpoint": "5dbe289: check/build/20 tests/audit passed; commit 2b65ce records the checkpoint; full regression still running."
+      "As cartas reais permanecem fora do catálogo; fixtures de cartas habilitadas serão usados para validar o contrato do adapter, sem certificação do motor.",
+      "O adapter não altera o resolver nem persiste activationTurn; o host precisará fornecer esse evento/turno para integração futura.",
+      "Sem validação live do Discord, merge, deploy ou backup de produção."
+    ]
   },
   "preparedNextRun": {
     "schema": 1,
@@ -3032,37 +3034,38 @@
   },
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-20261201T155843-0300-M757",
-    "mission": "M757",
+    "runId": "work-202612011637-0300-M759",
+    "mission": "M759",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "focused CI green; full regression pending",
+    "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
-    "branch": "feat/work-m757-anti-spell-fragrance-20261201",
-    "baseSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
-    "branchHeadSha": "2b65ceaaec882189236943c1b4a0c11ceb644481",
-    "testedSha": "5dbe289fbb0119c941dd267642258a89d8acf8cb",
+    "sharedHeadAtStart": "d4e5cea2914f7a496fd0e7063b655633660c17df",
+    "branch": "feat/work-m759-temporary-attack-locks-20261201",
+    "baseSha": "d4e5cea2914f7a496fd0e7063b655633660c17df",
+    "branchHeadSha": "d4e5cea2914f7a496fd0e7063b655633660c17df",
+    "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T15:58:43-03:00",
+    "startedAt": "2026-12-01T16:37:55-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/antiSpellFragranceTagAdapter.ts",
-      "tests/antiSpellFragranceTagAdapter.test.cjs",
-      "docs/evidence/m757-anti-spell-fragrance.json",
-      "scripts/audit-anti-spell-fragrance-m757.cjs",
-      ".github/workflows/m757-anti-spell-fragrance.yml",
-      "coordination/runs/work-20261201T155843-0300-M757.json"
+      "src/turnCountAttackLockTagAdapter.ts",
+      "tests/turnCountAttackLockTagAdapter.test.cjs",
+      "docs/evidence/m759-temporary-attack-locks.json",
+      "scripts/audit-temporary-attack-locks-m759.cjs",
+      ".github/workflows/m759-temporary-attack-locks.yml",
+      "coordination/runs/work-202612011637-0300-M759.json"
     ],
     "cardIds": [
-      "58921041"
+      "72302403",
+      "58775978"
     ],
-    "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção.",
+    "scope": "Adapter isolado TagDuel clássico 2v2 para Swords of Revealing Light (72302403/CID 4354) e Nightmare's Steelcage (58775978/CID 5120): bloquear ataques conforme equipe controladora e duração em turnos da equipe adversária; Swords revela todos os monstros adversários se houver pelo menos um face-down na ativação; Steelcage impede ataques de todos os monstros. Considera múltiplas fontes, face-up/resolvida, remoção/negação, turnos alternados e expiração na End Phase; somente leitura, sem integração central, catálogo, certificações, comandos, SQLite, dados persistentes, concessões, Discord, merge ou deploy.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3080,17 +3083,16 @@
       "inventoryGrants": 0
     },
     "tests": {
-      "typecheck": "passed",
-      "build": "passed",
-      "focused": "20/20 passed",
-      "audit": "passed on PR head SHA 5dbe289",
-      "fullRegression": "in progress; report separately",
+      "typecheck": "pending",
+      "build": "pending",
+      "focused": "pending",
+      "audit": "pending",
+      "fullRegression": "not-run",
       "discordLive": false
     },
     "integration": {
       "adapterOnly": true,
       "centralResolverModified": false,
-      "duelEngineCurrentModified": false,
       "continuousEffectsModified": false,
       "cardMetadataModified": false,
       "cardCertificationsModified": false,
@@ -3106,34 +3108,33 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Solicitado no PR #17, comentário 7322167678, para os arquivos centrais necessários à futura integração. Aguardando liberação explícita; M661/M755/M756 e seus arquivos permanecem intocados.",
-    "nextTask": "Aguardar resultado da regressão integral; se falhar apenas em M696, documentar como bloqueio externo, liberar M757 e preparar próxima família independente.",
+    "handoff": "Integração central continua aguardando handoff explícito no PR #17; nenhum arquivo central será alterado.",
+    "nextTask": "Implementar adapter de bloqueio de ataques por duração de turnos adversários; testar 2v2, expiração, fontes múltiplas, remoção/negação, revelação Swords, inventário privado e limites do proprietário; executar CI focada e auditoria.",
     "nextWindow": "2026-12-01T17:30:00-03:00",
     "sources": [
       {
-        "id": "58921041",
-        "name": "Anti-Spell Fragrance",
-        "konamiCid": 5008,
-        "kind": "Continuous Trap",
-        "firstTcgRelease": "2003-11-18",
-        "officialEffect": "Both players must Set Spell Cards before activating them, and cannot activate them until their next turn after Setting them.",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5008&ope=2&request_locale=en"
+        "id": "72302403",
+        "name": "Swords of Revealing Light",
+        "konamiCid": 4354,
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4354&ope=2&request_locale=en",
+        "passcodeSource": "https://www.yugiohcardguide.com/single/swords-of-revealing-light.html"
+      },
+      {
+        "id": "58775978",
+        "name": "Nightmare's Steelcage",
+        "konamiCid": 5120,
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5120&ope=2&request_locale=en",
+        "passcodeSource": "https://www.yugiohcardguide.com/single/nightmares-steelcage.html"
       }
     ],
     "blocksCompleted": [
-      "Preflight: shared HEAD 1ec00f310c5312a98854c08915361eeee48bf85d; branch, state, branches, PRs e CI reais inspecionados.",
-      "Anti-Spell Fragrance 58921041 ausente de metadata, certificados, allowlist e reservas; nenhuma branch/PR concorrente encontrada; primeiro lançamento TCG 2003-11-18 confirmado.",
-      "Contagem revalidada diretamente: cardCertifications.ts=959; releasedCardIds.ts=969. A allowlist não é certificação; 41 certificações faltam até 1.000.",
-      "M755 permanece em branch/PR #662 com CI focada verde; M756 tem reserva ativa P1 para 90846359, sem branch criada. Escopo M757 usa apenas caminhos próprios.",
-      "Handoff cooperativo para integração central solicitado no PR #17; nenhuma alteração central antes da liberação explícita."
+      "Preflight: ambos passcodes ausentes de metadata/certificações e sem reservas ativas; 959 certificados explícitos versus 969 IDs na allowlist."
     ],
-    "scopeReleasedToAuxiliary": [],
     "limitations": [
-      "O adapter não certifica nem admite o passcode; novas certificações engine-v9 permanecem 0 até integração e testes do motor autorizados.",
-      "Sem comandos Discord, gateway ao vivo, alteração de SQLite/dados de jogadores, concessões, merge, deploy ou backup de produção nesta sessão.",
-      "A contagem explícita de certificados no HEAD observado é 959, embora a allowlist tenha 969 IDs e o corpo antigo da PR #12 informe 965."
-    ],
-    "lastCheckpoint": "5dbe289: check/build/20 tests/audit passed; commit 2b65ce records the checkpoint; full regression still running."
+      "As cartas reais permanecem fora do catálogo; fixtures de cartas habilitadas serão usados para validar o contrato do adapter, sem certificação do motor.",
+      "O adapter não altera o resolver nem persiste activationTurn; o host precisará fornecer esse evento/turno para integração futura.",
+      "Sem validação live do Discord, merge, deploy ou backup de produção."
+    ]
   },
   "workPrincipalRuns": [
     {
@@ -5753,7 +5754,7 @@
       "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
       "branch": "feat/work-m757-anti-spell-fragrance-20261201",
       "baseSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
-      "branchHeadSha": "1ec00f310c5312a98854c08915361eeee48bf85d",
+      "branchHeadSha": "90c1283616abf95694e34ca845923256ea8e9c9a",
       "testedSha": null,
       "conditionalHeadUpdate": true,
       "startedAt": "2026-12-01T15:58:43-03:00",
@@ -5843,7 +5844,8 @@
         "O adapter não certifica nem admite o passcode; novas certificações engine-v9 permanecem 0 até integração e testes do motor autorizados.",
         "Sem comandos Discord, gateway ao vivo, alteração de SQLite/dados de jogadores, concessões, merge, deploy ou backup de produção nesta sessão.",
         "A contagem explícita de certificados no HEAD observado é 959, embora a allowlist tenha 969 IDs e o corpo antigo da PR #12 informe 965."
-      ]
+      ],
+      "status": "completed"
     },
     {
       "schema": 1,
@@ -5945,6 +5947,17 @@
         "O host deve passar os UIDs de fontes negadas (por exemplo, Imperial Order/Spell Canceller); a integração com o motor de negação de Magias aguarda M661/handoff.",
         "O adapter não resolve cadeias, custos, janelas de ativação ou a resolução de efeitos de Magia; somente expõe a política de imunidade.",
         "Sem validação live do Discord, merge, deploy ou backup de produção."
+      ]
+    },
+    {
+      "runId": "work-202612011637-0300-M759",
+      "mission": "M759",
+      "branch": "feat/work-m759-temporary-attack-locks-20261201",
+      "priority": "P1",
+      "status": "reserved-and-implementing",
+      "cardIds": [
+        "72302403",
+        "58775978"
       ]
     }
   ],
@@ -6052,5 +6065,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "fc66a946342dca2523e1920e0f30e8723007ba8a"
+  "conditionalExpectedHead": "d4e5cea2914f7a496fd0e7063b655633660c17df"
 }
