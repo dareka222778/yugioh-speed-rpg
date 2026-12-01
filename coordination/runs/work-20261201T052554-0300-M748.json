@@ -5,18 +5,18 @@
   "priority": "P1",
   "branch": "feat/work-m748-unhappy-girl-battle-lock-20261201",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "sharedBaseHead": "c2f2421e45ba5fe84ddb7eebbfe8a4029e6b6e7b",
-  "branchBaseHead": null,
-  "branchHeadSha": null,
-  "testedSha": null,
+  "sharedBaseHead": "04d9b70b8c1ad29b567f8f051601145e7aa32a66",
+  "branchBaseHead": "04d9b70b8c1ad29b567f8f051601145e7aa32a66",
+  "branchHeadSha": "1c6fc91df08369fee0b8db7f4cf192816bc1fa46",
+  "testedSha": "1c6fc91df08369fee0b8db7f4cf192816bc1fa46",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-12-01T05:25:54-03:00",
-  "endedAt": null,
-  "effectiveWorkMinutes": 0,
+  "endedAt": "2026-12-01T05:55:55-03:00",
+  "effectiveWorkMinutes": 16,
   "effectiveWorkMeasured": true,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
-  "state": "reserved-and-preparing",
+  "state": "completed-adapter-only; focused CI green; central handoff pending; full engine validation pending",
   "reservedFiles": [
     "src/unhappyGirlBattleLockTagAdapter.ts",
     "tests/unhappyGirlBattleLockTagAdapter.test.cjs",
@@ -42,15 +42,24 @@
   "counts": {
     "engineCertifiedCards": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
-    "inventoryGrants": 0
+    "adapterBehaviorVerifiedCards": 1,
+    "inventoryGrants": 0,
+    "explicitCertificationEntries": 969,
+    "enabledEngineCards": 969
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
-    "fullRegression": "not run",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": {
+      "tests": 53,
+      "pass": 53,
+      "fail": 0,
+      "workflowRun": 46610828569,
+      "workflowUrl": "https://github.com/dareka222778/yugioh-speed-rpg/actions/runs/46610828569",
+      "testedSha": "1c6fc91df08369fee0b8db7f4cf192816bc1fa46"
+    },
+    "audit": "passed",
+    "fullRegression": "pending; Engine validation workflow 46610827984 was in progress at checkpoint",
     "discordLive": false
   },
   "integration": {
@@ -70,9 +79,15 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
-  "handoff": "Escopo M748 sem sobreposição com M747 (Royal Command/Ryu Senshi), M745 (Amazoness/Reflect Bounder) ou reservas de terceiros. O handoff central permanece pendente no PR #17; o arquivo de testes M696 continua reservado e não será tocado.",
-  "nextTask": "Implementar o adapter de batalha de The Unhappy Girl, 35+ cenários, auditoria de invariantes e CI focada; abrir PR draft sem integração central.",
+  "pullRequest": {
+    "created": true,
+    "number": 657,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/657",
+    "draft": true,
+    "merge": false
+  },
+  "handoff": "Solicitada transferência cooperativa no PR #17 (comentário 7305985303) para src/duelEngineCurrent.ts, src/monsterEffects.ts, src/effectRegistry.ts, src/cardMetadata.ts, src/cardCertifications.ts, src/effectDefinitions.ts e src/releasedCardIds.ts. Sem liberação explícita, M748 permanece adapter-only; nenhum arquivo central será alterado.",
+  "nextTask": "M749: implementar Command Knight (10375182) — aura contínua +400 ATK para Warriors da equipe e proteção contra seleção como alvo de ataque quando houver outro monstro; adapter isolado, 30+ cenários e CI focada.",
   "sources": [
     {
       "id": "27618634",
@@ -89,14 +104,25 @@
     }
   ],
   "blocksCompleted": [
-    "HEAD real da branch compartilhada confirmado em c2f2421e45ba5fe84ddb7eebbfe8a4029e6b6e7b; coordination/state.json e checkpoint M745 conferidos.",
-    "M745: PR #656 aberto em draft; CI focada 59/59 e auditoria verdes; Engine validation falha em três fixtures de M696 reservado; extended-soak verde.",
-    "Contagem de certificações confirmada pelo artefato da CI M745: 969 explícitas; M745 adiciona 0 certificações e verifica 2 adapters.",
-    "ID 27618634 ausente de cardCertifications, cardMetadata, reservas ativas e PRs; M604 cobre apenas The Unhappy Maiden (51275027), sem duplicar o escopo.",
-    "Fonte oficial Konami: The Unhappy Girl, CID 5955, texto de proteção e restrição pós-batalha; lançamento TCG 2004-06-01."
+    "HEAD compartilhado real confirmado em 04d9b70b8c1ad29b567f8f051601145e7aa32a66; state e checkpoint M745 conferidos.",
+    "Adapter isolado M748 implementado para The Unhappy Girl (27618634), com proteção contra destruição por batalha, lock pós-batalha, exceção de mudança por efeito, UID/zone/epoch, negação e replays.",
+    "53/53 cenários passaram; typecheck, build e auditoria focada passaram no workflow 46610828569 (SHA 1c6fc91df08369fee0b8db7f4cf192816bc1fa46).",
+    "Auditoria confirmou 969 entradas explícitas e 969 cartas habilitadas; M748 acrescenta 0 certificações engine-v9 e verifica 1 adapter, sem concessões de inventário.",
+    "PR draft #657 aberto; merge/deploy e teste live do Discord não realizados.",
+    "Handoff cooperativo solicitado no PR #17, comentário 7305985303; aguarda liberação explícita dos arquivos centrais.",
+    "Engine validation 46610827984 permanecia em andamento; regressão completa ainda não foi declarada verde."
   ],
-  "scopeReleasedToAuxiliary": [],
+  "scopeReleasedToAuxiliary": [
+    "src/unhappyGirlBattleLockTagAdapter.ts",
+    "tests/unhappyGirlBattleLockTagAdapter.test.cjs",
+    "docs/evidence/m748-unhappy-girl-battle-lock.json",
+    "scripts/audit-unhappy-girl-m748.cjs",
+    ".github/workflows/m748-unhappy-girl-battle-lock.yml",
+    "coordination/runs/work-20261201T052554-0300-M748.json"
+  ],
   "nextExecution": {
-    "nextWorkWindow": "2026-12-01T10:30:00-03:00"
-  }
+    "nextWorkWindow": "2026-12-01T07:30:00-03:00"
+  },
+  "resumedAt": "2026-12-01T05:39:37-03:00",
+  "durationSeconds": 978
 }
