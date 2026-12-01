@@ -1,0 +1,41 @@
+name: M746 Nimble Momonga TagDuel adapter
+
+on:
+  push:
+    branches:
+      - feat/work-m746-nimble-momonga-20261201
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - "src/nimbleMomongaTagAdapter.ts"
+      - "tests/nimbleMomongaTagAdapter.test.cjs"
+      - "scripts/audit-nimble-momonga-m746.cjs"
+      - "docs/evidence/m746-nimble-momonga.json"
+      - ".github/workflows/m746-nimble-momonga.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  focused-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: TypeScript check
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Focused behavior suite
+        run: node --test tests/nimbleMomongaTagAdapter.test.cjs
+      - name: Certification and inventory audit
+        run: node scripts/audit-nimble-momonga-m746.cjs
