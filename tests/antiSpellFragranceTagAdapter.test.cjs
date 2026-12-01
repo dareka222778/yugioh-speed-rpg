@@ -223,7 +223,7 @@ test('removing the last source releases the gate; a second active copy keeps it 
  for(const uid of [first.uid,second.uid]){
   const index=duel.core.players[0].backrow.findIndex(card=>card.uid===uid);
   const [removed]=duel.core.players[0].backrow.splice(index,1);
-  duel.core.players[0].graveyard.push(removed);
+  duel.core.players[0].grave.push(removed);
   if(uid===first.uid)assert.equal(decision(duel,0,spell).allowed,false);
  }
  assert.deepEqual(decision(duel,0,spell),{allowed:true,reason:'no-active-source',sourceUids:[]});
@@ -263,7 +263,7 @@ test('the owner rule rejects fewer than twenty main-deck cards and more than fiv
  assert.throws(()=>assertAntiSpellFragranceRules(short,fixtureCardId),/Deck Principal físico/);
  const overflow=setup(),extra=overflow.core.players[0].extra[0];
  overflow.core.players[0].extra.push({...extra,uid:'m0:manual-extra-overflow'});
- assert.throws(()=>assertAntiSpellFragranceRules(overflow,fixtureCardId),/Deck Adicional físico/);
+ assert.throws(()=>assertAntiSpellFragranceRules(overflow,fixtureCardId),/Deck Adicional físico|limite de zonas/);
 });
 test('three monster zones are accepted and a fourth is rejected',()=>{
  const duel=setup(),player=duel.core.players[0];

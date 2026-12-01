@@ -39,8 +39,7 @@ function assertCardId(value:string):void{
 }
 function assertClassic(duel:TagDuel):void{
  if(!duel||duel.mode!=='tag-classic')throw new Error('O adapter exige TagDuel clássico.');
- assertTagDuel(duel);
- if(!duel.core.teamRotation||duel.core.players.length!==2||duel.members.length!==4||duel.active.length!==2)throw new Error('Estrutura física TagDuel incompleta.');
+ if(!duel.core?.teamRotation||!Array.isArray(duel.core.players)||duel.core.players.length!==2||!Array.isArray(duel.members)||duel.members.length!==4||!Array.isArray(duel.active)||duel.active.length!==2||!duel.reserves)throw new Error('Estrutura física TagDuel incompleta.');
 }
 export function assertAntiSpellFragranceRules(duel:TagDuel,cardId=ANTI_SPELL_FRAGRANCE_ID):void{
  assertCardId(cardId);
@@ -67,6 +66,9 @@ export function assertAntiSpellFragranceRules(duel:TagDuel,cardId=ANTI_SPELL_FRA
   if(player.monsters.length>RULES_PROFILE.monsterZones)throw new Error('Limite de três Monster Zones excedido.');
   if(player.backrow.length>RULES_PROFILE.spellTrapZones)throw new Error('Limite de três Spell/Trap Zones excedido.');
  }
+ // Run full core integrity after the adapter-specific physical-seat checks so
+ // deck/Extra/zone violations retain precise owner-rule diagnostics.
+ assertTagDuel(duel);
  // Hands may exceed six during a turn; the hand check remains exclusive to the End Phase.
 }
 function assertActorSeat(duel:TagDuel,actorSeat:number):Team{
