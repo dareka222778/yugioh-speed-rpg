@@ -1,0 +1,85 @@
+{
+  "mission": "M746",
+  "runId": "work-20261201T012920-0300-M746",
+  "priority": "P1",
+  "branch": "feat/work-m746-nimble-momonga-20261201",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+  "conditionalHeadUpdate": true,
+  "card": {
+    "id": "22567609",
+    "name": "Nimble Momonga",
+    "konamiCid": 4922,
+    "attribute": "EARTH",
+    "race": "Beast",
+    "level": 2,
+    "atk": 1000,
+    "def": 100,
+    "firstTcgRelease": "2002-09-16",
+    "firstOcgRelease": "2002-10-24",
+    "effect": "If this card is destroyed by battle and sent to the GY: Gain 1000 LP, then you can Special Summon any number of 'Nimble Momongas' from your Deck in face-down Defense Position.",
+    "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4922&ope=2&request_locale=en",
+    "secondarySource": "https://www.yugiohcardguide.com/single/nimble-momonga.html"
+  },
+  "scope": "isolated-adapter-only",
+  "behavior": {
+    "mandatoryTrigger": "Battle destruction followed by sending this physical instance to the controller team's shared GY",
+    "lifePoints": "Gain 1000 LP once on successful resolution; LP is shared by the team",
+    "optionalSummon": "Choose any number of copies from the active controller's private Deck and Special Summon face-down in Defense Position",
+    "zoneCapacity": "Never exceed the three shared Monster Zones; LP gain still resolves when no zone is free",
+    "ownership": "Preserve physical UID/owner seat; summoned cards come only from the active controller's Deck",
+    "negation": "Activation/effect negation prevents both LP gain and summons",
+    "replay": "Event/battle/UID ledger prevents duplicate LP gain or repeated summons",
+    "privacy": "Public result exposes only status, LP gained and summon count; no private UIDs or Deck/hand contents"
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "scenarioTarget": 30,
+    "focused": "pending-ci",
+    "typecheck": "pending-ci",
+    "build": "pending-ci",
+    "audit": "pending-ci",
+    "fullRegression": "not run; shared HEAD has an unrelated M696 failure in tests/ragingFlameSpriteTagAdapter.test.cjs",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "handoff": "M745 remains active on its reserved battle-LP adapter files; this run uses a distinct card ID and paths. Central integration remains gated by explicit owner release on PR #17. No third-party reservation was changed.",
+  "nextTask": "Run focused CI, fix any M746-only failures, then open a draft PR and request explicit central-file handoff only if the adapter passes.",
+  "inventoryGrants": 0,
+  "notes": [
+    "The card is not present in the observed cardCertifications.ts baseline and is not enabled by this adapter.",
+    "Importing card metadata or passing adapter tests does not certify the card in engine-v9.",
+    "The adapter does not change commands, player data, SQLite, collections or production."
+  ]
+}
