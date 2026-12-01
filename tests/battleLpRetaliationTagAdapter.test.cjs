@@ -20,11 +20,12 @@ function unique(kind,count){
   seen.add(name);return true;
  }).slice(0,count);
 }
-const monsterIds=unique('monster',8),spellIds=unique('spell',6),trapIds=unique('trap',6);
-const fieldIds=enabled.filter(id=>getDuelCard(id)?.kind==='spell'&&getDuelCard(id)?.field);
-if(fieldIds.length)spellIds[0]=fieldIds[0];
+const monsterIds=unique('monster',8),trapIds=unique('trap',6);
+const fieldId=enabled.find(id=>getDuelCard(id)?.kind==='spell'&&getDuelCard(id)?.field);
+const spellIds=unique('spell',20).filter(id=>id!==fieldId).slice(0,5);
+if(fieldId)spellIds.unshift(fieldId);
 const extraIds=enabled.filter(id=>getDuelCard(id)?.fusion).slice(0,5);
-assert.equal(monsterIds.length,8);assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);assert.equal(extraIds.length,5);assert.ok(fieldIds.length>0);
+assert.equal(monsterIds.length,8);assert.equal(spellIds.length,6);assert.equal(trapIds.length,6);assert.equal(extraIds.length,5);assert.ok(fieldId);
 const deck=[...monsterIds,...spellIds,...trapIds];
 assert.equal(deck.length,20);
 const fixture={amazoness:monsterIds[0],reflect:monsterIds[1],attacker:monsterIds[2],other:monsterIds[3]};
@@ -114,7 +115,7 @@ scenario('Amazoness redireciona dano quando é atacada por monstro mais forte',(
  const e=amazonessEvent(s,source,attacker,source,{eventId:'a-defend',damageToTeam:1,amount:700});
  assert.equal(adapter.prepareAmazonessSwordsWomanDamage(s,e,source.uid).status,'triggered');
  const r=adapter.resolveAmazonessSwordsWomanDamage(s,e.eventId);
- assert.equal(r.status,'redirected');assert.equal(s.duel.core.players[0].lp,7300);assert.equal(s.duel.core.players[1].lp,8000);
+ assert.equal(r.status,'redirected');assert.equal(s.duel.core.players[0].lp,3300);assert.equal(s.duel.core.players[1].lp,4000);
 });
 scenario('Amazoness não redireciona dano que já pertence à equipe adversária',()=>{
  const s=setup(),source=deploy(s,0,0,{id:fixture.amazoness}),defender=deploy(s,1,1);
@@ -218,7 +219,7 @@ scenario('Amazoness usa LP compartilhado da equipe e não um LP por participante
  const e=amazonessEvent(s,source,source,defender,{eventId:'a-shared-lp',activeSeat:2,amount:900});
  adapter.prepareAmazonessSwordsWomanDamage(s,e,source.uid);
  adapter.resolveAmazonessSwordsWomanDamage(s,e.eventId);
- assert.equal(s.duel.core.players[0].lp,8000);assert.equal(s.duel.core.players[1].lp,7100);
+ assert.equal(s.duel.core.players[0].lp,4000);assert.equal(s.duel.core.players[1].lp,3100);
 });
 scenario('dano redirecionado não reduz LP original e limita LP adversário a zero',()=>{
  const s=setup(),source=deploy(s,0,0,{id:fixture.amazoness}),defender=deploy(s,1,1);
@@ -226,7 +227,7 @@ scenario('dano redirecionado não reduz LP original e limita LP adversário a ze
  const e=amazonessEvent(s,source,source,defender,{eventId:'a-lethal',amount:9000});
  adapter.prepareAmazonessSwordsWomanDamage(s,e,source.uid);
  const r=adapter.resolveAmazonessSwordsWomanDamage(s,e.eventId);
- assert.equal(r.lpAfter,0);assert.equal(r.lpDamage,300);assert.equal(s.duel.core.players[0].lp,8000);
+ assert.equal(r.lpAfter,0);assert.equal(r.lpDamage,300);assert.equal(s.duel.core.players[0].lp,4000);
 });
 scenario('Amazoness mantém mãos privadas e inventário físico após aplicação',()=>{
  const s=setup(),source=deploy(s,0,0,{id:fixture.amazoness}),defender=deploy(s,1,1);
@@ -316,7 +317,7 @@ scenario('Reflect Bounder aplica o ATK snapshot ao LP compartilhado do atacante'
  adapter.prepareReflectBounderDamage(s,e);
  const r=adapter.resolveReflectBounderDamage(s,e.eventId);
  assert.equal(r.status,'damage-applied');assert.equal(r.lpDamage,2400);
- assert.equal(s.duel.core.players[0].lp,5600);assert.equal(s.duel.core.players[1].lp,8000);
+ assert.equal(s.duel.core.players[0].lp,1600);assert.equal(s.duel.core.players[1].lp,4000);
 });
 scenario('Reflect Bounder usa snapshot mesmo que o ATK do atacante mude depois da janela',()=>{
  const s=setup(),attacker=deploy(s,0,0),source=deploy(s,1,1,{id:fixture.reflect});
@@ -368,14 +369,16 @@ scenario('Reflect Bounder que sai após o gatilho ainda resolve dano mas não de
  const e=reflectEvent(s,source,attacker,source,{eventId:'r-source-leaves'});
  adapter.prepareReflectBounderDamage(s,e);moveToGrave(s.duel,source.uid);
  const r=adapter.resolveReflectBounderDamage(s,e.eventId);
- assert.equal(r.status,'damage-applied');assert.equal(s.duel.core.players[0].lp,6200);
+ assert.equal(r.status,'damage-applied');assert.equal(s.duel.core.players[0].lp,2200);
  assert.equal(adapter.completeReflectBounderDamageCalculation(s,e.eventId).status,'source-no-longer-on-field');
 });
 scenario('uma instância que sai e retorna não é confundida com a instância original',()=>{
  const s=setup(),attacker=deploy(s,0,0),source=deploy(s,1,1,{id:fixture.reflect});
  const e=reflectEvent(s,source,attacker,source,{eventId:'r-epoch'});
  const before=adapter.prepareReflectBounderDamage(s,e).plan.sourceBinding;
- moveToGrave(s.duel,source.uid);s.duel.core.players[1].monsters.push(source);synchronizeCardLifetimes(s.duel.core);
+ const returned=moveToGrave(s.duel,source.uid);
+ const grave=s.duel.core.players[1].grave;grave.splice(grave.findIndex(c=>c.uid===source.uid),1);
+ s.duel.core.players[1].monsters.push(returned);synchronizeCardLifetimes(s.duel.core);
  adapter.resolveReflectBounderDamage(s,e.eventId);
  const after=adapter.completeReflectBounderDamageCalculation(s,e.eventId);
  assert.equal(before.epoch,0);assert.equal(after.status,'source-no-longer-on-field');
@@ -440,7 +443,7 @@ scenario('o adaptador rejeita quatro Monster Zones e mantém três válidas',()=
  const e=amazonessEvent(s,source,source,defender,{eventId:'a-three-zones'});
  assert.equal(adapter.prepareAmazonessSwordsWomanDamage(s,e,source.uid).status,'triggered');
  deploy(s,0,0,{id:monsterIds[6]});
- assert.throws(()=>adapter.prepareAmazonessSwordsWomanDamage(s,{...e,eventId:'a-four-zones',sequence:2},source.uid),/Monster Zones/);
+ assert.throws(()=>adapter.prepareAmazonessSwordsWomanDamage(s,{...e,eventId:'a-four-zones',sequence:2},source.uid),/limite de zonas/);
 });
 scenario('Extra Deck seis é rejeitado e o limite cinco é aceito',()=>{
  const s=setup(),attacker=deploy(s,0,0),source=deploy(s,1,1,{id:fixture.reflect});

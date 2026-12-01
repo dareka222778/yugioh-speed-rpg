@@ -7,8 +7,8 @@
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
   "branchBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
-  "branchHeadSha": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
-  "testedSha": null,
+  "branchHeadSha": "319a2ac8c5c2ec4ce9259d01a69026648dd19c3f",
+  "testedSha": "319a2ac8c5c2ec4ce9259d01a69026648dd19c3f",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-12-01T00:32:10-03:00",
   "endedAt": null,
@@ -16,7 +16,7 @@
   "effectiveWorkMeasured": true,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
-  "state": "adapter-and-regression-suite-committed; focused CI pending",
+  "state": "focused-ci-rerun-pending",
   "reservedFiles": [
     "src/battleLpRetaliationTagAdapter.ts",
     "tests/battleLpRetaliationTagAdapter.test.cjs",
@@ -49,10 +49,10 @@
     "enabledEngineCards": "to be confirmed by CI"
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "59 scenarios authored; pending",
-    "audit": "pending",
+    "typecheck": "passed on 319a2ac8c5c2ec4ce9259d01a69026648dd19c3f",
+    "build": "passed on 319a2ac8c5c2ec4ce9259d01a69026648dd19c3f",
+    "focused": "first run: 52/59 passed; 7 fixture/assertion failures diagnosed and corrected in next commit",
+    "audit": "skipped because focused tests failed",
     "fullRegression": "not run",
     "discordLive": false
   },
@@ -75,7 +75,7 @@
   },
   "pullRequest": null,
   "handoff": "Solicitada transferência cooperativa apenas de tests/ragingFlameSpriteTagAdapter.test.cjs ao agente M696 no PR #619 (comentário 7300009383); nenhum arquivo M696 será tocado sem liberação. Reservas M743/M744 e demais agentes permanecem intactas; arquivos centrais continuam aguardando handoff explícito no PR #17.",
-  "nextTask": "Executar CI focada M745; corrigir regressões no escopo próprio; depois preparar próxima família sem sobreposição. Integração central permanece bloqueada por handoff explícito.",
+  "nextTask": "Rerun CI focada no novo commit; após sucesso, abrir PR draft e preparar a próxima família sem tocar em reservas alheias.",
   "sources": [
     {
       "id": "94004268",
@@ -117,7 +117,9 @@
     "Confirmado que nenhum outro run reserva os IDs 94004268/02851070 ou os seis caminhos exclusivos de M745; reservas de terceiros preservadas.",
     "Implementado adapter isolado para Amazoness Swords Woman e Reflect Bounder, com substituição de dano de batalha, snapshot de ATK, resolução em duas janelas e destruição pós-cálculo por UID/epoch.",
     "Adicionados 59 cenários comportamentais, auditoria de invariantes e workflow focado; nenhuma promoção a cardCertifications foi feita.",
-    "Contagem literal verificada de 959 chaves em src/cardCertifications.ts; diverge dos 969 registrados no checkpoint anterior e será reconciliada pela CI."
+    "Contagem literal verificada de 959 chaves em src/cardCertifications.ts; diverge dos 969 registrados no checkpoint anterior e será reconciliada pela CI.",
+    "CI run 46574921540 confirmou npm ci, TypeScript check e build; suíte inicial executou 59 cenários (52 passaram).",
+    "Corrigidos os 7 casos restantes: LP inicial 4000 do perfil, retorno de instância removida sem UID duplicado, e mensagem de limite de zonas; fixture de Field Spell e snapshot de inventário também endurecidos."
   ],
   "scopeReleasedToAuxiliary": [],
   "resumedAt": "2026-12-01T01:00:09-03:00"
