@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "1ec00f310c5312a98854c08915361eeee48bf85d",
-  "updatedAt": "2026-12-01T16:00:00-03:00",
+  "observedHead": "cc1694b7e9427c3139370bbb00bbc524e2d96a29",
+  "updatedAt": "2026-12-01T16:20:29.444-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1886,6 +1886,27 @@
         "coordination/runs/work-20261201T155843-0300-M757.json"
       ],
       "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção."
+    },
+    {
+      "runId": "work-20261201T162029.4440300-M758",
+      "mission": "M758",
+      "branch": "feat/work-m758-non-spellcasting-area-20261201",
+      "state": "reserved-and-implementing",
+      "priority": "P2",
+      "conditionalHeadUpdate": true,
+      "sharedBaseHead": "cc1694b7e9427c3139370bbb00bbc524e2d96a29",
+      "cardIds": [
+        "23171610"
+      ],
+      "reservedFiles": [
+        "src/nonSpellcastingAreaTagAdapter.ts",
+        "tests/nonSpellcastingAreaTagAdapter.test.cjs",
+        "docs/evidence/m758-non-spellcasting-area.json",
+        "scripts/audit-non-spellcasting-area-m758.cjs",
+        ".github/workflows/m758-non-spellcasting-area.yml",
+        "coordination/runs/work-20261201T162029.4440300-M758.json"
+      ],
+      "scope": "Adapter isolado TagDuel clássico para Non-Spellcasting Area (23171610/CID 5735): determina, sem mutação, quando monstros face-up não-Efeito ficam imunes a efeitos de Magia. Distingue Normal, Fusion/Ritual não-Efeito, Effect Monsters, face-down, ambos os lados, fonte contínua ativa/negada/removida e preserva dados físicos e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem catálogo/certificação, resolver central, comandos, SQLite, concessões, Discord ou produção."
     }
   ],
   "handoffRequests": [
@@ -2683,6 +2704,23 @@
         "src/releasedCardIds.ts"
       ],
       "reason": "Integrar Anti-Spell Fragrance somente após adapter/CI e liberação explícita; nenhum arquivo central será alterado antes do handoff."
+    },
+    {
+      "requestId": "work-20261201T162029.4440300-M758-handoff",
+      "runId": "work-20261201T162029.4440300-M758",
+      "mission": "M758",
+      "targetPR": 17,
+      "commentId": 7322637568,
+      "requestedAt": "2026-12-01T16:20:29.444-03:00",
+      "status": "requested-awaiting-explicit-release",
+      "files": [
+        "src/cardMetadata.ts",
+        "src/effectDefinitions.ts",
+        "src/cardCertifications.ts",
+        "src/effectRegistry.ts",
+        "src/continuousEffects.ts"
+      ],
+      "reason": "Integrar imunidade contínua de Non-Spellcasting Area somente após adapter/CI e liberação explícita."
     }
   ],
   "notes": [
@@ -2698,7 +2736,8 @@
     "2026-12-01T14:41:41.306Z: M753 liberado ao auxiliar após CI focada verde (1 adapter comportamental verificado); npm test global 7404/7407 com três falhas M696 em PR #619; soak ainda em andamento. M754 reservado com CAS observado no HEAD 31d7c7675eefbdae9cd217a94d3875c287b79d2a; pacote Berserk Dragon/A Deal with Dark Ruler, sem sobreposição.",
     "2026-12-01T11:56:19-03:00: M755 reservado por CAS no HEAD 4edb7650a4d35973ae27c18a6a8e9cabba361dd8; Remove Brainwashing (94739788) e exceções de controle face-up confirmadas no banco oficial. Handoff central solicitado no PR #17 e coordenação M651 no PR #587; branch isolada criada.",
     "2026-12-01T15:55:09-03:00: M756 reservado por CAS no HEAD 65452e135e8b953362494852fd5ee3ad985b9246; Rivalry of Warlords (90846359) ausente de metadata/certificações, reservas, branches e PRs. Escopo isolado; M755 segue ativo e seu CI focado 20/20 verde.",
-    "M757 preflight: cardCertifications.ts contém 959 certificados explícitos; releasedCardIds.ts contém 969 permissões, que não equivalem a certificação. Tratar 959 como contagem certificada até reconciliação."
+    "M757 preflight: cardCertifications.ts contém 959 certificados explícitos; releasedCardIds.ts contém 969 permissões, que não equivalem a certificação. Tratar 959 como contagem certificada até reconciliação.",
+    "M758: Non-Spellcasting Area (23171610) reservado em branch isolada; passcode não está no catálogo/allowlist; integração aguarda handoff."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -2817,7 +2856,7 @@
     "scheduledAt": "2026-12-01T17:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
-    "task": "Retomar M757: validar CI focada e avançar próxima família sem sobreposição; integração central somente após handoff explícito."
+    "task": "Retomar M757/M758, verificar CI focada e avançar próxima família sem sobreposição; integração central somente após handoff explícito."
   },
   "currentWorkRun": {
     "schema": 1,
@@ -5802,6 +5841,108 @@
         "Sem comandos Discord, gateway ao vivo, alteração de SQLite/dados de jogadores, concessões, merge, deploy ou backup de produção nesta sessão.",
         "A contagem explícita de certificados no HEAD observado é 959, embora a allowlist tenha 969 IDs e o corpo antigo da PR #12 informe 965."
       ]
+    },
+    {
+      "schema": 1,
+      "runId": "work-20261201T162029.4440300-M758",
+      "mission": "M758",
+      "owner": "Work principal",
+      "priority": "P2",
+      "state": "reserved-and-implementing",
+      "repository": "dareka222778/yugioh-speed-rpg",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedHeadAtStart": "cc1694b7e9427c3139370bbb00bbc524e2d96a29",
+      "branch": "feat/work-m758-non-spellcasting-area-20261201",
+      "baseSha": "cc1694b7e9427c3139370bbb00bbc524e2d96a29",
+      "branchHeadSha": "cc1694b7e9427c3139370bbb00bbc524e2d96a29",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-01T16:20:29.444-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "minimumWorkTargetMet": false,
+      "reservedFiles": [
+        "src/nonSpellcastingAreaTagAdapter.ts",
+        "tests/nonSpellcastingAreaTagAdapter.test.cjs",
+        "docs/evidence/m758-non-spellcasting-area.json",
+        "scripts/audit-non-spellcasting-area-m758.cjs",
+        ".github/workflows/m758-non-spellcasting-area.yml",
+        "coordination/runs/work-20261201T162029.4440300-M758.json"
+      ],
+      "cardIds": [
+        "23171610"
+      ],
+      "scope": "Adapter isolado TagDuel clássico para Non-Spellcasting Area (23171610/CID 5735): determina, sem mutação, quando monstros face-up não-Efeito ficam imunes a efeitos de Magia. Distingue Normal, Fusion/Ritual não-Efeito, Effect Monsters, face-down, ambos os lados, fonte contínua ativa/negada/removida e preserva dados físicos e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem catálogo/certificação, resolver central, comandos, SQLite, concessões, Discord ou produção.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "counts": {
+        "engineCertifiedCards": 959,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 0,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "typecheck": "pending",
+        "build": "pending",
+        "focused": "pending",
+        "audit": "pending",
+        "fullRegression": "not-run",
+        "discordLive": false
+      },
+      "integration": {
+        "adapterOnly": true,
+        "centralResolverModified": false,
+        "cardMetadataModified": false,
+        "effectDefinitionsModified": false,
+        "cardCertificationsModified": false,
+        "effectRegistryModified": false,
+        "continuousEffectsModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "pullRequest": null,
+      "handoff": "Solicitado no PR #17, comentário 7322637568, para futura integração de imunidade contínua; aguardando liberação explícita.",
+      "nextTask": "Implementar adapter read-only para proteção de monstros não-Efeito contra Spell effects e testes de campo 2v2; executar typecheck/build/CI focada; não tocar no resolver central até handoff.",
+      "nextWindow": "2026-12-01T17:30:00-03:00",
+      "sources": [
+        {
+          "id": "23171610",
+          "name": "Non-Spellcasting Area",
+          "konamiCid": 5735,
+          "kind": "Continuous Spell",
+          "firstTcgRelease": "2003-12-01",
+          "officialEffect": "All face-up monsters, except for Effect Monsters, are unaffected by other Spell effects.",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5735&ope=2&request_locale=en"
+        }
+      ],
+      "blocksCompleted": [
+        "Preflight: card 23171610 ausente de metadata, certificados, allowlist e reservas; nenhuma branch/PR concorrente encontrada.",
+        "Non-Spellcasting Area é uma Continuous Spell; efeito oficial protege monstros face-up não-Efeito de outros efeitos de Magia; CID 5735 e lançamento TCG 2003-12-01.",
+        "M757 segue em CI após correção de sintaxe e espelhamento do Extra Deck; M758 usa caminhos próprios e não altera arquivos de M757/M661/M666."
+      ],
+      "scopeReleasedToAuxiliary": [],
+      "limitations": [
+        "O passcode permanece fora do catálogo; os testes usam uma Continuous Spell fixture já habilitada para verificar o contrato do adapter, não para certificar a carta.",
+        "O host deve passar os UIDs de fontes negadas (por exemplo, Imperial Order/Spell Canceller); a integração com o motor de negação de Magias aguarda M661/handoff.",
+        "O adapter não resolve cadeias, custos, janelas de ativação ou a resolução de efeitos de Magia; somente expõe a política de imunidade.",
+        "Sem validação live do Discord, merge, deploy ou backup de produção."
+      ]
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -5908,5 +6049,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "1ec00f310c5312a98854c08915361eeee48bf85d"
+  "conditionalExpectedHead": "cc1694b7e9427c3139370bbb00bbc524e2d96a29"
 }
