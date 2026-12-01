@@ -5,9 +5,9 @@
   "priority": "P1",
   "branch": "feat/work-m745-battle-lp-retaliation-20261201",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "sharedBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
-  "branchBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
-  "branchHeadSha": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
+  "sharedBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+  "branchBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+  "branchHeadSha": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
   "testedSha": null,
   "conditionalHeadUpdate": true,
   "startedAt": "2026-12-01T00:32:10-03:00",
@@ -16,7 +16,7 @@
   "effectiveWorkMeasured": true,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
-  "state": "resumed-isolated-implementation",
+  "state": "adapter-and-regression-suite-committed; focused CI pending",
   "reservedFiles": [
     "src/battleLpRetaliationTagAdapter.ts",
     "tests/battleLpRetaliationTagAdapter.test.cjs",
@@ -41,15 +41,17 @@
     "handCheck": "End Phase"
   },
   "counts": {
-    "engineCertifiedCards": 969,
+    "engineCertifiedCards": 959,
     "newEngineCertifiedCards": 0,
     "adapterBehaviorVerifiedCards": 0,
-    "inventoryGrants": 0
+    "inventoryGrants": 0,
+    "explicitCertificationEntries": 959,
+    "enabledEngineCards": "to be confirmed by CI"
   },
   "tests": {
     "typecheck": "pending",
     "build": "pending",
-    "focused": "pending",
+    "focused": "59 scenarios authored; pending",
     "audit": "pending",
     "fullRegression": "not run",
     "discordLive": false
@@ -73,7 +75,7 @@
   },
   "pullRequest": null,
   "handoff": "Solicitada transferência cooperativa apenas de tests/ragingFlameSpriteTagAdapter.test.cjs ao agente M696 no PR #619 (comentário 7300009383); nenhum arquivo M696 será tocado sem liberação. Reservas M743/M744 e demais agentes permanecem intactas; arquivos centrais continuam aguardando handoff explícito no PR #17.",
-  "nextTask": "Implementar adapter de redirecionamento/retaliação de dano de batalha para Amazoness Swords Woman e Reflect Bounder; adicionar 35+ cenários, auditoria e CI isolada.",
+  "nextTask": "Executar CI focada M745; corrigir regressões no escopo próprio; depois preparar próxima família sem sobreposição. Integração central permanece bloqueada por handoff explícito.",
   "sources": [
     {
       "id": "94004268",
@@ -112,7 +114,10 @@
     "CI atual triada: feedback rápido e Milestone 1000 verdes; Engine validation falha em três testes M696; extended-soak passou.",
     "Solicitada transferência cooperativa de um único arquivo de teste M696; nenhuma alteração em arquivos reservados.",
     "Revalidado HEAD real: branch compartilhada e branch M745 estavam em c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76; o observedHead anterior (8c60bd8) estava defasado.",
-    "Confirmado que nenhum outro run reserva os IDs 94004268/02851070 ou os seis caminhos exclusivos de M745; reservas de terceiros preservadas."
+    "Confirmado que nenhum outro run reserva os IDs 94004268/02851070 ou os seis caminhos exclusivos de M745; reservas de terceiros preservadas.",
+    "Implementado adapter isolado para Amazoness Swords Woman e Reflect Bounder, com substituição de dano de batalha, snapshot de ATK, resolução em duas janelas e destruição pós-cálculo por UID/epoch.",
+    "Adicionados 59 cenários comportamentais, auditoria de invariantes e workflow focado; nenhuma promoção a cardCertifications foi feita.",
+    "Contagem literal verificada de 959 chaves em src/cardCertifications.ts; diverge dos 969 registrados no checkpoint anterior e será reconciliada pela CI."
   ],
   "scopeReleasedToAuxiliary": [],
   "resumedAt": "2026-12-01T01:00:09-03:00"

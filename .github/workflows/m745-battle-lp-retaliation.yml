@@ -1,0 +1,33 @@
+name: M745 Battle LP retaliation adapter
+on:
+  push:
+    branches: [feat/work-m745-battle-lp-retaliation-20261201]
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - src/battleLpRetaliationTagAdapter.ts
+      - tests/battleLpRetaliationTagAdapter.test.cjs
+      - docs/evidence/m745-battle-lp-retaliation.json
+      - scripts/audit-battle-lp-retaliation-m745.cjs
+      - .github/workflows/m745-battle-lp-retaliation.yml
+      - coordination/runs/work-20261201T003210-0300-M745.json
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/battleLpRetaliationTagAdapter.test.cjs
+      - run: node scripts/audit-battle-lp-retaliation-m745.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m745-battle-lp-retaliation-evidence
+          path: artifacts/m745-battle-lp-retaliation-*.json
