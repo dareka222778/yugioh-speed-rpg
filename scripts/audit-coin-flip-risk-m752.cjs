@@ -11,11 +11,11 @@ const registry = fs.readFileSync('src/effectRegistry.ts','utf8');
 const central = fs.readFileSync('src/duelEngineCurrent.ts','utf8');
 const rules = require('../dist/rulesProfile.js').RULES_PROFILE;
 
-assert.deepEqual(evidence.cards.map(card => card.id), ['71625222','94773007']);
-assert.deepEqual(evidence.cards.map(card => card.konamiCid), [4022,4373]);
-assert.ok(evidence.cards.every(card => card.firstTcgRelease === '2002-06-26'));
+assert.deepEqual(evidence.cards.map(card => card.id), ['71625222','94773007','36562627']);
+assert.deepEqual(evidence.cards.map(card => card.konamiCid), [4022,4373,5391]);
+assert.deepEqual(evidence.cards.map(card => card.firstTcgRelease), ['2002-06-26','2002-06-26','2003-06-06']);
 assert.ok(evidence.cards.every(card => card.officialUrl.startsWith('https://www.db.yugioh-card.com/')));
-for (const id of ['71625222','94773007']) {
+for (const id of ['71625222','94773007','36562627']) {
   assert.ok(!metadata.includes(id), `metadata já contém ${id}`);
   assert.ok(!certifications.includes(id), `certificações já contêm ${id}`);
   assert.ok(!registry.includes(id), `registry central já contém ${id}`);
@@ -35,7 +35,7 @@ assert.deepEqual({
 assert.ok(!adapter.includes('Math.random('), 'coin toss precisa vir do PRNG injetado');
 assert.ok(!adapter.includes('better-sqlite3') && !adapter.includes('discord.js'));
 assert.ok(!/inventory\\s*\\.(?:push|add|grant)/i.test(adapter));
-assert.ok(tests.split("test(").length - 1 >= 15, 'suíte focada insuficiente');
+assert.ok(tests.split("test(").length - 1 >= 23, 'suíte focada insuficiente');
 assert.equal(evidence.counts.engineCertifiedCards,969);
 assert.equal(evidence.counts.newEngineCertifiedCards,0);
 assert.equal(evidence.counts.inventoryGrants,0);

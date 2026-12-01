@@ -3,9 +3,11 @@ const assert = require('node:assert/strict');
 const {
   TIME_WIZARD_ID,
   JIRAI_GUMO_ID,
+  SECOND_COIN_TOSS_ID,
   coinSideFromRoll,
   resolveTimeWizard,
-  resolveJiraiGumoAttack
+  resolveJiraiGumoAttack,
+  resolveSecondCoinToss
 } = require('../dist/coinFlipRiskTagAdapter.js');
 const {createTagDuel, tagNormalCardIds, tagInventory} = require('../dist/tagDuel.js');
 const {rulesFor} = require('../dist/rulesProfile.js');
@@ -276,4 +278,109 @@ test('os adapters são puros e não concedem, removem ou duplicam cartas', () =>
   resolveJiraiGumoAttack(duel, jiraiInput({coinResult: 'tails'}));
   assert.equal(JSON.stringify(duel), serialized);
   assert.deepEqual(tagInventory(duel).map(card => [card.uid, card.id]).sort(), before);
+});
+
+function secondCoinInput(overrides = {}) {
+  return {
+    controllerTeam: 0,
+    coinEventTeam: 0,
+    sourceUid: 'second-coin-toss-source',
+    sourceFaceUp: true,
+    sourceNegated: false,
+    coinEventId: 'coin-event-1',
+    originalResults: ['heads'],
+    rerollResults: ['tails'],
+    chooseReroll: true,
+    ...overrides
+  };
+}
+
+test('Second Coin Toss: ID correto e CID oficial permanecem separados do catálogo', () => {
+  assert.equal(SECOND_COIN_TOSS_ID, '36562627');
+});
+
+test('Second Coin Toss: pode substituir um resultado usando o novo resultado injetado', () => {
+  const duel = makeDuel();
+  const result = resolveSecondCoinToss(duel, secondCoinInput());
+  assert.equal(result.applied, true);
+  assert.equal(result.reason, 'rerolled');
+  assert.deepEqual(result.originalResults, ['heads']);
+  assert.deepEqual(result.finalResults, ['tails']);
+  assert.equal(result.usedTurn, duel.core.turn);
+});
+
+test('Second Coin Toss: repete todos os resultados de um evento com várias moedas', () => {
+  const duel = makeDuel();
+  const result = resolveSecondCoinToss(duel, secondCoinInput({
+    originalResults: ['heads','tails','heads','tails'],
+    rerollResults: ['tails','tails','tails','heads']
+  }));
+  assert.deepEqual(result.finalResults, ['tails','tails','tails','heads']);
+  assert.equal(result.finalResults.length, 4);
+});
+
+test('Second Coin Toss: recusar a repetição mantém os resultados e não consome o turno', () => {
+  const duel = makeDuel();
+  const result = resolveSecondCoinToss(duel, secondCoinInput({chooseReroll:false}));
+  assert.equal(result.applied, false);
+  assert.equal(result.reason, 'declined');
+  assert.deepEqual(result.finalResults, ['heads']);
+  assert.equal(result.usedTurn, null);
+});
+
+test('Second Coin Toss: só repete a moeda da própria equipe', () => {
+  const duel = makeDuel();
+  const result = resolveSecondCoinToss(duel, secondCoinInput({coinEventTeam:1}));
+  assert.equal(result.applied, false);
+  assert.equal(result.reason, 'not-own-coin-toss');
+  assert.deepEqual(result.finalResults, ['heads']);
+});
+
+test('Second Coin Toss: uma carta já usada no turno não repete novamente', () => {
+  const duel = makeDuel();
+  const result = resolveSecondCoinToss(duel, secondCoinInput({effectUsedTurn:duel.core.turn}));
+  assert.equal(result.applied, false);
+  assert.equal(result.reason, 'once-per-turn-used');
+});
+
+test('Second Coin Toss: fonte virada para baixo ou negada não altera o resultado', () => {
+  const duel = makeDuel();
+  const faceDown = resolveSecondCoinToss(duel, secondCoinInput({sourceFaceUp:false}));
+  const negated = resolveSecondCoinToss(duel, secondCoinInput({sourceNegated:true}));
+  assert.equal(faceDown.reason, 'source-not-face-up');
+  assert.equal(negated.reason, 'source-negated');
+  assert.deepEqual(faceDown.finalResults, ['heads']);
+  assert.deepEqual(negated.finalResults, ['heads']);
+});
+
+test('Second Coin Toss: replay e evento duplicado não repetem a moeda', () => {
+  const duel = makeDuel();
+  const replay = resolveSecondCoinToss(duel, secondCoinInput({replay:true}));
+  const duplicate = resolveSecondCoinToss(duel, secondCoinInput({resolvedCoinEventIds:['coin-event-1']}));
+  assert.equal(replay.reason, 'replay-no-reroll');
+  assert.equal(duplicate.reason, 'already-resolved');
+  assert.deepEqual(replay.finalResults, ['heads']);
+  assert.deepEqual(duplicate.finalResults, ['heads']);
+});
+
+test('Second Coin Toss: equipe inativa não pode aplicar a repetição', () => {
+  const duel = makeDuel(1);
+  const result = resolveSecondCoinToss(duel, secondCoinInput({controllerTeam:0,coinEventTeam:0}));
+  assert.equal(result.reason, 'not-active-team');
+});
+
+test('Second Coin Toss: rejeita contagem diferente e resultados inválidos', () => {
+  const duel = makeDuel();
+  assert.throws(() => resolveSecondCoinToss(duel, secondCoinInput({rerollResults:['tails','heads']})), /substituir todos/);
+  assert.throws(() => resolveSecondCoinToss(duel, secondCoinInput({originalResults:[]})), /Resultados originais/);
+  assert.throws(() => resolveSecondCoinToss(duel, secondCoinInput({originalResults:['up']})), /Resultado de moeda/);
+});
+
+test('Second Coin Toss: todos os adapters preservam o estado e o inventário', () => {
+  const duel = makeDuel();
+  const before = JSON.stringify(duel);
+  const inventory = tagInventory(duel).map(card => [card.uid, card.id]).sort();
+  resolveSecondCoinToss(duel, secondCoinInput());
+  assert.equal(JSON.stringify(duel), before);
+  assert.deepEqual(tagInventory(duel).map(card => [card.uid, card.id]).sort(), inventory);
 });

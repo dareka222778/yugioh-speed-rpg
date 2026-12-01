@@ -3,7 +3,8 @@ import {rulesFor} from './rulesProfile';
 
 export const TIME_WIZARD_ID = '71625222';
 export const JIRAI_GUMO_ID = '94773007';
-export const COIN_FLIP_RISK_CARD_IDS = Object.freeze([TIME_WIZARD_ID, JIRAI_GUMO_ID] as const);
+export const SECOND_COIN_TOSS_ID = '36562627';
+export const COIN_FLIP_RISK_CARD_IDS = Object.freeze([TIME_WIZARD_ID, JIRAI_GUMO_ID, SECOND_COIN_TOSS_ID] as const);
 
 export type CoinSide = 'heads' | 'tails';
 export type TeamIndex = 0 | 1;
@@ -267,5 +268,98 @@ export function resolveJiraiGumoAttack(duel: TagDuel, input: JiraiGumoInput): Ji
     ...base, applied: true, reason: 'resolved', coinTossed: true,
     coinCall: input.coinCall, coinResult: input.coinResult, calledCorrectly,
     lpAfter, lpLost: lpBefore - lpAfter
+  };
+}
+
+export interface SecondCoinTossInput {
+  controllerTeam: TeamIndex;
+  coinEventTeam: TeamIndex;
+  sourceUid: string;
+  sourceFaceUp: boolean;
+  sourceNegated: boolean;
+  effectUsedTurn?: number;
+  coinEventId: string;
+  originalResults: readonly CoinSide[];
+  rerollResults?: readonly CoinSide[];
+  chooseReroll: boolean;
+  replay?: boolean;
+  resolvedCoinEventIds?: readonly string[];
+}
+
+export interface SecondCoinTossResolution {
+  applied: boolean;
+  reason: 'rerolled' | 'declined' | 'source-not-face-up' | 'source-negated' | 'not-own-coin-toss' | 'not-active-team' | 'once-per-turn-used' | 'replay-no-reroll' | 'already-resolved';
+  cardId: typeof SECOND_COIN_TOSS_ID;
+  sourceUid: string;
+  coinEventId: string;
+  controllerTeam: TeamIndex;
+  originalResults: CoinSide[];
+  finalResults: CoinSide[];
+  coinTossed: boolean;
+  usedTurn: number | null;
+}
+
+/**
+ * Applies Second Coin Toss to the controller team's own coin-toss event.
+ * Every coin in a multi-flip event is replaced together; the caller supplies
+ * reroll results from the same seeded duel PRNG. No random source or game
+ * inventory is touched here.
+ */
+export function resolveSecondCoinToss(duel: TagDuel, input: SecondCoinTossInput): SecondCoinTossResolution {
+  assertClassicTagDuel(duel);
+  assertTeam(input.controllerTeam);
+  assertTeam(input.coinEventTeam);
+  assertSource(input.sourceUid, input.sourceFaceUp, input.sourceNegated);
+  if (typeof input.coinEventId !== 'string' || !input.coinEventId.trim()) throw new Error('ID de evento de moeda inválido.');
+  if (typeof input.chooseReroll !== 'boolean') throw new Error('Escolha de repetição inválida.');
+  if (input.replay !== undefined && typeof input.replay !== 'boolean') throw new Error('Marcador de replay inválido.');
+  if (!Array.isArray(input.originalResults) || input.originalResults.length < 1 || input.originalResults.length > 32) {
+    throw new Error('Resultados originais de moeda inválidos.');
+  }
+  input.originalResults.forEach(assertCoinSide);
+  if (input.rerollResults !== undefined) {
+    if (!Array.isArray(input.rerollResults)) throw new Error('Resultados repetidos inválidos.');
+    input.rerollResults.forEach(assertCoinSide);
+  }
+  if (input.effectUsedTurn !== undefined && (!Number.isSafeInteger(input.effectUsedTurn) || input.effectUsedTurn < 0)) {
+    throw new Error('Marcador de uso por turno inválido.');
+  }
+  if (input.resolvedCoinEventIds !== undefined && (!Array.isArray(input.resolvedCoinEventIds) || input.resolvedCoinEventIds.some(id => typeof id !== 'string'))) {
+    throw new Error('Histórico de eventos de moeda inválido.');
+  }
+
+  const originalResults = [...input.originalResults];
+  const base = {
+    cardId: SECOND_COIN_TOSS_ID,
+    sourceUid: input.sourceUid,
+    coinEventId: input.coinEventId,
+    controllerTeam: input.controllerTeam,
+    originalResults,
+    finalResults: originalResults,
+    coinTossed: false,
+    usedTurn: null
+  } as const;
+  let reason: SecondCoinTossResolution['reason'] | null = null;
+  if (!input.sourceFaceUp) reason = 'source-not-face-up';
+  else if (input.sourceNegated) reason = 'source-negated';
+  else if (input.controllerTeam !== input.coinEventTeam) reason = 'not-own-coin-toss';
+  else if (duel.core.current !== input.coinEventTeam) reason = 'not-active-team';
+  else if (input.effectUsedTurn === duel.core.turn) reason = 'once-per-turn-used';
+  else if (input.replay) reason = 'replay-no-reroll';
+  else if (input.resolvedCoinEventIds?.includes(input.coinEventId)) reason = 'already-resolved';
+  else if (!input.chooseReroll) reason = 'declined';
+
+  if (reason) return {...base, applied:false, reason};
+  if (!input.rerollResults || input.rerollResults.length !== input.originalResults.length) {
+    throw new Error('A repetição precisa substituir todos os resultados originais.');
+  }
+
+  return {
+    ...base,
+    applied:true,
+    reason:'rerolled',
+    finalResults:[...input.rerollResults],
+    coinTossed:true,
+    usedTurn:duel.core.turn
   };
 }
