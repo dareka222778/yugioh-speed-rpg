@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mission": "M753",
-  "status": "pending-ci",
+  "status": "focused-ci-passed; full-regression-blocked-by-unrelated-M696-tests",
   "card": {
     "id": "14318794",
     "name": "Life Absorbing Machine",
@@ -25,7 +25,7 @@
   "counts": {
     "engineCertifiedCards": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 1,
     "inventoryGrants": 0
   },
   "integration": {
@@ -41,11 +41,14 @@
     "playerDataModified": false
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
-    "fullRegression": "not-run",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "passed",
+    "audit": "passed",
+    "cardBatchFast": "passed",
+    "milestonePlan": "passed",
+    "fullRegression": "failed-unrelated: 7404/7407; three failures in tests/ragingFlameSpriteTagAdapter.test.cjs (two missing physical-card fixtures; one Extra Deck >5 guard expectation)",
+    "extendedSoak": "in-progress",
     "discordLive": false
   },
   "production": {
@@ -57,6 +60,15 @@
     "O adapter consome um ledger de pagamentos validado pelo motor; não registra custos nem altera LP.",
     "O host deve persistir receiptId por cópia e janela de Standby; a integração ao resolver central aguarda handoff explícito.",
     "Nova certificação engine-v9 = 0 até integração e regressão central.",
-    "Sem concessões de inventário, Discord live, merge ou deploy."
-  ]
+    "Sem concessões de inventário, Discord live, merge ou deploy.",
+    "A regressão global npm test não ficou verde: 7404/7407 passaram; os três erros pertencem ao adapter/teste M696 Raging Flame Sprite, não ao escopo M753. Foi solicitado handoff no PR #619.",
+    "O soak de versões mistas ainda estava em andamento no último polling; aguarda conclusão."
+  ],
+  "testedSha": "765c6d24e60abe16affdf9c191d71e0e5a484ebf",
+  "workflowRuns": {
+    "focused": 46667851399,
+    "cardBatchFast": 46667851719,
+    "milestonePlan": 46667851826,
+    "engineValidation": 46667851892
+  }
 }
