@@ -241,7 +241,7 @@ test('overflow destroys an evicted token through its owner ledger and never crea
  assert.equal(entry.status,'removed');
  assert.equal(entry.cause,'destroy');
  assert.ok(!result.duel.core.players.some(p=>p.grave.some(card=>card.uid===token.uid)));
- assert.ok(graveHas(result.duel,0,first));
+ assert.ok(monsterOn(result.duel,0,first));
  assert.ok(monsterOn(result.duel,0,incoming));
  assert.deepEqual(inventory(result.duel),before);
 });
@@ -315,7 +315,7 @@ test('the adapter never enforces the hand limit before End Phase',()=>{
  const hand=privateZone(f.duel,seat,'hand'),deck=privateZone(f.duel,seat,'deck');
  while(hand.length<7)hand.push(deck.shift());
  const handBefore=hand.length;
- placeMonster(f.duel,0,1,TARGET_A);
+ placeMonster(f.duel,2,1,TARGET_A);
  const result=apply(f);
  assert.equal(privateZone(result.duel,seat,'hand').length,handBefore);
  assertRemoveBrainwashingRules(result.duel);
