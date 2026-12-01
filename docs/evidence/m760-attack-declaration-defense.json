@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "mission": "M760",
+  "runId": "work-202612011648-0300-M760",
+  "priority": "P1",
+  "branch": "feat/work-m760-attack-declaration-defense-20261201",
+  "baseBranch": "feat/rea-engine-recovery-20261026",
+  "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "cards": [
+    {
+      "id": "36361633",
+      "name": "Threatening Roar",
+      "konamiCid": 6278,
+      "type": "Normal Trap",
+      "officialEffect": "Your opponent cannot declare an attack this turn.",
+      "admitted": false,
+      "certified": false,
+      "distributionAuthorized": false
+    },
+    {
+      "id": "98427577",
+      "name": "Scrap-Iron Scarecrow",
+      "konamiCid": 7694,
+      "type": "Normal Trap",
+      "officialEffect": "When an opponent's monster declares an attack: target the attacking monster; negate that attack, then Set this card face-down instead of sending it to the GY.",
+      "admitted": false,
+      "certified": false,
+      "distributionAuthorized": false
+    }
+  ],
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6278&ope=2&request_locale=en",
+      "supports": [
+        "Threatening Roar identity",
+        "CID 6278",
+        "Normal Trap classification",
+        "official text"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=7694&ope=2&request_locale=en",
+      "supports": [
+        "Scrap-Iron Scarecrow identity",
+        "CID 7694",
+        "Normal Trap classification",
+        "official text"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Card Guide",
+      "url": "https://www.yugiohcardguide.com/single/threatening-roar.html",
+      "supports": [
+        "passcode 36361633"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Wiki",
+      "url": "https://yugioh.fandom.com/wiki/Scrap-Iron_Scarecrow",
+      "supports": [
+        "passcode 98427577",
+        "effect wording"
+      ]
+    }
+  ],
+  "behavior": [
+    "Threatening Roar blocks only the opponent of its controller, and only for the current global turn in which the Trap resolves; it never carries into the next turn.",
+    "Threatening Roar activated during its controller's own turn has no attack-lock effect on the next opponent turn.",
+    "Scrap-Iron Scarecrow responds only to an opponent monster's attack declaration during the current active turn and targets that exact face-up Attack Position monster.",
+    "After successful resolution, the host must set Scrap-Iron Scarecrow face-down and stamp setTurn to the current turn; this prevents same-turn reuse and allows later-turn rearming.",
+    "Multiple Scarecrow copies are independent; removal, source unavailability, or explicit host negation suppresses only the relevant source.",
+    "The adapter is read-only, exposes no private hand/deck contents, preserves physical UIDs, and never grants inventory.",
+    "Owner rules: Main Deck 20–30 per physical seat, Extra Deck max 5, 3 Monster Zones + 3 Spell/Trap Zones, separate Field Zone, hand limit 6 checked at End Phase."
+  ],
+  "scenarioCount": 20,
+  "verification": {
+    "focusedScenarios": 20,
+    "focusedTestResult": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "fullRegression": "not-run",
+    "audit": "pending",
+    "testedSha": null,
+    "adapterBehaviorVerifiedCards": 0,
+    "behaviorCertifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "automaticCertifications": 0,
+    "inventoryGranted": 0,
+    "liveDiscordValidation": false
+  },
+  "catalogAtStart": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "target": 1000,
+    "remaining": 41,
+    "newCertifications": 0
+  },
+  "scope": {
+    "newFilesOnly": true,
+    "catalogRegistration": false,
+    "certificateAdded": false,
+    "releaseAllowlistChanged": false,
+    "automaticCertification": false,
+    "resolverIntegration": false,
+    "discordIntegration": false,
+    "persistentPlayerDataChanged": false,
+    "inventoryGranted": 0,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false,
+    "liveDiscordValidation": false
+  },
+  "limitations": [
+    "Os passcodes reais continuam fora do catálogo; fixtures Trap já habilitadas validam o contrato do adapter, não certificam as cartas no motor.",
+    "O host precisa registrar o evento resolvido de Threatening Roar e aplicar a transição de Scrap-Iron Scarecrow para face-down com setTurn do turno corrente.",
+    "A negação por Jinzo/Royal Decree ou outro efeito precisa ser fornecida em negatedSourceUids até o handoff central.",
+    "Sem integração ao resolver, comandos Discord, validação live, merge, deploy ou backup de produção."
+  ]
+}
