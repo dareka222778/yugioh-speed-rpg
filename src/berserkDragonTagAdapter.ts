@@ -204,7 +204,12 @@ export function createBerserkDragonAdapter(lookup:BerserkLookup=defaultLookup){
  if(typeof lookup!=='function')throw new Error('Consulta de cartas Berserk inválida.');
  function createSession(duel:TagDuel):BerserkDragonSession{
   assertBerserkDragonRules(duel);
-  return {duel:structuredClone(duel),highLevelSends:{},activations:{},activationReceipts:{},summonPermits:{},consumedPermits:{},attacks:{},attackReceipts:{},endPhaseReceipts:{}};
+  return {duel:structuredClone(duel),highLevelSends:{},activations:{},activationReceipts:{},summonPermits:{},consumedPermits:{},attacks:{},attackReceipts:{},endPhaseReceipts:{},inventoryFingerprint:inventoryFingerprint(duel)};
+ }
+ function syncDuel(session:BerserkDragonSession,duel:TagDuel):void{
+  assertSession(session);assertBerserkDragonRules(duel);
+  if(inventoryFingerprint(duel)!==session.inventoryFingerprint)throw new Error('A sincronização não pode conceder, remover ou trocar cartas físicas.');
+  session.duel=structuredClone(duel);assertSession(session);
  }
  function recordHighLevelSend(session:BerserkDragonSession,event:Level8MonsterSentEvent):Level8MonsterSentReceipt{
   assertSession(session);
