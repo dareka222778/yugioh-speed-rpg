@@ -26,7 +26,7 @@ export type ADealActivationEvent={
 };
 export type ADealActivationReceipt={
  eventId:string;sourceUid:string;resourceSeat:Seat;controllerTeam:Team;turn:number;
- sourceZone:'hand'|'set';eligibleEventIds:string[];replayed:boolean
+ sourceZone:'hand'|'set';activationWindow:'own-turn'|'response';eligibleEventIds:string[];replayed:boolean
 };
 export type SummonPermit={
  permitId:string;activationId:string;uid:string;cardId:string;ownerSeat:Seat;controllerTeam:Team;
@@ -56,9 +56,9 @@ export type BerserkEndPhaseResult={
 
 type Holder={deck:CardRef[];hand:CardRef[];extra?:CardRef[]};
 type Monster=TagDuel['core']['players'][number]['monsters'][number];
-type HighLevelRecord=Level8MonsterSentReceipt&{cardId:string};
+type HighLevelRecord=Level8MonsterSentReceipt&Pick<Level8MonsterSentEvent,'fromZone'|'wasUnderTeamControl'|'sentToGraveyard'>&{cardId:string};
 type ActivationRecord=ADealActivationReceipt;
-type ActivationReceipt={outcome:'activation-negated'|'effect-negated'|'resolved';result:ADealResolution};
+type ActivationReceipt={outcome:'activation-negated'|'effect-negated'|'resolved';selectedDragonUid?:string;result:ADealResolution};
 type AttackLedger={turn:number;attacks:number;directAttacks:number;directBlocked:boolean;targetEpochs:Record<string,number>};
 type AttackReceipt={event:AttackDeclarationEvent;result:BerserkAttackResult};
 type EndPhaseReceipt={event:BerserkEndPhaseEvent;result:BerserkEndPhaseResult};
@@ -71,7 +71,7 @@ export type BerserkDragonSession={
  consumedPermits:Record<string,true>;
  attacks:Record<string,AttackLedger>;
  attackReceipts:Record<string,AttackReceipt>;
- endPhaseReceipts:Record<string,EndPhaseReceipt>
+ endPhaseReceipts:Record<string,EndPhaseReceipt>;inventoryFingerprint:string
 };
 
 const defaultLookup:BerserkLookup=id=>{
@@ -147,19 +147,23 @@ function cardEpoch(duel:TagDuel,uid:string):number{
 }
 function sameSend(a:Level8MonsterSentEvent,b:Level8MonsterSentEvent):boolean{return JSON.stringify(a)===JSON.stringify(b);}
 function sameActivation(a:ActivationRecord,b:ADealActivationEvent):boolean{
- return a.eventId===b.eventId&&a.sourceUid===b.sourceUid&&a.resourceSeat===b.resourceSeat&&a.turn===b.turn&&a.sourceZone===b.sourceZone&&a.controllerTeam===teamForSeat(b.resourceSeat);
+ return a.eventId===b.eventId&&a.sourceUid===b.sourceUid&&a.resourceSeat===b.resourceSeat&&a.turn===b.turn&&a.sourceZone===b.sourceZone&&a.activationWindow===b.activationWindow&&a.controllerTeam===teamForSeat(b.resourceSeat);
 }
 function sameAttack(a:AttackDeclarationEvent,b:AttackDeclarationEvent):boolean{return JSON.stringify(a)===JSON.stringify(b);}
 function sameEndPhase(a:BerserkEndPhaseEvent,b:BerserkEndPhaseEvent):boolean{return JSON.stringify(a)===JSON.stringify(b);}
+function inventoryFingerprint(duel:TagDuel):string{
+ return tagInventory(duel).map(card=>card.uid+':'+card.id+':'+(card.entityKind??'card')).sort().join('|');
+}
 function assertSession(session:BerserkDragonSession):void{
- if(!session||!session.duel||!session.highLevelSends||!session.activations||!session.activationReceipts||!session.summonPermits||!session.consumedPermits||!session.attacks||!session.attackReceipts||!session.endPhaseReceipts)throw new Error('Sessão Berserk Dragon inválida.');
+ if(!session||!session.duel||!session.highLevelSends||!session.activations||!session.activationReceipts||!session.summonPermits||!session.consumedPermits||!session.attacks||!session.attackReceipts||!session.endPhaseReceipts||typeof session.inventoryFingerprint!=='string')throw new Error('Sessão Berserk Dragon inválida.');
  assertBerserkDragonRules(session.duel);
+ if(inventoryFingerprint(session.duel)!==session.inventoryFingerprint)throw new Error('Inventário físico mudou dentro da sessão Berserk.');
  for(const [id,event]of Object.entries(session.highLevelSends))if(id!==event.eventId||physicalSeat(event.uid)!==event.ownerSeat||!Number.isSafeInteger(event.level)||event.level<1||typeof event.eligible!=='boolean')throw new Error('Ledger de monstros Level 8+ inconsistente.');
- for(const [id,activation]of Object.entries(session.activations))if(id!==activation.eventId||id!==activation.eventId||activation.controllerTeam!==teamForSeat(activation.resourceSeat))throw new Error('Ativação A Deal inconsistente.');
+ for(const [id,activation]of Object.entries(session.activations))if(id!==activation.eventId||activation.controllerTeam!==teamForSeat(activation.resourceSeat)||(activation.activationWindow!=='own-turn'&&activation.activationWindow!=='response'))throw new Error('Ativação A Deal inconsistente.');
  for(const [id,permit]of Object.entries(session.summonPermits))if(id!==permit.permitId||physicalSeat(permit.uid)!==permit.ownerSeat||permit.method!=='a-deal-with-dark-ruler')throw new Error('Permissão de Invocação Berserk inconsistente.');
  for(const [id,ledger]of Object.entries(session.attacks))if(!id||!Number.isSafeInteger(ledger.turn)||ledger.turn<1||!Number.isSafeInteger(ledger.attacks)||ledger.attacks<0||!Number.isSafeInteger(ledger.directAttacks)||ledger.directAttacks<0||typeof ledger.directBlocked!=='boolean'||!ledger.targetEpochs)throw new Error('Registro de ataques Berserk inconsistente.');
  for(const [id,receipt]of Object.entries(session.attackReceipts))if(id!==receipt.event.eventId||id!==receipt.result.eventId)throw new Error('Recibo de ataque Berserk inconsistente.');
- for(const [id,receipt]of Object.entries(session.endPhaseReceipts))if(id!==receipt.event.eventId+':'+receipt.event.sourceUid||id!==receipt.result.receiptId)throw new Error('Recibo de End Phase Berserk inconsistente.');
+ for(const [id,receipt]of Object.entries(session.endPhaseReceipts))if(id!==JSON.stringify([receipt.event.eventId,receipt.event.sourceUid])||id!==receipt.result.receiptId)throw new Error('Recibo de End Phase Berserk inconsistente.');
 }
 function assertHighLevelSend(duel:TagDuel,event:Level8MonsterSentEvent):HighLevelRecord{
  if(!event||typeof event!=='object')throw new Error('Evento de envio ao GY inválido.');
@@ -206,7 +210,8 @@ export function createBerserkDragonAdapter(lookup:BerserkLookup=defaultLookup){
   assertSession(session);
   const previous=session.highLevelSends[event?.eventId];
   if(previous){
-   if(!sameSend({eventId:previous.eventId,uid:previous.uid,cardId:previous.cardId,ownerSeat:previous.ownerSeat,controllerTeam:previous.controllerTeam,turn:previous.turn,fromZone:previous.fromZone,wasUnderTeamControl:true,sentToGraveyard:true},event))throw new Error('ID de envio ao GY reutilizado com dados diferentes.');
+   const previousEvent:Level8MonsterSentEvent={eventId:previous.eventId,uid:previous.uid,cardId:previous.cardId,ownerSeat:previous.ownerSeat,controllerTeam:previous.controllerTeam,turn:previous.turn,fromZone:previous.fromZone,wasUnderTeamControl:previous.wasUnderTeamControl,sentToGraveyard:previous.sentToGraveyard};
+   if(!sameSend(previousEvent,event))throw new Error('ID de envio ao GY reutilizado com dados diferentes.');
    return {...previous,replayed:true};
   }
   const record=assertHighLevelSend(session.duel,event);
@@ -240,7 +245,7 @@ export function createBerserkDragonAdapter(lookup:BerserkLookup=defaultLookup){
    sourceId=source.id;
   }else{
    const source=findBackrow(session.duel,team,event.sourceUid);
-   if(!source||source.faceUp||source.setTurn>=event.turn)throw new Error('A Deal setada não está disponível desde um turno anterior.');
+   if(!source||source.faceUp||!Number.isSafeInteger(source.setTurn)||source.setTurn>=event.turn)throw new Error('A Deal setada não está disponível desde um turno anterior.');
    sourceId=source.id;
   }
   if(lookup(sourceId)?.effect!=='a-deal-with-dark-ruler')throw new Error('A fonte não é A Deal with Dark Ruler.');
@@ -248,13 +253,14 @@ export function createBerserkDragonAdapter(lookup:BerserkLookup=defaultLookup){
    .filter(item=>item.turn===event.turn&&item.controllerTeam===team&&item.eligible)
    .map(item=>item.eventId).sort();
   if(!eligibleEventIds.length)throw new Error('A Deal exige monstro Level 8+ controlado pela equipe enviado ao GY neste turno.');
-  const receipt:ADealActivationReceipt={eventId:event.eventId,sourceUid:event.sourceUid,resourceSeat:event.resourceSeat,controllerTeam:team,turn:event.turn,sourceZone:event.sourceZone,eligibleEventIds,replayed:false};
+  const receipt:ADealActivationReceipt={eventId:event.eventId,sourceUid:event.sourceUid,resourceSeat:event.resourceSeat,controllerTeam:team,turn:event.turn,sourceZone:event.sourceZone,activationWindow:event.activationWindow,eligibleEventIds,replayed:false};
   session.activations[event.eventId]=receipt;
   return {...receipt,eligibleEventIds:[...eligibleEventIds]};
  }
  function resolveADeal(session:BerserkDragonSession,activationId:string,outcome:{activationNegated?:boolean;effectNegated?:boolean;selectedDragonUid?:string}={}):ADealResolution{
   assertSession(session);assertId(activationId,96);
   if(!outcome||typeof outcome!=='object'||outcome.activationNegated!==undefined&&typeof outcome.activationNegated!=='boolean'||outcome.effectNegated!==undefined&&typeof outcome.effectNegated!=='boolean'||outcome.selectedDragonUid!==undefined&&typeof outcome.selectedDragonUid!=='string')throw new Error('Resultado de resolução A Deal inválido.');
+  if(outcome.selectedDragonUid!==undefined)assertId(outcome.selectedDragonUid,128);
   const activation=session.activations[activationId];
   if(!activation)throw new Error('Ativação A Deal não encontrada.');
   const activationNegated=outcome.activationNegated===true,effectNegated=outcome.effectNegated===true;
@@ -262,8 +268,8 @@ export function createBerserkDragonAdapter(lookup:BerserkLookup=defaultLookup){
   const outcomeKey:ActivationReceipt['outcome']=activationNegated?'activation-negated':effectNegated?'effect-negated':'resolved';
   const previous=session.activationReceipts[activationId];
   if(previous){
-   if(previous.outcome!==outcomeKey||previous.result.permit?.uid!==outcome.selectedDragonUid)throw new Error('A resolução A Deal foi repetida com resultado diferente.');
-   return {...previous.result,...previous.result.permit?{permit:{...previous.result.permit}}:{},replayed:true};
+   if(previous.outcome!==outcomeKey||previous.selectedDragonUid!==outcome.selectedDragonUid)throw new Error('A resolução A Deal foi repetida com resultado diferente.');
+   return {...previous.result,...(previous.result.permit?{permit:{...previous.result.permit}}:{}),replayed:true};
   }
   let result:ADealResolution;
   if(activationNegated)result={activationId,applied:false,reason:'activation-negated',replayed:false};
@@ -281,7 +287,7 @@ export function createBerserkDragonAdapter(lookup:BerserkLookup=defaultLookup){
     result={activationId,applied:true,reason:'summon-permitted',permit,replayed:false};
    }
   }
-  session.activationReceipts[activationId]={outcome:outcomeKey,result};
+  session.activationReceipts[activationId]={outcome:outcomeKey,selectedDragonUid:outcome.selectedDragonUid,result};
   return {...result,...result.permit?{permit:{...result.permit}}:{}};
  }
  function assertCanNormalSummon(cardId:string):true{
@@ -336,8 +342,7 @@ export function createBerserkDragonAdapter(lookup:BerserkLookup=defaultLookup){
    else if(ledger.directAttacks>0)reason='monster-after-direct';
    else if(ledger.targetEpochs[targetUid]===epoch)reason='target-already-attacked';
    else allowed=true;
-   if(allowed)ledger.targetEpochs[targetUid]=epoch;
-   ledger.directBlocked=true;
+   if(allowed){ledger.targetEpochs[targetUid]=epoch;ledger.directBlocked=true;}
   }
   if(allowed){
    ledger.attacks++;
@@ -357,18 +362,24 @@ export function createBerserkDragonAdapter(lookup:BerserkLookup=defaultLookup){
   const previous=session.endPhaseReceipts[receiptId];
   if(previous){
    if(!sameEndPhase(previous.event,event))throw new Error('A End Phase Berserk foi repetida com dados diferentes.');
-   return {...previous.result,replayed:true};
+   return {...previous.result,applied:false,reason:'already-resolved',replayed:true};
   }
   const base={eventId:event.eventId,sourceUid:event.sourceUid,controllerTeam:event.controllerTeam,turn:event.turn,receiptId};
-  let reason:BerserkEndPhaseResult['reason']|null=null;
-  if(event.turn!==session.duel.core.turn||session.duel.core.turnEnding!==true||session.duel.core.phase!=='main')reason='not-end-phase';
-  else if(session.duel.core.current!==event.controllerTeam)reason='not-active-team';
+  if(event.turn!==session.duel.core.turn||session.duel.core.turnEnding!==true||session.duel.core.phase!=='main'){
+   return {...base,applied:false,reason:'not-end-phase',previousAtk:event.currentAtk,nextAtk:event.currentAtk,replayed:false};
+  }
+  if(session.duel.core.current!==event.controllerTeam){
+   return {...base,applied:false,reason:'not-active-team',previousAtk:event.currentAtk,nextAtk:event.currentAtk,replayed:false};
+  }
   const found=findMonster(session.duel,event.sourceUid);
-  if(!reason&&(!found||found.team!==event.controllerTeam||lookup(found.monster.id)?.effect!=='berserk-dragon'))reason='source-not-on-field';
-  if(!reason&&(!found!.monster.faceUp))reason='source-not-face-up';
-  if(!reason&&event.effectNegated===true)reason='effect-negated';
-  if(reason){
-   const result:BerserkEndPhaseResult={...base,applied:false,reason,previousAtk:event.currentAtk,nextAtk:event.currentAtk,replayed:false};
+  if(!found||found.team!==event.controllerTeam||lookup(found.monster.id)?.effect!=='berserk-dragon'){
+   return {...base,applied:false,reason:'source-not-on-field',previousAtk:event.currentAtk,nextAtk:event.currentAtk,replayed:false};
+  }
+  if(!found.monster.faceUp){
+   return {...base,applied:false,reason:'source-not-face-up',previousAtk:event.currentAtk,nextAtk:event.currentAtk,replayed:false};
+  }
+  if(event.effectNegated===true){
+   const result:BerserkEndPhaseResult={...base,applied:false,reason:'effect-negated',previousAtk:event.currentAtk,nextAtk:event.currentAtk,replayed:false};
    session.endPhaseReceipts[receiptId]={event:{...event},result};
    return result;
   }
@@ -377,5 +388,5 @@ export function createBerserkDragonAdapter(lookup:BerserkLookup=defaultLookup){
   session.endPhaseReceipts[receiptId]={event:{...event},result};
   return result;
  }
- return {createSession,recordHighLevelSend,activateADeal,resolveADeal,assertCanNormalSummon,assertCanSpecialSummon,consumeSummonPermit,declareAttack,resolveEndPhaseAtkLoss};
+ return {createSession,syncDuel,recordHighLevelSend,activateADeal,resolveADeal,assertCanNormalSummon,assertCanSpecialSummon,consumeSummonPermit,declareAttack,resolveEndPhaseAtkLoss};
 }
