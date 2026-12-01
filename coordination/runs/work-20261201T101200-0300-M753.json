@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "runId": "work-20261201T101200-0300-M753",
+  "mission": "M753",
+  "owner": "Work principal",
+  "priority": "P2",
+  "state": "reserved-and-implementing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
+  "branch": "feat/work-m753-life-absorbing-machine-20261201",
+  "baseSha": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
+  "branchHeadSha": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T10:12:00-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/lifeAbsorbingMachineTagAdapter.ts",
+    "tests/lifeAbsorbingMachineTagAdapter.test.cjs",
+    "docs/evidence/m753-life-absorbing-machine.json",
+    "scripts/audit-life-absorbing-machine-m753.cjs",
+    ".github/workflows/m753-life-absorbing-machine.yml",
+    "coordination/runs/work-20261201T101200-0300-M753.json"
+  ],
+  "cardIds": [
+    "14318794"
+  ],
+  "scope": "Adapter isolado para Life Absorbing Machine (14318794/CID 5312): somar apenas custos de LP pagos no último turno da própria equipe, excluindo dano/perda/halving, e recuperar metade por custo durante a janela de Standby. Em TagDuel 2v2, a última vez da equipe é turno-2; o adaptador recebe ledger validado e não altera o resolver central.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Sem conflito com M751/M752; a integração central do PR #17 segue sem liberação explícita. M753 limita-se a um arquivo adapter, testes e auditoria.",
+  "nextTask": "Implementar o ledger por evento de custo, cálculo por pagamento individual, janela de Standby e regra de último turno da equipe; validar com testes e CI.",
+  "nextWindow": "2026-12-01T13:30:00-03:00",
+  "sources": [
+    {
+      "id": "14318794",
+      "name": "Life Absorbing Machine",
+      "konamiCid": 5312,
+      "firstTcgRelease": "2003-06-06",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5312&ope=2&request_locale=en"
+    }
+  ],
+  "blocksCompleted": [
+    "M752 concluiu três adapters de coin flip em branch isolada; CI focada passou no SHA a3ebe8dab824f7a76a661c3821e1ef5e5606f1b1.",
+    "M753: card ID ausente de metadata/certificações e sem reserva ativa/PR concorrente; primeira aparição TCG em 2003-06-06 confirmada no banco oficial."
+  ],
+  "scopeReleasedToAuxiliary": [],
+  "limitations": [
+    "O adapter depende do ledger de custos fornecido pelo motor; não grava eventos nem integra o resolver central.",
+    "Nova certificação engine-v9 = 0 até integração e testes centrais autorizados.",
+    "Sem concessões de inventário, Discord live, merge ou deploy."
+  ]
+}
