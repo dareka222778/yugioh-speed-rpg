@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "runId": "work-202612012040-0300-M761",
+  "mission": "M761",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "reserved-and-implementing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "branch": "feat/work-m761-sasuke-samurai-effects-20261201",
+  "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "branchHeadSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T20:40:42-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/sasukeSamuraiTagAdapter.ts",
+    "tests/sasukeSamuraiTagAdapter.test.cjs",
+    "docs/evidence/m761-sasuke-samurai.json",
+    "scripts/audit-sasuke-samurai-m761.cjs",
+    ".github/workflows/m761-sasuke-samurai.yml",
+    "coordination/runs/work-202612012040-0300-M761.json"
+  ],
+  "cardIds": [
+    "16222645",
+    "11760174"
+  ],
+  "scope": "Adapter isolado TagDuel clássico 2v2 para Sasuke Samurai (16222645/CID 5412): destruição de monstro face-down em Defesa no início da Damage Step sem revelá-lo nem calcular dano; e Sasuke Samurai #2 (11760174/CID 5764): efeito Ignition de Main Phase que paga 800 LP compartilhados e impede ativações de cartas Spell/Trap até a End Phase. Bindings UID/epoch, prioridade/turno, negação, custo, uso por cópia, privacidade e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Integração central permanece pendente de transferência explícita no PR #17; nenhum arquivo central será alterado.",
+  "nextTask": "Implementar as duas políticas com eventos Damage Step/Spell-Trap activation e testes de custo/epoch/turno; executar check, build, 30+ cenários e auditoria.",
+  "nextWindow": "2026-12-01T22:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5412&ope=2&request_locale=en",
+      "supports": [
+        "Sasuke Samurai identity",
+        "CID 5412",
+        "official text",
+        "first TCG print 2003-07-18"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5764&ope=2&request_locale=en",
+      "supports": [
+        "Sasuke Samurai #2 identity",
+        "CID 5764",
+        "official text",
+        "first TCG print 2003-12-01"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Wiki",
+      "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai",
+      "supports": [
+        "passcode 16222645"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Wiki",
+      "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai_2",
+      "supports": [
+        "passcode 11760174"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: ambos passcodes ausentes de metadata, definições, registry, certificados e allowlist; sem reserva, branch ou PR conflitante. Fontes oficiais Konami CID 5412/5764 verificadas."
+  ],
+  "limitations": [
+    "Os passcodes reais continuam fora do catálogo; fixtures habilitadas serão usadas para testar o contrato do adapter sem certificá-los.",
+    "Sem integração ao resolver, comandos Discord, validação live, merge ou deploy."
+  ]
+}

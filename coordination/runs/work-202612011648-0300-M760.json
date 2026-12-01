@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "runId": "work-202612011648-0300-M760",
+  "mission": "M760",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "completed-focused-adapter; PR draft published; full regression blocked by M696",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "branch": "feat/work-m760-attack-declaration-defense-20261201",
+  "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "branchHeadSha": "b20ba649efb418af3bc64c8f4f3c887c4c4203f1",
+  "testedSha": "b20ba649efb418af3bc64c8f4f3c887c4c4203f1",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T16:48:10-03:00",
+  "endedAt": "2026-12-01T20:40:42-03:00",
+  "effectiveWorkMinutes": 6,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/attackDeclarationDefenseTagAdapter.ts",
+    "tests/attackDeclarationDefenseTagAdapter.test.cjs",
+    "docs/evidence/m760-attack-declaration-defense.json",
+    "scripts/audit-attack-declaration-defense-m760.cjs",
+    ".github/workflows/m760-attack-declaration-defense.yml",
+    "coordination/runs/work-202612011648-0300-M760.json"
+  ],
+  "cardIds": [
+    "36361633",
+    "98427577"
+  ],
+  "scope": "Adapter isolado TagDuel clássico 2v2 para Threatening Roar e Scrap-Iron Scarecrow; bloqueio de ataques no turno global de resolução, negação de ataque individual e rearmamento face-down apenas em turno posterior.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 20,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "20/20 passed",
+    "audit": "passed; 959 explicit certificates, 969 allowlist IDs, no admission, zero grants",
+    "fullRegression": "failed 7402/7405; exactly 3 M696 failures in tests/ragingFlameSpriteTagAdapter.test.cjs",
+    "m760Workflow": "success; focused job success, non-blocking full-regression job failure",
+    "engineValidation": "test job failed on same 3 M696 cases; extended-soak 600 cycles passed",
+    "discordLive": false
+  },
+  "workflowRuns": {
+    "m760": 46731253196,
+    "engineValidation": 46731253176,
+    "cardBatchFastFeedback": 46731253664,
+    "milestone1000Plan": 46731253294
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "continuousEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": {
+    "number": 665,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/665",
+    "draft": true,
+    "merged": false,
+    "headSha": "b20ba649efb418af3bc64c8f4f3c887c4c4203f1",
+    "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33"
+  },
+  "handoff": "Integração central aguarda handoff explícito no PR #17; nenhuma reserva central ou M696 foi alterada.",
+  "nextTask": "M761: implementar os efeitos de Sasuke Samurai e Sasuke Samurai #2 em adapter isolado; depois validar a próxima família sem sobrepor reservas ativas.",
+  "nextWindow": "2026-12-01T22:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6278&ope=2&request_locale=en",
+      "supports": [
+        "Threatening Roar identity",
+        "official text"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=7694&ope=2&request_locale=en",
+      "supports": [
+        "Scrap-Iron Scarecrow identity",
+        "official text"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: passcodes 36361633 e 98427577 ausentes de metadata/certificações; PR #665 e branch M760 verificados.",
+    "npm run check e build passaram; 20/20 cenários focados e auditoria passaram no head b20ba649.",
+    "CI real: workflow M760 com gate focado verde; regressão completa 7402/7405 e três falhas restritas à reserva M696; soak de 600 ciclos passou.",
+    "PR #665 atualizado com resultados reais; permanece draft, sem merge ou deploy.",
+    "Reserva M760 liberada somente para seus seis caminhos; reservas M696/M758 e demais agentes preservadas."
+  ],
+  "limitations": [
+    "As cartas reais continuam não admitidas; os 20 cenários usam fixtures habilitadas e não aumentam os 959 certificados do motor.",
+    "O host ainda precisa integrar eventos de resolução e transições face-down.",
+    "A regressão ampla continua bloqueada por três falhas M696: indisponibilidade física 54652250/86318356 e fixture de sexto Extra Deck.",
+    "Sem integração central, comandos Discord, validação live, merge, deploy ou backup de produção.",
+    "A sessão de verificação M760 consumiu aproximadamente 6 minutos ativos; meta de 60 minutos não atingida."
+  ],
+  "scopeReleasedToAuxiliary": [
+    "src/attackDeclarationDefenseTagAdapter.ts",
+    "tests/attackDeclarationDefenseTagAdapter.test.cjs",
+    "docs/evidence/m760-attack-declaration-defense.json",
+    "scripts/audit-attack-declaration-defense-m760.cjs",
+    ".github/workflows/m760-attack-declaration-defense.yml",
+    "coordination/runs/work-202612011648-0300-M760.json"
+  ]
+}

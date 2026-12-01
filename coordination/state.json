@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "e3d5d19f56ee2e5f2553837c647125d8c83939ee",
-  "updatedAt": "2026-12-01T19:48:34.221Z",
+  "observedHead": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "updatedAt": "2026-12-01T23:40:42.368Z",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1888,26 +1888,25 @@
       "scope": "Adapter isolado TagDuel clássico para Non-Spellcasting Area (23171610/CID 5735): determina, sem mutação, quando monstros face-up não-Efeito ficam imunes a efeitos de Magia. Distingue Normal, Fusion/Ritual não-Efeito, Effect Monsters, face-down, ambos os lados, fonte contínua ativa/negada/removida e preserva dados físicos e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem catálogo/certificação, resolver central, comandos, SQLite, concessões, Discord ou produção."
     },
     {
-      "runId": "work-202612011648-0300-M760",
-      "mission": "M760",
-      "owner": "Work principal",
-      "priority": "P1",
+      "runId": "work-202612012040-0300-M761",
+      "mission": "M761",
+      "branch": "feat/work-m761-sasuke-samurai-effects-20261201",
       "state": "reserved-and-implementing",
-      "branch": "feat/work-m760-attack-declaration-defense-20261201",
+      "priority": "P1",
+      "headSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
       "reservedFiles": [
-        "src/attackDeclarationDefenseTagAdapter.ts",
-        "tests/attackDeclarationDefenseTagAdapter.test.cjs",
-        "docs/evidence/m760-attack-declaration-defense.json",
-        "scripts/audit-attack-declaration-defense-m760.cjs",
-        ".github/workflows/m760-attack-declaration-defense.yml",
-        "coordination/runs/work-202612011648-0300-M760.json"
+        "src/sasukeSamuraiTagAdapter.ts",
+        "tests/sasukeSamuraiTagAdapter.test.cjs",
+        "docs/evidence/m761-sasuke-samurai.json",
+        "scripts/audit-sasuke-samurai-m761.cjs",
+        ".github/workflows/m761-sasuke-samurai.yml",
+        "coordination/runs/work-202612012040-0300-M761.json"
       ],
       "cardIds": [
-        "36361633",
-        "98427577"
+        "16222645",
+        "11760174"
       ],
-      "scope": "Adapter isolado TagDuel clássico 2v2 para Threatening Roar (36361633/CID 6278) e Scrap-Iron Scarecrow (98427577/CID 7694): bloqueio de ataques do time adversário apenas no turno global corrente quando Threatening Roar resolve durante o turno adversário; Scrap-Iron Scarecrow nega um ataque específico de um monstro adversário e retorna face-down com setTurn do turno corrente para rearmar somente em turno posterior. Considera múltiplas cópias, fonte face-down/face-up, setTurn, remoção/negação, alvo/controle e preservação de inventário. Sem integração central, catálogo, certificações, comandos, SQLite, dados persistentes, concessões, Discord, merge ou deploy.",
-      "headSha": "e3d5d19f56ee2e5f2553837c647125d8c83939ee"
+      "scope": "Adapter isolado TagDuel clássico 2v2 para Sasuke Samurai (16222645/CID 5412): destruição de monstro face-down em Defesa no início da Damage Step sem revelá-lo nem calcular dano; e Sasuke Samurai #2 (11760174/CID 5764): efeito Ignition de Main Phase que paga 800 LP compartilhados e impede ativações de cartas Spell/Trap até a End Phase. Bindings UID/epoch, prioridade/turno, negação, custo, uso por cópia, privacidade e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase."
     }
   ],
   "handoffRequests": [
@@ -2740,42 +2739,43 @@
     "M757 preflight: cardCertifications.ts contém 959 certificados explícitos; releasedCardIds.ts contém 969 permissões, que não equivalem a certificação. Tratar 959 como contagem certificada até reconciliação.",
     "M758: Non-Spellcasting Area (23171610) reservado em branch isolada; passcode não está no catálogo/allowlist; integração aguarda handoff.",
     "M757 liberado: focused 20/20 e audit passaram no SHA 5dbe289; regressão integral encontrou três falhas M696 fora do escopo. PR #663 continua draft. M758 permanece ativo e intocado. M759 reservado para Swords of Revealing Light + Nightmare's Steelcage em branch própria.",
-    "M759 liberado após 20/20 cenários focados e audit verde; PR #664 draft, sem merge/deploy; regressão integral 7402/7405 com três falhas da família M696. M758 e M756 permanecem reservados por terceiros. M760 reservado para Threatening Roar + Scrap-Iron Scarecrow."
+    "M759 liberado após 20/20 cenários focados e audit verde; PR #664 draft, sem merge/deploy; regressão integral 7402/7405 com três falhas da família M696. M758 e M756 permanecem reservados por terceiros. M760 reservado para Threatening Roar + Scrap-Iron Scarecrow.",
+    "2026-12-01T20:40:42-03:00: M760 liberado após CI focada 20/20 e auditoria; PR #665 draft. Regressão 7402/7405 com três falhas M696 reservadas; soak 600 passou. Reserva M761 Sasuke Samurai/Sasuke Samurai #2 criada por CAS no HEAD dedebc3308311b67f2a5b2a2b786b4afb1c38a33; M696/M758 e demais reservas preservadas."
   ],
   "lastWorkRun": {
     "schema": 1,
-    "runId": "work-202612011637-0300-M759",
-    "mission": "M759",
+    "runId": "work-202612011648-0300-M760",
+    "mission": "M760",
     "owner": "Work principal",
     "priority": "P1",
     "state": "completed-focused-adapter; PR draft published; full regression blocked by M696",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "e3d5d19f56ee2e5f2553837c647125d8c83939ee",
-    "branch": "feat/work-m759-temporary-attack-locks-20261201",
-    "baseSha": "e3d5d19f56ee2e5f2553837c647125d8c83939ee",
-    "branchHeadSha": "3805efc10ae358b4e4aafa4f4fb6a675dad74fe3",
-    "testedSha": "e8492d8b003c91dcf9d60e336730504592160928",
+    "sharedHeadAtStart": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+    "branch": "feat/work-m760-attack-declaration-defense-20261201",
+    "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+    "branchHeadSha": "b20ba649efb418af3bc64c8f4f3c887c4c4203f1",
+    "testedSha": "b20ba649efb418af3bc64c8f4f3c887c4c4203f1",
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T16:37:00-03:00",
-    "endedAt": "2026-12-01T16:48:10-03:00",
-    "effectiveWorkMinutes": 8,
+    "startedAt": "2026-12-01T16:48:10-03:00",
+    "endedAt": "2026-12-01T20:40:42-03:00",
+    "effectiveWorkMinutes": 6,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/turnCountAttackLockTagAdapter.ts",
-      "tests/turnCountAttackLockTagAdapter.test.cjs",
-      "docs/evidence/m759-temporary-attack-locks.json",
-      "scripts/audit-temporary-attack-locks-m759.cjs",
-      ".github/workflows/m759-temporary-attack-locks.yml",
-      "coordination/runs/work-202612011637-0300-M759.json"
+      "src/attackDeclarationDefenseTagAdapter.ts",
+      "tests/attackDeclarationDefenseTagAdapter.test.cjs",
+      "docs/evidence/m760-attack-declaration-defense.json",
+      "scripts/audit-attack-declaration-defense-m760.cjs",
+      ".github/workflows/m760-attack-declaration-defense.yml",
+      "coordination/runs/work-202612011648-0300-M760.json"
     ],
     "cardIds": [
-      "72302403",
-      "58775978"
+      "36361633",
+      "98427577"
     ],
-    "scope": "Adapters isolados TagDuel 2v2 para Swords of Revealing Light e Nightmare's Steelcage; bloqueio de ataques por duração de turnos adversários, revelação condicional Swords, expiração na End Phase, múltiplas fontes, remoção/negação e preservação de inventário/privacidade.",
+    "scope": "Adapter isolado TagDuel clássico 2v2 para Threatening Roar e Scrap-Iron Scarecrow; bloqueio de ataques no turno global de resolução, negação de ataque individual e rearmamento face-down apenas em turno posterior.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2788,17 +2788,27 @@
     },
     "counts": {
       "engineCertifiedCards": 959,
+      "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
+      "adapterBehaviorScenarios": 20,
       "inventoryGrants": 0
     },
     "tests": {
       "typecheck": "passed",
       "build": "passed",
-      "focused": "20/20 passed on e8492d8; repeated on PR head 6cf0aed",
-      "audit": "passed on e8492d8; 959 explicit certificates, 969 allowlist IDs, no admission, zero grants",
-      "fullRegression": "failed in 3 unrelated M696 Raging Flame Sprite tests (7402/7405 passed)",
+      "focused": "20/20 passed",
+      "audit": "passed; 959 explicit certificates, 969 allowlist IDs, no admission, zero grants",
+      "fullRegression": "failed 7402/7405; exactly 3 M696 failures in tests/ragingFlameSpriteTagAdapter.test.cjs",
+      "m760Workflow": "success; focused job success, non-blocking full-regression job failure",
+      "engineValidation": "test job failed on same 3 M696 cases; extended-soak 600 cycles passed",
       "discordLive": false
+    },
+    "workflowRuns": {
+      "m760": 46731253196,
+      "engineValidation": 46731253176,
+      "cardBatchFastFeedback": 46731253664,
+      "milestone1000Plan": 46731253294
     },
     "integration": {
       "adapterOnly": true,
@@ -2818,114 +2828,97 @@
       "backupVerified": false
     },
     "pullRequest": {
-      "number": 664,
-      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/664",
+      "number": 665,
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/665",
       "draft": true,
-      "merged": false
+      "merged": false,
+      "headSha": "b20ba649efb418af3bc64c8f4f3c887c4c4203f1",
+      "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33"
     },
-    "handoff": "Integração central aguardando handoff explícito no PR #17; nenhum arquivo central será alterado.",
-    "nextTask": "M760: adapter isolado de defesa de declaração de ataque para Threatening Roar (36361633) e Scrap-Iron Scarecrow (98427577); monitorar PR #664 em branch auxiliar.",
-    "nextWindow": "2026-12-01T17:30:00-03:00",
+    "handoff": "Integração central aguarda handoff explícito no PR #17; nenhuma reserva central ou M696 foi alterada.",
+    "nextTask": "M761: implementar os efeitos de Sasuke Samurai e Sasuke Samurai #2 em adapter isolado; depois validar a próxima família sem sobrepor reservas ativas.",
+    "nextWindow": "2026-12-01T22:30:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4354&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6278&ope=2&request_locale=en",
         "supports": [
-          "Swords of Revealing Light identity",
-          "CID 4354",
-          "official card text",
-          "Normal Spell classification"
+          "Threatening Roar identity",
+          "official text"
         ]
       },
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5120&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=7694&ope=2&request_locale=en",
         "supports": [
-          "Nightmare's Steelcage identity",
-          "CID 5120",
-          "official card text",
-          "Normal Spell classification"
-        ]
-      },
-      {
-        "publisher": "Yu-Gi-Oh! Card Guide",
-        "url": "https://www.yugiohcardguide.com/single/swords-of-revealing-light.html",
-        "supports": [
-          "passcode 72302403"
-        ]
-      },
-      {
-        "publisher": "Yu-Gi-Oh! Card Guide",
-        "url": "https://www.yugiohcardguide.com/single/nightmares-steelcage.html",
-        "supports": [
-          "passcode 58775978"
+          "Scrap-Iron Scarecrow identity",
+          "official text"
         ]
       }
     ],
     "blocksCompleted": [
-      "Preflight: passcodes 72302403 e 58775978 ausentes de metadata/certificações e sem reservas ativas; fontes oficiais CID 4354 e 5120 verificadas.",
-      "No SHA e8492d8: npm run check e build passaram; os 20 cenários focados passaram e a auditoria confirmou 959 certificados explícitos, 969 IDs de allowlist, duas cartas não admitidas e zero concessões.",
-      "CI focada no SHA e8492d8: npm run check e build passaram; 20/20 cenários passaram; audit passou com 959 certificados explícitos, 969 IDs de allowlist, 2 passcodes não admitidos e zero concessões.",
-      "PR #664 aberto como draft, head 6cf0aed; nenhum merge/deploy executado.",
-      "Regressão integral: 7402/7405 passaram; as três falhas são exclusivamente tests/ragingFlameSpriteTagAdapter.test.cjs (M696), fora da reserva M759."
+      "Preflight: passcodes 36361633 e 98427577 ausentes de metadata/certificações; PR #665 e branch M760 verificados.",
+      "npm run check e build passaram; 20/20 cenários focados e auditoria passaram no head b20ba649.",
+      "CI real: workflow M760 com gate focado verde; regressão completa 7402/7405 e três falhas restritas à reserva M696; soak de 600 ciclos passou.",
+      "PR #665 atualizado com resultados reais; permanece draft, sem merge ou deploy.",
+      "Reserva M760 liberada somente para seus seis caminhos; reservas M696/M758 e demais agentes preservadas."
     ],
     "limitations": [
-      "Os passcodes reais continuam fora do catálogo; fixtures Spell já habilitadas validam o contrato do adapter, não certificam as cartas no motor.",
-      "O host precisa fornecer activationTurns/activationTeams e chamar atEndPhase; esses eventos não são persistidos pelo adapter nem pelo core atual.",
-      "A negação por Spell Canceller ou outro efeito precisa ser fornecida em negatedSourceUids até o handoff central.",
-      "Sem integração ao resolver, comandos Discord, validação live, merge, deploy ou backup de produção.",
-      "Este bloco consumiu aproximadamente 8 minutos efetivos estimados; meta de 60 minutos não atingida. A espera de CI não foi contada.",
-      "O PR #664 continua draft; sua regressão integral ainda pode falhar por M696, sem alterar o escopo M696."
+      "As cartas reais continuam não admitidas; os 20 cenários usam fixtures habilitadas e não aumentam os 959 certificados do motor.",
+      "O host ainda precisa integrar eventos de resolução e transições face-down.",
+      "A regressão ampla continua bloqueada por três falhas M696: indisponibilidade física 54652250/86318356 e fixture de sexto Extra Deck.",
+      "Sem integração central, comandos Discord, validação live, merge, deploy ou backup de produção.",
+      "A sessão de verificação M760 consumiu aproximadamente 6 minutos ativos; meta de 60 minutos não atingida."
     ],
     "scopeReleasedToAuxiliary": [
-      "src/turnCountAttackLockTagAdapter.ts",
-      "tests/turnCountAttackLockTagAdapter.test.cjs",
-      "docs/evidence/m759-temporary-attack-locks.json",
-      "scripts/audit-temporary-attack-locks-m759.cjs",
-      ".github/workflows/m759-temporary-attack-locks.yml",
-      "coordination/runs/work-202612011637-0300-M759.json"
-    ]
-  },
-  "nextExecution": {
-    "scheduledAt": "2026-12-01T17:30:00-03:00",
-    "branch": "feat/rea-engine-recovery-20261026",
-    "status": "scheduled",
-    "task": "Continuar M760; validar CI focada, avançar próxima família sem sobreposição e manter integração central bloqueada até handoff explícito."
-  },
-  "currentWorkRun": {
-    "schema": 1,
-    "runId": "work-202612011648-0300-M760",
-    "mission": "M760",
-    "owner": "Work principal",
-    "priority": "P1",
-    "state": "reserved-and-implementing",
-    "repository": "dareka222778/yugioh-speed-rpg",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "e3d5d19f56ee2e5f2553837c647125d8c83939ee",
-    "branch": "feat/work-m760-attack-declaration-defense-20261201",
-    "baseSha": "e3d5d19f56ee2e5f2553837c647125d8c83939ee",
-    "branchHeadSha": "e3d5d19f56ee2e5f2553837c647125d8c83939ee",
-    "testedSha": null,
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T16:48:34-03:00",
-    "endedAt": null,
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": false,
-    "minimumEffectiveWorkMinutes": 60,
-    "minimumWorkTargetMet": false,
-    "reservedFiles": [
       "src/attackDeclarationDefenseTagAdapter.ts",
       "tests/attackDeclarationDefenseTagAdapter.test.cjs",
       "docs/evidence/m760-attack-declaration-defense.json",
       "scripts/audit-attack-declaration-defense-m760.cjs",
       ".github/workflows/m760-attack-declaration-defense.yml",
       "coordination/runs/work-202612011648-0300-M760.json"
+    ]
+  },
+  "nextExecution": {
+    "scheduledAt": "2026-12-01T22:30:00-03:00",
+    "branch": "feat/rea-engine-recovery-20261026",
+    "status": "scheduled",
+    "task": "Continuar M761 após CI focada; conferir novo HEAD e coordenação e avançar a próxima família sem tocar reservas de terceiros."
+  },
+  "currentWorkRun": {
+    "schema": 1,
+    "runId": "work-202612012040-0300-M761",
+    "mission": "M761",
+    "owner": "Work principal",
+    "priority": "P1",
+    "state": "reserved-and-implementing",
+    "repository": "dareka222778/yugioh-speed-rpg",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedHeadAtStart": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+    "branch": "feat/work-m761-sasuke-samurai-effects-20261201",
+    "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+    "branchHeadSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+    "testedSha": null,
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-12-01T20:40:42-03:00",
+    "endedAt": null,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
+    "minimumWorkTargetMet": false,
+    "reservedFiles": [
+      "src/sasukeSamuraiTagAdapter.ts",
+      "tests/sasukeSamuraiTagAdapter.test.cjs",
+      "docs/evidence/m761-sasuke-samurai.json",
+      "scripts/audit-sasuke-samurai-m761.cjs",
+      ".github/workflows/m761-sasuke-samurai.yml",
+      "coordination/runs/work-202612012040-0300-M761.json"
     ],
     "cardIds": [
-      "36361633",
-      "98427577"
+      "16222645",
+      "11760174"
     ],
-    "scope": "Adapter isolado TagDuel clássico 2v2 para Threatening Roar (36361633/CID 6278) e Scrap-Iron Scarecrow (98427577/CID 7694): bloqueio de ataques do time adversário apenas no turno global corrente quando Threatening Roar resolve durante o turno adversário; Scrap-Iron Scarecrow nega um ataque específico de um monstro adversário e retorna face-down com setTurn do turno corrente para rearmar somente em turno posterior. Considera múltiplas cópias, fonte face-down/face-up, setTurn, remoção/negação, alvo/controle e preservação de inventário. Sem integração central, catálogo, certificações, comandos, SQLite, dados persistentes, concessões, Discord, merge ou deploy.",
+    "scope": "Adapter isolado TagDuel clássico 2v2 para Sasuke Samurai (16222645/CID 5412): destruição de monstro face-down em Defesa no início da Damage Step sem revelá-lo nem calcular dano; e Sasuke Samurai #2 (11760174/CID 5764): efeito Ignition de Main Phase que paga 800 LP compartilhados e impede ativações de cartas Spell/Trap até a End Phase. Bindings UID/epoch, prioridade/turno, negação, custo, uso por cópia, privacidade e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2938,8 +2931,10 @@
     },
     "counts": {
       "engineCertifiedCards": 959,
+      "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
+      "adapterBehaviorScenarios": 0,
       "inventoryGrants": 0
     },
     "tests": {
@@ -2953,7 +2948,6 @@
     "integration": {
       "adapterOnly": true,
       "centralResolverModified": false,
-      "continuousEffectsModified": false,
       "cardMetadataModified": false,
       "cardCertificationsModified": false,
       "effectRegistryModified": false,
@@ -2968,27 +2962,51 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Integração central aguarda handoff explícito no PR #17; arquivos centrais não serão alterados.",
-    "nextTask": "Implementar decisões puras para Threatening Roar e Scrap-Iron Scarecrow; testar janela de turno, alvo atacante, rearmamento após setTurn, negação/remoção, múltiplas cópias, privacidade e regras do proprietário; executar CI focada e auditoria.",
-    "nextWindow": "2026-12-01T17:30:00-03:00",
+    "handoff": "Integração central permanece pendente de transferência explícita no PR #17; nenhum arquivo central será alterado.",
+    "nextTask": "Implementar as duas políticas com eventos Damage Step/Spell-Trap activation e testes de custo/epoch/turno; executar check, build, 30+ cenários e auditoria.",
+    "nextWindow": "2026-12-01T22:30:00-03:00",
     "sources": [
       {
-        "id": "36361633",
-        "name": "Threatening Roar",
-        "konamiCid": 6278,
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6278&ope=2&request_locale=en",
-        "passcodeSource": "https://www.yugiohcardguide.com/single/threatening-roar.html"
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5412&ope=2&request_locale=en",
+        "supports": [
+          "Sasuke Samurai identity",
+          "CID 5412",
+          "official text",
+          "first TCG print 2003-07-18"
+        ]
       },
       {
-        "id": "98427577",
-        "name": "Scrap-Iron Scarecrow",
-        "konamiCid": 7694,
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=7694&ope=2&request_locale=en",
-        "passcodeSource": "https://yugioh.fandom.com/wiki/Scrap-Iron_Scarecrow"
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5764&ope=2&request_locale=en",
+        "supports": [
+          "Sasuke Samurai #2 identity",
+          "CID 5764",
+          "official text",
+          "first TCG print 2003-12-01"
+        ]
+      },
+      {
+        "publisher": "Yu-Gi-Oh! Wiki",
+        "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai",
+        "supports": [
+          "passcode 16222645"
+        ]
+      },
+      {
+        "publisher": "Yu-Gi-Oh! Wiki",
+        "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai_2",
+        "supports": [
+          "passcode 11760174"
+        ]
       }
     ],
     "blocksCompleted": [
-      "Preflight: ambos passcodes ausentes de metadata/certificações e sem reservas ativas; fontes oficiais Konami CID 6278 e 7694 verificadas."
+      "Preflight: ambos passcodes ausentes de metadata, definições, registry, certificados e allowlist; sem reserva, branch ou PR conflitante. Fontes oficiais Konami CID 5412/5764 verificadas."
+    ],
+    "limitations": [
+      "Os passcodes reais continuam fora do catálogo; fixtures habilitadas serão usadas para testar o contrato do adapter sem certificá-los.",
+      "Sem integração ao resolver, comandos Discord, validação live, merge ou deploy."
     ]
   },
   "preparedNextRun": {
@@ -3059,38 +3077,38 @@
   },
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-202612011648-0300-M760",
-    "mission": "M760",
+    "runId": "work-202612012040-0300-M761",
+    "mission": "M761",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "e3d5d19f56ee2e5f2553837c647125d8c83939ee",
-    "branch": "feat/work-m760-attack-declaration-defense-20261201",
-    "baseSha": "e3d5d19f56ee2e5f2553837c647125d8c83939ee",
-    "branchHeadSha": "e3d5d19f56ee2e5f2553837c647125d8c83939ee",
+    "sharedHeadAtStart": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+    "branch": "feat/work-m761-sasuke-samurai-effects-20261201",
+    "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+    "branchHeadSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T16:48:34-03:00",
+    "startedAt": "2026-12-01T20:40:42-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/attackDeclarationDefenseTagAdapter.ts",
-      "tests/attackDeclarationDefenseTagAdapter.test.cjs",
-      "docs/evidence/m760-attack-declaration-defense.json",
-      "scripts/audit-attack-declaration-defense-m760.cjs",
-      ".github/workflows/m760-attack-declaration-defense.yml",
-      "coordination/runs/work-202612011648-0300-M760.json"
+      "src/sasukeSamuraiTagAdapter.ts",
+      "tests/sasukeSamuraiTagAdapter.test.cjs",
+      "docs/evidence/m761-sasuke-samurai.json",
+      "scripts/audit-sasuke-samurai-m761.cjs",
+      ".github/workflows/m761-sasuke-samurai.yml",
+      "coordination/runs/work-202612012040-0300-M761.json"
     ],
     "cardIds": [
-      "36361633",
-      "98427577"
+      "16222645",
+      "11760174"
     ],
-    "scope": "Adapter isolado TagDuel clássico 2v2 para Threatening Roar (36361633/CID 6278) e Scrap-Iron Scarecrow (98427577/CID 7694): bloqueio de ataques do time adversário apenas no turno global corrente quando Threatening Roar resolve durante o turno adversário; Scrap-Iron Scarecrow nega um ataque específico de um monstro adversário e retorna face-down com setTurn do turno corrente para rearmar somente em turno posterior. Considera múltiplas cópias, fonte face-down/face-up, setTurn, remoção/negação, alvo/controle e preservação de inventário. Sem integração central, catálogo, certificações, comandos, SQLite, dados persistentes, concessões, Discord, merge ou deploy.",
+    "scope": "Adapter isolado TagDuel clássico 2v2 para Sasuke Samurai (16222645/CID 5412): destruição de monstro face-down em Defesa no início da Damage Step sem revelá-lo nem calcular dano; e Sasuke Samurai #2 (11760174/CID 5764): efeito Ignition de Main Phase que paga 800 LP compartilhados e impede ativações de cartas Spell/Trap até a End Phase. Bindings UID/epoch, prioridade/turno, negação, custo, uso por cópia, privacidade e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3103,8 +3121,10 @@
     },
     "counts": {
       "engineCertifiedCards": 959,
+      "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
+      "adapterBehaviorScenarios": 0,
       "inventoryGrants": 0
     },
     "tests": {
@@ -3118,7 +3138,6 @@
     "integration": {
       "adapterOnly": true,
       "centralResolverModified": false,
-      "continuousEffectsModified": false,
       "cardMetadataModified": false,
       "cardCertificationsModified": false,
       "effectRegistryModified": false,
@@ -3133,27 +3152,51 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Integração central aguarda handoff explícito no PR #17; arquivos centrais não serão alterados.",
-    "nextTask": "Implementar decisões puras para Threatening Roar e Scrap-Iron Scarecrow; testar janela de turno, alvo atacante, rearmamento após setTurn, negação/remoção, múltiplas cópias, privacidade e regras do proprietário; executar CI focada e auditoria.",
-    "nextWindow": "2026-12-01T17:30:00-03:00",
+    "handoff": "Integração central permanece pendente de transferência explícita no PR #17; nenhum arquivo central será alterado.",
+    "nextTask": "Implementar as duas políticas com eventos Damage Step/Spell-Trap activation e testes de custo/epoch/turno; executar check, build, 30+ cenários e auditoria.",
+    "nextWindow": "2026-12-01T22:30:00-03:00",
     "sources": [
       {
-        "id": "36361633",
-        "name": "Threatening Roar",
-        "konamiCid": 6278,
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6278&ope=2&request_locale=en",
-        "passcodeSource": "https://www.yugiohcardguide.com/single/threatening-roar.html"
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5412&ope=2&request_locale=en",
+        "supports": [
+          "Sasuke Samurai identity",
+          "CID 5412",
+          "official text",
+          "first TCG print 2003-07-18"
+        ]
       },
       {
-        "id": "98427577",
-        "name": "Scrap-Iron Scarecrow",
-        "konamiCid": 7694,
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=7694&ope=2&request_locale=en",
-        "passcodeSource": "https://yugioh.fandom.com/wiki/Scrap-Iron_Scarecrow"
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5764&ope=2&request_locale=en",
+        "supports": [
+          "Sasuke Samurai #2 identity",
+          "CID 5764",
+          "official text",
+          "first TCG print 2003-12-01"
+        ]
+      },
+      {
+        "publisher": "Yu-Gi-Oh! Wiki",
+        "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai",
+        "supports": [
+          "passcode 16222645"
+        ]
+      },
+      {
+        "publisher": "Yu-Gi-Oh! Wiki",
+        "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai_2",
+        "supports": [
+          "passcode 11760174"
+        ]
       }
     ],
     "blocksCompleted": [
-      "Preflight: ambos passcodes ausentes de metadata/certificações e sem reservas ativas; fontes oficiais Konami CID 6278 e 7694 verificadas."
+      "Preflight: ambos passcodes ausentes de metadata, definições, registry, certificados e allowlist; sem reserva, branch ou PR conflitante. Fontes oficiais Konami CID 5412/5764 verificadas."
+    ],
+    "limitations": [
+      "Os passcodes reais continuam fora do catálogo; fixtures habilitadas serão usadas para testar o contrato do adapter sem certificá-los.",
+      "Sem integração ao resolver, comandos Discord, validação live, merge ou deploy."
     ]
   },
   "workPrincipalRuns": [
@@ -5992,6 +6035,43 @@
         "36361633",
         "98427577"
       ]
+    },
+    {
+      "runId": "work-202612011648-0300-M760",
+      "mission": "M760",
+      "priority": "P1",
+      "branch": "feat/work-m760-attack-declaration-defense-20261201",
+      "sharedBaseHead": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+      "status": "completed-focused-adapter; PR draft published; full regression blocked by M696",
+      "conditionalHeadUpdate": true,
+      "branchHeadSha": "b20ba649efb418af3bc64c8f4f3c887c4c4203f1",
+      "startedAt": "2026-12-01T16:48:10-03:00",
+      "endedAt": "2026-12-01T20:40:42-03:00",
+      "pr": 665,
+      "prDraft": true,
+      "focusedTests": "20/20 passed",
+      "typecheck": "passed",
+      "build": "passed",
+      "audit": "passed",
+      "fullRegression": "7402/7405; 3 M696 failures",
+      "engineCertifiedCards": 959,
+      "adapterBehaviorVerifiedCards": 0,
+      "newEngineCertifiedCards": 0,
+      "inventoryGrants": 0,
+      "discordLive": false,
+      "productionTouched": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false,
+      "scopeReleasedToAuxiliary": [
+        "src/attackDeclarationDefenseTagAdapter.ts",
+        "tests/attackDeclarationDefenseTagAdapter.test.cjs",
+        "docs/evidence/m760-attack-declaration-defense.json",
+        "scripts/audit-attack-declaration-defense-m760.cjs",
+        ".github/workflows/m760-attack-declaration-defense.yml",
+        "coordination/runs/work-202612011648-0300-M760.json"
+      ],
+      "centralFilesReleased": []
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -6098,5 +6178,23 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "e3d5d19f56ee2e5f2553837c647125d8c83939ee"
+  "conditionalExpectedHead": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "lastCheckpoint": {
+    "runId": "work-202612011648-0300-M760",
+    "mission": "M760",
+    "branch": "feat/work-m760-attack-declaration-defense-20261201",
+    "sha": "b20ba649efb418af3bc64c8f4f3c887c4c4203f1",
+    "pr": 665,
+    "state": "completed-focused-adapter; PR draft published; full regression blocked by M696",
+    "scopeReleasedToAuxiliary": [
+      "src/attackDeclarationDefenseTagAdapter.ts",
+      "tests/attackDeclarationDefenseTagAdapter.test.cjs",
+      "docs/evidence/m760-attack-declaration-defense.json",
+      "scripts/audit-attack-declaration-defense-m760.cjs",
+      ".github/workflows/m760-attack-declaration-defense.yml",
+      "coordination/runs/work-202612011648-0300-M760.json"
+    ],
+    "nextRunId": "work-202612012040-0300-M761",
+    "nextTask": "Implementar as duas políticas com eventos Damage Step/Spell-Trap activation e testes de custo/epoch/turno; executar check, build, 30+ cenários e auditoria."
+  }
 }
