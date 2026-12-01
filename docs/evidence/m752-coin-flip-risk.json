@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "mission": "M752",
+  "status": "pending-ci",
+  "cards": [
+    {
+      "id": "71625222",
+      "name": "Time Wizard",
+      "konamiCid": 4022,
+      "firstTcgRelease": "2002-06-26",
+      "officialText": "Once per turn: You can toss a coin and call it. If you call it right, destroy all monsters your opponent controls. If you call it wrong, destroy as many monsters you control as possible, and if you do, take damage equal to half the total ATK those destroyed monsters had while face-up on the field.",
+      "officialUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4022&ope=2&request_locale=en",
+      "behavior": "Main Phase, once per turn; correct call destroys the opposing team's destroyable monsters; wrong call destroys as many of the activating team's destroyable monsters as possible and deals half their current face-up ATK, rounded up, only if at least one was destroyed."
+    },
+    {
+      "id": "94773007",
+      "name": "Jirai Gumo",
+      "konamiCid": 4373,
+      "firstTcgRelease": "2002-06-26",
+      "officialText": "When this card declares an attack: Toss a coin and call it. If you call it wrong, lose half your LP.",
+      "officialUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4373&ope=2&request_locale=en",
+      "behavior": "On attack declaration; a wrong call halves the controller team's shared LP (rounded up), is not damage, and the attack continues. Replay/duplicate event IDs do not toss or halve again."
+    }
+  ],
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "extraDeckMax": 5,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "Adapter de preparação; não é certificação engine-v9 nem integração de comandos.",
+    "Aplicação de destruição, dano e LP continua no resolver central, aguardando liberação explícita no PR #17.",
+    "Nenhum inventário é concedido ou modificado; nenhuma alteração de dados persistentes.",
+    "Discord live, merge e deploy não foram executados."
+  ]
+}
