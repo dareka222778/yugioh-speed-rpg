@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "mission": "M750",
+  "title": "Mystic Swordsman LV2/LV4/LV6 — Damage Step and End Phase",
+  "status": "verification-pending",
+  "historicalCutoff": "2004-09-30",
+  "sources": [
+    {
+      "id": "47507260",
+      "name": "Mystic Swordsman LV2",
+      "konamiCid": 6103,
+      "attribute": "EARTH",
+      "race": "Warrior",
+      "level": 2,
+      "atk": 900,
+      "def": 0,
+      "ocgRelease": "2004-05-27",
+      "tcgRelease": "2004-10-01",
+      "officialText": "At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 Mystic Swordsman LV4 from your hand or Deck.",
+      "konamiUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6103&ope=2&request_locale=en",
+      "historicalBasis": "OCG release is within the cutoff; TCG release is outside it."
+    },
+    {
+      "id": "74591968",
+      "name": "Mystic Swordsman LV4",
+      "konamiCid": 6104,
+      "attribute": "EARTH",
+      "race": "Warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 1600,
+      "ocgRelease": "2004-05-27",
+      "tcgRelease": "2004-10-01",
+      "officialText": "Cannot be Normal Summoned (but can be Normal Set). At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 Mystic Swordsman LV6 from your hand or Deck.",
+      "konamiUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6104&ope=2&request_locale=en",
+      "historicalBasis": "OCG release is within the cutoff; TCG release is outside it."
+    },
+    {
+      "id": "60482781",
+      "name": "Mystic Swordsman LV6",
+      "konamiCid": 6179,
+      "attribute": "EARTH",
+      "race": "Warrior",
+      "level": 6,
+      "atk": 2300,
+      "def": 1700,
+      "ocgRelease": "2004-08-05",
+      "tcgRelease": "2004-12-01",
+      "officialText": "Cannot be Normal Summoned (but can be Normal Set). At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster, and if you do, you can place it on top of your opponent's Deck instead of sending it to the Graveyard.",
+      "konamiUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6179&ope=2&request_locale=en",
+      "historicalBasis": "OCG release is within the cutoff; TCG release is outside it."
+    }
+  ],
+  "behavior": {
+    "damageStep": "Before the host reveals the face-down defender, only a face-up Mystic Swordsman attacking a face-down Defense Position monster can trigger. LV2/LV4 send the destroyed card to the physical owner's team Graveyard. LV6 may instead put it on top of the physical owner's private Deck. The adapter does not reveal the target or calculate battle damage.",
+    "levelUp": "Only LV2/LV4 may activate in the End Phase after a host-verified battle-destruction event for that same face-up card instance this turn. The source is paid to its physical owner's Graveyard at activation. The next form is selected from the active controller seat's private hand or Deck; negation does not refund the cost.",
+    "summoningCondition": "LV2 may be Normal Summoned or Normal Set. LV4/LV6 cannot be Normal Summoned but may be Normal Set; Tribute requirements remain the host's responsibility for LV6."
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "handLimit": 6,
+    "handCheck": "End Phase only",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "extraDeckMax": 5
+  },
+  "counts": {
+    "engineCertifiedCardsBefore": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCardsTarget": 3,
+    "inventoryGrants": 0
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "The current engine reveals a face-down defender during attack-declaration settlement; central integration requires an explicit pre-reveal Damage Step hook and End Phase trigger handoff.",
+    "The adapter's battle-destruction record requires a trusted host event; it deliberately does not infer battle destruction from its own Damage Step destruction.",
+    "The new card IDs remain absent from metadata, certification registry, effect registry and allowlist.",
+    "No live Discord gateway, production database, player-data or hosting validation is claimed."
+  ],
+  "scenarioCount": 68,
+  "minimumScenarios": 60,
+  "certification": "not-certified",
+  "inventoryGrantPolicy": "none"
+}

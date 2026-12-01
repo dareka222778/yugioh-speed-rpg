@@ -1,0 +1,32 @@
+name: M750 Mystic Swordsman Damage Step and Level-Up
+on:
+  push:
+    branches: [feat/work-m750-mystic-swordsman-damage-step-20261201]
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - src/mysticSwordsmanTagAdapter.ts
+      - tests/mysticSwordsmanTagAdapter.test.cjs
+      - scripts/audit-mystic-swordsman-m750.cjs
+      - docs/evidence/m750-mystic-swordsman.json
+      - .github/workflows/m750-mystic-swordsman.yml
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/mysticSwordsmanTagAdapter.test.cjs
+      - run: node scripts/audit-mystic-swordsman-m750.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m750-mystic-swordsman-evidence
+          path: artifacts/m750-mystic-swordsman-results.json
