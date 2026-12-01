@@ -1,0 +1,30 @@
+name: M755 Remove Brainwashing adapter
+on:
+  push:
+    branches:
+      - feat/work-m755-remove-brainwashing-tagduel-20261201
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - src/removeBrainwashingTagAdapter.ts
+      - tests/removeBrainwashingTagAdapter.test.cjs
+      - scripts/audit-remove-brainwashing-m755.cjs
+      - docs/evidence/m755-remove-brainwashing.json
+      - .github/workflows/m755-remove-brainwashing.yml
+permissions:
+  contents: read
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/removeBrainwashingTagAdapter.test.cjs
+      - run: node scripts/audit-remove-brainwashing-m755.cjs
