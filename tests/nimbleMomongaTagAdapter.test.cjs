@@ -105,7 +105,7 @@ scenario('não dispara quando a fonte foi enviada a outro destino',()=>{
 });
 scenario('não dispara se o UID não estiver no Cemitério da equipe controladora',()=>{
  const duel=game(),source=graveSource(duel),session=sessionFor(duel);
- duel.core.players[0].grave=[];
+ moveSourceOutOfGrave(duel,0,source);
  assert.equal(prepareNimbleMomongaBattleTrigger(session,eventFor(duel,source)).reason,'source-not-in-controller-graveyard');
 });
 scenario('não dispara se o card lookup não reconhecer Nimble Momonga',()=>{
