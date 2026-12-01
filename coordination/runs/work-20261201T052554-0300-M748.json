@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "runId": "work-20261201T052554-0300-M748",
+  "mission": "M748",
+  "priority": "P1",
+  "branch": "feat/work-m748-unhappy-girl-battle-lock-20261201",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "c2f2421e45ba5fe84ddb7eebbfe8a4029e6b6e7b",
+  "branchBaseHead": null,
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T05:25:54-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": true,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "state": "reserved-and-preparing",
+  "reservedFiles": [
+    "src/unhappyGirlBattleLockTagAdapter.ts",
+    "tests/unhappyGirlBattleLockTagAdapter.test.cjs",
+    "docs/evidence/m748-unhappy-girl-battle-lock.json",
+    "scripts/audit-unhappy-girl-m748.cjs",
+    ".github/workflows/m748-unhappy-girl-battle-lock.yml",
+    "coordination/runs/work-20261201T052554-0300-M748.json"
+  ],
+  "cardIds": [
+    "27618634"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para The Unhappy Girl (27618634; Konami CID 5955): proteção contra destruição por batalha enquanto face-up em Ataque; após batalha, trava o monstro adversário envolvido contra novos ataques e mudanças manuais de posição enquanto a fonte permanecer face-up em Ataque. A exceção de mudança por efeito de carta é preservada. Vínculos UID/zone/epoch, negação, replay, rotação 2v2, privacidade de mãos e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Escopo M748 sem sobreposição com M747 (Royal Command/Ryu Senshi), M745 (Amazoness/Reflect Bounder) ou reservas de terceiros. O handoff central permanece pendente no PR #17; o arquivo de testes M696 continua reservado e não será tocado.",
+  "nextTask": "Implementar o adapter de batalha de The Unhappy Girl, 35+ cenários, auditoria de invariantes e CI focada; abrir PR draft sem integração central.",
+  "sources": [
+    {
+      "id": "27618634",
+      "name": "The Unhappy Girl",
+      "konamiCid": 5955,
+      "attribute": "LIGHT",
+      "race": "Spellcaster",
+      "level": 2,
+      "atk": 400,
+      "def": 300,
+      "firstTcgRelease": "2004-06-01",
+      "effect": "While this card is in face-up Attack Position on the field, this card is not destroyed as a result of battle. (Damage calculation is applied normally.) A monster that battled with this card cannot change its battle position, except with a card effect, or attack while this card is in face-up Attack Position on the field.",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5955&ope=2&request_locale=en"
+    }
+  ],
+  "blocksCompleted": [
+    "HEAD real da branch compartilhada confirmado em c2f2421e45ba5fe84ddb7eebbfe8a4029e6b6e7b; coordination/state.json e checkpoint M745 conferidos.",
+    "M745: PR #656 aberto em draft; CI focada 59/59 e auditoria verdes; Engine validation falha em três fixtures de M696 reservado; extended-soak verde.",
+    "Contagem de certificações confirmada pelo artefato da CI M745: 969 explícitas; M745 adiciona 0 certificações e verifica 2 adapters.",
+    "ID 27618634 ausente de cardCertifications, cardMetadata, reservas ativas e PRs; M604 cobre apenas The Unhappy Maiden (51275027), sem duplicar o escopo.",
+    "Fonte oficial Konami: The Unhappy Girl, CID 5955, texto de proteção e restrição pós-batalha; lançamento TCG 2004-06-01."
+  ],
+  "scopeReleasedToAuxiliary": [],
+  "nextExecution": {
+    "nextWorkWindow": "2026-12-01T10:30:00-03:00"
+  }
+}

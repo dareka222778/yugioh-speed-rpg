@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
-  "updatedAt": "2026-12-01T01:50:05-03:00",
+  "observedHead": "c2f2421e45ba5fe84ddb7eebbfe8a4029e6b6e7b",
+  "updatedAt": "2026-12-01T05:25:54-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1715,29 +1715,6 @@
       "scope": "Adapter isolado para Injection Fairy Lily (79575620, CID 5031): Quick Effect opcional durante damage calculation quando a carta batalha, paga 2000 LP da equipe controladora e recebe +3000 ATK somente no cálculo atual; uma vez por batalha. Ledger UID+epoch+battleId, combate como atacante/defensora e em qualquer turno, LP compartilhado, custo não reembolsado se ativação/efeito for negado, negação, saída/reentrada da fonte, troca de controle, rotação de assentos, inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção."
     },
     {
-      "runId": "work-20261201T003210-0300-M745",
-      "mission": "M745",
-      "branch": "feat/work-m745-battle-lp-retaliation-20261201",
-      "state": "reserved-and-implementing; resumed on verified HEAD",
-      "priority": "P1",
-      "conditionalHeadUpdate": true,
-      "baseHead": "8c60bd8f692bfc25cd287f0d1181d2556ab30fea",
-      "cardIds": [
-        "94004268",
-        "02851070"
-      ],
-      "reservedFiles": [
-        "src/battleLpRetaliationTagAdapter.ts",
-        "tests/battleLpRetaliationTagAdapter.test.cjs",
-        "docs/evidence/m745-battle-lp-retaliation.json",
-        "scripts/audit-battle-lp-retaliation-m745.cjs",
-        ".github/workflows/m745-battle-lp-retaliation.yml",
-        "coordination/runs/work-20261201T003210-0300-M745.json"
-      ],
-      "scope": "Adapter TagDuel clássico 2v2 isolado para Amazoness Swords Woman (94004268) e Reflect Bounder (02851070): redirecionamento de dano de batalha que o controlador de Amazoness Swords Woman receberia para a equipe adversária; Reflect Bounder, se estava face-up em Ataque no início da Damage Step e foi atacado, causa dano igual ao ATK snapshot do atacante antes do cálculo e, se o dano for aplicado, destrói a própria instância após o cálculo. Ledger eventId/battleId/sequence, assento físico ativo, LP compartilhado, negação, fonte removida/reentrada, ownerSeat/UID/epoch, idempotência, mãos privadas e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção.",
-      "headSha": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76"
-    },
-    {
       "runId": "work-20261201T015005-0300-M747",
       "mission": "M747",
       "branch": "feat/work-m747-negation-suite-20261201",
@@ -1759,6 +1736,26 @@
       ],
       "scope": "Adapter TagDuel clássico 2v2 isolado para Royal Command (33950246/CID 5262) e Ryu Senshi (49868263/CID 5319): bloqueio/negação de efeitos de monstros FLIP por Continuous Trap; Ryu Senshi paga 1000 LP compartilhados para negar o efeito de uma Normal Trap ativada e, enquanto face-up, nega/destrói Spell Cards que o alvejem. Eventos com chain/event IDs, UID/zone/epoch, assento físico/controlador, negação, idempotência, mãos privadas e conservação do inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção.",
       "headSha": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2"
+    },
+    {
+      "runId": "work-20261201T052554-0300-M748",
+      "mission": "M748",
+      "branch": "feat/work-m748-unhappy-girl-battle-lock-20261201",
+      "state": "reserved-and-preparing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "reservedFiles": [
+        "src/unhappyGirlBattleLockTagAdapter.ts",
+        "tests/unhappyGirlBattleLockTagAdapter.test.cjs",
+        "docs/evidence/m748-unhappy-girl-battle-lock.json",
+        "scripts/audit-unhappy-girl-m748.cjs",
+        ".github/workflows/m748-unhappy-girl-battle-lock.yml",
+        "coordination/runs/work-20261201T052554-0300-M748.json"
+      ],
+      "cardIds": [
+        "27618634"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para The Unhappy Girl (27618634; Konami CID 5955): proteção contra destruição por batalha enquanto face-up em Ataque; após batalha, trava o monstro adversário envolvido contra novos ataques e mudanças manuais de posição enquanto a fonte permanecer face-up em Ataque. A exceção de mudança por efeito de carta é preservada. Vínculos UID/zone/epoch, negação, replay, rotação 2v2, privacidade de mãos e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção."
     }
   ],
   "handoffRequests": [
@@ -2438,262 +2435,23 @@
   ],
   "lastWorkRun": {
     "schema": 1,
-    "runId": "work-20261130T194509-0300-M740",
-    "mission": "M740",
-    "priority": "P1",
-    "branch": "feat/work-m740-cipher-soldier-damage-calculation-20261130",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "c7347a5694d91b0f13946d8174afd08f6cd39884",
-    "branchBaseHead": "c7347a5694d91b0f13946d8174afd08f6cd39884",
-    "branchHeadSha": "9c136d2d7c070a605d9840959e750ab70e64fac9",
-    "testedSha": "9c136d2d7c070a605d9840959e750ab70e64fac9",
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-30T19:45:09-03:00",
-    "endedAt": "2026-11-30T20:03:53-03:00",
-    "effectiveWorkMinutes": 7,
-    "effectiveWorkMeasured": true,
-    "minimumEffectiveWorkMinutes": 60,
-    "minimumWorkTargetMet": false,
-    "state": "completed-adapter-only; focused CI passed; full regression blocked by three M696-reserved tests",
-    "reservedFiles": [
-      "src/cipherSoldierDamageCalculationTagAdapter.ts",
-      "tests/cipherSoldierDamageCalculationTagAdapter.test.cjs",
-      "docs/evidence/m740-cipher-soldier.json",
-      "scripts/audit-cipher-soldier-m740.cjs",
-      ".github/workflows/m740-cipher-soldier.yml",
-      "coordination/runs/work-20261130T194509-0300-M740.json"
-    ],
-    "cardIds": [
-      "79853073"
-    ],
-    "scope": "Adapter isolado para Cipher Soldier/Kinetic Soldier (79853073, Konami CID 5034): Trigger Effect obrigatório e não-alvo durante Damage Calculation quando esta carta batalha um Warrior, tanto atacando quanto sendo atacada; +2000 ATK e DEF apenas no cálculo atual. Binding de batalha/epoch, rotação 2v2 e assento ativo do controlador, negação na ativação/resolução, alteração de raça, saída/reentrada de participantes, replay/ordem de eventos, ausência de mutação permanente de stats, inventário e mãos privados invariantes. Sem resolver central, cardMetadata, cardCertifications, effectRegistry, comandos, SQLite, dados de jogadores, concessões ou produção.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
-    "counts": {
-      "engineCertifiedCards": 969,
-      "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 1,
-      "inventoryGrants": 0
-    },
-    "tests": {
-      "typecheck": "passed (workflow 46531258990)",
-      "build": "passed (workflow 46531258990)",
-      "focused": "28/28 scenarios passed (workflow 46531258990)",
-      "audit": "passed (workflow 46531258990)",
-      "fullRegression": "failed 3/7413; 7410 passed. All three failures are in tests/ragingFlameSpriteTagAdapter.test.cjs reserved by M696: two unavailable physical fixture cards and one missing expected Extra Deck capacity exception (workflow 46531259012)",
-      "extendedSoak": "in progress at 2026-11-30T20:03:53-03:00; no completion claim",
-      "discordLive": false
-    },
-    "integration": {
-      "centralResolverModified": false,
-      "duelEngineCurrentModified": false,
-      "monsterEffectsModified": false,
-      "cardMetadataModified": false,
-      "cardCertificationsModified": false,
-      "effectRegistryModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
-    "production": {
-      "discordLive": false,
-      "merge": false,
-      "deploy": false,
-      "backupVerified": false
-    },
-    "pullRequest": {
-      "number": 650,
-      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/650",
-      "state": "open",
-      "draft": true,
-      "merged": false,
-      "mergeable": true,
-      "baseSha": "c7347a5694d91b0f13946d8174afd08f6cd39884",
-      "headSha": "9c136d2d7c070a605d9840959e750ab70e64fac9"
-    },
-    "handoff": "Handoff solicitado no PR #17, comentário 7294255614; continua aguardando liberação explícita dos caminhos centrais. Escopo isolado M740 liberado; não liberar reservas de terceiros.",
-    "nextTask": "M741: adapter isolado para The Bistro Butcher; integração/certificação central continua aguardando handoff explícito no PR #17.",
-    "sources": [
-      {
-        "id": "79853073",
-        "name": "Cipher Soldier (Kinetic Soldier na época do corte)",
-        "konamiCid": 5034,
-        "attribute": "EARTH",
-        "race": "Machine",
-        "level": 3,
-        "atk": 1350,
-        "def": 1800,
-        "firstTcgRelease": "2004-02-10",
-        "effect": "If this card battles a Warrior-Type monster, during damage calculation: This card gains 2000 ATK and DEF during that damage calculation only.",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5034&ope=2&request_locale=en"
-      },
-      {
-        "kind": "official-ocg-ruling",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=5034&ope=4&request_locale=ja",
-        "finding": "Mandatory field Trigger Effect; non-targeting; activates during damage calculation whether Cipher Soldier attacks or is attacked."
-      },
-      {
-        "kind": "repository-proposal",
-        "path": "catalog/proposed/m32-supported-combat-fusion.json",
-        "finding": "Candidate mechanics were previously held because continuous-stat modelling did not represent the official damage-calculation Trigger timing."
-      }
-    ],
-    "blocksCompleted": [
-      "M739 foi encerrado sem publicação: os dois candidatos estavam certificados; nenhum card duplicado será acrescentado.",
-      "Verificada a proposta Cipher Soldier: não consta em cardCertifications nem nos módulos importados; proposta ainda não aprovada para engine.",
-      "Confirmada na FAQ oficial OCG a natureza de Trigger Effect obrigatório, não-alvo, no Damage Calculation, em ambas as direções de batalha.",
-      "Solicitada transferência cooperativa dos arquivos centrais no PR #17; comentário 7294255614, aguardando resposta.",
-      "Implementado adapter isolado para o Trigger Effect obrigatório e não-alvo de Cipher Soldier durante Damage Calculation, em ambas as direções contra Warrior.",
-      "CI focada no SHA 9c136d2d7c070a605d9840959e750ab70e64fac9: typecheck, build, 28/28 cenários e auditoria passaram.",
-      "Regressão completa executou 7413 testes: 7410 passaram e três falharam exclusivamente em tests/ragingFlameSpriteTagAdapter.test.cjs, reservado por M696; nenhuma alteração nesses arquivos.",
-      "Contagem confirmada: 969 certificações engine, 0 novas certificações, 1 comportamento de adapter verificado, 0 concessões de inventário.",
-      "PR #650 permanece draft; sem merge, deploy, backup verificável ou validação live no Discord."
-    ],
-    "scopeReleasedToAuxiliary": [
-      "src/cipherSoldierDamageCalculationTagAdapter.ts",
-      "tests/cipherSoldierDamageCalculationTagAdapter.test.cjs",
-      "docs/evidence/m740-cipher-soldier.json",
-      "scripts/audit-cipher-soldier-m740.cjs",
-      ".github/workflows/m740-cipher-soldier.yml",
-      "coordination/runs/work-20261130T194509-0300-M740.json"
-    ],
-    "releasedAt": "2026-11-30T20:03:53-03:00"
-  },
-  "nextExecution": {
-    "scheduledAt": "2026-12-01T05:30:00-03:00",
-    "branch": "feat/rea-engine-recovery-20261026",
-    "task": "Verificar CI M745, consultar transferência M696 e continuar expansão comportamental em escopo sem sobreposição.",
-    "status": "scheduled"
-  },
-  "currentWorkRun": {
-    "schema": 1,
-    "runId": "work-20261130T203156-0300-M743",
-    "mission": "M743",
-    "priority": "P1",
-    "branch": "feat/work-m743-stealth-bird-flip-burn-20261130",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "8d5afc3e426ec081e13eba085e06785fa292a245",
-    "branchBaseHead": null,
-    "branchHeadSha": null,
-    "testedSha": null,
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-11-30T20:31:56-03:00",
-    "endedAt": null,
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": true,
-    "minimumEffectiveWorkMinutes": 60,
-    "minimumWorkTargetMet": false,
-    "state": "reserved-and-implementing",
-    "reservedFiles": [
-      "src/stealthBirdTagAdapter.ts",
-      "tests/stealthBirdTagAdapter.test.cjs",
-      "docs/evidence/m743-stealth-bird.json",
-      "scripts/audit-stealth-bird-m743.cjs",
-      ".github/workflows/m743-stealth-bird.yml",
-      "coordination/runs/work-20261130T203156-0300-M743.json"
-    ],
-    "cardIds": [
-      "03510565"
-    ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para Stealth Bird (03510565; Konami CID 5882): efeito Ignition uma vez por turno para mudar a própria carta face-up para face-down Defense na Main Phase; Trigger obrigatório após Flip Summon para causar 1000 de dano ao time adversário. Uso por UID+epoch, assento físico ativo, LP compartilhado por equipe, negação, remoção da fonte após ativação, rotação 2v2, replay, conservação de inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
-    "counts": {
-      "engineCertifiedCards": 969,
-      "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 0,
-      "inventoryGrants": 0
-    },
-    "tests": {
-      "typecheck": "pending",
-      "build": "pending",
-      "focused": "pending",
-      "audit": "pending",
-      "fullRegression": "not run",
-      "discordLive": false
-    },
-    "integration": {
-      "centralResolverModified": false,
-      "duelEngineCurrentModified": false,
-      "monsterEffectsModified": false,
-      "cardMetadataModified": false,
-      "cardCertificationsModified": false,
-      "effectRegistryModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
-    "production": {
-      "discordLive": false,
-      "merge": false,
-      "deploy": false,
-      "backupVerified": false
-    },
-    "pullRequest": null,
-    "handoff": "M741 e M742 continuam em reservas próprias e não serão tocados. O handoff dos arquivos centrais segue pendente no PR #17; M743 permanecerá adapter-only até liberação explícita.",
-    "nextTask": "Implementar adapter de flip-down/Flip Summon, 30+ cenários comportamentais e auditoria; depois validar CI e escolher a próxima família sem sobreposição.",
-    "sources": [
-      {
-        "id": "03510565",
-        "name": "Stealth Bird",
-        "konamiCid": 5882,
-        "attribute": "DARK",
-        "race": "Winged Beast",
-        "level": 3,
-        "atk": 700,
-        "def": 1700,
-        "firstTcgRelease": "2004-03-01",
-        "effect": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Inflict 1000 damage to your opponent.",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5882&request_locale=en"
-      },
-      {
-        "kind": "official-database",
-        "finding": "Identity, stats, exact effect text and IOC-068 TCG release 2004-03-01 verified in Konami Card Database."
-      }
-    ],
-    "blocksCompleted": [
-      "HEAD compartilhado confirmado em 8d5afc3e426ec081e13eba085e06785fa292a245; coordination/state.json lido e checkpoint M740/M741/M742 conferido.",
-      "M741 e M742 permanecem ativos em arquivos próprios; 03510565 não consta em cardCertifications, cardMetadata nem reservas ativas.",
-      "Candidato verificado na base oficial Konami: Stealth Bird, CID 5882, 700/1700, texto de flip-down e dano de 1000 após Flip Summon."
-    ],
-    "scopeReleasedToAuxiliary": []
-  },
-  "preparedNextRun": null,
-  "workPrincipalRun": {
-    "schema": 1,
     "runId": "work-20261201T003210-0300-M745",
     "mission": "M745",
     "priority": "P1",
     "branch": "feat/work-m745-battle-lp-retaliation-20261201",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
-    "branchBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
-    "branchHeadSha": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
-    "testedSha": null,
+    "sharedBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+    "branchBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+    "branchHeadSha": "06edd204853033377af1a9d8c2b371f88fb8a52c",
+    "testedSha": "06edd204853033377af1a9d8c2b371f88fb8a52c",
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-01T00:32:10-03:00",
-    "endedAt": null,
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": true,
+    "endedAt": "2026-12-01T01:50:05-03:00",
+    "effectiveWorkMinutes": null,
+    "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
-    "state": "resumed; isolated implementation on verified shared HEAD",
+    "state": "completed-adapter-only; focused CI green; full engine validation blocked by three M696-reserved fixtures",
     "reservedFiles": [
       "src/battleLpRetaliationTagAdapter.ts",
       "tests/battleLpRetaliationTagAdapter.test.cjs",
@@ -2720,16 +2478,27 @@
     "counts": {
       "engineCertifiedCards": 969,
       "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 0,
-      "inventoryGrants": 0
+      "adapterBehaviorVerifiedCards": 2,
+      "inventoryGrants": 0,
+      "explicitCertificationEntries": 969,
+      "enabledEngineCards": "to be confirmed by CI"
     },
     "tests": {
-      "typecheck": "pending",
-      "build": "pending",
-      "focused": "pending",
-      "audit": "pending",
-      "fullRegression": "not run",
-      "discordLive": false
+      "typecheck": "passed",
+      "build": "passed",
+      "focused": {
+        "tests": 59,
+        "pass": 59,
+        "fail": 0,
+        "workflowRun": 46579419030,
+        "workflowUrl": "https://github.com/dareka222778/yugioh-speed-rpg/actions/runs/46579419030",
+        "testedSha": "06edd204853033377af1a9d8c2b371f88fb8a52c"
+      },
+      "audit": "passed",
+      "fullRegression": "not run; shared Engine validation is red on three M696 fixture cases",
+      "discordLive": false,
+      "workflowRun": 46579419030,
+      "workflowUrl": "https://github.com/dareka222778/yugioh-speed-rpg/actions/runs/46579419030"
     },
     "integration": {
       "centralResolverModified": false,
@@ -2748,9 +2517,15 @@
       "deploy": false,
       "backupVerified": false
     },
-    "pullRequest": null,
+    "pullRequest": {
+      "created": true,
+      "number": 656,
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/656",
+      "draft": true,
+      "merge": false
+    },
     "handoff": "Solicitada transferência cooperativa apenas de tests/ragingFlameSpriteTagAdapter.test.cjs ao agente M696 no PR #619 (comentário 7300009383); nenhum arquivo M696 será tocado sem liberação. Reservas M743/M744 e demais agentes permanecem intactas; arquivos centrais continuam aguardando handoff explícito no PR #17.",
-    "nextTask": "Implementar adapter de redirecionamento/retaliação de dano de batalha para Amazoness Swords Woman e Reflect Bounder; adicionar 35+ cenários, auditoria e CI isolada.",
+    "nextTask": "Continuar a família M747 em branch independente; acompanhar CI e revisão da PR #656. Integração central segue aguardando handoff explícito no PR #17.",
     "sources": [
       {
         "id": "94004268",
@@ -2787,11 +2562,244 @@
       "IDs 94004268 e 02851070 ausentes de cardCertifications e de todas as reservas ativas no preflight.",
       "Textos/estatísticas e datas pré-corte verificados; Reflect Bounder CID 4762 confirmado na base oficial Konami.",
       "CI atual triada: feedback rápido e Milestone 1000 verdes; Engine validation falha em três testes M696; extended-soak passou.",
-      "Solicitada transferência cooperativa de um único arquivo de teste M696; nenhuma alteração em arquivos reservados."
+      "Solicitada transferência cooperativa de um único arquivo de teste M696; nenhuma alteração em arquivos reservados.",
+      "Revalidado HEAD real: branch compartilhada e branch M745 estavam em c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76; o observedHead anterior (8c60bd8) estava defasado.",
+      "Confirmado que nenhum outro run reserva os IDs 94004268/02851070 ou os seis caminhos exclusivos de M745; reservas de terceiros preservadas.",
+      "Implementado adapter isolado para Amazoness Swords Woman e Reflect Bounder, com substituição de dano de batalha, snapshot de ATK, resolução em duas janelas e destruição pós-cálculo por UID/epoch.",
+      "Adicionados 59 cenários comportamentais, auditoria de invariantes e workflow focado; nenhuma promoção a cardCertifications foi feita.",
+      "Contagem literal verificada de 959 chaves em src/cardCertifications.ts; diverge dos 969 registrados no checkpoint anterior e será reconciliada pela CI.",
+      "CI run 46574921540 confirmou npm ci, TypeScript check e build; suíte inicial executou 59 cenários (52 passaram).",
+      "Corrigidos os 7 casos restantes: LP inicial 4000 do perfil, retorno de instância removida sem UID duplicado, e mensagem de limite de zonas; fixture de Field Spell e snapshot de inventário também endurecidos.",
+      "CI run 46579419030 passou no SHA 06edd204853033377af1a9d8c2b371f88fb8a52c: npm ci, TypeScript check, build, 59/59 cenários focados e auditoria.",
+      "Corrigido o teste de epoch para validar que o binding anterior fica obsoleto após a instância sair e retornar, sem presumir epoch inicial zero.",
+      "Recontagem direta de src/cardCertifications.ts confirmou 969 entradas; a estimativa 959 do checkpoint anterior estava incorreta."
+    ],
+    "scopeReleasedToAuxiliary": [
+      "src/battleLpRetaliationTagAdapter.ts",
+      "tests/battleLpRetaliationTagAdapter.test.cjs",
+      "docs/evidence/m745-battle-lp-retaliation.json",
+      "scripts/audit-battle-lp-retaliation-m745.cjs",
+      ".github/workflows/m745-battle-lp-retaliation.yml",
+      "coordination/runs/work-20261201T003210-0300-M745.json"
+    ],
+    "resumedAt": "2026-12-01T01:00:09-03:00",
+    "commitSha": "06edd204853033377af1a9d8c2b371f88fb8a52c",
+    "durationSeconds": 4675,
+    "nextExecution": {
+      "nextWorkWindow": "2026-12-01T06:30:00-03:00"
+    },
+    "releasedAt": "2026-12-01T05:25:54-03:00"
+  },
+  "nextExecution": {
+    "scheduledAt": "2026-12-01T10:30:00-03:00",
+    "branch": "feat/rea-engine-recovery-20261026",
+    "task": "Validar CI M748, revisar handoff M696/PR #17 e selecionar próxima família sem sobreposição.",
+    "status": "scheduled"
+  },
+  "currentWorkRun": {
+    "schema": 1,
+    "runId": "work-20261201T052554-0300-M748",
+    "mission": "M748",
+    "priority": "P1",
+    "branch": "feat/work-m748-unhappy-girl-battle-lock-20261201",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedBaseHead": "c2f2421e45ba5fe84ddb7eebbfe8a4029e6b6e7b",
+    "branchBaseHead": null,
+    "branchHeadSha": null,
+    "testedSha": null,
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-12-01T05:25:54-03:00",
+    "endedAt": null,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": true,
+    "minimumEffectiveWorkMinutes": 60,
+    "minimumWorkTargetMet": false,
+    "state": "reserved-and-preparing",
+    "reservedFiles": [
+      "src/unhappyGirlBattleLockTagAdapter.ts",
+      "tests/unhappyGirlBattleLockTagAdapter.test.cjs",
+      "docs/evidence/m748-unhappy-girl-battle-lock.json",
+      "scripts/audit-unhappy-girl-m748.cjs",
+      ".github/workflows/m748-unhappy-girl-battle-lock.yml",
+      "coordination/runs/work-20261201T052554-0300-M748.json"
+    ],
+    "cardIds": [
+      "27618634"
+    ],
+    "scope": "Adapter TagDuel clássico 2v2 isolado para The Unhappy Girl (27618634; Konami CID 5955): proteção contra destruição por batalha enquanto face-up em Ataque; após batalha, trava o monstro adversário envolvido contra novos ataques e mudanças manuais de posição enquanto a fonte permanecer face-up em Ataque. A exceção de mudança por efeito de carta é preservada. Vínculos UID/zone/epoch, negação, replay, rotação 2v2, privacidade de mãos e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "counts": {
+      "engineCertifiedCards": 969,
+      "newEngineCertifiedCards": 0,
+      "adapterBehaviorVerifiedCards": 0,
+      "inventoryGrants": 0
+    },
+    "tests": {
+      "typecheck": "pending",
+      "build": "pending",
+      "focused": "pending",
+      "audit": "pending",
+      "fullRegression": "not run",
+      "discordLive": false
+    },
+    "integration": {
+      "centralResolverModified": false,
+      "duelEngineCurrentModified": false,
+      "monsterEffectsModified": false,
+      "cardMetadataModified": false,
+      "cardCertificationsModified": false,
+      "effectRegistryModified": false,
+      "commandsModified": false,
+      "sqliteModified": false,
+      "playerDataModified": false
+    },
+    "production": {
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
+    },
+    "pullRequest": null,
+    "handoff": "Escopo M748 sem sobreposição com M747 (Royal Command/Ryu Senshi), M745 (Amazoness/Reflect Bounder) ou reservas de terceiros. O handoff central permanece pendente no PR #17; o arquivo de testes M696 continua reservado e não será tocado.",
+    "nextTask": "Implementar o adapter de batalha de The Unhappy Girl, 35+ cenários, auditoria de invariantes e CI focada; abrir PR draft sem integração central.",
+    "sources": [
+      {
+        "id": "27618634",
+        "name": "The Unhappy Girl",
+        "konamiCid": 5955,
+        "attribute": "LIGHT",
+        "race": "Spellcaster",
+        "level": 2,
+        "atk": 400,
+        "def": 300,
+        "firstTcgRelease": "2004-06-01",
+        "effect": "While this card is in face-up Attack Position on the field, this card is not destroyed as a result of battle. (Damage calculation is applied normally.) A monster that battled with this card cannot change its battle position, except with a card effect, or attack while this card is in face-up Attack Position on the field.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5955&ope=2&request_locale=en"
+      }
+    ],
+    "blocksCompleted": [
+      "HEAD real da branch compartilhada confirmado em c2f2421e45ba5fe84ddb7eebbfe8a4029e6b6e7b; coordination/state.json e checkpoint M745 conferidos.",
+      "M745: PR #656 aberto em draft; CI focada 59/59 e auditoria verdes; Engine validation falha em três fixtures de M696 reservado; extended-soak verde.",
+      "Contagem de certificações confirmada pelo artefato da CI M745: 969 explícitas; M745 adiciona 0 certificações e verifica 2 adapters.",
+      "ID 27618634 ausente de cardCertifications, cardMetadata, reservas ativas e PRs; M604 cobre apenas The Unhappy Maiden (51275027), sem duplicar o escopo.",
+      "Fonte oficial Konami: The Unhappy Girl, CID 5955, texto de proteção e restrição pós-batalha; lançamento TCG 2004-06-01."
     ],
     "scopeReleasedToAuxiliary": [],
-    "resumedAt": "2026-12-01T01:00:09-03:00",
-    "lastActivityAt": "2026-12-01T01:00:09-03:00"
+    "nextExecution": {
+      "nextWorkWindow": "2026-12-01T10:30:00-03:00"
+    }
+  },
+  "preparedNextRun": null,
+  "workPrincipalRun": {
+    "schema": 1,
+    "runId": "work-20261201T052554-0300-M748",
+    "mission": "M748",
+    "priority": "P1",
+    "branch": "feat/work-m748-unhappy-girl-battle-lock-20261201",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedBaseHead": "c2f2421e45ba5fe84ddb7eebbfe8a4029e6b6e7b",
+    "branchBaseHead": null,
+    "branchHeadSha": null,
+    "testedSha": null,
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-12-01T05:25:54-03:00",
+    "endedAt": null,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": true,
+    "minimumEffectiveWorkMinutes": 60,
+    "minimumWorkTargetMet": false,
+    "state": "reserved-and-preparing",
+    "reservedFiles": [
+      "src/unhappyGirlBattleLockTagAdapter.ts",
+      "tests/unhappyGirlBattleLockTagAdapter.test.cjs",
+      "docs/evidence/m748-unhappy-girl-battle-lock.json",
+      "scripts/audit-unhappy-girl-m748.cjs",
+      ".github/workflows/m748-unhappy-girl-battle-lock.yml",
+      "coordination/runs/work-20261201T052554-0300-M748.json"
+    ],
+    "cardIds": [
+      "27618634"
+    ],
+    "scope": "Adapter TagDuel clássico 2v2 isolado para The Unhappy Girl (27618634; Konami CID 5955): proteção contra destruição por batalha enquanto face-up em Ataque; após batalha, trava o monstro adversário envolvido contra novos ataques e mudanças manuais de posição enquanto a fonte permanecer face-up em Ataque. A exceção de mudança por efeito de carta é preservada. Vínculos UID/zone/epoch, negação, replay, rotação 2v2, privacidade de mãos e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "counts": {
+      "engineCertifiedCards": 969,
+      "newEngineCertifiedCards": 0,
+      "adapterBehaviorVerifiedCards": 0,
+      "inventoryGrants": 0
+    },
+    "tests": {
+      "typecheck": "pending",
+      "build": "pending",
+      "focused": "pending",
+      "audit": "pending",
+      "fullRegression": "not run",
+      "discordLive": false
+    },
+    "integration": {
+      "centralResolverModified": false,
+      "duelEngineCurrentModified": false,
+      "monsterEffectsModified": false,
+      "cardMetadataModified": false,
+      "cardCertificationsModified": false,
+      "effectRegistryModified": false,
+      "commandsModified": false,
+      "sqliteModified": false,
+      "playerDataModified": false
+    },
+    "production": {
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
+    },
+    "pullRequest": null,
+    "handoff": "Escopo M748 sem sobreposição com M747 (Royal Command/Ryu Senshi), M745 (Amazoness/Reflect Bounder) ou reservas de terceiros. O handoff central permanece pendente no PR #17; o arquivo de testes M696 continua reservado e não será tocado.",
+    "nextTask": "Implementar o adapter de batalha de The Unhappy Girl, 35+ cenários, auditoria de invariantes e CI focada; abrir PR draft sem integração central.",
+    "sources": [
+      {
+        "id": "27618634",
+        "name": "The Unhappy Girl",
+        "konamiCid": 5955,
+        "attribute": "LIGHT",
+        "race": "Spellcaster",
+        "level": 2,
+        "atk": 400,
+        "def": 300,
+        "firstTcgRelease": "2004-06-01",
+        "effect": "While this card is in face-up Attack Position on the field, this card is not destroyed as a result of battle. (Damage calculation is applied normally.) A monster that battled with this card cannot change its battle position, except with a card effect, or attack while this card is in face-up Attack Position on the field.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5955&ope=2&request_locale=en"
+      }
+    ],
+    "blocksCompleted": [
+      "HEAD real da branch compartilhada confirmado em c2f2421e45ba5fe84ddb7eebbfe8a4029e6b6e7b; coordination/state.json e checkpoint M745 conferidos.",
+      "M745: PR #656 aberto em draft; CI focada 59/59 e auditoria verdes; Engine validation falha em três fixtures de M696 reservado; extended-soak verde.",
+      "Contagem de certificações confirmada pelo artefato da CI M745: 969 explícitas; M745 adiciona 0 certificações e verifica 2 adapters.",
+      "ID 27618634 ausente de cardCertifications, cardMetadata, reservas ativas e PRs; M604 cobre apenas The Unhappy Maiden (51275027), sem duplicar o escopo.",
+      "Fonte oficial Konami: The Unhappy Girl, CID 5955, texto de proteção e restrição pós-batalha; lançamento TCG 2004-06-01."
+    ],
+    "scopeReleasedToAuxiliary": [],
+    "nextExecution": {
+      "nextWorkWindow": "2026-12-01T10:30:00-03:00"
+    }
   },
   "workPrincipalRuns": [
     {
@@ -4392,18 +4400,18 @@
       "priority": "P1",
       "branch": "feat/work-m745-battle-lp-retaliation-20261201",
       "sharedBranch": "feat/rea-engine-recovery-20261026",
-      "sharedBaseHead": "8c60bd8f692bfc25cd287f0d1181d2556ab30fea",
-      "branchBaseHead": null,
-      "branchHeadSha": null,
-      "testedSha": null,
+      "sharedBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+      "branchBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+      "branchHeadSha": "06edd204853033377af1a9d8c2b371f88fb8a52c",
+      "testedSha": "06edd204853033377af1a9d8c2b371f88fb8a52c",
       "conditionalHeadUpdate": true,
       "startedAt": "2026-12-01T00:32:10-03:00",
-      "endedAt": null,
-      "effectiveWorkMinutes": 0,
-      "effectiveWorkMeasured": true,
+      "endedAt": "2026-12-01T01:50:05-03:00",
+      "effectiveWorkMinutes": null,
+      "effectiveWorkMeasured": false,
       "minimumEffectiveWorkMinutes": 60,
       "minimumWorkTargetMet": false,
-      "state": "reserved-and-implementing",
+      "state": "completed-adapter-only; focused CI green; full engine validation blocked by three M696-reserved fixtures",
       "reservedFiles": [
         "src/battleLpRetaliationTagAdapter.ts",
         "tests/battleLpRetaliationTagAdapter.test.cjs",
@@ -4430,16 +4438,27 @@
       "counts": {
         "engineCertifiedCards": 969,
         "newEngineCertifiedCards": 0,
-        "adapterBehaviorVerifiedCards": 0,
-        "inventoryGrants": 0
+        "adapterBehaviorVerifiedCards": 2,
+        "inventoryGrants": 0,
+        "explicitCertificationEntries": 969,
+        "enabledEngineCards": "to be confirmed by CI"
       },
       "tests": {
-        "typecheck": "pending",
-        "build": "pending",
-        "focused": "pending",
-        "audit": "pending",
-        "fullRegression": "not run",
-        "discordLive": false
+        "typecheck": "passed",
+        "build": "passed",
+        "focused": {
+          "tests": 59,
+          "pass": 59,
+          "fail": 0,
+          "workflowRun": 46579419030,
+          "workflowUrl": "https://github.com/dareka222778/yugioh-speed-rpg/actions/runs/46579419030",
+          "testedSha": "06edd204853033377af1a9d8c2b371f88fb8a52c"
+        },
+        "audit": "passed",
+        "fullRegression": "not run; shared Engine validation is red on three M696 fixture cases",
+        "discordLive": false,
+        "workflowRun": 46579419030,
+        "workflowUrl": "https://github.com/dareka222778/yugioh-speed-rpg/actions/runs/46579419030"
       },
       "integration": {
         "centralResolverModified": false,
@@ -4458,9 +4477,15 @@
         "deploy": false,
         "backupVerified": false
       },
-      "pullRequest": null,
+      "pullRequest": {
+        "created": true,
+        "number": 656,
+        "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/656",
+        "draft": true,
+        "merge": false
+      },
       "handoff": "Solicitada transferência cooperativa apenas de tests/ragingFlameSpriteTagAdapter.test.cjs ao agente M696 no PR #619 (comentário 7300009383); nenhum arquivo M696 será tocado sem liberação. Reservas M743/M744 e demais agentes permanecem intactas; arquivos centrais continuam aguardando handoff explícito no PR #17.",
-      "nextTask": "Implementar adapter de redirecionamento/retaliação de dano de batalha para Amazoness Swords Woman e Reflect Bounder; adicionar 35+ cenários, auditoria e CI isolada.",
+      "nextTask": "Continuar a família M747 em branch independente; acompanhar CI e revisão da PR #656. Integração central segue aguardando handoff explícito no PR #17.",
       "sources": [
         {
           "id": "94004268",
@@ -4497,9 +4522,33 @@
         "IDs 94004268 e 02851070 ausentes de cardCertifications e de todas as reservas ativas no preflight.",
         "Textos/estatísticas e datas pré-corte verificados; Reflect Bounder CID 4762 confirmado na base oficial Konami.",
         "CI atual triada: feedback rápido e Milestone 1000 verdes; Engine validation falha em três testes M696; extended-soak passou.",
-        "Solicitada transferência cooperativa de um único arquivo de teste M696; nenhuma alteração em arquivos reservados."
+        "Solicitada transferência cooperativa de um único arquivo de teste M696; nenhuma alteração em arquivos reservados.",
+        "Revalidado HEAD real: branch compartilhada e branch M745 estavam em c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76; o observedHead anterior (8c60bd8) estava defasado.",
+        "Confirmado que nenhum outro run reserva os IDs 94004268/02851070 ou os seis caminhos exclusivos de M745; reservas de terceiros preservadas.",
+        "Implementado adapter isolado para Amazoness Swords Woman e Reflect Bounder, com substituição de dano de batalha, snapshot de ATK, resolução em duas janelas e destruição pós-cálculo por UID/epoch.",
+        "Adicionados 59 cenários comportamentais, auditoria de invariantes e workflow focado; nenhuma promoção a cardCertifications foi feita.",
+        "Contagem literal verificada de 959 chaves em src/cardCertifications.ts; diverge dos 969 registrados no checkpoint anterior e será reconciliada pela CI.",
+        "CI run 46574921540 confirmou npm ci, TypeScript check e build; suíte inicial executou 59 cenários (52 passaram).",
+        "Corrigidos os 7 casos restantes: LP inicial 4000 do perfil, retorno de instância removida sem UID duplicado, e mensagem de limite de zonas; fixture de Field Spell e snapshot de inventário também endurecidos.",
+        "CI run 46579419030 passou no SHA 06edd204853033377af1a9d8c2b371f88fb8a52c: npm ci, TypeScript check, build, 59/59 cenários focados e auditoria.",
+        "Corrigido o teste de epoch para validar que o binding anterior fica obsoleto após a instância sair e retornar, sem presumir epoch inicial zero.",
+        "Recontagem direta de src/cardCertifications.ts confirmou 969 entradas; a estimativa 959 do checkpoint anterior estava incorreta."
       ],
-      "scopeReleasedToAuxiliary": []
+      "scopeReleasedToAuxiliary": [
+        "src/battleLpRetaliationTagAdapter.ts",
+        "tests/battleLpRetaliationTagAdapter.test.cjs",
+        "docs/evidence/m745-battle-lp-retaliation.json",
+        "scripts/audit-battle-lp-retaliation-m745.cjs",
+        ".github/workflows/m745-battle-lp-retaliation.yml",
+        "coordination/runs/work-20261201T003210-0300-M745.json"
+      ],
+      "resumedAt": "2026-12-01T01:00:09-03:00",
+      "commitSha": "06edd204853033377af1a9d8c2b371f88fb8a52c",
+      "durationSeconds": 4675,
+      "nextExecution": {
+        "nextWorkWindow": "2026-12-01T06:30:00-03:00"
+      },
+      "releasedAt": "2026-12-01T05:25:54-03:00"
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -4606,5 +4655,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2"
+  "conditionalExpectedHead": "c2f2421e45ba5fe84ddb7eebbfe8a4029e6b6e7b"
 }
