@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "04d9b70b8c1ad29b567f8f051601145e7aa32a66",
-  "updatedAt": "2026-12-01T05:55:55-03:00",
+  "observedHead": "ce9971473f6cce50eca997fa1025faaca7eb98f8",
+  "updatedAt": "2026-12-01T06:22:00-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1757,6 +1757,29 @@
         "10375182"
       ],
       "scope": "Adapter TagDuel clássico 2v2 isolado para Command Knight (10375182; Konami CID 5017): efeito contínuo concede +400 ATK a cada monstro Guerreiro face-up controlado pela equipe, cumulativo por cópia; se a equipe controla outro monstro, o Command Knight face-up não pode ser escolhido como alvo de ataque por monstros adversários. Campo compartilhado entre parceiros, controle/negação, múltiplas fontes, seleção de alvo, privacidade e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção."
+    },
+    {
+      "runId": "work-20261201T062200-0300-M750",
+      "mission": "M750",
+      "branch": "feat/work-m750-mystic-swordsman-damage-step-20261201",
+      "state": "reserved-and-implementing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "sharedBaseHead": "ce9971473f6cce50eca997fa1025faaca7eb98f8",
+      "reservedFiles": [
+        "src/mysticSwordsmanTagAdapter.ts",
+        "tests/mysticSwordsmanTagAdapter.test.cjs",
+        "docs/evidence/m750-mystic-swordsman.json",
+        "scripts/audit-mystic-swordsman-m750.cjs",
+        ".github/workflows/m750-mystic-swordsman.yml",
+        "coordination/runs/work-20261201T062200-0300-M750.json"
+      ],
+      "cardIds": [
+        "47507260",
+        "74591968",
+        "60482781"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Mystic Swordsman LV2 (47507260/CID 6103), LV4 (74591968/CID 6104) e LV6 (60482781/CID 6179): destruição de monstro face-down no início da Damage Step sem revelação/cálculo; LV6 pode colocar o alvo no topo do Deck físico do dono; LV2/LV4 podem evoluir na End Phase após destruição por batalha real. Sem integração central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção."
     }
   ],
   "handoffRequests": [
@@ -2442,6 +2465,41 @@
         "src/releasedCardIds.ts"
       ],
       "reason": "Integrar M748 após 53/53 cenários focados; nenhum arquivo central será alterado antes de liberação explícita e backup verificável."
+    },
+    {
+      "runId": "work-20261201T062200-0300-M750",
+      "mission": "M750",
+      "targetPR": 17,
+      "commentId": 7306979962,
+      "status": "requested-awaiting-explicit-release",
+      "requestedAt": "2026-12-01T06:22:00-03:00",
+      "files": [
+        "src/duelEngineCurrent.ts",
+        "src/monsterEffects.ts",
+        "src/effectRegistry.ts",
+        "src/cardMetadata.ts",
+        "src/cardCertifications.ts",
+        "src/effectDefinitions.ts",
+        "src/releasedCardIds.ts"
+      ],
+      "reason": "Integração futura do hook de início da Damage Step e End Phase Mystic Swordsman; adapter isolado até liberação explícita."
+    },
+    {
+      "runId": "work-20261201T062200-0300-M750",
+      "mission": "M749",
+      "targetPR": 658,
+      "commentId": 7306980621,
+      "status": "requested-awaiting-explicit-release",
+      "requestedAt": "2026-12-01T06:22:00-03:00",
+      "files": [
+        "src/commandKnightTagAdapter.ts",
+        "tests/commandKnightTagAdapter.test.cjs",
+        "docs/evidence/m749-command-knight.json",
+        "scripts/audit-command-knight-m749.cjs",
+        ".github/workflows/m749-command-knight.yml",
+        "coordination/runs/work-20261201T055555-0300-M749.json"
+      ],
+      "reason": "Solicitada confirmação de liberação M749 após PR draft e CI focada verde; reserva de terceiros preservada."
     }
   ],
   "notes": [
@@ -2449,7 +2507,8 @@
     "2026-11-30T20:15:09-03:00: M741 PR #651 em draft; 29/30 cenários na revisão anterior, correção enviada em f317 e CI completa em andamento. M742 reservado para Muka Muka (46657337), sem sobreposição, condicionado ao HEAD fb9c18038f781288cb595b246d4b223585f8e2c9.",
     "2026-11-30T20:31:56-03:00: M743 reservado condicionalmente ao HEAD 8d5afc3e426ec081e13eba085e06785fa292a245; Stealth Bird (03510565) é candidato distinto. M741/M742 preservados; nenhuma integração central autorizada.",
     "2026-11-30T20:42:08-03:00: M744 reservado condicionalmente ao HEAD aa29f0aecbd75279df35e05fda8616a6f7645c8b; Injection Fairy Lily (79575620) distinta e sem certificação/metadata. M740/M743 preservados.",
-    "2026-12-01T00:32:10-03:00: M745 reservado condicionalmente ao HEAD 8c60bd8f692bfc25cd287f0d1181d2556ab30fea; Amazoness Swords Woman (94004268) + Reflect Bounder (02851070), ambas não certificadas e sem reserva ativa. Solicitada transferência test-only M696 no PR #619; sem tocar reservas de terceiros."
+    "2026-12-01T00:32:10-03:00: M745 reservado condicionalmente ao HEAD 8c60bd8f692bfc25cd287f0d1181d2556ab30fea; Amazoness Swords Woman (94004268) + Reflect Bounder (02851070), ambas não certificadas e sem reserva ativa. Solicitada transferência test-only M696 no PR #619; sem tocar reservas de terceiros.",
+    "2026-12-01T06:22:00-03:00: M750 reservado condicionalmente ao HEAD ce9971473f6cce50eca997fa1025faaca7eb98f8; Mystic Swordsman LV2/LV4/LV6 sem certificação/metadata/reserva. M749 preservado em PR #658; M750 isolado até handoff central."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -2580,42 +2639,41 @@
     "durationSeconds": 978
   },
   "nextExecution": {
-    "scheduledAt": "2026-12-01T07:30:00-03:00",
+    "scheduledAt": "2026-12-01T08:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
-    "task": "Continuar M749 Command Knight; verificar CI M748/Engine validation e resposta do handoff central.",
+    "task": "Continuar M750 Mystic Swordsman; revisar CI focada e resposta de handoff central.",
     "status": "scheduled"
   },
   "currentWorkRun": {
     "schema": 1,
-    "runId": "work-20261201T055555-0300-M749",
-    "mission": "M749",
+    "runId": "work-20261201T062200-0300-M750",
+    "mission": "M750",
+    "owner": "Work principal",
     "priority": "P1",
-    "branch": "feat/work-m749-command-knight-aura-20261201",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "04d9b70b8c1ad29b567f8f051601145e7aa32a66",
-    "branchBaseHead": "04d9b70b8c1ad29b567f8f051601145e7aa32a66",
-    "branchHeadSha": "04d9b70b8c1ad29b567f8f051601145e7aa32a66",
-    "testedSha": null,
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T05:55:55-03:00",
+    "state": "reserved-and-implementing",
+    "startedAt": "2026-12-01T06:22:00-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": true,
+    "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
-    "state": "reserved-and-preparing",
+    "repository": "dareka222778/yugioh-speed-rpg",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedHeadAtStart": "ce9971473f6cce50eca997fa1025faaca7eb98f8",
+    "branch": "feat/work-m750-mystic-swordsman-damage-step-20261201",
+    "baseSha": "ce9971473f6cce50eca997fa1025faaca7eb98f8",
+    "branchHeadSha": null,
+    "testedSha": null,
+    "conditionalHeadUpdate": true,
     "reservedFiles": [
-      "src/commandKnightTagAdapter.ts",
-      "tests/commandKnightTagAdapter.test.cjs",
-      "docs/evidence/m749-command-knight.json",
-      "scripts/audit-command-knight-m749.cjs",
-      ".github/workflows/m749-command-knight.yml",
-      "coordination/runs/work-20261201T055555-0300-M749.json"
+      "src/mysticSwordsmanTagAdapter.ts",
+      "tests/mysticSwordsmanTagAdapter.test.cjs",
+      "docs/evidence/m750-mystic-swordsman.json",
+      "scripts/audit-mystic-swordsman-m750.cjs",
+      ".github/workflows/m750-mystic-swordsman.yml",
+      "coordination/runs/work-20261201T062200-0300-M750.json"
     ],
-    "cardIds": [
-      "10375182"
-    ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para Command Knight (10375182; Konami CID 5017): efeito contínuo concede +400 ATK a cada monstro Guerreiro face-up controlado pela equipe, cumulativo por cópia; se a equipe controla outro monstro, o Command Knight face-up não pode ser escolhido como alvo de ataque por monstros adversários. Campo compartilhado entre parceiros, controle/negação, múltiplas fontes, seleção de alvo, privacidade e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "scope": "Adapter TagDuel clássico 2v2 isolado para Mystic Swordsman LV2 (47507260/CID 6103), LV4 (74591968/CID 6104) e LV6 (60482781/CID 6179): destruição de monstro face-down no início da Damage Step sem revelação/cálculo; LV6 pode colocar o alvo no topo do Deck físico do dono; LV2/LV4 podem evoluir na End Phase após destruição por batalha real. Sem integração central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2641,6 +2699,7 @@
       "discordLive": false
     },
     "integration": {
+      "adapterOnly": true,
       "centralResolverModified": false,
       "duelEngineCurrentModified": false,
       "monsterEffectsModified": false,
@@ -2658,67 +2717,90 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Arquivos centrais continuam aguardando transferência cooperativa explícita no PR #17. M749 não editará resolver, catálogo ou certificações.",
-    "nextTask": "Implementar aura Warrior +400 cumulativa por cópia e proteção contra seleção de ataque; validar face-up, negação, controle de equipe, outro monstro, efeitos de redirecionamento, 2v2, inventário e regras.",
+    "handoff": "Solicitada transferência cooperativa no PR #17 (comentário 7306979962) para o hook anterior à revelação na Damage Step e gatilhos de End Phase. M749 permanece em PR #658; solicitada liberação explícita da reserva no comentário 7306980621. Nenhum arquivo central ou M749 será alterado sem liberação.",
+    "nextTask": "Implementar adapter puro de Damage Step + End Phase LV, 40+ cenários comportamentais, auditoria de regras/privacidade/UIDs e CI focada.",
+    "nextWindow": "2026-12-01T08:30:00-03:00",
     "sources": [
       {
-        "id": "10375182",
-        "name": "Command Knight",
-        "konamiCid": 5017,
-        "attribute": "FIRE",
+        "id": "47507260",
+        "name": "Mystic Swordsman LV2",
+        "konamiCid": 6103,
+        "attribute": "EARTH",
+        "race": "Warrior",
+        "level": 2,
+        "atk": 900,
+        "def": 0,
+        "firstTcgRelease": "2004-10-01",
+        "effect": "At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 Mystic Swordsman LV4 from your hand or Deck.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6103&ope=2&request_locale=en"
+      },
+      {
+        "id": "74591968",
+        "name": "Mystic Swordsman LV4",
+        "konamiCid": 6104,
+        "attribute": "EARTH",
         "race": "Warrior",
         "level": 4,
-        "atk": 1200,
-        "def": 1900,
-        "firstTcgRelease": "2004-09-01",
-        "firstOcgRelease": "2001-10-25",
-        "effect": "All Warrior-Type monsters you control gain 400 ATK. If you control another monster, monsters your opponent controls cannot target this face-up card for an attack.",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5017&ope=2&request_locale=en",
-        "secondarySource": "https://www.yugiohcardguide.com/single/command-knight.html"
+        "atk": 1900,
+        "def": 1600,
+        "firstTcgRelease": "2004-10-01",
+        "effect": "Cannot be Normal Summoned (but can be Normal Set). At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 Mystic Swordsman LV6 from your hand or Deck.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6104&ope=2&request_locale=en"
+      },
+      {
+        "id": "60482781",
+        "name": "Mystic Swordsman LV6",
+        "konamiCid": 6179,
+        "attribute": "EARTH",
+        "race": "Warrior",
+        "level": 6,
+        "atk": 2300,
+        "def": 1700,
+        "firstTcgRelease": "2004-12-01",
+        "firstOcgRelease": "2004-08-05",
+        "effect": "Cannot be Normal Summoned (but can be Normal Set). At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster, and if you do, you can place it on top of your opponent's Deck instead of sending it to the Graveyard.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6179&ope=2&request_locale=en"
       }
     ],
     "blocksCompleted": [
-      "HEAD compartilhado confirmado em 04d9b70b8c1ad29b567f8f051601145e7aa32a66; reserva M749 criada em branch própria.",
-      "Passcode 10375182, CID 5017, stats 1200/1900, tipo Warrior, OCG 2001-10-25 e TCG 2004-09-01 conferidos na base histórica do projeto e fontes de cartas.",
-      "ID 10375182 ausente de cardCertifications, reservas ativas, branches dedicadas e PRs abertos no preflight."
+      "HEAD compartilhado ce9971473f6cce50eca997fa1025faaca7eb98f8 e checkpoint M749/M748 lidos.",
+      "M749 já possui branch própria e PR draft #658; CI focada verde. Reserva M749 preservada e handoff solicitado; nenhum arquivo M749 será tocado.",
+      "PR #17 continua aberto sem liberação central. Handoff solicitado para integração futura; M750 ficará isolado.",
+      "IDs 47507260, 74591968 e 60482781 ausentes de cardCertifications, cardMetadata, reservas, branches e PRs dedicados."
     ],
-    "scopeReleasedToAuxiliary": [],
-    "nextExecution": {
-      "nextWorkWindow": "2026-12-01T07:30:00-03:00"
-    }
+    "scopeReleasedToAuxiliary": []
   },
   "preparedNextRun": null,
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-20261201T055555-0300-M749",
-    "mission": "M749",
+    "runId": "work-20261201T062200-0300-M750",
+    "mission": "M750",
+    "owner": "Work principal",
     "priority": "P1",
-    "branch": "feat/work-m749-command-knight-aura-20261201",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "04d9b70b8c1ad29b567f8f051601145e7aa32a66",
-    "branchBaseHead": "04d9b70b8c1ad29b567f8f051601145e7aa32a66",
-    "branchHeadSha": "04d9b70b8c1ad29b567f8f051601145e7aa32a66",
-    "testedSha": null,
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T05:55:55-03:00",
+    "state": "reserved-and-implementing",
+    "startedAt": "2026-12-01T06:22:00-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": true,
+    "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
-    "state": "reserved-and-preparing",
+    "repository": "dareka222778/yugioh-speed-rpg",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedHeadAtStart": "ce9971473f6cce50eca997fa1025faaca7eb98f8",
+    "branch": "feat/work-m750-mystic-swordsman-damage-step-20261201",
+    "baseSha": "ce9971473f6cce50eca997fa1025faaca7eb98f8",
+    "branchHeadSha": null,
+    "testedSha": null,
+    "conditionalHeadUpdate": true,
     "reservedFiles": [
-      "src/commandKnightTagAdapter.ts",
-      "tests/commandKnightTagAdapter.test.cjs",
-      "docs/evidence/m749-command-knight.json",
-      "scripts/audit-command-knight-m749.cjs",
-      ".github/workflows/m749-command-knight.yml",
-      "coordination/runs/work-20261201T055555-0300-M749.json"
+      "src/mysticSwordsmanTagAdapter.ts",
+      "tests/mysticSwordsmanTagAdapter.test.cjs",
+      "docs/evidence/m750-mystic-swordsman.json",
+      "scripts/audit-mystic-swordsman-m750.cjs",
+      ".github/workflows/m750-mystic-swordsman.yml",
+      "coordination/runs/work-20261201T062200-0300-M750.json"
     ],
-    "cardIds": [
-      "10375182"
-    ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para Command Knight (10375182; Konami CID 5017): efeito contínuo concede +400 ATK a cada monstro Guerreiro face-up controlado pela equipe, cumulativo por cópia; se a equipe controla outro monstro, o Command Knight face-up não pode ser escolhido como alvo de ataque por monstros adversários. Campo compartilhado entre parceiros, controle/negação, múltiplas fontes, seleção de alvo, privacidade e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "scope": "Adapter TagDuel clássico 2v2 isolado para Mystic Swordsman LV2 (47507260/CID 6103), LV4 (74591968/CID 6104) e LV6 (60482781/CID 6179): destruição de monstro face-down no início da Damage Step sem revelação/cálculo; LV6 pode colocar o alvo no topo do Deck físico do dono; LV2/LV4 podem evoluir na End Phase após destruição por batalha real. Sem integração central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2744,6 +2826,7 @@
       "discordLive": false
     },
     "integration": {
+      "adapterOnly": true,
       "centralResolverModified": false,
       "duelEngineCurrentModified": false,
       "monsterEffectsModified": false,
@@ -2761,34 +2844,58 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Arquivos centrais continuam aguardando transferência cooperativa explícita no PR #17. M749 não editará resolver, catálogo ou certificações.",
-    "nextTask": "Implementar aura Warrior +400 cumulativa por cópia e proteção contra seleção de ataque; validar face-up, negação, controle de equipe, outro monstro, efeitos de redirecionamento, 2v2, inventário e regras.",
+    "handoff": "Solicitada transferência cooperativa no PR #17 (comentário 7306979962) para o hook anterior à revelação na Damage Step e gatilhos de End Phase. M749 permanece em PR #658; solicitada liberação explícita da reserva no comentário 7306980621. Nenhum arquivo central ou M749 será alterado sem liberação.",
+    "nextTask": "Implementar adapter puro de Damage Step + End Phase LV, 40+ cenários comportamentais, auditoria de regras/privacidade/UIDs e CI focada.",
+    "nextWindow": "2026-12-01T08:30:00-03:00",
     "sources": [
       {
-        "id": "10375182",
-        "name": "Command Knight",
-        "konamiCid": 5017,
-        "attribute": "FIRE",
+        "id": "47507260",
+        "name": "Mystic Swordsman LV2",
+        "konamiCid": 6103,
+        "attribute": "EARTH",
+        "race": "Warrior",
+        "level": 2,
+        "atk": 900,
+        "def": 0,
+        "firstTcgRelease": "2004-10-01",
+        "effect": "At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 Mystic Swordsman LV4 from your hand or Deck.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6103&ope=2&request_locale=en"
+      },
+      {
+        "id": "74591968",
+        "name": "Mystic Swordsman LV4",
+        "konamiCid": 6104,
+        "attribute": "EARTH",
         "race": "Warrior",
         "level": 4,
-        "atk": 1200,
-        "def": 1900,
-        "firstTcgRelease": "2004-09-01",
-        "firstOcgRelease": "2001-10-25",
-        "effect": "All Warrior-Type monsters you control gain 400 ATK. If you control another monster, monsters your opponent controls cannot target this face-up card for an attack.",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5017&ope=2&request_locale=en",
-        "secondarySource": "https://www.yugiohcardguide.com/single/command-knight.html"
+        "atk": 1900,
+        "def": 1600,
+        "firstTcgRelease": "2004-10-01",
+        "effect": "Cannot be Normal Summoned (but can be Normal Set). At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 Mystic Swordsman LV6 from your hand or Deck.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6104&ope=2&request_locale=en"
+      },
+      {
+        "id": "60482781",
+        "name": "Mystic Swordsman LV6",
+        "konamiCid": 6179,
+        "attribute": "EARTH",
+        "race": "Warrior",
+        "level": 6,
+        "atk": 2300,
+        "def": 1700,
+        "firstTcgRelease": "2004-12-01",
+        "firstOcgRelease": "2004-08-05",
+        "effect": "Cannot be Normal Summoned (but can be Normal Set). At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster, and if you do, you can place it on top of your opponent's Deck instead of sending it to the Graveyard.",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6179&ope=2&request_locale=en"
       }
     ],
     "blocksCompleted": [
-      "HEAD compartilhado confirmado em 04d9b70b8c1ad29b567f8f051601145e7aa32a66; reserva M749 criada em branch própria.",
-      "Passcode 10375182, CID 5017, stats 1200/1900, tipo Warrior, OCG 2001-10-25 e TCG 2004-09-01 conferidos na base histórica do projeto e fontes de cartas.",
-      "ID 10375182 ausente de cardCertifications, reservas ativas, branches dedicadas e PRs abertos no preflight."
+      "HEAD compartilhado ce9971473f6cce50eca997fa1025faaca7eb98f8 e checkpoint M749/M748 lidos.",
+      "M749 já possui branch própria e PR draft #658; CI focada verde. Reserva M749 preservada e handoff solicitado; nenhum arquivo M749 será tocado.",
+      "PR #17 continua aberto sem liberação central. Handoff solicitado para integração futura; M750 ficará isolado.",
+      "IDs 47507260, 74591968 e 60482781 ausentes de cardCertifications, cardMetadata, reservas, branches e PRs dedicados."
     ],
-    "scopeReleasedToAuxiliary": [],
-    "nextExecution": {
-      "nextWorkWindow": "2026-12-01T07:30:00-03:00"
-    }
+    "scopeReleasedToAuxiliary": []
   },
   "workPrincipalRuns": [
     {
@@ -4666,6 +4773,132 @@
       },
       "resumedAt": "2026-12-01T05:39:37-03:00",
       "durationSeconds": 978
+    },
+    {
+      "schema": 1,
+      "runId": "work-20261201T062200-0300-M750",
+      "mission": "M750",
+      "owner": "Work principal",
+      "priority": "P1",
+      "state": "reserved-and-implementing",
+      "startedAt": "2026-12-01T06:22:00-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "minimumWorkTargetMet": false,
+      "repository": "dareka222778/yugioh-speed-rpg",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedHeadAtStart": "ce9971473f6cce50eca997fa1025faaca7eb98f8",
+      "branch": "feat/work-m750-mystic-swordsman-damage-step-20261201",
+      "baseSha": "ce9971473f6cce50eca997fa1025faaca7eb98f8",
+      "branchHeadSha": null,
+      "testedSha": null,
+      "conditionalHeadUpdate": true,
+      "reservedFiles": [
+        "src/mysticSwordsmanTagAdapter.ts",
+        "tests/mysticSwordsmanTagAdapter.test.cjs",
+        "docs/evidence/m750-mystic-swordsman.json",
+        "scripts/audit-mystic-swordsman-m750.cjs",
+        ".github/workflows/m750-mystic-swordsman.yml",
+        "coordination/runs/work-20261201T062200-0300-M750.json"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Mystic Swordsman LV2 (47507260/CID 6103), LV4 (74591968/CID 6104) e LV6 (60482781/CID 6179): destruição de monstro face-down no início da Damage Step sem revelação/cálculo; LV6 pode colocar o alvo no topo do Deck físico do dono; LV2/LV4 podem evoluir na End Phase após destruição por batalha real. Sem integração central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "counts": {
+        "engineCertifiedCards": 969,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 0,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "typecheck": "pending",
+        "build": "pending",
+        "focused": "pending",
+        "audit": "pending",
+        "fullRegression": "not run",
+        "discordLive": false
+      },
+      "integration": {
+        "adapterOnly": true,
+        "centralResolverModified": false,
+        "duelEngineCurrentModified": false,
+        "monsterEffectsModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "effectRegistryModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "pullRequest": null,
+      "handoff": "Solicitada transferência cooperativa no PR #17 (comentário 7306979962) para o hook anterior à revelação na Damage Step e gatilhos de End Phase. M749 permanece em PR #658; solicitada liberação explícita da reserva no comentário 7306980621. Nenhum arquivo central ou M749 será alterado sem liberação.",
+      "nextTask": "Implementar adapter puro de Damage Step + End Phase LV, 40+ cenários comportamentais, auditoria de regras/privacidade/UIDs e CI focada.",
+      "nextWindow": "2026-12-01T08:30:00-03:00",
+      "sources": [
+        {
+          "id": "47507260",
+          "name": "Mystic Swordsman LV2",
+          "konamiCid": 6103,
+          "attribute": "EARTH",
+          "race": "Warrior",
+          "level": 2,
+          "atk": 900,
+          "def": 0,
+          "firstTcgRelease": "2004-10-01",
+          "effect": "At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 Mystic Swordsman LV4 from your hand or Deck.",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6103&ope=2&request_locale=en"
+        },
+        {
+          "id": "74591968",
+          "name": "Mystic Swordsman LV4",
+          "konamiCid": 6104,
+          "attribute": "EARTH",
+          "race": "Warrior",
+          "level": 4,
+          "atk": 1900,
+          "def": 1600,
+          "firstTcgRelease": "2004-10-01",
+          "effect": "Cannot be Normal Summoned (but can be Normal Set). At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 Mystic Swordsman LV6 from your hand or Deck.",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6104&ope=2&request_locale=en"
+        },
+        {
+          "id": "60482781",
+          "name": "Mystic Swordsman LV6",
+          "konamiCid": 6179,
+          "attribute": "EARTH",
+          "race": "Warrior",
+          "level": 6,
+          "atk": 2300,
+          "def": 1700,
+          "firstTcgRelease": "2004-12-01",
+          "firstOcgRelease": "2004-08-05",
+          "effect": "Cannot be Normal Summoned (but can be Normal Set). At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster, and if you do, you can place it on top of your opponent's Deck instead of sending it to the Graveyard.",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6179&ope=2&request_locale=en"
+        }
+      ],
+      "blocksCompleted": [
+        "HEAD compartilhado ce9971473f6cce50eca997fa1025faaca7eb98f8 e checkpoint M749/M748 lidos.",
+        "M749 já possui branch própria e PR draft #658; CI focada verde. Reserva M749 preservada e handoff solicitado; nenhum arquivo M749 será tocado.",
+        "PR #17 continua aberto sem liberação central. Handoff solicitado para integração futura; M750 ficará isolado.",
+        "IDs 47507260, 74591968 e 60482781 ausentes de cardCertifications, cardMetadata, reservas, branches e PRs dedicados."
+      ],
+      "scopeReleasedToAuxiliary": []
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -4772,5 +5005,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "04d9b70b8c1ad29b567f8f051601145e7aa32a66"
+  "conditionalExpectedHead": "ce9971473f6cce50eca997fa1025faaca7eb98f8"
 }
