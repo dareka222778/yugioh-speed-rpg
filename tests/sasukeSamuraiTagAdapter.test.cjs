@@ -285,7 +285,7 @@ test('Sasuke Samurai #2 lock survives source removal after successful resolution
 });
 test('Sasuke Samurai #2 lock remains active through the current End Phase and expires next turn',()=>{
   const duel=setup(),team=duel.core.current,source=placeSasuke2(duel,team),event=lockEvent(duel,source,team);
-  duel.core.phase='end';duel.core.resume='end';
+  duel.core.turnEnding=true;
   assert.equal(sasukeSamurai2SpellTrapLockDecision(duel,'spell-card',[event],{sasukeSamurai2CardId:monsterIds[1]}).allowed,false);
   advanceTurn(duel);
   assert.equal(sasukeSamurai2SpellTrapLockDecision(duel,'spell-card',[event],{sasukeSamurai2CardId:monsterIds[1]}).allowed,true);
