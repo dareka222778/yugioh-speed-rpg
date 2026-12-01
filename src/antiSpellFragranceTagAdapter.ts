@@ -28,7 +28,7 @@ export type SpellActivationDecision={
  setTeamAtSet?:Team;
  earliestTurn?:number;
 };
-export type SpellActivationOptions={cardId?:string;setTeamAtSet?:Team};
+export type SpellActivationOptions={cardId?:string;setTeamAtSet?:Team;negatedSourceUids?:readonly string[]};
 
 function physicalSeat(uid:string):Seat|null{
  const match=/^m([0-3]):/.exec(uid);
@@ -83,11 +83,12 @@ function findBackrow(duel:TagDuel,uid:string):{team:Team;card:Backrow}|undefined
  }
  return undefined;
 }
-function activeAntiSpellSources(duel:TagDuel,cardId:string):string[]{
+function activeAntiSpellSources(duel:TagDuel,cardId:string,negatedSourceUids:readonly string[]=[]):string[]{
  if(continuousTrapsNegated(duel.core))return [];
+ const negated=new Set(negatedSourceUids);
  const sources:string[]=[];
  for(const team of [0,1] as const)for(const card of duel.core.players[team].backrow){
-  if(card.id===cardId&&card.faceUp&&card.resolved===true&&getDuelCard(card.id)?.kind==='trap')sources.push(card.uid);
+  if(card.id===cardId&&card.faceUp&&card.resolved===true&&!negated.has(card.uid)&&getDuelCard(card.id)?.kind==='trap')sources.push(card.uid);
  }
  return sources;
 }
@@ -150,7 +151,7 @@ export function antiSpellFragranceDecision(duel:TagDuel,actorSeat:number,spellUi
  if(getDuelCard(located.card.id)?.kind!=='spell')throw new Error('A carta indicada não é uma Magia.');
  if(located.zone==='hand'&&located.seat!==actorSeat)throw new Error('A mão pertence ao participante físico, não ao parceiro ativo.');
  if(located.zone!=='hand'&&located.team!==team)throw new Error('A Magia Setada pertence à equipe adversária.');
- const sourceUids=activeAntiSpellSources(duel,cardId);
+ const sourceUids=activeAntiSpellSources(duel,cardId,options.negatedSourceUids??[]);
  if(sourceUids.length===0)return {allowed:true,reason:'no-active-source',sourceUids:[]};
  if(located.zone==='hand')return {allowed:false,reason:'must-set-first',sourceUids};
  if(located.card.faceUp)throw new Error('A Magia já está face-up; a consulta exige uma carta Setada.');

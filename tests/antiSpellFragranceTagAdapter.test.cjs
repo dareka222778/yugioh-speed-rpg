@@ -153,7 +153,7 @@ test('Jinzo blocks Trap activation while Royal Decree permits activation but neg
  assert.equal(canActivateAntiSpellFragrance(withDecree,2,sourceB.uid,fixtureCardId).allowed,true);
  sourceB.faceUp=true;sourceB.resolved=true;
  const spell=putSpellInHand(withDecree,2);
- assert.deepEqual(decision(withDecree,2,spell),{allowed:true,reason:'no-active-source',sourceUids:[]});
+ assert.deepEqual(decision(withDecree,2,spell,{negatedSourceUids:[sourceB.uid]}),{allowed:true,reason:'no-active-source',sourceUids:[]});
 });
 test('a face-down or unresolved source does not impose the Spell gate',()=>{
  const duel=setup(),source=setTrap(duel,0,1,false,false),spell=putSpellInHand(duel,0);
@@ -220,9 +220,12 @@ test('removing the last source releases the gate; a second active copy keeps it 
  const duel=setup(),first=activateSource(duel,0),second=activateSource(duel,0);
  const spell=putSpellInHand(duel,0);
  assert.equal(decision(duel,0,spell).allowed,false);
- duel.core.players[0].backrow=duel.core.players[0].backrow.filter(card=>card.uid!==first.uid);
- assert.equal(decision(duel,0,spell).allowed,false);
- duel.core.players[0].backrow=duel.core.players[0].backrow.filter(card=>card.uid!==second.uid);
+ for(const uid of [first.uid,second.uid]){
+  const index=duel.core.players[0].backrow.findIndex(card=>card.uid===uid);
+  const [removed]=duel.core.players[0].backrow.splice(index,1);
+  duel.core.players[0].graveyard.push(removed);
+  if(uid===first.uid)assert.equal(decision(duel,0,spell).allowed,false);
+ }
  assert.deepEqual(decision(duel,0,spell),{allowed:true,reason:'no-active-source',sourceUids:[]});
 });
 test('a partner cannot activate or inspect a Spell in the inactive physical hand',()=>{
@@ -239,9 +242,10 @@ test('the decision is read-only and preserves every physical UID and card ID',()
 test('the adapter never discards a hand above six before the End Phase',()=>{
  const duel=setup();activateSource(duel);
  const player=duel.core.players[0];
+ const spell=putSpellInHand(duel,0,spellFixture);
  while(player.hand.length<7)player.hand.push(player.deck.pop());
- const before=player.hand.length,spell=player.hand.find(card=>card.id===spellFixture);
- assert.ok(spell);decision(duel,0,spell);
+ const before=player.hand.length;
+ decision(duel,0,spell);
  assert.equal(duel.core.players[0].hand.length,before);
  assertAntiSpellFragranceRules(duel,fixtureCardId);
 });
@@ -257,10 +261,8 @@ test('three Spell/Trap Zones and the independent Field Zone are preserved',()=>{
 test('the owner rule rejects fewer than twenty main-deck cards and more than five Extra Deck cards per seat',()=>{
  const short=setup(),seat0=holder(short,0);seat0.deck.pop();
  assert.throws(()=>assertAntiSpellFragranceRules(short,fixtureCardId),/Deck Principal físico/);
- const overflow=setup(),held=overflow.reserves[2],extra=held.extra[0];
- const extraCard={...extra,uid:'m2:manual-extra-overflow'};
- held.extra.push(extraCard);
- if(overflow.core.teamRotation.reserves[2]!==held)overflow.core.teamRotation.reserves[2].extra.push(extraCard);
+ const overflow=setup(),extra=overflow.core.players[0].extra[0];
+ overflow.core.players[0].extra.push({...extra,uid:'m0:manual-extra-overflow'});
  assert.throws(()=>assertAntiSpellFragranceRules(overflow,fixtureCardId),/Deck Adicional físico/);
 });
 test('three monster zones are accepted and a fourth is rejected',()=>{

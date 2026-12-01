@@ -4,7 +4,7 @@
   "mission": "M757",
   "owner": "Work principal",
   "priority": "P1",
-  "state": "implementation-committed; focused CI pending",
+  "state": "implementation-fixed; focused CI rerun pending",
   "repository": "dareka222778/yugioh-speed-rpg",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
@@ -50,7 +50,7 @@
   "tests": {
     "typecheck": "pending",
     "build": "pending",
-    "focused": "pending",
+    "focused": "pending-after-fix",
     "audit": "pending",
     "fullRegression": "not-run",
     "discordLive": false
@@ -80,7 +80,8 @@
     "Preflight e contagem direta de certificados (959) versus allowlist (969).",
     "Implementado adapter read-only com gate para Magias da mão, Set em turno próprio/adversário, Quick-Play e Field Spell.",
     "Adicionados 20 cenários Node test: negação, remoção, múltiplas fontes, turnos 2v2, mão privada, conservação e limites do proprietário.",
-    "Criada auditoria de não-admissão e CI focada + regressão completa reportada separadamente."
+    "Criada auditoria de não-admissão e CI focada + regressão completa reportada separadamente.",
+    "CI encontrou quatro falhas focadas: Royal Decree ainda não está exposto pelo registry atual, remoção de fontes precisava preservar GY, fixture de mão 7 e espelhamento do Extra Deck. Corrigido por ledger explícito de fontes negadas e fixtures sem mutação de inventário."
   ],
   "limitations": [
     "Adapter isolado e somente de consulta: não altera resolver central, card registry, catálogo, certificações, allowlist, comandos Discord, SQLite ou dados persistentes.",

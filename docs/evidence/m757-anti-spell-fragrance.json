@@ -46,7 +46,7 @@
     "A Set Spell remains blocked until the next turn of the team that Set it; own-turn and opponent-turn Set events have distinct turn offsets.",
     "An optional setTeamAtSet stamp supports effect-driven Sets whose setter differs from the turn player; absent a stamp, the adapter infers the active turn team.",
     "The restriction applies to Normal, Quick-Play and Field Spell cards, while ordinary activation windows remain with the core engine.",
-    "A face-down or unresolved source does not apply; source removal or negation by Royal Decree/Jinzo releases the restriction.",
+    "A face-down or unresolved source does not apply; source removal or explicit host negation (for example Royal Decree) releases the restriction; existing Jinzo trap-negation rules are also respected.",
     "Jinzo prevents activation of the Continuous Trap; Royal Decree permits activation but negates the Trap effect.",
     "Any active teammate may activate a partner-set Continuous Trap, while a partner's private hand remains inaccessible.",
     "The adapter is read-only and preserves physical card UIDs, ownership, private hands, shared team fields and Graveyards.",
@@ -55,7 +55,7 @@
   "scenarioCount": 20,
   "verification": {
     "focusedScenarios": 20,
-    "focusedTestResult": "pending",
+    "focusedTestResult": "pending-after-fix",
     "typecheck": "pending",
     "build": "pending",
     "fullRegression": "not-run",
@@ -94,6 +94,7 @@
     "O passcode real permanece fora do catálogo; os testes injetam a identidade mecânica por meio de um Trap fixture já habilitado. Isso verifica o contrato do adapter, não certifica a carta no motor.",
     "O host deve fornecer setTeamAtSet quando um efeito Setar uma Magia por uma equipe diferente da equipe ativa no turno; sem histórico de setter persistido, o fallback infere o jogador do turno.",
     "O adapter não decide janela geral de ativação, custos, Quick-Play timing ou legalidade de cadeia; isso continua no resolver central.",
-    "Sem validação live do Discord, merge, deploy ou backup de produção."
+    "Sem validação live do Discord, merge, deploy ou backup de produção.",
+    "Royal Decree and other Trap-effect negators must be represented by negatedSourceUids until the central continuous-effect registry exposes that negation to this adapter."
   ]
 }
