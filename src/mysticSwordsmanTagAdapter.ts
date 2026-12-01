@@ -374,6 +374,9 @@ export function recordMysticSwordsmanBattleDestruction(session:MysticSwordsmanSe
 export function prepareMysticSwordsmanLevelUp(session:MysticSwordsmanSession,
  event:MysticSwordsmanEndPhaseEvent):MysticSwordsmanLevelUpPrepareResult{
  assertSession(session);validateEndEvent(event);
+ const fp=fingerprintEnd(event),existing=session.levelPlans[event.eventId];
+ if(existing){if(existing.fingerprint!==fp)throw new Error('ID de End Phase Mystic Swordsman reutilizado com fatos diferentes.');return {status:'duplicate',plan:existing};}
+ if(session.seen[event.eventId]&&session.seen[event.eventId]!==fp)throw new Error('ID de End Phase reutilizado com payload divergente.');
  const duel=session.duel,core=duel.core;
  if(!core.turnEnding||core.phase==='discard'||core.phase==='finished'){
   return {status:'not-triggered',reason:'end-phase-window-not-open-before-hand-discard'};
@@ -395,12 +398,6 @@ export function prepareMysticSwordsmanLevelUp(session:MysticSwordsmanSession,
  if(sourceOwner===null||!duel.members[sourceOwner])throw new Error('Proprietário físico do Mystic Swordsman não verificável.');
  const sourceBinding=bindTarget(core,event.sourceUid);
  if(!sourceBinding)return {status:'not-triggered',reason:'source-binding-missing'};
- const fp=fingerprintEnd(event),existing=session.levelPlans[event.eventId];
- if(existing){
-  if(existing.fingerprint!==fp)throw new Error('ID de End Phase Mystic Swordsman reutilizado com fatos diferentes.');
-  return {status:'duplicate',plan:existing};
- }
- if(session.seen[event.eventId]&&session.seen[event.eventId]!==fp)throw new Error('ID de End Phase reutilizado com payload divergente.');
  validateSequence(session,event.sequence,event.turn);
  const plan:MysticSwordsmanLevelUpPlan=Object.freeze({
   eventId:event.eventId,turn:event.turn,actorSeat:event.actorSeat,sourceUid:event.sourceUid,

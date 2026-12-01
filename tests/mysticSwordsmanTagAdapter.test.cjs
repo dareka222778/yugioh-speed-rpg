@@ -76,7 +76,7 @@ function damageEvent(session,source,target,{eventId='damage-1',battleId='battle-
  core.phase='response';core.resume='battle';core.priority=1-s.team;core.passes=0;
  core.damageStep=stage!=='declare';
  core.pending={kind:'attack',actor:s.team,card:source.uid,target:target.uid,stage,defenders:[target.uid]};
- t.monster.faceUp=targetFaceUp;t.monster.position='def';
+ t.monster.faceUp=targetFaceUp;
  return {eventId,battleId,sequence,turn:core.turn,actorSeat:actorSeat??session.duel.active[s.team],
   timing:'damage-step-start',attackerUid:source.uid,defenderUid:target.uid,sourceUid:source.uid};
 }
@@ -432,7 +432,7 @@ scenario('destruição de turno anterior não habilita Level Up',()=>{
 });
 scenario('mão 7 continua intacta durante End Phase antes da resolução de descarte',()=>{
  const duel=game(),source=deploy(duel,0,0,{id:lv2Proxy}),target=deploy(duel,1,1,{id:targetProxy}),session=sessionFor(duel);
- const held=holder(session.duel,0);held.hand.push(held.deck.pop(),held.deck.pop());
+ const held=holder(session.duel,0);while(held.hand.length<7)held.hand.push(held.deck.pop());
  battleDestruction(session,source,target);
  const event=endPhaseEvent(session,source);
  assert.equal(adapter.prepareMysticSwordsmanLevelUp(session,event).status,'triggered');
@@ -531,7 +531,8 @@ scenario('candidato removido antes da resolução não é substituído por outra
  const duel=game(),source=deploy(duel,0,0,{id:lv2Proxy}),target=deploy(duel,1,1,{id:targetProxy}),session=sessionFor(duel);
  ensureCandidate(session.duel,0,4,'deck');battleDestruction(session,source,target);const event=endPhaseEvent(session,source);
  adapter.prepareMysticSwordsmanLevelUp(session,event);adapter.commitMysticSwordsmanLevelUp(session,{...event,sequence:event.sequence+1});
- const selected=candidate(session.duel,0,4,'deck');take(session.duel,0,selected.id);
+ const selected=candidate(session.duel,0,4,'deck'),removed=take(session.duel,0,selected.id);
+ session.duel.core.players[0].grave.push({uid:removed.uid,id:removed.id});synchronizeCardLifetimes(session.duel.core);
  const result=adapter.resolveMysticSwordsmanLevelUp(session,{...event,sequence:event.sequence+2},
   {summonUid:selected.uid,summonFrom:'deck'});
  assert.equal(result.status,'target-unavailable');assert.equal(result.summonedUid,null);
@@ -577,7 +578,7 @@ scenario('Field Zone é separada das três Spell/Trap Zones e mão acima de seis
  for(const id of traps){
   const card=take(duel,0,id);duel.core.players[0].backrow.push({...card,faceUp:false,setTurn:duel.core.turn-1,resolved:false});
  }
- held.hand.push(held.deck.pop(),held.deck.pop());
+ while(held.hand.length<7)held.hand.push(held.deck.pop());
  const session=sessionFor(duel);
  assert.equal(session.duel.core.players[0].backrow.length,3);
  assert.ok(session.duel.core.players[0].field);
