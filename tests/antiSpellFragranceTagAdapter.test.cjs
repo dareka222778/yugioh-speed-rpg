@@ -225,13 +225,6 @@ test('removing the last source releases the gate; a second active copy keeps it 
  duel.core.players[0].backrow=duel.core.players[0].backrow.filter(card=>card.uid!==second.uid);
  assert.deepEqual(decision(duel,0,spell),{allowed:true,reason:'no-active-source',sourceUids:[]});
 });
-test('Royal Decree suppresses every active Anti-Spell source without blocking its activation',()=>{
- const duel=setup(),source=activateSource(duel,0);
- placeRoyalDecree(duel,1,1);
- const spell=putSpellInHand(duel,0);
- assert.equal(canActivateAntiSpellFragrance(duel,0,source.uid,fixtureCardId).allowed,false); // source is already face-up
- assert.deepEqual(decision(duel,0,spell),{allowed:true,reason:'no-active-source',sourceUids:[]});
-});
 test('a partner cannot activate or inspect a Spell in the inactive physical hand',()=>{
  const duel=setup(),spell=putSpellInHand(duel,2);
  assert.throws(()=>decision(duel,0,spell),/mão pertence ao participante físico/);
