@@ -4,17 +4,17 @@
   "mission": "M753",
   "owner": "Work principal",
   "priority": "P2",
-  "state": "reserved-and-implementing",
+  "state": "released-to-auxiliary-awaiting-full-regression",
   "repository": "dareka222778/yugioh-speed-rpg",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedHeadAtStart": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
   "branch": "feat/work-m753-life-absorbing-machine-20261201",
   "baseSha": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
-  "branchHeadSha": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
-  "testedSha": null,
+  "branchHeadSha": "ad0859a972b9304435e868df99e72a20c523a5fb",
+  "testedSha": "765c6d24e60abe16affdf9c191d71e0e5a484ebf",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-12-01T10:12:00-03:00",
-  "endedAt": null,
+  "endedAt": "2026-12-01T14:37:02.884Z",
   "effectiveWorkMinutes": 0,
   "effectiveWorkMeasured": false,
   "minimumEffectiveWorkMinutes": 60,
@@ -44,15 +44,16 @@
   "counts": {
     "engineCertifiedCards": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 1,
     "inventoryGrants": 0
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
-    "fullRegression": "not-run",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "passed",
+    "audit": "passed",
+    "fullRegression": "failed-unrelated-3-tests",
+    "extendedSoak": "in-progress",
     "discordLive": false
   },
   "integration": {
@@ -73,9 +74,15 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
-  "handoff": "Sem conflito com M751/M752; a integração central do PR #17 segue sem liberação explícita. M753 limita-se a um arquivo adapter, testes e auditoria.",
-  "nextTask": "Implementar o ledger por evento de custo, cálculo por pagamento individual, janela de Standby e regra de último turno da equipe; validar com testes e CI.",
+  "pullRequest": {
+    "number": 661,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/661",
+    "state": "open",
+    "draft": true,
+    "mergeable": true
+  },
+  "handoff": "Solicitado no PR #17 para ledger/Standby central e no PR #619 para corrigir fixtures/guard Extra Deck do M696. Nenhum arquivo central ou reservado foi alterado.",
+  "nextTask": "Prosseguir no próximo lote independente de cartas não reservado; integrar M753 somente após handoff explícito do ledger de custos e janela de Standby.",
   "nextWindow": "2026-12-01T13:30:00-03:00",
   "sources": [
     {
@@ -88,12 +95,19 @@
   ],
   "blocksCompleted": [
     "M752 concluiu três adapters de coin flip em branch isolada; CI focada passou no SHA a3ebe8dab824f7a76a661c3821e1ef5e5606f1b1.",
-    "M753: card ID ausente de metadata/certificações e sem reserva ativa/PR concorrente; primeira aparição TCG em 2003-06-06 confirmada no banco oficial."
+    "M753: card ID ausente de metadata/certificações e sem reserva ativa/PR concorrente; primeira aparição TCG em 2003-06-06 confirmada no banco oficial.",
+    "Implementado recibo idempotente por janela de Standby + UID da cópia; cópias distintas continuam acumulando.",
+    "Adicionados sete cenários: replay, duas cópias, turno adversário, recibos inválidos, overflow, fase e arredondamento individual.",
+    "CI focada, typecheck, build e auditoria passaram no SHA 765c6d24; 1 comportamento de adapter verificado.",
+    "PR draft #661 aberto; regressão global falhou em 3 testes externos ao M753; handoff solicitado no PR #619."
   ],
-  "scopeReleasedToAuxiliary": [],
+  "scopeReleasedToAuxiliary": [
+    "Monitorar o soak do PR #661 e a resposta de handoff nos PRs #17 e #619; não editar arquivos centrais sem liberação explícita."
+  ],
   "limitations": [
     "O adapter depende do ledger de custos fornecido pelo motor; não grava eventos nem integra o resolver central.",
     "Nova certificação engine-v9 = 0 até integração e testes centrais autorizados.",
-    "Sem concessões de inventário, Discord live, merge ou deploy."
+    "Sem concessões de inventário, Discord live, merge ou deploy.",
+    "A meta de 60 minutos efetivos não foi medida nem atingida nesta execução; não contabilizar espera do CI como trabalho."
   ]
 }
