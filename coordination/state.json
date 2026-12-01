@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "8c60bd8f692bfc25cd287f0d1181d2556ab30fea",
-  "updatedAt": "2026-12-01T00:32:10-03:00",
+  "observedHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
+  "updatedAt": "2026-12-01T01:00:09-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1718,7 +1718,7 @@
       "runId": "work-20261201T003210-0300-M745",
       "mission": "M745",
       "branch": "feat/work-m745-battle-lp-retaliation-20261201",
-      "state": "reserved-and-implementing",
+      "state": "reserved-and-implementing; resumed on verified HEAD",
       "priority": "P1",
       "conditionalHeadUpdate": true,
       "baseHead": "8c60bd8f692bfc25cd287f0d1181d2556ab30fea",
@@ -1734,7 +1734,8 @@
         ".github/workflows/m745-battle-lp-retaliation.yml",
         "coordination/runs/work-20261201T003210-0300-M745.json"
       ],
-      "scope": "Adapter TagDuel clássico 2v2 isolado para Amazoness Swords Woman (94004268) e Reflect Bounder (02851070): redirecionamento de dano de batalha que o controlador de Amazoness Swords Woman receberia para a equipe adversária; Reflect Bounder, se estava face-up em Ataque no início da Damage Step e foi atacado, causa dano igual ao ATK snapshot do atacante antes do cálculo e, se o dano for aplicado, destrói a própria instância após o cálculo. Ledger eventId/battleId/sequence, assento físico ativo, LP compartilhado, negação, fonte removida/reentrada, ownerSeat/UID/epoch, idempotência, mãos privadas e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção."
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Amazoness Swords Woman (94004268) e Reflect Bounder (02851070): redirecionamento de dano de batalha que o controlador de Amazoness Swords Woman receberia para a equipe adversária; Reflect Bounder, se estava face-up em Ataque no início da Damage Step e foi atacado, causa dano igual ao ATK snapshot do atacante antes do cálculo e, se o dano for aplicado, destrói a própria instância após o cálculo. Ledger eventId/battleId/sequence, assento físico ativo, LP compartilhado, negação, fonte removida/reentrada, ownerSeat/UID/epoch, idempotência, mãos privadas e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção.",
+      "headSha": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76"
     }
   ],
   "handoffRequests": [
@@ -2658,9 +2659,9 @@
     "priority": "P1",
     "branch": "feat/work-m745-battle-lp-retaliation-20261201",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "8c60bd8f692bfc25cd287f0d1181d2556ab30fea",
-    "branchBaseHead": null,
-    "branchHeadSha": null,
+    "sharedBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
+    "branchBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
+    "branchHeadSha": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
     "testedSha": null,
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-01T00:32:10-03:00",
@@ -2669,7 +2670,7 @@
     "effectiveWorkMeasured": true,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
-    "state": "reserved-and-implementing",
+    "state": "resumed; isolated implementation on verified shared HEAD",
     "reservedFiles": [
       "src/battleLpRetaliationTagAdapter.ts",
       "tests/battleLpRetaliationTagAdapter.test.cjs",
@@ -2765,7 +2766,9 @@
       "CI atual triada: feedback rápido e Milestone 1000 verdes; Engine validation falha em três testes M696; extended-soak passou.",
       "Solicitada transferência cooperativa de um único arquivo de teste M696; nenhuma alteração em arquivos reservados."
     ],
-    "scopeReleasedToAuxiliary": []
+    "scopeReleasedToAuxiliary": [],
+    "resumedAt": "2026-12-01T01:00:09-03:00",
+    "lastActivityAt": "2026-12-01T01:00:09-03:00"
   },
   "workPrincipalRuns": [
     {
@@ -4580,5 +4583,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "8c60bd8f692bfc25cd287f0d1181d2556ab30fea"
+  "conditionalExpectedHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76"
 }

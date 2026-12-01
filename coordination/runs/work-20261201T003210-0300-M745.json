@@ -5,9 +5,9 @@
   "priority": "P1",
   "branch": "feat/work-m745-battle-lp-retaliation-20261201",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "sharedBaseHead": "8c60bd8f692bfc25cd287f0d1181d2556ab30fea",
-  "branchBaseHead": null,
-  "branchHeadSha": null,
+  "sharedBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
+  "branchBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
+  "branchHeadSha": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
   "testedSha": null,
   "conditionalHeadUpdate": true,
   "startedAt": "2026-12-01T00:32:10-03:00",
@@ -16,7 +16,7 @@
   "effectiveWorkMeasured": true,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
-  "state": "reserved-and-implementing",
+  "state": "resumed-isolated-implementation",
   "reservedFiles": [
     "src/battleLpRetaliationTagAdapter.ts",
     "tests/battleLpRetaliationTagAdapter.test.cjs",
@@ -110,7 +110,10 @@
     "IDs 94004268 e 02851070 ausentes de cardCertifications e de todas as reservas ativas no preflight.",
     "Textos/estatísticas e datas pré-corte verificados; Reflect Bounder CID 4762 confirmado na base oficial Konami.",
     "CI atual triada: feedback rápido e Milestone 1000 verdes; Engine validation falha em três testes M696; extended-soak passou.",
-    "Solicitada transferência cooperativa de um único arquivo de teste M696; nenhuma alteração em arquivos reservados."
+    "Solicitada transferência cooperativa de um único arquivo de teste M696; nenhuma alteração em arquivos reservados.",
+    "Revalidado HEAD real: branch compartilhada e branch M745 estavam em c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76; o observedHead anterior (8c60bd8) estava defasado.",
+    "Confirmado que nenhum outro run reserva os IDs 94004268/02851070 ou os seis caminhos exclusivos de M745; reservas de terceiros preservadas."
   ],
-  "scopeReleasedToAuxiliary": []
+  "scopeReleasedToAuxiliary": [],
+  "resumedAt": "2026-12-01T01:00:09-03:00"
 }
