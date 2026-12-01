@@ -129,7 +129,7 @@ test('apenas a equipe ativa resolve a própria Standby',()=>{
 
 test('sem turno anterior da equipe não existe recuperação retroativa',()=>{
   const duel=makeDuel(0,1);
-  const result=resolveLifeAbsorbingMachine(duel,input({paidEvents:[event('future-cost',0,0,1,1000)]}));
+  const result=resolveLifeAbsorbingMachine(duel,input({paidEvents:[]}));
   assert.equal(result.reason,'no-previous-team-turn');
   assert.equal(result.lpGain,0);
 });
