@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
-  "updatedAt": "2026-12-01T10:12:00-03:00",
+  "observedHead": "31d7c7675eefbdae9cd217a94d3875c287b79d2a",
+  "updatedAt": "2026-12-01T14:41:41.306Z",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1804,25 +1804,26 @@
       "scope": "Adapter isolado TagDuel clássico 2v2 para Time Wizard (71625222/CID 4022) e Jirai Gumo (94773007/CID 4373): resolução determinística de coin toss; Time Wizard destrói o campo da equipe adversária se a chamada estiver correta, ou o máximo possível do próprio campo e causa dano de metade do ATK face-up destruído se errar; Jirai Gumo perde metade dos LP da equipe (não dano) se errar, mantendo o ataque. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção."
     },
     {
-      "runId": "work-20261201T101200-0300-M753",
-      "mission": "M753",
-      "branch": "feat/work-m753-life-absorbing-machine-20261201",
+      "runId": "work-20261201T112257-0300-M754",
+      "mission": "M754",
+      "branch": "feat/work-m754-berserk-dragon-deal-tagduel-20261201",
       "state": "reserved-and-implementing",
-      "priority": "P2",
+      "priority": "P1",
       "conditionalHeadUpdate": true,
-      "sharedBaseHead": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
+      "sharedBaseHead": "31d7c7675eefbdae9cd217a94d3875c287b79d2a",
       "reservedFiles": [
-        "src/lifeAbsorbingMachineTagAdapter.ts",
-        "tests/lifeAbsorbingMachineTagAdapter.test.cjs",
-        "docs/evidence/m753-life-absorbing-machine.json",
-        "scripts/audit-life-absorbing-machine-m753.cjs",
-        ".github/workflows/m753-life-absorbing-machine.yml",
-        "coordination/runs/work-20261201T101200-0300-M753.json"
+        "src/berserkDragonTagAdapter.ts",
+        "tests/berserkDragonTagAdapter.test.cjs",
+        "docs/evidence/m754-berserk-dragon.json",
+        "scripts/audit-berserk-dragon-m754.cjs",
+        ".github/workflows/m754-berserk-dragon.yml",
+        "coordination/runs/work-20261201T112257-0300-M754.json"
       ],
       "cardIds": [
-        "14318794"
+        "85605684",
+        "06850209"
       ],
-      "scope": "Adapter isolado para Life Absorbing Machine (14318794/CID 5312): somar apenas custos de LP pagos no último turno da própria equipe, excluindo dano/perda/halving, e recuperar metade por custo durante a janela de Standby. Em TagDuel 2v2, a última vez da equipe é turno-2; o adaptador recebe ledger validado e não altera o resolver central."
+      "scope": "Pacote TagDuel clássico 2v2 isolado: A Deal with Dark Ruler (06850209/CID 5722) valida evento de monstro Level 8+ sob controle da equipe enviado ao GY no turno atual e invoca Berserk Dragon da mão/Deck físico do proprietário do Quick-Play; Berserk Dragon (85605684/CID 5700) só pode ser Invocado-Especialmente por esse método, ataca cada monstro adversário uma vez por UID/epoch e perde 500 ATK em cada End Phase da equipe. Preserva mãos/decks por assento e campo 3+3 compartilhado."
     }
   ],
   "handoffRequests": [
@@ -2543,6 +2544,32 @@
         "coordination/runs/work-20261201T055555-0300-M749.json"
       ],
       "reason": "Solicitada confirmação de liberação M749 após PR draft e CI focada verde; reserva de terceiros preservada."
+    },
+    {
+      "runId": "work-20261201T101200-0300-M753",
+      "targetPR": 17,
+      "commentId": 7314317903,
+      "status": "requested-awaiting-explicit-release",
+      "requestedAt": "2026-12-01T14:41:41.306Z",
+      "files": [
+        "src/duelEngineCurrent.ts",
+        "src/effectRegistry.ts",
+        "src/cardMetadata.ts",
+        "src/cardCertifications.ts"
+      ],
+      "reason": "Integrar o ledger real de custos de LP e a janela de Standby da Life Absorbing Machine; adapter M753 permanece isolado até transferência."
+    },
+    {
+      "runId": "work-20261201T101200-0300-M753",
+      "targetPR": 619,
+      "commentId": 7314536816,
+      "status": "requested-awaiting-explicit-release",
+      "requestedAt": "2026-12-01T14:41:41.306Z",
+      "files": [
+        "tests/ragingFlameSpriteTagAdapter.test.cjs",
+        "src/tagDuel.ts"
+      ],
+      "reason": "Solicitada transferência test-only e guard Extra Deck 5 por assento para os três erros da regressão global; nenhum arquivo M696 será alterado antes da liberação."
     }
   ],
   "notes": [
@@ -2554,43 +2581,42 @@
     "2026-12-01T06:22:00-03:00: M750 reservado condicionalmente ao HEAD ce9971473f6cce50eca997fa1025faaca7eb98f8; Mystic Swordsman LV2/LV4/LV6 sem certificação/metadata/reserva. M749 preservado em PR #658; M750 isolado até handoff central.",
     "2026-12-01T10:45:53-03:00: M750 implementado em branch própria e PR draft #659 criado; 68 cenários e workflow focado ainda queued, sem certificação/merge. Reserva M750 liberada ao auxiliar. M751 Armed Dragon LV3/LV5/LV7 reservado com IDs não certificados e branch própria; sem sobreposição.",
     "2026-12-01T10:53:13-03:00: M752 reservado com CAS sobre HEAD 8b4634cdb30c289164e802493398a29078a0cdee; arquivos e IDs disjuntos de M751 e das demais reservas ativas.",
-    "2026-12-01T10:12:00-03:00: M753 reservado por CAS no HEAD 1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7; ID 14318794 sem duplicação ou reserva conflitante."
+    "2026-12-01T10:12:00-03:00: M753 reservado por CAS no HEAD 1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7; ID 14318794 sem duplicação ou reserva conflitante.",
+    "2026-12-01T14:41:41.306Z: M753 liberado ao auxiliar após CI focada verde (1 adapter comportamental verificado); npm test global 7404/7407 com três falhas M696 em PR #619; soak ainda em andamento. M754 reservado com CAS observado no HEAD 31d7c7675eefbdae9cd217a94d3875c287b79d2a; pacote Berserk Dragon/A Deal with Dark Ruler, sem sobreposição."
   ],
   "lastWorkRun": {
     "schema": 1,
-    "runId": "work-20261201T062200-0300-M750",
-    "mission": "M750",
+    "runId": "work-20261201T101200-0300-M753",
+    "mission": "M753",
     "owner": "Work principal",
-    "priority": "P1",
-    "state": "released-to-auxiliary-awaiting-CI",
+    "priority": "P2",
+    "state": "released-to-auxiliary-awaiting-full-regression",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedBaseHead": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
-    "branch": "feat/work-m750-mystic-swordsman-damage-step-20261201",
-    "branchBaseHead": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
-    "branchHeadSha": "477074ea02306e0839479e8ff31478ce022ad715",
-    "testedSha": null,
+    "sharedHeadAtStart": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
+    "branch": "feat/work-m753-life-absorbing-machine-20261201",
+    "baseSha": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
+    "branchHeadSha": "ad0859a972b9304435e868df99e72a20c523a5fb",
+    "testedSha": "765c6d24e60abe16affdf9c191d71e0e5a484ebf",
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T06:22:00-03:00",
-    "resumedAt": "2026-12-01T10:25:59-03:00",
-    "endedAt": "2026-12-01T10:45:53-03:00",
-    "effectiveWorkMinutes": 16,
-    "effectiveWorkMeasured": true,
+    "startedAt": "2026-12-01T10:12:00-03:00",
+    "endedAt": "2026-12-01T14:37:02.884Z",
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/mysticSwordsmanTagAdapter.ts",
-      "tests/mysticSwordsmanTagAdapter.test.cjs",
-      "docs/evidence/m750-mystic-swordsman.json",
-      "scripts/audit-mystic-swordsman-m750.cjs",
-      ".github/workflows/m750-mystic-swordsman.yml"
+      "src/lifeAbsorbingMachineTagAdapter.ts",
+      "tests/lifeAbsorbingMachineTagAdapter.test.cjs",
+      "docs/evidence/m753-life-absorbing-machine.json",
+      "scripts/audit-life-absorbing-machine-m753.cjs",
+      ".github/workflows/m753-life-absorbing-machine.yml",
+      "coordination/runs/work-20261201T101200-0300-M753.json"
     ],
     "cardIds": [
-      "47507260",
-      "74591968",
-      "60482781"
+      "14318794"
     ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para Mystic Swordsman LV2 (47507260/CID 6103), LV4 (74591968/CID 6104) e LV6 (60482781/CID 6179): destruição de monstro face-down no início da Damage Step sem revelação/cálculo; LV6 pode colocar o alvo no topo do Deck físico do dono; LV2/LV4 podem evoluir na End Phase após destruição por batalha real. Sem integração central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "scope": "Adapter isolado para Life Absorbing Machine (14318794/CID 5312): somar apenas custos de LP pagos no último turno da própria equipe, excluindo dano/perda/halving, e recuperar metade por custo durante a janela de Standby. Em TagDuel 2v2, a última vez da equipe é turno-2; o adaptador recebe ledger validado e não altera o resolver central.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2604,33 +2630,16 @@
     "counts": {
       "engineCertifiedCards": 969,
       "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 0,
-      "adapterBehaviorPlannedCards": 3,
+      "adapterBehaviorVerifiedCards": 1,
       "inventoryGrants": 0
     },
     "tests": {
-      "typecheck": "queued",
-      "build": "queued",
-      "focused": "queued",
-      "audit": "queued",
-      "fullRegression": "not run",
-      "workflowRuns": [
-        {
-          "id": 46658928573,
-          "name": "Card batch fast feedback",
-          "status": "queued"
-        },
-        {
-          "id": 46658928583,
-          "name": "Milestone 1000 - certified-card progress and triage",
-          "status": "queued"
-        },
-        {
-          "id": 46658928575,
-          "name": "Engine validation",
-          "status": "queued"
-        }
-      ],
+      "typecheck": "passed",
+      "build": "passed",
+      "focused": "passed",
+      "audit": "passed",
+      "fullRegression": "failed-unrelated-3-tests",
+      "extendedSoak": "in-progress",
       "discordLive": false
     },
     "integration": {
@@ -2652,40 +2661,47 @@
       "backupVerified": false
     },
     "pullRequest": {
-      "created": true,
-      "number": 659,
-      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/659",
+      "number": 661,
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/661",
+      "state": "open",
       "draft": true,
-      "merge": false
+      "mergeable": true
     },
-    "handoff": "Solicitada transferência cooperativa no PR #17 (comentário 7306979962) para o hook anterior à revelação na Damage Step e gatilhos de End Phase. M749 permanece em PR #658; solicitada liberação explícita da reserva no comentário 7306980621. Nenhum arquivo central ou M749 será alterado sem liberação.",
-    "nextTask": "Auxiliar: acompanhar CI do PR #659, corrigir falhas apenas na branch M750 e aguardar liberação explícita no PR #17 antes de qualquer integração central.",
+    "handoff": "Solicitado no PR #17 para ledger/Standby central e no PR #619 para corrigir fixtures/guard Extra Deck do M696. Nenhum arquivo central ou reservado foi alterado.",
+    "nextTask": "Prosseguir no próximo lote independente de cartas não reservado; integrar M753 somente após handoff explícito do ledger de custos e janela de Standby.",
     "nextWindow": "2026-12-01T13:30:00-03:00",
+    "sources": [
+      {
+        "id": "14318794",
+        "name": "Life Absorbing Machine",
+        "konamiCid": 5312,
+        "firstTcgRelease": "2003-06-06",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5312&ope=2&request_locale=en"
+      }
+    ],
     "blocksCompleted": [
-      "Revalidado HEAD compartilhado e checkpoint M750; branch isolada atualizada por lease esperado e commit 477074ea02306e0839479e8ff31478ce022ad715.",
-      "Implementado adapter puro para LV2/LV4/LV6: janela pré-revelação da Damage Step, destino físico do alvo, prova de destruição real por batalha e Level Up End Phase com custo persistente.",
-      "Adicionados 68 cenários, auditoria de privacidade/inventário/regras e workflow focado; execução CI ainda queued, portanto nenhum teste foi declarado aprovado.",
-      "PR draft #659 criado; sem merge, deploy, live Discord, catálogo ou certificação."
+      "M752 concluiu três adapters de coin flip em branch isolada; CI focada passou no SHA a3ebe8dab824f7a76a661c3821e1ef5e5606f1b1.",
+      "M753: card ID ausente de metadata/certificações e sem reserva ativa/PR concorrente; primeira aparição TCG em 2003-06-06 confirmada no banco oficial.",
+      "Implementado recibo idempotente por janela de Standby + UID da cópia; cópias distintas continuam acumulando.",
+      "Adicionados sete cenários: replay, duas cópias, turno adversário, recibos inválidos, overflow, fase e arredondamento individual.",
+      "CI focada, typecheck, build e auditoria passaram no SHA 765c6d24; 1 comportamento de adapter verificado.",
+      "PR draft #661 aberto; regressão global falhou em 3 testes externos ao M753; handoff solicitado no PR #619."
     ],
     "scopeReleasedToAuxiliary": [
-      "src/mysticSwordsmanTagAdapter.ts",
-      "tests/mysticSwordsmanTagAdapter.test.cjs",
-      "docs/evidence/m750-mystic-swordsman.json",
-      "scripts/audit-mystic-swordsman-m750.cjs",
-      ".github/workflows/m750-mystic-swordsman.yml",
-      "coordination/runs/work-20261201T062200-0300-M750.json"
+      "Monitorar o soak do PR #661 e a resposta de handoff nos PRs #17 e #619; não editar arquivos centrais sem liberação explícita."
     ],
     "limitations": [
-      "CI do PR #659 ainda queued no checkpoint; 68 cenários são planejados, não aprovados.",
-      "Adapter não está integrado ao resolver central; hook pré-revelação e End Phase aguardam liberação no PR #17.",
-      "Nenhuma certificação engine-v9 nova; catálogo e inventário não foram alterados."
+      "O adapter depende do ledger de custos fornecido pelo motor; não grava eventos nem integra o resolver central.",
+      "Nova certificação engine-v9 = 0 até integração e testes centrais autorizados.",
+      "Sem concessões de inventário, Discord live, merge ou deploy.",
+      "A meta de 60 minutos efetivos não foi medida nem atingida nesta execução; não contabilizar espera do CI como trabalho."
     ]
   },
   "nextExecution": {
     "scheduledAt": "2026-12-01T13:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
-    "task": "Revisar CI/PR #660 de M752, continuar M751 sem tocar nas reservas, validar M753 Life Absorbing Machine e solicitar handoff central quando houver liberação."
+    "task": "Continuar M751 em sua branch; revisar PR #661/soak M753; implementar e testar o pacote M754 em branch própria; integração central e correções M696 somente após handoff explícito."
   },
   "currentWorkRun": {
     "schema": 1,
@@ -5326,6 +5342,121 @@
         "Nova certificação engine-v9 = 0 até integração e testes centrais autorizados.",
         "Sem concessões de inventário, Discord live, merge ou deploy."
       ]
+    },
+    {
+      "schema": 1,
+      "runId": "work-20261201T112257-0300-M754",
+      "mission": "M754",
+      "owner": "Work principal",
+      "priority": "P1",
+      "state": "reserved-and-implementing",
+      "repository": "dareka222778/yugioh-speed-rpg",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedHeadAtStart": "8c441fc3e1b840888a1524db93dd5e2c4c7a6f5c",
+      "branch": "feat/work-m754-berserk-dragon-deal-tagduel-20261201",
+      "baseSha": "8c441fc3e1b840888a1524db93dd5e2c4c7a6f5c",
+      "branchHeadSha": "8c441fc3e1b840888a1524db93dd5e2c4c7a6f5c",
+      "testedSha": null,
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-01T11:22:57-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "minimumWorkTargetMet": false,
+      "reservedFiles": [
+        "src/berserkDragonTagAdapter.ts",
+        "tests/berserkDragonTagAdapter.test.cjs",
+        "docs/evidence/m754-berserk-dragon.json",
+        "scripts/audit-berserk-dragon-m754.cjs",
+        ".github/workflows/m754-berserk-dragon.yml",
+        "coordination/runs/work-20261201T112257-0300-M754.json"
+      ],
+      "cardIds": [
+        "85605684",
+        "06850209"
+      ],
+      "scope": "Pacote TagDuel clássico 2v2 isolado: A Deal with Dark Ruler (06850209/CID 5722) valida evento de monstro Level 8+ sob controle da equipe enviado ao GY no turno atual e invoca Berserk Dragon da mão/Deck físico do proprietário do Quick-Play; Berserk Dragon (85605684/CID 5700) só pode ser Invocado-Especialmente por esse método, ataca cada monstro adversário uma vez por UID/epoch e perde 500 ATK em cada End Phase da equipe. Preserva mãos/decks por assento e campo 3+3 compartilhado.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "counts": {
+        "engineCertifiedCards": 969,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 0,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "typecheck": "pending",
+        "build": "pending",
+        "focused": "pending",
+        "audit": "pending",
+        "fullRegression": "not-run",
+        "discordLive": false
+      },
+      "integration": {
+        "adapterOnly": true,
+        "centralResolverModified": false,
+        "duelEngineCurrentModified": false,
+        "monsterEffectsModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "effectRegistryModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "pullRequest": null,
+      "handoff": "M754 permanece adapter-only; integração do summon hook, battle declaration e End Phase aguarda liberação explícita no PR #17. Sem alterações em arquivos centrais ou reservas de terceiros.",
+      "nextTask": "Implementar ledger de Level 8+ enviado ao GY, ativação/resolve de A Deal com privacidade física, summon permit exclusivo, multiataque por alvo e ATK decay End Phase; 50+ cenários.",
+      "nextWindow": "2026-12-01T13:30:00-03:00",
+      "sources": [
+        {
+          "id": "85605684",
+          "name": "Berserk Dragon",
+          "konamiCid": 5700,
+          "level": 8,
+          "atk": 3500,
+          "def": 0,
+          "firstOcgRelease": "2002-11-21",
+          "firstTcgRelease": "2003-12-01",
+          "officialUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5700&ope=2&request_locale=ae",
+          "rulingSource": "https://ftp.yugipedia.com/wiki/Card_Rulings:Berserk_Dragon"
+        },
+        {
+          "id": "06850209",
+          "name": "A Deal with Dark Ruler",
+          "konamiCid": 5722,
+          "type": "Quick-Play Spell",
+          "firstOcgRelease": "2004-05-13",
+          "firstTcgRelease": "2003-12-01",
+          "officialUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5722&ope=2&request_locale=en",
+          "rulingSource": "https://mciii.jp/card/a-deal-with-dark-ruler/"
+        }
+      ],
+      "blocksCompleted": [
+        "Preflight: IDs 85605684/06850209 ausentes de metadata, certificações, allowlist, reservas, branches e PRs; branch própria criada a partir do HEAD compartilhado 8c441fc3.",
+        "Identidade, texto e primeira impressão TCG 2003-12-01 conferidos; OCG oficial confirma Berserk Dragon e A Deal com CID 5700/5722."
+      ],
+      "scopeReleasedToAuxiliary": [],
+      "limitations": [
+        "Adapter-only; não integra o ledger de GY, o invocador central, a contagem de ataques ou o gatilho de End Phase.",
+        "Nenhuma nova certificação engine-v9 até integração e regressão central aprovadas.",
+        "Sem concessões de inventário, teste live do Discord, merge ou deploy."
+      ]
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -5432,5 +5563,5 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7"
+  "conditionalExpectedHead": "31d7c7675eefbdae9cd217a94d3875c287b79d2a"
 }
