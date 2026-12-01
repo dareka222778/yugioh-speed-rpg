@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "mission": "M753",
+  "status": "pending-ci",
+  "card": {
+    "id": "14318794",
+    "name": "Life Absorbing Machine",
+    "konamiCid": 5312,
+    "firstTcgRelease": "2003-06-06",
+    "officialText": "During your Standby Phase, gain Life Points equal to half of the total Life Points you paid during your last turn.",
+    "officialUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5312&ope=2&request_locale=en",
+    "rulingSource": "https://www.goatformat.com/rulings5.html",
+    "behavior": "At the controller team's Standby window, recover half of each LP cost paid during that team's previous turn (turn-2 in alternating 2v2); costs are counted separately, while damage and other LP loss are excluded. The card need not have been face-up when those costs were paid."
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "extraDeckMax": 5,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "O adapter consome um ledger de pagamentos fornecido pelo motor; não registra custos nem altera LP.",
+    "A recuperação por cópia é planejada; integração com o Standby resolver aguarda handoff central.",
+    "Nova certificação engine-v9 = 0 até integração e regressão central.",
+    "Sem concessões de inventário, Discord live, merge ou deploy."
+  ]
+}
