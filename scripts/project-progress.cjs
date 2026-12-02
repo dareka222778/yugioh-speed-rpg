@@ -5,7 +5,9 @@
  * Update scores only alongside commits containing relevant implementation
  * and tests. The playable NPC decks are validated independently.
  */
-const {enabledCardIds,getEffect,getPlayableCard}=require('../dist/effectRegistry');
+const {enabledCardIds,getEffect,getPlayableCard,engineCatalog}=require('../dist/effectRegistry');
+const {cardCertifications}=require('../dist/cardCertifications');
+const {releasedCardIds}=require('../dist/releasedCardIds');
 const {npcs}=require('../dist/npcContent');
 const {RULES_PROFILE}=require('../dist/rulesProfile');
 const {getMonsterEffect}=require('../dist/monsterEffects');
@@ -46,7 +48,20 @@ function calculate(items){
 const playableNPCDecks=npcs.map(n=>({id:n.id,name:n.name,main:n.cards.length,extra:n.extra.length,
  valid:n.cards.length>=20&&n.cards.length<=30&&n.extra.length<=RULES_PROFILE.extraDeckMax&&
   [...n.cards,...n.extra].every(id=>!!getPlayableCard(id)&&!!getEffect(id))}));
-const report={readiness:{release:require('../package.json').version,historicalMilestoneScores:true,productionAcceptance:'pending human Discord validation of Speed RPG Clássico v1 and 2v2',scope:enabledCardIds.length+' enabled cards; not all classic anime cards'},scope:'Playability of this RPG only; not every TCG/anime card',
+const catalogIds=new Set(engineCatalog.map(card=>card.id));
+const explicitCertificateIds=Object.keys(cardCertifications);
+const explicitCertificatesInCatalog=explicitCertificateIds.filter(id=>catalogIds.has(id)).length;
+const certificationProgress={
+ catalogCards:engineCatalog.length,
+ explicitCertificates:explicitCertificateIds.length,
+ explicitCertificatesInCatalog,
+ enabledCertifiedCards:enabledCardIds.filter(id=>catalogIds.has(id)).length,
+ releasedAllowlistIds:releasedCardIds.size,
+ uncertifiedCatalogCards:engineCatalog.length-explicitCertificatesInCatalog,
+ certifiedNotReleased:explicitCertificateIds.filter(id=>catalogIds.has(id)&&!releasedCardIds.has(id)).length,
+ remainingTo1000:Math.max(0,1000-explicitCertificatesInCatalog)
+};
+const report={certificationProgress,readiness:{release:require('../package.json').version,historicalMilestoneScores:true,productionAcceptance:'pending human Discord validation of Speed RPG Clássico v1 and 2v2',scope:enabledCardIds.length+' enabled cards; not all classic anime cards'},scope:'Playability of this RPG only; not every TCG/anime card',
  engine:calculate(engine),layout:calculate(layout),playableNPCDecks,
  enabledEngineCards:enabledCardIds.length,playableEffectMonsters:enabledCardIds.filter(id=>!!getMonsterEffect(id)).length};
 if(process.argv.includes('--json'))console.log(JSON.stringify(report,null,2));
@@ -55,5 +70,6 @@ else{
  console.log('LAYOUT: command components implemented; human/mobile acceptance pending; original duel field preserved.');
  console.log(`NPC DECKS ${playableNPCDecks.filter(n=>n.valid).length}/${playableNPCDecks.length} playable in this RPG, ${playableNPCDecks.map(n=>n.main).join('/')} cards in main decks`);
  console.log(`ENGINE CARDS ${report.enabledEngineCards} enabled / ${report.playableEffectMonsters} with monster effect definitions`);
+ console.log('CERTIFICATION MILESTONE ' + JSON.stringify(certificationProgress));
  console.log(`RULES ${RULES_PROFILE.name}: hand ${RULES_PROFILE.handLimit}, discard End Phase, Extra ${RULES_PROFILE.extraDeckMax}. Historical catalog coverage not yet audited by an importer.`);
 }

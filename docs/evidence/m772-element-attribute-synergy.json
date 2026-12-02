@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "mission": "M772",
+  "cards": [
+    {
+      "name": "Element Dragon",
+      "passcode": "30314994",
+      "konamiCid": 6115,
+      "attribute": "LIGHT",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "effects": [
+        "Enquanto houver FIRE face-up no campo, ganha 500 ATK.",
+        "Enquanto houver WIND face-up no campo, se destruir um monstro oponente por batalha, pode atacar mais uma vez em sequência."
+      ],
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6115&ope=2&request_locale=en"
+    },
+    {
+      "name": "Element Saurus",
+      "passcode": "92755808",
+      "konamiCid": 6183,
+      "attribute": "DARK",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "effects": [
+        "Enquanto houver FIRE face-up no campo, ganha 500 ATK.",
+        "Enquanto houver EARTH face-up no campo, nega os efeitos de Effect Monsters destruídos por batalha com esta carta."
+      ],
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6183&ope=2&request_locale=en"
+    }
+  ],
+  "behavior": {
+    "scenarioCount": 98,
+    "scope": "TagDuel clássico 2v2; campo compartilhado por equipe e mãos/decks por assento físico.",
+    "statModel": "ATK condicional é recalculado em consulta, sem mutar atkBoost.",
+    "dragonBattle": "Uma permissão idempotente de ataque consecutivo por destruição válida; o host revalida fonte, turno e WIND face-up antes de permitir o ataque.",
+    "saurusBattle": "Decisão read-only de negação vinculada por UID/zone epoch; o host revalida fonte, alvo e EARTH face-up antes de negar efeitos.",
+    "replay": "IDs de evento e batalha impedem aplicação duplicada e rejeitam reutilização com fatos diferentes.",
+    "adapterOnly": true
+  },
+  "counts": {
+    "engineCatalogCards": 969,
+    "explicitCardCertificates": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "adapterBehaviorScenarios": 98,
+    "inventoryGrants": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "effectDefinitionsModified": false,
+    "effectRegistryModified": false,
+    "cardCertificationsModified": false,
+    "releasedAllowlistModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "tests": {
+    "typecheck": "pending CI",
+    "build": "pending CI",
+    "focused": "pending CI",
+    "audit": "pending CI",
+    "fullRegression": "diagnostic only",
+    "discordLive": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "As duas cartas permanecem fora do catálogo jogável e das certificações explícitas; adapter behavior não aumenta o total de certificados.",
+    "O host ainda precisa integrar as decisões no resolver central após handoff explícito e backup verificável.",
+    "Não houve teste live no gateway Discord, merge, deploy ou backup de produção."
+  ],
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6115&ope=2&request_locale=en",
+      "supports": [
+        "identidade, estatísticas, FIRE +500 ATK e ataque consecutivo condicionado a WIND"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6183&ope=2&request_locale=en",
+      "supports": [
+        "identidade, estatísticas, FIRE +500 ATK e negação condicionada a EARTH"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "passcodes, Konami CIDs e primeira aparição OCG antes do corte histórico"
+      ]
+    }
+  ]
+}
