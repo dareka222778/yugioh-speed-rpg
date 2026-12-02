@@ -11,14 +11,14 @@ const centralFiles=[
 for(const id of ids)for(const file of centralFiles){
  assert.equal(read(file).includes(id),false,'M769 passcode promoted centrally without handoff: '+id+' in '+file);
 }
-const certificationIds=[...read('src/cardCertifications.ts').matchAll(/"([0-9]{8})"\\s*:\\s*\\{/g)].map(m=>m[1]);
+const certificationIds=[...read('src/cardCertifications.ts').matchAll(/"([0-9]{8})"\s*:\s*\{/g)].map(m=>m[1]);
 const allowlistIds=[...read('src/releasedCardIds.ts').matchAll(/"([0-9]{8})"/g)].map(m=>m[1]);
 assert.equal(new Set(certificationIds).size,969,'Unexpected explicit certification baseline');
 assert.equal(new Set(allowlistIds).size,969,'Unexpected distribution allowlist baseline');
 const tests=read('tests/karateAileAtkTagAdapter.test.cjs');
-const scenarioCount=(tests.match(/^\\s*\\['/gm)||[]).length;
+const scenarioCount=(tests.match(/^\s*\['/gm)||[]).length;
 assert.equal(scenarioCount,91,'Expected 91 executable behavior scenarios');
-assert.doesNotMatch(tests,/test\\.skip|test\\.todo|TODO/,'Skipped or TODO scenario found');
+assert.doesNotMatch(tests,/test\.skip|test\.todo|TODO/,'Skipped or TODO scenario found');
 const adapter=read('src/karateAileAtkTagAdapter.ts');
 for(const required of ['assertKarateAileTagRules','activateKarateMan','activateLittleSwordsman','sourceBinding','targetBindingValid','effectiveAtk','endPhase','inventorySnapshot','cost-unpaid']){
  assert.ok(adapter.includes(required),'Missing adapter contract: '+required);
