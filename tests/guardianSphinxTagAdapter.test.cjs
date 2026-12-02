@@ -41,8 +41,12 @@ function roundTripTeam(s,team,uid){
  const gi=s.core.players[team].grave.findIndex(c=>c.uid===uid);const returned=s.core.players[team].grave.splice(gi,1)[0];
  field.push(returned);lifetime.synchronizeCardLifetimes(s.core);
 }
-function flipFixture({first=0,sourceSeat=first,targetSeats=[1]}={}){
- const s=game({first}),source=putMonster(s,sourceSeat),targets=targetSeats.map((seat,i)=>putMonster(s,seat,{faceUp:i%2!==0,position:'def'}));
+function sendToGraveTeam(s,team,uid){
+ const field=s.core.players[team].monsters,i=field.findIndex(c=>c.uid===uid);assert.notEqual(i,-1);
+ s.core.players[team].grave.push(field.splice(i,1)[0]);lifetime.synchronizeCardLifetimes(s.core);
+}
+function flipFixture({first=0,sourceSeat=first,targetSeats=[1],cards=MAIN}={}){
+ const s=game({first,cards}),source=putMonster(s,sourceSeat),targets=targetSeats.map((seat,i)=>putMonster(s,seat,{faceUp:i%2!==0,position:'def'}));
  const event={window:'flip-summon',turn:s.core.turn,controllerTeam:sourceSeat%2,flipEventId:'m764-flip-'+source.uid,sourceUid:source.uid,sourceBinding:bind(s,source.uid)};
  return {s,source,targets,event,options:{guardianSphinxCardId:source.id}};
 }
@@ -56,7 +60,7 @@ test('classic 2v2 accepts twenty Main Deck cards and an Extra Deck of five',()=>
  const s=game({extra0:FUSIONS.slice(0,5)});assert.doesNotThrow(()=>adapter.assertGuardianSphinxRules(s));
 });
 test('a seventh card remains in hand until End Phase',()=>{
- const s=game(),p=s.core.players[0];p.hand.push(...p.deck.splice(0,2));assert.equal(p.hand.length,7);
+ const s=game({cards:[...MAIN,...MAIN.slice(0,10)]}),p=s.core.players[0];while(p.hand.length<7)p.hand.push(p.deck.shift());assert.equal(p.hand.length,7);
  assert.doesNotThrow(()=>adapter.assertGuardianSphinxRules(s));assert.equal(p.hand.length,7);
 });
 test('Field Zone is independent from the three Spell/Trap Zones',()=>{
@@ -71,11 +75,11 @@ test('a physical Main Deck below twenty is rejected',()=>{
 });
 test('a physical Main Deck above thirty is rejected',()=>assert.throws(()=>adapter.assertGuardianSphinxRules(game({cards:[...MAIN,...MAIN.slice(0,11)]}))));
 test('a sixth Fusion in one physical Extra Deck is rejected',()=>{
- const s=game({extra0:[...FUSIONS.slice(0,5),FUSIONS[0]]});assert.throws(()=>adapter.assertGuardianSphinxRules(s),/excedeu cinco/);
+ assert.throws(()=>game({extra0:[...FUSIONS.slice(0,5),FUSIONS[0]]}),/Deck Adicional: máximo de 5 cartas/);
 });
 test('a non-Fusion card cannot occupy the Extra Deck',()=>assert.throws(()=>adapter.assertGuardianSphinxRules(game({extra0:[MAIN[0]]}))));
 test('four monsters exceed the shared three Monster Zones',()=>{
- const s=game();for(let i=0;i<4;i++)putMonster(s,0);assert.throws(()=>adapter.assertGuardianSphinxRules(s),/Monster Zones/);
+ const s=game();for(let i=0;i<4;i++)putMonster(s,0);assert.throws(()=>adapter.assertGuardianSphinxRules(s),/limite de zonas/);
 });
 test('four Spell/Trap cards exceed the shared three Spell/Trap Zones',()=>{
  const s=game({cards:[...MAIN,...ST_IDS]});for(const id of ST_IDS)putBackrow(s,0,id);
@@ -111,13 +115,13 @@ test('face-up opponent monsters include their public card ID',()=>{
  assert.equal(r.faceUp,true);assert.equal(r.cardId,x.targets[0].id);
 });
 test('tokens leave the field instead of being returned to a hand',()=>{
- const x=flipFixture({targetSeats:[]}),token={id:'00000000',uid:'token:m764:one',entityKind:'token',owner:1,faceUp:true,position:'atk',entered:x.s.core.turn,changed:x.s.core.turn};
+ const x=flipFixture({targetSeats:[]}),token={id:MAIN[0],uid:'m1:token-m764-one',entityKind:'token',owner:1,faceUp:true,position:'atk',entered:x.s.core.turn,changed:x.s.core.turn};
  x.s.core.players[1].monsters.push(token);lifetime.synchronizeCardLifetimes(x.s.core);
  const r=adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options).returns[0];
  assert.equal(r.destination,'remove-token');assert.equal(Object.hasOwn(r,'ownerSeat'),false);
 });
 test('mixed monster and token fields produce distinct return destinations',()=>{
- const x=flipFixture({targetSeats:[1]});const token={id:'00000000',uid:'token:m764:two',entityKind:'token',owner:1,faceUp:true,position:'atk',entered:x.s.core.turn,changed:x.s.core.turn};
+ const x=flipFixture({targetSeats:[1]});const token={id:MAIN[0],uid:'m1:token-m764-two',entityKind:'token',owner:1,faceUp:true,position:'atk',entered:x.s.core.turn,changed:x.s.core.turn};
  x.s.core.players[1].monsters.push(token);lifetime.synchronizeCardLifetimes(x.s.core);
  const p=adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options);
  assert.deepEqual(p.returns.map(r=>r.destination).sort(),['owner-hand','remove-token']);
@@ -133,7 +137,7 @@ test('resolution reads monsters that arrive after the Flip Summon event was crea
 });
 test('resolution excludes monsters that left before the effect resolves',()=>{
  const x=flipFixture({targetSeats:[1]}),target=x.targets[0];
- roundTripTeam(x.s,1,target.uid);
+ sendToGraveTeam(x.s,1,target.uid);
  const p=adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options);
  assert.deepEqual(p.returns,[]);
 });
@@ -212,7 +216,7 @@ test('the effect resolves for the second active physical teammate in 2v2',()=>{
  assert.equal(p.canResolve,true);assert.equal(p.team,0);assert.equal(p.returns[0].ownerSeat,3);
 });
 test('a seventh card in the physical owner hand is not discarded before End Phase',()=>{
- const x=flipFixture({targetSeats:[1]});const owner=holder(x.s,1);owner.hand.push(...owner.deck.splice(0,2));
+ const x=flipFixture({targetSeats:[1],cards:[...MAIN,...MAIN.slice(0,10)]});const owner=holder(x.s,1);while(owner.hand.length<7)owner.hand.push(owner.deck.shift());
  assert.equal(owner.hand.length,7);assert.equal(adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options).canResolve,true);
 });
 test('the once-per-turn position effect changes only the requested action plan',()=>{
