@@ -3,29 +3,29 @@
   "runId": "work-20261129T033000-0300-M716",
   "mission": "M716",
   "priority": "P1",
-  "status": "reserved-and-implementing",
+  "status": "Meanae-only adapter authored; commit and focused CI pending",
   "preparedAt": "2026-11-28T23:12:45-03:00",
   "startedAt": "2026-11-28T23:16:55-03:00",
   "endedAt": null,
-  "effectiveWorkMinutes": 0,
+  "effectiveWorkMinutes": null,
   "effectiveWorkMeasured": false,
   "minimumEffectiveWorkMinutes": 60,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "sharedBaseHead": "28c33e9972ef28590c71aef321980994b3445cf4",
+  "sharedBaseHead": "bc8d3bb69d0e1a63c4218010de9d4e7b6c31009a",
   "branch": "feat/work-m716-dark-scorpion-battle-damage-20261128",
   "branchBaseRef": "feat/rea-engine-recovery-20261026",
-  "branchBaseHead": "8706a483dd847e33c62ce33928aaaea449fde2e7",
-  "branchHeadSha": "8706a483dd847e33c62ce33928aaaea449fde2e7",
+  "branchBaseHead": "bc8d3bb69d0e1a63c4218010de9d4e7b6c31009a",
+  "branchHeadSha": "bc8d3bb69d0e1a63c4218010de9d4e7b6c31009a",
   "conditionalHeadUpdate": true,
   "reservedFiles": [
-    "src/darkScorpionBattleDamageTagAdapter.ts",
-    "tests/darkScorpionBattleDamageTagAdapter.test.cjs",
-    "docs/evidence/m716-dark-scorpion-battle-damage.json",
-    "scripts/audit-dark-scorpion-battle-damage-m716.cjs",
-    ".github/workflows/m716-dark-scorpion-battle-damage.yml",
+    "src/darkScorpionMeanaeBattleDamageTagAdapter.ts",
+    "tests/darkScorpionMeanaeBattleDamageTagAdapter.test.cjs",
+    "docs/evidence/m716-dark-scorpion-meanae-battle-damage.json",
+    "scripts/audit-dark-scorpion-meanae-m716.cjs",
+    ".github/workflows/m716-dark-scorpion-meanae.yml",
     "coordination/runs/work-20261129T033000-0300-M716.json"
   ],
-  "scope": "Família Dark Scorpion em TagDuel 2v2: Cliff (dois modos opcionais: destruir S/T ou enviar topo 2 do Deck do oponente), Burglars (oponente escolhe 1 Magia do próprio Deck e envia ao Cemitério) e Meanae (buscar Dark Scorpion do Deck ou recuperar Dark Scorpion do Cemitério). O evento identifica o participante físico que recebeu dano, preserva UID/owner/seat, mantém escolhas privadas e valida zona/epoch; sem alterar Deck, mão, GY ou LP até a resolução central.",
+  "scope": "Adapter TagDuel clássico 2v2 isolado apenas para Meanae; Cliff e Burglars já estão no PR #575 (M633), sem duplicar nem alterar os arquivos daquele agente.",
   "cards": [
     {
       "id": "06967870",
@@ -75,30 +75,88 @@
     "centralFiles": []
   },
   "blocksCompleted": [
-    "Triagem histórica e de reservas: três cartas elegíveis antes de 2004-09-30, ausentes de metadata/certifications e sem reserva ativa.",
-    "Textos oficiais e datas TCG conferidos na base Konami.",
-    "Reserva promovida de queued para active após M715 43/43 + audit pass."
+    "Revalidei o HEAD real da branch compartilhada e da branch M716: bc8d3bb69d0e1a63c4218010de9d4e7b6c31009a.",
+    "Confirmei PR #634 draft; M715 focado, Milestone 1000 e Card batch fast feedback verdes; Engine validation ampla falhou em três testes M696 reservados.",
+    "Descobri PR #575 (M633), aberto em draft, com Cliff e Burglars implementados e workflows focado/Engine validation verdes; não duplicarei seus arquivos.",
+    "Solicitei handoff cooperativo no PR #575 (comentário 7249560109) e mantive pedido de handoff central no PR #17 (comentário 7249483302).",
+    "Inspecionei TagDuel: Deck/mão por assento físico, Cemitério compartilhado por equipe, Field Zone independente e bindings de epoch.",
+    "Implementei adapter isolado apenas para Meanae: evento com delta de LP real, damageToSeat físico, busca privada do Deck ativo e recuperação do Cemitério da equipe com ownerSeat/destinationSeat separados.",
+    "Escrevi 35 cenários comportamentais, auditoria de não-admissão, evidência e workflow Node 22; CI M716 ainda pendente."
   ],
-  "changes": [],
+  "changes": [
+    "src/darkScorpionMeanaeBattleDamageTagAdapter.ts",
+    "tests/darkScorpionMeanaeBattleDamageTagAdapter.test.cjs",
+    "docs/evidence/m716-dark-scorpion-meanae-battle-damage.json",
+    "scripts/audit-dark-scorpion-meanae-m716.cjs",
+    ".github/workflows/m716-dark-scorpion-meanae.yml",
+    "coordination/runs/work-20261129T033000-0300-M716.json"
+  ],
   "tests": {
-    "focused": "not started",
-    "typecheck": "not started",
-    "build": "not started",
-    "audit": "not started",
-    "fullRegression": "not run",
+    "focused": "35 authored; pending CI",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run for M716; shared HEAD baseline has 3 M696-reserved Raging Flame Sprite failures",
     "discordLive": false
   },
   "production": {
     "merge": false,
     "deploy": false,
-    "backupVerified": false
+    "backupVerified": false,
+    "discordLive": false
   },
   "blockers": [
-    "M716 começa somente após o CI focado de M715 terminar; escopo independente e sem arquivos centrais.",
-    "Escolhas privadas e seleção do participante físico precisam de validação contra o modelo TagDuel antes de implementar.",
-    "Handoff central permanece pendente; integração não autorizada."
+    "CI focada M716 ainda pendente; sem certificação comportamental antes de CI verde.",
+    "PR #575 já cobre Cliff e Burglars; handoff cooperativo solicitado, M716 mantém somente Meanae.",
+    "Handoff dos arquivos centrais solicitado no PR #17; nenhum arquivo central será alterado sem liberação explícita.",
+    "Regressão ampla no HEAD compartilhado falha em três cenários reservados pelo M696; arquivos de terceiros preservados.",
+    "Validação de Discord ao vivo e produção não disponíveis nesta frente."
   ],
-  "nextTask": "Implementar adapter de triggers de dano de batalha com escolha privada e preservação de dono/assento; suíte e audit.",
+  "nextTask": "Commit condicional da branch M716, abrir PR draft e validar 35 cenários; durante a CI preparar a próxima família independente M717, sem tocar nas reservas M633/M696.",
   "nextWindow": "2026-11-29T03:30:00-03:00",
-  "lastCheckpoint": "M716 iniciou após M715 focused CI verde; três candidatos históricos (Cliff, Burglars, Meanae) sem admissão/certificação/reserva."
+  "lastCheckpoint": "Meanae-only adapter authored; no duel mutation before central resolution; official ID 74153887 remains outside catalog/certifications; Cliff/Burglars deferred to existing PR #575.",
+  "updatedAt": "2026-11-28T23:25:53-03:00",
+  "engineCertifiedCards": 969,
+  "adapterBehaviorVerifiedCards": 0,
+  "newEngineCertifiedCards": 0,
+  "automaticCertifications": 0,
+  "inventoryGrants": 0,
+  "pr": null,
+  "prDraft": true,
+  "handoffRequests": [
+    {
+      "pr": 575,
+      "commentId": 7249560109,
+      "status": "requested-awaiting-response",
+      "scope": "only M633 shared adapter path; no M633 files touched"
+    },
+    {
+      "pr": 17,
+      "commentId": 7249483302,
+      "status": "requested-awaiting-explicit-release",
+      "scope": "central resolver/metadata/command files; no central files touched"
+    }
+  ],
+  "scopeReleasedToAuxiliary": [
+    "src/darkScorpionMeanaeBattleDamageTagAdapter.ts",
+    "tests/darkScorpionMeanaeBattleDamageTagAdapter.test.cjs",
+    "docs/evidence/m716-dark-scorpion-meanae-battle-damage.json",
+    "scripts/audit-dark-scorpion-meanae-m716.cjs",
+    ".github/workflows/m716-dark-scorpion-meanae.yml",
+    "coordination/runs/work-20261129T033000-0300-M716.json"
+  ],
+  "centralFilesReleased": [],
+  "relatedWork": {
+    "existingPR": 575,
+    "existingBranch": "feat/work-m633-dark-scorpion-battle-damage-20261125",
+    "existingHeadSha": "100ab768c0de3b37e06530107c42984aff784739",
+    "existingCards": [
+      "40933924",
+      "06967870"
+    ],
+    "focusedWorkflow": 45720886677,
+    "focusedConclusion": "success",
+    "engineValidationWorkflow": 45720886815,
+    "engineValidationConclusion": "success"
+  }
 }
