@@ -4,14 +4,14 @@
   "mission": "M771",
   "owner": "Work principal",
   "priority": "P1",
-  "state": "reserved-and-implementing",
+  "state": "focused-ci-green; PR #675 remains draft; full-regression diagnostic rerun after workflow dependency fix",
   "repository": "dareka222778/yugioh-speed-rpg",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedHeadAtStart": "98c618833f2f147e7949c9c031fc1ab7b183a0fe",
   "baseSha": "98c618833f2f147e7949c9c031fc1ab7b183a0fe",
   "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
-  "branchHeadSha": "4ed6c3dc4d1968f1815754422eeeca4474aaf611",
-  "testedSha": null,
+  "branchHeadSha": "8ecd94f3e52001d8c4a6d5436e736585bc6ab51e",
+  "testedSha": "8ecd94f3e52001d8c4a6d5436e736585bc6ab51e",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-12-02T06:53:00-03:00",
   "effectiveWorkStartedAt": "2026-12-02T07:00:16-03:00",
@@ -48,16 +48,16 @@
     "engineCertifiedCards": 969,
     "releasedAllowlistIds": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
-    "adapterBehaviorScenarios": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "adapterBehaviorScenarios": 75,
     "inventoryGrants": 0
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
-    "fullRegression": "not-run",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "passed: 75/75",
+    "audit": "passed",
+    "fullRegression": "diagnostic-rerun-after-workflow-dependency-fix",
     "discordLive": false
   },
   "integration": {
@@ -76,9 +76,15 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 675,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/675",
+    "state": "open",
+    "draft": true,
+    "mergeable": true
+  },
   "handoff": "M770 está em CI no PR #674; M765/M768/M769 seguem ativos em escopos distintos. M771 não altera arquivos reservados por esses agentes. O ramo foi criado sobre o HEAD compartilhado 98c618833f2f; nenhuma transferência conflitante foi necessária.",
-  "nextTask": "Validar typecheck/build e 75 cenários; corrigir falhas, auditar não-admissão, abrir PR em draft e então preparar a próxima família de cartas.",
+  "nextTask": "Executar a regressão ampla com dependências instaladas; registrar falhas preexistentes sem tocar reservas de terceiros; depois liberar M771 e iniciar próxima família disjunta.",
   "nextWindow": "2026-12-02T08:30:00-03:00",
   "scopeReleasedToAuxiliary": [],
   "sources": [
@@ -108,6 +114,7 @@
     "Preflight: state.json, branch, active reservations and prior checkpoint read; M765/M768/M769 scopes remain untouched.",
     "Official Konami text and historical catalog dates verified for both cards; both passcodes remain absent from central metadata, effect definitions, registry, certifications and release allowlist.",
     "Implemented read-only adapter with UID/epoch hand binding, shared team field counts, private physical-seat hand checks, revalidation and no-inventory guarantees.",
-    "Added 75 behavioral scenarios covering positive/negative thresholds, four seats, private hands, shared field, stale bindings, normal-summon quota, zones, deck sizes, Extra Deck and End Phase hand behavior."
+    "Added 75 behavioral scenarios covering positive/negative thresholds, four seats, private hands, shared field, stale bindings, normal-summon quota, zones, deck sizes, Extra Deck and End Phase hand behavior.",
+    "CI focada após correção: Node 22, typecheck, build, 75/75 cenários e auditoria de não-admissão passaram no SHA 8ecd94f3e52001d8c4a6d5436e736585bc6ab51e."
   ]
 }
