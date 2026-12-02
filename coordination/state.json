@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "ca0adaa15c4087737c5343eb97fe391919e79631",
-  "updatedAt": "2026-12-02T06:35:00-03:00",
+  "observedHead": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
+  "updatedAt": "2026-12-02T06:53:00-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -2066,6 +2066,28 @@
       ],
       "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (06979239/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
       "headSha": "8724841614768a4c2f062c6b48d40689c734913f"
+    },
+    {
+      "runId": "work-20261202T065300-0300-M771",
+      "mission": "M771",
+      "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
+      "state": "reserved-and-preparing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "cardIds": [
+        "66362965",
+        "16589042"
+      ],
+      "reservedFiles": [
+        "src/handFieldSummonConditionTagAdapter.ts",
+        "tests/handFieldSummonConditionTagAdapter.test.cjs",
+        "docs/evidence/m771-hand-field-summons.json",
+        "scripts/audit-hand-field-summon-m771.cjs",
+        ".github/workflows/m771-hand-field-summon.yml",
+        "coordination/runs/work-20261202T065300-0300-M771.json"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para The Fiend Megacyber (66362965/CID 4761): Special Summon da mão somente quando a equipe adversária controla pelo menos dois monstros a mais que a equipe controladora; Swift Gaia the Fierce Knight (16589042/CID 5243): Normal Summon sem Tributo somente quando a mão privada do participante ativo contém exatamente esta única carta. Distingue campo compartilhado por equipe de mão privada por assento, respeita limite de zonas e Normal Summon por equipe; sem mutação automática, inventário concedido ou integração central.",
+      "headSha": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7"
     }
   ],
   "handoffRequests": [
@@ -2934,7 +2956,8 @@
     "2026-12-02 01:32 BRT: M766 reservado com HEAD lease 149a193; Slate Warrior não possui PR/branch/reserva concorrente.",
     "2026-12-02T01:48:16-03:00: M767 reservado após verificar ausência dos passcodes em metadata/certificações e ausência de PR/reserva concorrente. M765 preservado como agente paralelo; M766 permanece em CI.",
     "2026-12-02T06:33:08-03:00: M770 reservado por CAS no HEAD 8724841614768a4c2f062c6b48d40689c734913f para Gearfried the Iron Knight (00423705/CID5059) e Woodland Sprite (34906152/CID5032). IDs ausentes de metadata/certificações/allowlist e de reservas/PRs/branches. M765/M768/M769 preservados; adapter isolado sem alteração central ou inventário.",
-    "2026-12-02T06:35:00-03:00: correção de identidade antes da implementação: Woodland Sprite é 06979239/CID5032; 34906152 é Mass Driver e foi removido do escopo. CAS aplicado sobre ca0adaa15c4087737c5343eb97fe391919e79631."
+    "2026-12-02T06:35:00-03:00: correção de identidade antes da implementação: Woodland Sprite é 06979239/CID5032; 34906152 é Mass Driver e foi removido do escopo. CAS aplicado sobre ca0adaa15c4087737c5343eb97fe391919e79631.",
+    "2026-12-02T06:53:00-03:00: M771 reservado por CAS no HEAD 8f265d75e9e8be1cc58f7e2f82c32582f92930d7 durante CI M770; The Fiend Megacyber 66362965/CID4761 e Swift Gaia 16589042/CID5243. Escopo independente; nenhum arquivo/reserva de terceiros alterado."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -3059,7 +3082,7 @@
     "scheduledAt": "2026-12-02T08:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
-    "task": "Validar CI M770, revalidar HEAD/coordenação e iniciar próxima família livre; integração central segue bloqueada até handoff explícito."
+    "task": "Validar CI M770/M771, revalidar HEAD e coordenação e seguir para a próxima família livre."
   },
   "currentWorkRun": {
     "schema": 1,
@@ -3170,29 +3193,105 @@
     ]
   },
   "preparedNextRun": {
-    "runId": "work-20261202T021217-0300-M768",
-    "mission": "M768",
+    "schema": 1,
+    "runId": "work-20261202T065300-0300-M771",
+    "mission": "M771",
+    "owner": "Work principal",
     "priority": "P1",
-    "branch": "feat/work-m768-chaosrider-gustaph-20261202",
-    "sharedBaseHead": "0e3f6277beba1338a3e320b1b0e40e6dd2057706",
-    "branchBaseHead": null,
+    "state": "reserved-and-preparing",
+    "repository": "dareka222778/yugioh-speed-rpg",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedHeadAtStart": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
+    "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
+    "baseSha": null,
     "branchHeadSha": null,
-    "status": "reserved-and-preparing",
     "conditionalHeadUpdate": true,
-    "cardIds": [
-      "47829960"
-    ],
+    "startedAt": "2026-12-02T06:53:00-03:00",
+    "endedAt": null,
+    "minimumEffectiveWorkMinutes": 60,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
+    "minimumWorkTargetMet": false,
+    "ciWaitExcluded": true,
     "reservedFiles": [
-      "src/chaosriderGustaphTagAdapter.ts",
-      "tests/chaosriderGustaphTagAdapter.test.cjs",
-      "docs/evidence/m768-chaosrider-gustaph.json",
-      "scripts/audit-chaosrider-gustaph-m768.cjs",
-      ".github/workflows/m768-chaosrider-gustaph.yml",
-      "coordination/runs/work-20261202T021217-0300-M768.json"
+      "src/handFieldSummonConditionTagAdapter.ts",
+      "tests/handFieldSummonConditionTagAdapter.test.cjs",
+      "docs/evidence/m771-hand-field-summons.json",
+      "scripts/audit-hand-field-summon-m771.cjs",
+      ".github/workflows/m771-hand-field-summon.yml",
+      "coordination/runs/work-20261202T065300-0300-M771.json"
     ],
-    "scope": "Chaosrider Gustaph (47829960 / Konami CID 5828): uma vez por turno, banir até duas Magias do Cemitério da equipe e ganhar +300 ATK por carta banida até o final do próximo turno do oponente. Adapter TagDuel clássico read-only com custo, UID/proprietário físico, binding/epoch, limite por turno, duração, privacidade, regras 20–30/Extra 5/zonas 3+3/mão 6 na End Phase; sem resolver central, catálogo/certificações, comandos, banco, inventário concedido ou produção.",
-    "nextTask": "Implementar o adapter read-only para banir 0–2 Spell Cards do Cemitério compartilhado, aplicar +300 ATK por custo pago até o fim do próximo turno oponente, e testar custos, idempotência, turnos, ownership, zonas e inventário.",
-    "nextWindow": "2026-12-02T03:30:00-03:00"
+    "cardIds": [
+      "66362965",
+      "16589042"
+    ],
+    "scope": "Adapter TagDuel clássico 2v2 isolado para The Fiend Megacyber (66362965/CID 4761): Special Summon da mão somente quando a equipe adversária controla pelo menos dois monstros a mais que a equipe controladora; Swift Gaia the Fierce Knight (16589042/CID 5243): Normal Summon sem Tributo somente quando a mão privada do participante ativo contém exatamente esta única carta. Distingue campo compartilhado por equipe de mão privada por assento, respeita limite de zonas e Normal Summon por equipe; sem mutação automática, inventário concedido ou integração central.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "end"
+    },
+    "counts": {
+      "engineCertifiedCards": 969,
+      "releasedAllowlistIds": 969,
+      "newEngineCertifiedCards": 0,
+      "adapterBehaviorVerifiedCards": 0,
+      "adapterBehaviorScenarios": 0,
+      "inventoryGrants": 0
+    },
+    "tests": {
+      "typecheck": "pending",
+      "build": "pending",
+      "focused": "pending",
+      "audit": "pending",
+      "fullRegression": "not-run",
+      "discordLive": false
+    },
+    "integration": {
+      "adapterOnly": true,
+      "centralResolverModified": false,
+      "cardMetadataModified": false,
+      "cardCertificationsModified": false,
+      "effectRegistryModified": false,
+      "commandsModified": false,
+      "sqliteModified": false,
+      "playerDataModified": false
+    },
+    "production": {
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
+    },
+    "pullRequest": null,
+    "handoff": "M770 está em CI em PR #674; M765/M768/M769 seguem ativos em escopos distintos. M771 não toca seus arquivos nem seus passcodes; nenhuma transferência conflitante presumida.",
+    "nextTask": "Implementar as duas condições de Invocação com mão privada/contagem de campo compartilhado, testes 60+, auditoria de não-admissão e CI focada.",
+    "nextWindow": "2026-12-02T08:30:00-03:00",
+    "scopeReleasedToAuxiliary": [],
+    "sources": [
+      {
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4761&ope=2&request_locale=en"
+      },
+      {
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5243&ope=2&request_locale=en"
+      },
+      {
+        "publisher": "Repository historical catalog",
+        "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json"
+      }
+    ],
+    "blocksCompleted": [
+      "Pré-preparação durante a CI M770: passcodes 66362965 e 16589042 ausentes de metadata, effect definitions, registry, certificações e allowlist.",
+      "Catálogo histórico confirma The Fiend Megacyber (CID 4761, TCG 2002-10-20) e Swift Gaia (CID 5243, TCG 2004-09-01), ambos antes do corte histórico.",
+      "Nenhuma reserva ativa, branch ou PR encontrada para os dois passcodes."
+    ]
   },
   "workPrincipalRun": {
     "schema": 1,
@@ -6573,6 +6672,107 @@
         "Preflight: passcodes 00423705 and 34906152 absent from metadata, effect definitions, effect registry, certifications and released allowlist; absent from active card reservations, branches and PRs.",
         "Verificação da coordenação: M765, M768 e M769 ativos em escopos disjuntos; nenhuma reserva de terceiros será tocada."
       ]
+    },
+    {
+      "schema": 1,
+      "runId": "work-20261202T065300-0300-M771",
+      "mission": "M771",
+      "owner": "Work principal",
+      "priority": "P1",
+      "state": "reserved-and-preparing",
+      "repository": "dareka222778/yugioh-speed-rpg",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedHeadAtStart": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
+      "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
+      "baseSha": null,
+      "branchHeadSha": null,
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-02T06:53:00-03:00",
+      "endedAt": null,
+      "minimumEffectiveWorkMinutes": 60,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumWorkTargetMet": false,
+      "ciWaitExcluded": true,
+      "reservedFiles": [
+        "src/handFieldSummonConditionTagAdapter.ts",
+        "tests/handFieldSummonConditionTagAdapter.test.cjs",
+        "docs/evidence/m771-hand-field-summons.json",
+        "scripts/audit-hand-field-summon-m771.cjs",
+        ".github/workflows/m771-hand-field-summon.yml",
+        "coordination/runs/work-20261202T065300-0300-M771.json"
+      ],
+      "cardIds": [
+        "66362965",
+        "16589042"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para The Fiend Megacyber (66362965/CID 4761): Special Summon da mão somente quando a equipe adversária controla pelo menos dois monstros a mais que a equipe controladora; Swift Gaia the Fierce Knight (16589042/CID 5243): Normal Summon sem Tributo somente quando a mão privada do participante ativo contém exatamente esta única carta. Distingue campo compartilhado por equipe de mão privada por assento, respeita limite de zonas e Normal Summon por equipe; sem mutação automática, inventário concedido ou integração central.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "end"
+      },
+      "counts": {
+        "engineCertifiedCards": 969,
+        "releasedAllowlistIds": 969,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 0,
+        "adapterBehaviorScenarios": 0,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "typecheck": "pending",
+        "build": "pending",
+        "focused": "pending",
+        "audit": "pending",
+        "fullRegression": "not-run",
+        "discordLive": false
+      },
+      "integration": {
+        "adapterOnly": true,
+        "centralResolverModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "effectRegistryModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "pullRequest": null,
+      "handoff": "M770 está em CI em PR #674; M765/M768/M769 seguem ativos em escopos distintos. M771 não toca seus arquivos nem seus passcodes; nenhuma transferência conflitante presumida.",
+      "nextTask": "Implementar as duas condições de Invocação com mão privada/contagem de campo compartilhado, testes 60+, auditoria de não-admissão e CI focada.",
+      "nextWindow": "2026-12-02T08:30:00-03:00",
+      "scopeReleasedToAuxiliary": [],
+      "sources": [
+        {
+          "publisher": "Konami Official Card Database",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4761&ope=2&request_locale=en"
+        },
+        {
+          "publisher": "Konami Official Card Database",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5243&ope=2&request_locale=en"
+        },
+        {
+          "publisher": "Repository historical catalog",
+          "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json"
+        }
+      ],
+      "blocksCompleted": [
+        "Pré-preparação durante a CI M770: passcodes 66362965 e 16589042 ausentes de metadata, effect definitions, registry, certificações e allowlist.",
+        "Catálogo histórico confirma The Fiend Megacyber (CID 4761, TCG 2002-10-20) e Swift Gaia (CID 5243, TCG 2004-09-01), ambos antes do corte histórico.",
+        "Nenhuma reserva ativa, branch ou PR encontrada para os dois passcodes."
+      ]
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -6791,7 +6991,7 @@
       ]
     }
   ],
-  "conditionalExpectedHead": "ca0adaa15c4087737c5343eb97fe391919e79631",
+  "conditionalExpectedHead": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
   "lastCheckpoint": {
     "runId": "work-20261202T013234-0300-M766",
     "mission": "M766",
