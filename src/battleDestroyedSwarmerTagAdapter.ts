@@ -177,7 +177,7 @@ export function battleDestroyedSwarmerSummonBindingValid(duel:TagDuel,instructio
  if(!bindingValidReadOnly(duel,instruction.binding))return false;
  const deck=physicalDeck(duel,instruction.ownerSeat),card=deck?.find(c=>c.uid===instruction.uid);
  if(!card||card.entityKind==='token')return false;
- return instruction.faceUp?card.faceUp!==true&&card.id===instruction.cardId:true;
+ return instruction.faceUp?card.id===instruction.cardId:true;
 }
 function assertBinding(binding:TargetBinding,uid:string):void{
  if(!binding||binding.uid!==uid||binding.zone!=='grave'||!Number.isSafeInteger(binding.epoch)||binding.epoch<0)throw new Error('Binding UID/epoch inválido para o GY.');
