@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "mission": "M764",
+  "family": "flip-bounce",
+  "cardIds": [
+    "40659562"
+  ],
+  "cards": [
+    {
+      "name": "Guardian Sphinx",
+      "passcode": "40659562",
+      "konamiId": 5422,
+      "firstTcgDate": "2003-07-18",
+      "officialEffect": "Once per turn: You can change this card to face-down Defense Position. If this card is Flip Summoned: Return all monsters your opponent controls to the hand.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5422&ope=2&request_locale=en"
+    }
+  ],
+  "scope": {
+    "flipSummon": "Non-targeting resolution over the opposing shared Monster Zone at resolution; returns each monster to its physical owner's hand; tokens leave the field; face-down identities remain hidden.",
+    "ignition": "Once per turn per physical copy, during the controller team's Main Phase, request face-down Defense Position.",
+    "binding": "UID/zone epoch revalidation before host movement; decisions are read-only."
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 1,
+    "adapterBehaviorScenarios": 62,
+    "inventoryGrants": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "The real passcode remains absent from card metadata, effect definitions, effect registry, certifications and released allowlist.",
+    "The host must apply the returned movement/set instructions and persist consumed event IDs and per-copy turn keys.",
+    "No resolver, command, database, live Discord, merge or production deployment was changed."
+  ],
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5422&ope=2&request_locale=en",
+      "supports": [
+        "Guardian Sphinx identity, CID 5422, official card text"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "passcode 40659562 and first TCG appearance 2003-07-18"
+      ]
+    }
+  ]
+}

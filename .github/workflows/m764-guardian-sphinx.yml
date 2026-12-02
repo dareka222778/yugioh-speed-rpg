@@ -1,0 +1,50 @@
+name: M764 Guardian Sphinx flip bounce
+on:
+  push:
+    branches: [feat/work-m764-guardian-sphinx-flip-bounce-20261201]
+    paths: ['src/guardianSphinxTagAdapter.ts','tests/guardianSphinxTagAdapter.test.cjs','docs/evidence/m764-guardian-sphinx.json','scripts/audit-guardian-sphinx-m764.cjs','.github/workflows/m764-guardian-sphinx.yml']
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths: ['src/guardianSphinxTagAdapter.ts','tests/guardianSphinxTagAdapter.test.cjs','docs/evidence/m764-guardian-sphinx.json','scripts/audit-guardian-sphinx-m764.cjs','.github/workflows/m764-guardian-sphinx.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: m764-guardian-sphinx-\${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/guardianSphinxTagAdapter.test.cjs
+      - name: Audit isolated behavior and no-admission boundary
+        env:
+          M764_BASE_SHA: 6eca3dcdc6274313dfef62e69625d4abed0d615c
+        run: node scripts/audit-guardian-sphinx-m764.cjs
+  full-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
