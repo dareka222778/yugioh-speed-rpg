@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "runId": "work-20261129T233204-0300-M730",
+  "mission": "M730",
+  "priority": "P1",
+  "branch": "feat/work-m730-tag-physical-deck-invariants-20261129",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "baseHead": "059a3b5e7427b7fb12aa75752890327d1fca8808",
+  "scope": "Engine-v9 TagDuel physical-owner invariants across all public/private zones; no catalog or certification changes.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase",
+    "rulesVersion": "speed-rpg-classic-v1"
+  },
+  "invariants": {
+    "physicalSeatFromImmutableUid": true,
+    "mainDeckCountAcrossAllZones": true,
+    "extraDeckFusionCountAcrossAllZones": true,
+    "sharedGraveyardPreservesOwner": true,
+    "handOverflowOnlyAtEndPhase": true,
+    "threePlusThreeZones": true,
+    "fieldZoneSeparate": true,
+    "inventoryConserved": true,
+    "legacyRulesProfilesPreserved": true
+  },
+  "scenarioNames": [
+    "TagDuel baseline preserves four physical Main Decks 20–30 and Extra Deck 5",
+    "legacy saved rules profiles keep their historical validation behavior",
+    "each of the four physical seats must retain at least twenty Main Deck cards across all zones",
+    "the thirty-first Main Deck card is rejected for its physical owner",
+    "a Fusion monster already in the Graveyard still counts toward its owner Extra Deck cap",
+    "physical ownership survives movement to the opposing team public Graveyard",
+    "three Monster Zones and three Spell/Trap Zones are enforced while Field Zone stays separate",
+    "hand size six is enforced only at End Phase and discard conserves every physical card"
+  ],
+  "behavioralScenarioCount": 8,
+  "counts": {
+    "engineCertifiedCardsBefore": 969,
+    "engineCertifiedCardsAfter": 969,
+    "newEngineCertifiedCards": 0,
+    "newCardBehaviorsCertified": 0,
+    "inventoryGrants": 0
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  }
+}

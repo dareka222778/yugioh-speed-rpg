@@ -16,7 +16,7 @@ import {economicOperationIssues} from './economicOperations';
  */
 import {getDuelCard as getCard} from './effectRegistry';
 import {assertDuelRandom} from './duelRandom';
-import {CARD_DEFINITIONS_VERSION,RULES_PROFILE,rulesFor,supportedRulesVersion} from './rulesProfile';
+import {CARD_DEFINITIONS_VERSION,RULES_PROFILE,RULES_VERSION,rulesFor,supportedRulesVersion} from './rulesProfile';
 import {matchesMonsterSelector} from './cardSelectors';
 import {assertRitualFlow} from './ritualSummon';
 import {getMonsterEffect,getMonsterDefinition} from './monsterEffects';
@@ -32,6 +32,29 @@ export function assertDuelState(value:unknown):asserts value is DuelState{
  if(!object(value))fail('estado ausente');
  (getArchivedDefinitionResolver(resolverVersionFor(value)).assertDuelState as (v:unknown)=>void)(value);
 }
+
+/** Count a TagDuel deck by immutable physical owner, not current controller or zone.
+ * Fusion monsters remain part of their owner's Extra Deck quota after leaving it.
+ */
+function assertTagPhysicalDeckSizes(s:DuelState):void{
+ // Only the current classic profile opts into this stronger invariant; saved legacy profiles remain immutable.
+ if(s.rulesVersion!==RULES_VERSION)return;
+ const rules=rulesFor(s),main=[0,0,0,0],extra=[0,0,0,0];
+ for(const ref of duelCards(s)){
+  if(ref.entityKind==='token')continue;
+  const match=/^m([0-3]):/.exec(ref.uid);
+  if(!match)fail('proprietário físico de equipe');
+  const seat=Number(match[1]);
+  if(getCard(ref.id)?.fusion)extra[seat]++;else main[seat]++;
+ }
+ for(let seat=0;seat<4;seat++){
+  if(main[seat]<rules.mainDeckMin||main[seat]>rules.mainDeckMax)
+   fail(`Deck Principal físico fora de ${rules.mainDeckMin}–${rules.mainDeckMax} no assento ${seat}`);
+  if(extra[seat]>rules.extraDeckMax)
+   fail(`Deck Adicional físico excedeu ${rules.extraDeckMax} cartas no assento ${seat}`);
+ }
+}
+
 export function assertCurrentDuelState(value:unknown):asserts value is DuelState{
  if(!object(value)||value.version!==1)fail('versão não reconhecida');
  const s=value as any;
@@ -128,6 +151,7 @@ export function assertCurrentDuelState(value:unknown):asserts value is DuelState
   for(const c of duelCards(s))if(!(/^m[0-3]:/).test(c.uid))fail('proprietário físico de equipe');
   for(const [team,p] of s.players.entries())for(const c of [...p.deck,...p.hand,...p.extra??[]])if(!c.uid.startsWith(`m${r.active[team]}:`))fail('zona privada de outro parceiro');
   for(const [seat,h] of Object.entries(r.reserves) as [string,any][])for(const c of [...h.deck,...h.hand,...h.extra])if(!c.uid.startsWith(`m${seat}:`))fail('reserva privada de outro parceiro');
+  assertTagPhysicalDeckSizes(s);
  }
  if(s.winner!==null&&!ids.has(s.winner))fail('vencedor desconhecido');
  if(s.phase!=='finished'&&s.winner!==null)fail('vencedor sem encerramento');
