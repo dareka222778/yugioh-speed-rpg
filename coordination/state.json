@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "b85ee21df3d39241a8612f61df56810923e23809",
-  "updatedAt": "2026-12-01T21:31:19-03:00",
+  "observedHead": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
+  "updatedAt": "2026-12-01T21:47:43-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1906,6 +1906,27 @@
         "40659562"
       ],
       "scope": "Guardian Sphinx (40659562/CID 5422): efeito de Flip Summon não-alvo que devolve todos os monstros atualmente controlados pela equipe adversária à mão dos proprietários físicos; efeito Ignition uma vez por turno para virar a própria carta face-down Defense. Adapter read-only, resolução 2v2, UID/epoch, privacidade de monstros face-down, tokens removidos do campo e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase."
+    },
+    {
+      "runId": "work-202612012147-0300-M765",
+      "mission": "M765",
+      "branch": "feat/work-m765-battle-destroyed-swarmers-20261201",
+      "state": "prepared-next-run; implementation reserved",
+      "priority": "P1",
+      "headSha": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
+      "reservedFiles": [
+        "src/battleDestroyedSwarmerTagAdapter.ts",
+        "tests/battleDestroyedSwarmerTagAdapter.test.cjs",
+        "docs/evidence/m765-battle-destroyed-swarmers.json",
+        "scripts/audit-battle-destroyed-swarmers-m765.cjs",
+        ".github/workflows/m765-battle-destroyed-swarmers.yml",
+        "coordination/runs/work-202612012147-0300-M765.json"
+      ],
+      "cardIds": [
+        "95178994",
+        "22567609"
+      ],
+      "scope": "Giant Germ (95178994/CID4921) e Nimble Momonga (22567609/CID4922): gatilho de destruição por batalha enviado ao Cemitério; dano de 500 ou ganho de 1000 LP por equipe; busca opcional de qualquer número de cópias homônimas no Deck do participante físico ativo; limite de zonas 3; posições ATK face-up/DEF face-down; UID/epoch, deck privacy e seleção sem concessão automática."
     }
   ],
   "handoffRequests": [
@@ -2749,7 +2770,8 @@
     "M759 liberado após 20/20 cenários focados e audit verde; PR #664 draft, sem merge/deploy; regressão integral 7402/7405 com três falhas da família M696. M758 e M756 permanecem reservados por terceiros. M760 reservado para Threatening Roar + Scrap-Iron Scarecrow.",
     "2026-12-01T20:40:42-03:00: M760 liberado após CI focada 20/20 e auditoria; PR #665 draft. Regressão 7402/7405 com três falhas M696 reservadas; soak 600 passou. Reserva M761 Sasuke Samurai/Sasuke Samurai #2 criada por CAS no HEAD dedebc3308311b67f2a5b2a2b786b4afb1c38a33; M696/M758 e demais reservas preservadas.",
     "2026-12-01T20:54:53-03:00: M761 liberado ao auxiliar após check/build, 42/42 testes e auditoria verdes; PR #666 draft/mergeable. Regressão 7424/7427 com três falhas M696, sem alteração na reserva. M762 reservado por CAS para Magical Scientist/Summoner of Illusions; M728 e demais reservas preservadas.",
-    "2026-12-01T21:31:19-03:00: M762 liberado após CI focada 40/40, check/build e audit verdes; PR #667 draft/mergeable. Regressão ampla 7446/7449 com três falhas M696. Reserva M764 Guardian Sphinx criada por CAS no HEAD b85ee21; M763 branch stub preservada e transferência solicitada."
+    "2026-12-01T21:31:19-03:00: M762 liberado após CI focada 40/40, check/build e audit verdes; PR #667 draft/mergeable. Regressão ampla 7446/7449 com três falhas M696. Reserva M764 Guardian Sphinx criada por CAS no HEAD b85ee21; M763 branch stub preservada e transferência solicitada.",
+    "2026-12-01T21:47:43-03:00: M765 preparado em escopo disjunto durante CI M764: Giant Germ/Nimble Momonga (95178994/22567609), sem reservas ou certificações existentes; branch e run ID reservados por CAS."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -2875,7 +2897,7 @@
     "scheduledAt": "2026-12-01T22:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
-    "task": "Continuar M764 após CI focada; revalidar HEAD e coordenação e avançar outra família sem tocar reservas de terceiros."
+    "task": "Validar M764 focado e concluir M765 battle-destroyed swarmers; revalidar HEAD e liberar apenas reservas próprias."
   },
   "currentWorkRun": {
     "schema": 1,
@@ -2983,37 +3005,38 @@
   },
   "preparedNextRun": {
     "schema": 1,
-    "runId": "work-20261201T155500-0300-M756",
-    "mission": "M756",
+    "runId": "work-202612012147-0300-M765",
+    "mission": "M765",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "reserved-and-preparing",
+    "state": "prepared-next-run; implementation reserved",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "65452e135e8b953362494852fd5ee3ad985b9246",
-    "branch": "feat/work-m756-rivalry-of-warlords-tagduel-20261201",
-    "baseSha": "65452e135e8b953362494852fd5ee3ad985b9246",
-    "branchHeadSha": "65452e135e8b953362494852fd5ee3ad985b9246",
+    "sharedHeadAtStart": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
+    "branch": "feat/work-m765-battle-destroyed-swarmers-20261201",
+    "baseSha": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
+    "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T15:55:09-03:00",
+    "startedAt": "2026-12-01T21:47:43-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/rivalryOfWarlordsTagAdapter.ts",
-      "tests/rivalryOfWarlordsTagAdapter.test.cjs",
-      "docs/evidence/m756-rivalry-of-warlords.json",
-      "scripts/audit-rivalry-m756.cjs",
-      ".github/workflows/m756-rivalry-of-warlords.yml",
-      "coordination/runs/work-20261201T155500-0300-M756.json"
+      "src/battleDestroyedSwarmerTagAdapter.ts",
+      "tests/battleDestroyedSwarmerTagAdapter.test.cjs",
+      "docs/evidence/m765-battle-destroyed-swarmers.json",
+      "scripts/audit-battle-destroyed-swarmers-m765.cjs",
+      ".github/workflows/m765-battle-destroyed-swarmers.yml",
+      "coordination/runs/work-202612012147-0300-M765.json"
     ],
     "cardIds": [
-      "90846359"
+      "95178994",
+      "22567609"
     ],
-    "scope": "Adapter isolado TagDuel clássico 2v2 para Rivalry of Warlords (90846359): restrição de um único Type por equipe compartilhada; escolhas independentes de Type ao resolver a Trap; envio dos monstros face-up incompatíveis ao Cemitério do proprietário físico; respeita imunidade a Trap, fichas pelo token ledger, face-down, limites 3+3 e restrição de Summon/Flip Summon. Sem catálogo, certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+    "scope": "Giant Germ (95178994/CID4921) e Nimble Momonga (22567609/CID4922): gatilho de destruição por batalha enviado ao Cemitério; dano de 500 ou ganho de 1000 LP por equipe; busca opcional de qualquer número de cópias homônimas no Deck do participante físico ativo; limite de zonas 3; posições ATK face-up/DEF face-down; UID/epoch, deck privacy e seleção sem concessão automática.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3025,9 +3048,11 @@
       "handCheck": "End Phase"
     },
     "counts": {
-      "engineCertifiedCards": 969,
+      "engineCertifiedCards": 959,
+      "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
+      "adapterBehaviorScenarios": 0,
       "inventoryGrants": 0
     },
     "tests": {
@@ -3035,8 +3060,18 @@
       "build": "pending",
       "focused": "pending",
       "audit": "pending",
-      "fullRegression": "not run",
+      "fullRegression": "not-run",
       "discordLive": false
+    },
+    "integration": {
+      "adapterOnly": true,
+      "centralResolverModified": false,
+      "cardMetadataModified": false,
+      "cardCertificationsModified": false,
+      "effectRegistryModified": false,
+      "commandsModified": false,
+      "sqliteModified": false,
+      "playerDataModified": false
     },
     "production": {
       "discordLive": false,
@@ -3044,8 +3079,41 @@
       "deploy": false,
       "backupVerified": false
     },
-    "nextTask": "Implementar a família de restrição de Type de Rivalry of Warlords com escolhas por equipe, GY físico e validação de Summon/Flip Summon.",
-    "nextWindow": "2026-12-01T17:30:00-03:00"
+    "pullRequest": null,
+    "handoff": "Adapter separado; passcodes reais permanecem fora do catálogo central. O Deck pesquisado será o do participante físico ativo da equipe que controla o efeito; fonte fora do Cemitério ou com proprietário físico da equipe oposta falha fechada para evitar ambiguidade de GY compartilhado.",
+    "nextTask": "Implementar e testar 50+ cenários para gatilho de batalha, LP, seleção opcional, deck privado, 3 Monster Zones, face-up/face-down, assento ativo e bindings.",
+    "nextWindow": "2026-12-01T22:30:00-03:00",
+    "sources": [
+      {
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4921&ope=2&request_locale=en",
+        "supports": [
+          "Giant Germ official text, 500 damage and any-number same-name summons in face-up Attack"
+        ]
+      },
+      {
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4922&ope=2&request_locale=en",
+        "supports": [
+          "Nimble Momonga official text, 1000 LP gain and any-number same-name summons in face-down Defense"
+        ]
+      },
+      {
+        "publisher": "Repository historical catalog",
+        "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+        "supports": [
+          "passcodes, Konami IDs and first TCG appearance 2002-09-16"
+        ]
+      }
+    ],
+    "blocksCompleted": [
+      "Preflight: ambos passcodes ausentes de metadata, effect definitions, effect registry, certificações e allowlist; nenhum reservado; sem branch ou PR M765.",
+      "Fontes oficiais Konami confirmam efeitos e primeiras aparições TCG 2002-09-16."
+    ],
+    "limitations": [
+      "O efeito de cartas roubadas é explicitamente fail-closed até o modelo de Cemitério físico em TagDuel estar definido.",
+      "Sem integração central, comandos, Discord live, merge ou deploy."
+    ]
   },
   "workPrincipalRun": {
     "schema": 1,
@@ -6118,6 +6186,26 @@
       "discordLive": false,
       "merge": false,
       "deploy": false
+    },
+    {
+      "runId": "work-202612012147-0300-M765",
+      "mission": "M765",
+      "priority": "P1",
+      "branch": "feat/work-m765-battle-destroyed-swarmers-20261201",
+      "sharedBaseHead": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
+      "status": "prepared-next-run; implementation reserved",
+      "conditionalHeadUpdate": true,
+      "cardIds": [
+        "95178994",
+        "22567609"
+      ],
+      "engineCertifiedCards": 959,
+      "newEngineCertifiedCards": 0,
+      "adapterBehaviorVerifiedCards": 0,
+      "inventoryGrants": 0,
+      "discordLive": false,
+      "merge": false,
+      "deploy": false
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -6224,7 +6312,7 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "b85ee21df3d39241a8612f61df56810923e23809",
+  "conditionalExpectedHead": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
   "lastCheckpoint": {
     "runId": "work-202612012054-0300-M762",
     "mission": "M762",

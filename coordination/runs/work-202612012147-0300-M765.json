@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "runId": "work-202612012147-0300-M765",
+  "mission": "M765",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "prepared-next-run; implementation reserved",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
+  "branch": "feat/work-m765-battle-destroyed-swarmers-20261201",
+  "baseSha": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T21:47:43-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/battleDestroyedSwarmerTagAdapter.ts",
+    "tests/battleDestroyedSwarmerTagAdapter.test.cjs",
+    "docs/evidence/m765-battle-destroyed-swarmers.json",
+    "scripts/audit-battle-destroyed-swarmers-m765.cjs",
+    ".github/workflows/m765-battle-destroyed-swarmers.yml",
+    "coordination/runs/work-202612012147-0300-M765.json"
+  ],
+  "cardIds": [
+    "95178994",
+    "22567609"
+  ],
+  "scope": "Giant Germ (95178994/CID4921) e Nimble Momonga (22567609/CID4922): gatilho de destruição por batalha enviado ao Cemitério; dano de 500 ou ganho de 1000 LP por equipe; busca opcional de qualquer número de cópias homônimas no Deck do participante físico ativo; limite de zonas 3; posições ATK face-up/DEF face-down; UID/epoch, deck privacy e seleção sem concessão automática.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Adapter separado; passcodes reais permanecem fora do catálogo central. O Deck pesquisado será o do participante físico ativo da equipe que controla o efeito; fonte fora do Cemitério ou com proprietário físico da equipe oposta falha fechada para evitar ambiguidade de GY compartilhado.",
+  "nextTask": "Implementar e testar 50+ cenários para gatilho de batalha, LP, seleção opcional, deck privado, 3 Monster Zones, face-up/face-down, assento ativo e bindings.",
+  "nextWindow": "2026-12-01T22:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4921&ope=2&request_locale=en",
+      "supports": [
+        "Giant Germ official text, 500 damage and any-number same-name summons in face-up Attack"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4922&ope=2&request_locale=en",
+      "supports": [
+        "Nimble Momonga official text, 1000 LP gain and any-number same-name summons in face-down Defense"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "passcodes, Konami IDs and first TCG appearance 2002-09-16"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: ambos passcodes ausentes de metadata, effect definitions, effect registry, certificações e allowlist; nenhum reservado; sem branch ou PR M765.",
+    "Fontes oficiais Konami confirmam efeitos e primeiras aparições TCG 2002-09-16."
+  ],
+  "limitations": [
+    "O efeito de cartas roubadas é explicitamente fail-closed até o modelo de Cemitério físico em TagDuel estar definido.",
+    "Sem integração central, comandos, Discord live, merge ou deploy."
+  ]
+}
