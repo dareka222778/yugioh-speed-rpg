@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "mission": "M761",
+  "runId": "work-202612012040-0300-M761",
+  "priority": "P1",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "branch": "feat/work-m761-sasuke-samurai-effects-20261201",
+  "baseBranch": "feat/rea-engine-recovery-20261026",
+  "baseSha": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
+  "cards": [
+    {
+      "id": "16222645",
+      "name": "Sasuke Samurai",
+      "konamiCid": 5412,
+      "kind": "Effect Monster",
+      "officialText": "At the start of the Damage Step, if this card attacks a face-down Defense Position monster: Destroy that face-down monster.",
+      "firstTcgRelease": "2003-07-18",
+      "admitted": false,
+      "certified": false
+    },
+    {
+      "id": "11760174",
+      "name": "Sasuke Samurai #2",
+      "konamiCid": 5764,
+      "kind": "Effect Monster",
+      "officialText": "Once per turn, during your Main Phase, you can pay 800 Life Points. If you do this, until the End Phase, Spell and Trap Cards cannot be activated.",
+      "firstTcgRelease": "2003-12-01",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5412&ope=2&request_locale=en",
+      "supports": [
+        "Sasuke Samurai identity",
+        "official effect text",
+        "TCG first print 2003-07-18"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5764&ope=2&request_locale=en",
+      "supports": [
+        "Sasuke Samurai #2 identity",
+        "official effect text",
+        "TCG first print 2003-12-01"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Wiki",
+      "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai",
+      "supports": [
+        "passcode 16222645; secondary passcode cross-check"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Wiki",
+      "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai_2",
+      "supports": [
+        "passcode 11760174; secondary passcode cross-check"
+      ]
+    }
+  ],
+  "behavior": [
+    "Sasuke Samurai: Damage Step start only; face-up Attack source; exact opposing face-down Defense target; destroy without revealing or damage calculation; UID/epoch binding prevents stale retarget; respects negation and target immunity.",
+    "Sasuke Samurai #2: optional Main Phase ignition; current active team and priority; 800 shared team LP; once per copy/UID/zone epoch/global turn; cost and usage are host-applied; only a successfully resolved, non-negated effect blocks new Spell/Trap Card activations through End Phase; existing Spell/Trap effects and monster effects remain usable.",
+    "Both adapters are read-only and preserve physical player hands/decks, shared field/LP, 3+3 zones, separate Field Zone, Main Deck 20–30, Extra Deck 5, and hand limit 6 checked only at End Phase."
+  ],
+  "scenarioCount": 42,
+  "catalogAtStart": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "targetMilestone": 1000,
+    "remainingToMilestone": 41
+  },
+  "verification": {
+    "focusedScenarios": 42,
+    "focusedTests": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "testedSha": null,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "automaticCertifications": 0,
+    "inventoryGranted": 0,
+    "discordLiveValidation": false
+  },
+  "scope": {
+    "newAdapterOnly": true,
+    "resolverIntegration": false,
+    "cardMetadataAdmission": false,
+    "cardCertificationAdmission": false,
+    "effectRegistryAdmission": false,
+    "commandsIntegration": false,
+    "sqliteChanges": false,
+    "playerDataChanges": false,
+    "discordIntegration": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "Os passcodes reais continuam fora do catálogo e da allowlist; os 42 cenários usam fixtures habilitadas, portanto não são certificações de comportamento dos passcodes reais.",
+    "O host ainda precisa persistir o ledger de uso e fornecer eventos resolvidos de ativação/negation; o adapter não muta LP, cartas, mãos ou inventário.",
+    "Sem integração ao resolver central, comandos Discord, homologação live, merge ou deploy."
+  ]
+}

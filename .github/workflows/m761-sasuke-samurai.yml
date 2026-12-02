@@ -1,0 +1,60 @@
+name: M761 Sasuke Samurai TagDuel adapters
+on:
+  push:
+    branches: [feat/work-m761-sasuke-samurai-effects-20261201]
+    paths:
+      - 'src/sasukeSamuraiTagAdapter.ts'
+      - 'tests/sasukeSamuraiTagAdapter.test.cjs'
+      - 'docs/evidence/m761-sasuke-samurai.json'
+      - 'scripts/audit-sasuke-samurai-m761.cjs'
+      - '.github/workflows/m761-sasuke-samurai.yml'
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - 'src/sasukeSamuraiTagAdapter.ts'
+      - 'tests/sasukeSamuraiTagAdapter.test.cjs'
+      - 'docs/evidence/m761-sasuke-samurai.json'
+      - 'scripts/audit-sasuke-samurai-m761.cjs'
+      - '.github/workflows/m761-sasuke-samurai.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: m761-sasuke-samurai-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/sasukeSamuraiTagAdapter.test.cjs
+      - name: Audit scope, certificates, and no-admission boundary
+        env:
+          M761_BASE_SHA: d8da4e1afdd7b91a86cac9f91237f28c5f87f425
+        run: node scripts/audit-sasuke-samurai-m761.cjs
+  full-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Full test suite (reported independently from focused adapter gate)
+        run: npm test
+      - name: Classic TagDuel audit
+        run: npm run audit:tag-classic
