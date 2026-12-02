@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "runId": "work-20261202T115905-0300-M773",
+  "mission": "M773",
+  "owner": "Work principal",
+  "priority": "P1",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "242a5cfd0938870e62bf686515a9beb0756ead7f",
+  "branch": "feat/work-m773-defensive-immunity-tag-adapter-20261202",
+  "baseSha": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-02T11:59:05-03:00",
+  "endedAt": null,
+  "minimumEffectiveWorkMinutes": 60,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumWorkTargetMet": false,
+  "ciWaitExcluded": true,
+  "reservedFiles": [
+    "src/guardianKayestDifferentDimensionTagAdapter.ts",
+    "tests/guardianKayestDifferentDimensionTagAdapter.test.cjs",
+    "docs/evidence/m773-defensive-immunity.json",
+    "scripts/audit-defensive-immunity-m773.cjs",
+    ".github/workflows/m773-defensive-immunity.yml",
+    "coordination/runs/work-20261202T115905-0300-M773.json"
+  ],
+  "cardIds": [
+    "09633505",
+    "50939127"
+  ],
+  "supportCardIds": [
+    "95515060"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 read-only para Guardian Kay'est (09633505/CID5710): Rod of Silence - Kay'est face-up no momento da invocação, imunidade a efeitos de Magia, proteção contra seleção de ataque sem impedir ataque direto; Different Dimension Dragon (50939127/CID5696): proteção contra destruição por efeitos de Magia/Armadilha não direcionados e contra batalha de monstros com ATK atual <=1900. Rod 95515060/CID5728 é somente dependência de invocação; seu efeito próprio não está incluído.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCatalogCards": 969,
+    "explicitCardCertificates": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "effectDefinitionsModified": false,
+    "effectRegistryModified": false,
+    "cardCertificationsModified": false,
+    "releasedAllowlistModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "M772 já tem branch/commit próprio e recebeu pedido de transferência cooperativa no PR #17 comentário 7349619095; M773 não altera seus arquivos nem reservas. Handoff dos arquivos centrais continua pendente.",
+  "nextTask": "Validar CI M773, corrigir regressões, revalidar HEAD/coordenação e seguir para a próxima família livre sem tocar reservas de terceiros.",
+  "nextWindow": "2026-12-02T12:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5710&ope=2&request_locale=en"
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5696&ope=2&request_locale=en"
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5728&ope=2&request_locale=en"
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json"
+    }
+  ],
+  "blocksCompleted": [
+    "Reserva M773 criada por CAS no HEAD compartilhado 242a5cfd0938870e62bf686515a9beb0756ead7f.",
+    "Preflight: passcodes 09633505/50939127 ausentes dos módulos importados por cardMetadata, reservas, branches e PRs; Rod 95515060 somente dependência.",
+    "Texto oficial Konami confirmado para as duas cartas e para o pré-requisito Rod of Silence - Kay'est."
+  ],
+  "limitations": [
+    "Adapter-only until explicit central handoff; no command, SQLite, player-persistence or Discord-live integration.",
+    "Rod of Silence - Kay'est is checked only as a face-up summon prerequisite; its Equip effect is outside scope.",
+    "No automatic certification, release allowlist change or inventory grant.",
+    "No merge/deploy without owner authorization, adequate CI and a verified backup."
+  ]
+}
