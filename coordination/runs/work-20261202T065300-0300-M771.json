@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "runId": "work-20261202T065300-0300-M771",
+  "mission": "M771",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "reserved-and-implementing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "98c618833f2f147e7949c9c031fc1ab7b183a0fe",
+  "baseSha": "98c618833f2f147e7949c9c031fc1ab7b183a0fe",
+  "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
+  "branchHeadSha": "4ed6c3dc4d1968f1815754422eeeca4474aaf611",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-02T06:53:00-03:00",
+  "effectiveWorkStartedAt": "2026-12-02T07:00:16-03:00",
+  "endedAt": null,
+  "minimumEffectiveWorkMinutes": 60,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumWorkTargetMet": false,
+  "ciWaitExcluded": true,
+  "reservedFiles": [
+    "src/handFieldSummonConditionTagAdapter.ts",
+    "tests/handFieldSummonConditionTagAdapter.test.cjs",
+    "docs/evidence/m771-hand-field-summons.json",
+    "scripts/audit-hand-field-summon-m771.cjs",
+    ".github/workflows/m771-hand-field-summon.yml",
+    "coordination/runs/work-20261202T065300-0300-M771.json"
+  ],
+  "cardIds": [
+    "66362965",
+    "16589042"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para The Fiend Megacyber (66362965/CID 4761): Special Summon da mão somente quando a equipe adversária controla pelo menos dois monstros a mais que a equipe controladora; Swift Gaia the Fierce Knight (16589042/CID 5243): Normal Summon sem Tributo somente quando a mão privada do participante ativo contém exatamente esta única carta. Distingue campo compartilhado por equipe de mão privada por assento, respeita limite de zonas e Normal Summon por equipe; sem mutação automática, inventário concedido ou integração central.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "M770 está em CI no PR #674; M765/M768/M769 seguem ativos em escopos distintos. M771 não altera arquivos reservados por esses agentes. O ramo foi criado sobre o HEAD compartilhado 98c618833f2f; nenhuma transferência conflitante foi necessária.",
+  "nextTask": "Validar typecheck/build e 75 cenários; corrigir falhas, auditar não-admissão, abrir PR em draft e então preparar a próxima família de cartas.",
+  "nextWindow": "2026-12-02T08:30:00-03:00",
+  "scopeReleasedToAuxiliary": [],
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4761&ope=2&request_locale=en",
+      "supports": [
+        "The Fiend Megacyber identity, CID 4761, Special Summon condition and official text"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5243&ope=2&request_locale=en",
+      "supports": [
+        "Swift Gaia identity, CID 5243, one-card hand and no-Tribute Normal Summon condition"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "Passcodes, Konami IDs and first-observed dates before the 2004-09-30 cutoff"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: state.json, branch, active reservations and prior checkpoint read; M765/M768/M769 scopes remain untouched.",
+    "Official Konami text and historical catalog dates verified for both cards; both passcodes remain absent from central metadata, effect definitions, registry, certifications and release allowlist.",
+    "Implemented read-only adapter with UID/epoch hand binding, shared team field counts, private physical-seat hand checks, revalidation and no-inventory guarantees.",
+    "Added 75 behavioral scenarios covering positive/negative thresholds, four seats, private hands, shared field, stale bindings, normal-summon quota, zones, deck sizes, Extra Deck and End Phase hand behavior."
+  ]
+}
