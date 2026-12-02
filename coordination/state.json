@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "149a193bca32221f187b47dd297683a9da893974",
-  "updatedAt": "2026-12-02T01:32:34-03:00",
+  "observedHead": "387ad6f246122f4fe01fac88618e54b7694f8914",
+  "updatedAt": "2026-12-02T01:48:16-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1929,6 +1929,29 @@
       "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
       "startedAt": "2026-12-02T01:32:34-03:00",
       "scope": "Slate Warrior (78636495 / Konami CID 5037): FLIP ganha 500 ATK/DEF; se destruído por batalha, o monstro que o destruiu perde 500 ATK/DEF. Adapter read-only TagDuel 2v2, com eventos idempotentes, bindings UID/epoch, verificação do Cemitério e do monstro destruidor no campo. Preserva Deck 20–30, Extra 5, zonas 3+3, Field Zone separada e mão 6 somente na End Phase."
+    },
+    {
+      "runId": "work-20261202T014755-0300-M767",
+      "mission": "M767",
+      "priority": "P1",
+      "branch": "feat/work-m767-lp-gain-triggers-20261202",
+      "state": "reserved-and-preparing",
+      "conditionalHeadUpdate": true,
+      "cardIds": [
+        "85802526",
+        "64306248"
+      ],
+      "reservedFiles": [
+        "src/lpGainTriggersTagAdapter.ts",
+        "tests/lpGainTriggersTagAdapter.test.cjs",
+        "docs/evidence/m767-lp-gain-triggers.json",
+        "scripts/audit-lp-gain-triggers-m767.cjs",
+        ".github/workflows/m767-lp-gain-triggers.yml",
+        "coordination/runs/work-20261202T014755-0300-M767.json"
+      ],
+      "sharedHeadAtStart": "387ad6f246122f4fe01fac88618e54b7694f8914",
+      "startedAt": "2026-12-02T01:48:16-03:00",
+      "scope": "Cure Mermaid (85802526/CID5204): enquanto permanecer face-up no campo, +800 LP ao time controlador em cada Standby Phase. Skull-Mark Ladybug (64306248/CID4770): ao ser enviada ao Cemitério, +1000 LP ao time do proprietário físico, inclusive se enviada de outra zona. Um adapter comum de LP delta/event ID, com validação de assento/Time, UID/epoch para Cure Mermaid e sem mutação de LP/inventário."
     }
   ],
   "handoffRequests": [
@@ -2775,7 +2798,8 @@
     "2026-12-01T21:31:19-03:00: M762 liberado após CI focada 40/40, check/build e audit verdes; PR #667 draft/mergeable. Regressão ampla 7446/7449 com três falhas M696. Reserva M764 Guardian Sphinx criada por CAS no HEAD b85ee21; M763 branch stub preservada e transferência solicitada.",
     "2026-12-01T21:47:43-03:00: M765 preparado em escopo disjunto durante CI M764: Giant Germ/Nimble Momonga (95178994/22567609), sem reservas ou certificações existentes; branch e run ID reservados por CAS.",
     "2026-12-02 01:32 BRT: M764 liberado após CI focada 62/62; regressão ampla continua bloqueada por três falhas M696. M765 tem PR #669 ativo e permanece intocado.",
-    "2026-12-02 01:32 BRT: M766 reservado com HEAD lease 149a193; Slate Warrior não possui PR/branch/reserva concorrente."
+    "2026-12-02 01:32 BRT: M766 reservado com HEAD lease 149a193; Slate Warrior não possui PR/branch/reserva concorrente.",
+    "2026-12-02T01:48:16-03:00: M767 reservado após verificar ausência dos passcodes em metadata/certificações e ausência de PR/reserva concorrente. M765 preservado como agente paralelo; M766 permanece em CI."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -2905,7 +2929,7 @@
     "scheduledAt": "2026-12-02T06:32:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
-    "task": "Validar CI focada M766, registrar SHA/contagens, revisar coordenação e seguir para a próxima família sem tocar M765/M696."
+    "task": "Concluir CI M766, validar M767 e continuar a próxima família livre sem tocar reservas M765/M696/M657."
   },
   "currentWorkRun": {
     "schema": 1,
@@ -3014,38 +3038,38 @@
   },
   "preparedNextRun": {
     "schema": 1,
-    "runId": "work-202612012147-0300-M765",
-    "mission": "M765",
+    "runId": "work-20261202T014755-0300-M767",
+    "mission": "M767",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "active-parallel-agent; PR #669 open; focused CI currently failing; reservation retained and untouched",
+    "state": "reserved-and-preparing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
-    "branch": "feat/work-m765-battle-destroyed-swarmers-20261201",
-    "baseSha": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
-    "branchHeadSha": "10c4b55e61eea470d83d778c7d01aabca9107f0a",
+    "sharedHeadAtStart": "387ad6f246122f4fe01fac88618e54b7694f8914",
+    "branch": "feat/work-m767-lp-gain-triggers-20261202",
+    "baseSha": "387ad6f246122f4fe01fac88618e54b7694f8914",
+    "branchHeadSha": "387ad6f246122f4fe01fac88618e54b7694f8914",
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T21:47:43-03:00",
+    "startedAt": "2026-12-02T01:48:16-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/battleDestroyedSwarmerTagAdapter.ts",
-      "tests/battleDestroyedSwarmerTagAdapter.test.cjs",
-      "docs/evidence/m765-battle-destroyed-swarmers.json",
-      "scripts/audit-battle-destroyed-swarmers-m765.cjs",
-      ".github/workflows/m765-battle-destroyed-swarmers.yml",
-      "coordination/runs/work-202612012147-0300-M765.json"
+      "src/lpGainTriggersTagAdapter.ts",
+      "tests/lpGainTriggersTagAdapter.test.cjs",
+      "docs/evidence/m767-lp-gain-triggers.json",
+      "scripts/audit-lp-gain-triggers-m767.cjs",
+      ".github/workflows/m767-lp-gain-triggers.yml",
+      "coordination/runs/work-20261202T014755-0300-M767.json"
     ],
     "cardIds": [
-      "95178994",
-      "22567609"
+      "85802526",
+      "64306248"
     ],
-    "scope": "Giant Germ (95178994/CID4921) e Nimble Momonga (22567609/CID4922): gatilho de destruição por batalha enviado ao Cemitério; dano de 500 ou ganho de 1000 LP por equipe; busca opcional de qualquer número de cópias homônimas no Deck do participante físico ativo; limite de zonas 3; posições ATK face-up/DEF face-down; UID/epoch, deck privacy e seleção sem concessão automática.",
+    "scope": "Cure Mermaid (85802526/CID5204): enquanto permanecer face-up no campo, +800 LP ao time controlador em cada Standby Phase. Skull-Mark Ladybug (64306248/CID4770): ao ser enviada ao Cemitério, +1000 LP ao time do proprietário físico, inclusive se enviada de outra zona. Um adapter comum de LP delta/event ID, com validação de assento/Time, UID/epoch para Cure Mermaid e sem mutação de LP/inventário.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3057,7 +3081,7 @@
       "handCheck": "End Phase"
     },
     "counts": {
-      "engineCertifiedCards": 959,
+      "engineCertifiedCards": 969,
       "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
@@ -3088,40 +3112,41 @@
       "deploy": false,
       "backupVerified": false
     },
-    "pullRequest": 669,
-    "handoff": "Adapter separado; passcodes reais permanecem fora do catálogo central. O Deck pesquisado será o do participante físico ativo da equipe que controla o efeito; fonte fora do Cemitério ou com proprietário físico da equipe oposta falha fechada para evitar ambiguidade de GY compartilhado.",
-    "nextTask": "Implementar e testar 50+ cenários para gatilho de batalha, LP, seleção opcional, deck privado, 3 Monster Zones, face-up/face-down, assento ativo e bindings.",
-    "nextWindow": "2026-12-01T22:30:00-03:00",
+    "pullRequest": null,
+    "handoff": "A integração central aguarda liberação explícita no PR #17. M765 continua como agente paralelo no PR #669; M766 está com CI em andamento. Nenhuma dessas reservas será tocada.",
+    "nextTask": "Implementar os dois gatilhos de LP, 60+ cenários e auditoria; acompanhar CI M766 sem alterar sua branch e revalidar HEAD antes de publicar.",
+    "nextWindow": "2026-12-02T06:32:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4921&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5204&ope=2&request_locale=en",
         "supports": [
-          "Giant Germ official text, 500 damage and any-number same-name summons in face-up Attack"
+          "Cure Mermaid: face-up controller gains 800 LP during each Standby Phase"
         ]
       },
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4922&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4770&ope=2&request_locale=en",
         "supports": [
-          "Nimble Momonga official text, 1000 LP gain and any-number same-name summons in face-down Defense"
+          "Skull-Mark Ladybug: gains 1000 LP when sent to the Graveyard"
         ]
       },
       {
         "publisher": "Repository historical catalog",
         "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
         "supports": [
-          "passcodes, Konami IDs and first TCG appearance 2002-09-16"
+          "Passcodes, Konami IDs and historical cutoff"
         ]
       }
     ],
     "blocksCompleted": [
-      "Preflight: ambos passcodes ausentes de metadata, effect definitions, effect registry, certificações e allowlist; nenhum reservado; sem branch ou PR M765.",
-      "Fontes oficiais Konami confirmam efeitos e primeiras aparições TCG 2002-09-16."
+      "Preflight: 85802526 e 64306248 ausentes de metadata, effect definitions, effect registry, monster effects, certification e released allowlist.",
+      "Busca de PRs/reservas não encontrou trabalho ativo para Cure Mermaid ou Skull-Mark Ladybug; ambas estão no corte histórico.",
+      "HEAD compartilhado confirmado em 387ad6f246122f4fe01fac88618e54b7694f8914; M766 CI segue independente."
     ],
     "limitations": [
-      "O efeito de cartas roubadas é explicitamente fail-closed até o modelo de Cemitério físico em TagDuel estar definido.",
-      "Sem integração central, comandos, Discord live, merge ou deploy."
+      "Adapter-only; os dois passcodes não serão certificados nem adicionados à allowlist.",
+      "Sem comandos Discord, dados persistentes, live validation, merge ou deploy."
     ]
   },
   "workPrincipalRun": {
@@ -6444,9 +6469,121 @@
       ],
       "scope": "3-Hump Lacooda (86988864; Konami CID 6032): efeito Ignition opcional. Se houver três cópias face-up no lado/equipe do ativador, tributar quaisquer duas como custo para comprar três cartas. O efeito pode ser ativado por uma cópia que também será tributada ou pela que permanece; após pagar custo, a saída/negação do monstro-fonte não cancela o efeito. Compra deve ir para o deck privado do assento ativo, sem revelar mão/deck dos parceiros. Adapter isolado; sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
+    },
+    {
+      "schema": 1,
+      "runId": "work-202612012147-0300-M765",
+      "mission": "M765",
+      "owner": "Work principal",
+      "priority": "P1",
+      "state": "active-parallel-agent; PR #669 draft; CI failure previously observed; reservation retained and untouched",
+      "repository": "dareka222778/yugioh-speed-rpg",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedHeadAtStart": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
+      "branch": "feat/work-m765-battle-destroyed-swarmers-20261201",
+      "baseSha": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
+      "branchHeadSha": "10c4b55e61eea470d83d778c7d01aabca9107f0a",
+      "testedSha": null,
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-01T21:47:43-03:00",
+      "endedAt": null,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "minimumWorkTargetMet": false,
+      "reservedFiles": [
+        "src/battleDestroyedSwarmerTagAdapter.ts",
+        "tests/battleDestroyedSwarmerTagAdapter.test.cjs",
+        "docs/evidence/m765-battle-destroyed-swarmers.json",
+        "scripts/audit-battle-destroyed-swarmers-m765.cjs",
+        ".github/workflows/m765-battle-destroyed-swarmers.yml",
+        "coordination/runs/work-202612012147-0300-M765.json"
+      ],
+      "cardIds": [
+        "95178994",
+        "22567609"
+      ],
+      "scope": "Giant Germ (95178994/CID4921) e Nimble Momonga (22567609/CID4922): gatilho de destruição por batalha enviado ao Cemitério; dano de 500 ou ganho de 1000 LP por equipe; busca opcional de qualquer número de cópias homônimas no Deck do participante físico ativo; limite de zonas 3; posições ATK face-up/DEF face-down; UID/epoch, deck privacy e seleção sem concessão automática.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "counts": {
+        "engineCertifiedCards": 959,
+        "releasedAllowlistIds": 969,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 0,
+        "adapterBehaviorScenarios": 0,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "typecheck": "pending",
+        "build": "pending",
+        "focused": "pending",
+        "audit": "pending",
+        "fullRegression": "not-run",
+        "discordLive": false
+      },
+      "integration": {
+        "adapterOnly": true,
+        "centralResolverModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "effectRegistryModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "pullRequest": 669,
+      "handoff": "Adapter separado; passcodes reais permanecem fora do catálogo central. O Deck pesquisado será o do participante físico ativo da equipe que controla o efeito; fonte fora do Cemitério ou com proprietário físico da equipe oposta falha fechada para evitar ambiguidade de GY compartilhado.",
+      "nextTask": "Implementar e testar 50+ cenários para gatilho de batalha, LP, seleção opcional, deck privado, 3 Monster Zones, face-up/face-down, assento ativo e bindings.",
+      "nextWindow": "2026-12-01T22:30:00-03:00",
+      "sources": [
+        {
+          "publisher": "Konami Official Card Database",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4921&ope=2&request_locale=en",
+          "supports": [
+            "Giant Germ official text, 500 damage and any-number same-name summons in face-up Attack"
+          ]
+        },
+        {
+          "publisher": "Konami Official Card Database",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4922&ope=2&request_locale=en",
+          "supports": [
+            "Nimble Momonga official text, 1000 LP gain and any-number same-name summons in face-down Defense"
+          ]
+        },
+        {
+          "publisher": "Repository historical catalog",
+          "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+          "supports": [
+            "passcodes, Konami IDs and first TCG appearance 2002-09-16"
+          ]
+        }
+      ],
+      "blocksCompleted": [
+        "Preflight: ambos passcodes ausentes de metadata, effect definitions, effect registry, certificações e allowlist; nenhum reservado; sem branch ou PR M765.",
+        "Fontes oficiais Konami confirmam efeitos e primeiras aparições TCG 2002-09-16."
+      ],
+      "limitations": [
+        "O efeito de cartas roubadas é explicitamente fail-closed até o modelo de Cemitério físico em TagDuel estar definido.",
+        "Sem integração central, comandos, Discord live, merge ou deploy."
+      ]
     }
   ],
-  "conditionalExpectedHead": "149a193bca32221f187b47dd297683a9da893974",
+  "conditionalExpectedHead": "387ad6f246122f4fe01fac88618e54b7694f8914",
   "lastCheckpoint": {
     "runId": "work-202612012131-0300-M764",
     "mission": "M764",
