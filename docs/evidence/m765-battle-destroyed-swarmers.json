@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "mission": "M765",
+  "family": "battle-destroyed-swarmers",
+  "cardIds": [
+    "95178994",
+    "22567609"
+  ],
+  "cards": [
+    {
+      "name": "Giant Germ",
+      "passcode": "95178994",
+      "konamiId": 4921,
+      "firstTcgDate": "2002-09-16",
+      "effect": "On battle destruction sent to the Graveyard: inflict 500 damage to the opponent, then optionally Special Summon any number of Giant Germs from the Deck in face-up Attack Position.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4921&ope=2&request_locale=en"
+    },
+    {
+      "name": "Nimble Momonga",
+      "passcode": "22567609",
+      "konamiId": 4922,
+      "firstTcgDate": "2002-09-16",
+      "effect": "On battle destruction sent to the Graveyard: gain 1000 LP, then optionally Special Summon any number of Nimble Momonga from the Deck in face-down Defense Position.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4922&ope=2&request_locale=en"
+    }
+  ],
+  "scope": {
+    "trigger": "battle-destroyed-to-grave; mandatory team LP change before optional same-name summons",
+    "deck": "Only the active physical player's own Deck is searched; eligible UIDs are private to that seat; stolen source with physical owner on the other team fails closed.",
+    "summon": "Any number from zero to min(matching Deck copies, free shared Monster Zones); Giant Germ face-up ATK, Nimble Momonga face-down DEF.",
+    "binding": "Grave source and Deck candidates use UID/zone-epoch bindings; host revalidates immediately before moving."
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "adapterBehaviorScenarios": 53,
+    "inventoryGrants": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "The real passcodes remain absent from metadata, effect definitions, effect registry, certifications and released allowlist.",
+    "The adapter treats 'your Deck' as the active physical player's Deck and fails closed when the destroyed card's physical owner belongs to the other team, because the shared-GY ownership rule for stolen cards is not yet modeled centrally.",
+    "The host must apply LP changes first, stop further resolution if the duel ends, then ask the active seat for an optional selection; no card is moved automatically."
+  ],
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4921&ope=2&request_locale=en",
+      "supports": [
+        "Giant Germ official card text and CID 4921"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4922&ope=2&request_locale=en",
+      "supports": [
+        "Nimble Momonga official card text and CID 4922"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "passcodes and first TCG appearance 2002-09-16"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+name: M765 Battle-destroyed swarmer behavior
+on:
+  push:
+    branches: [feat/work-m765-battle-destroyed-swarmers-20261201]
+    paths: ['src/battleDestroyedSwarmerTagAdapter.ts','tests/battleDestroyedSwarmerTagAdapter.test.cjs','docs/evidence/m765-battle-destroyed-swarmers.json','scripts/audit-battle-destroyed-swarmers-m765.cjs','.github/workflows/m765-battle-destroyed-swarmers.yml']
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths: ['src/battleDestroyedSwarmerTagAdapter.ts','tests/battleDestroyedSwarmerTagAdapter.test.cjs','docs/evidence/m765-battle-destroyed-swarmers.json','scripts/audit-battle-destroyed-swarmers-m765.cjs','.github/workflows/m765-battle-destroyed-swarmers.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: m765-swarmers-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/battleDestroyedSwarmerTagAdapter.test.cjs
+      - name: Audit isolated behavior and no-admission boundary
+        env:
+          M765_BASE_SHA: 149a193bca32221f187b47dd297683a9da893974
+        run: node scripts/audit-battle-destroyed-swarmers-m765.cjs
+  full-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
