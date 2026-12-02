@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
-  "updatedAt": "2026-12-02T06:53:00-03:00",
+  "observedHead": "98c618833f2f147e7949c9c031fc1ab7b183a0fe",
+  "updatedAt": "2026-12-02T07:30:20-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -2046,48 +2046,28 @@
       "scope": "Adapter TagDuel clássico 2v2, somente leitura do inventário, para Karate Man (23289281/CID 4919: dobra o ATK original uma vez por turno e agenda autodestruição na End Phase se o efeito resolver) e The Little Swordsman of Aile (25109950/CID 4268: tributa um monstro da equipe como custo e concede +700 ATK até o fim do turno). Revalida UID/epoch, equipe controladora, custo físico, replay/idempotência e janela de End Phase; sem concessões de inventário."
     },
     {
-      "runId": "work-20261202T063308-0300-M770",
-      "mission": "M770",
-      "branch": "feat/work-m770-gearfried-woodland-equip-interaction-20261202",
-      "state": "reserved-and-implementing",
+      "runId": "work-20261202T073020-0300-M772",
+      "mission": "M772",
+      "owner": "Work principal",
       "priority": "P1",
-      "conditionalHeadUpdate": true,
-      "cardIds": [
-        "00423705",
-        "06979239"
-      ],
-      "reservedFiles": [
-        "src/gearfriedWoodlandEquipTagAdapter.ts",
-        "tests/gearfriedWoodlandEquipTagAdapter.test.cjs",
-        "docs/evidence/m770-gearfried-woodland.json",
-        "scripts/audit-gearfried-woodland-m770.cjs",
-        ".github/workflows/m770-gearfried-woodland.yml",
-        "coordination/runs/work-20261202T063308-0300-M770.json"
-      ],
-      "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (06979239/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
-      "headSha": "8724841614768a4c2f062c6b48d40689c734913f"
-    },
-    {
-      "runId": "work-20261202T065300-0300-M771",
-      "mission": "M771",
-      "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
       "state": "reserved-and-preparing",
-      "priority": "P1",
-      "conditionalHeadUpdate": true,
-      "cardIds": [
-        "66362965",
-        "16589042"
-      ],
+      "branch": "feat/work-m772-element-attribute-synergy-20261202",
       "reservedFiles": [
-        "src/handFieldSummonConditionTagAdapter.ts",
-        "tests/handFieldSummonConditionTagAdapter.test.cjs",
-        "docs/evidence/m771-hand-field-summons.json",
-        "scripts/audit-hand-field-summon-m771.cjs",
-        ".github/workflows/m771-hand-field-summon.yml",
-        "coordination/runs/work-20261202T065300-0300-M771.json"
+        "src/elementAttributeSynergyTagAdapter.ts",
+        "tests/elementAttributeSynergyTagAdapter.test.cjs",
+        "docs/evidence/m772-element-attribute-synergy.json",
+        "scripts/audit-element-attribute-synergy-m772.cjs",
+        ".github/workflows/m772-element-attribute-synergy.yml",
+        "coordination/runs/work-20261202T073020-0300-M772.json"
       ],
-      "scope": "Adapter TagDuel clássico 2v2 isolado para The Fiend Megacyber (66362965/CID 4761): Special Summon da mão somente quando a equipe adversária controla pelo menos dois monstros a mais que a equipe controladora; Swift Gaia the Fierce Knight (16589042/CID 5243): Normal Summon sem Tributo somente quando a mão privada do participante ativo contém exatamente esta única carta. Distingue campo compartilhado por equipe de mão privada por assento, respeita limite de zonas e Normal Summon por equipe; sem mutação automática, inventário concedido ou integração central.",
-      "headSha": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7"
+      "cardIds": [
+        "30314994",
+        "92755808"
+      ],
+      "scope": "Adapter read-only TagDuel clássico 2v2 para Element Dragon (30314994/CID 6115): bônus de 500 ATK enquanto houver monstro FIRE face-up no campo compartilhado e ataque consecutivo após destruir monstro adversário em batalha enquanto houver WIND face-up; Element Saurus (92755808/CID 6183): bônus de 500 ATK enquanto houver FIRE face-up e negação dos efeitos de Effect Monsters destruídos por batalha com ele enquanto houver EARTH face-up. Campo compartilhado por equipe, mãos/decks por assento físico, bindings UID/epoch, decisões idempotentes, sem mutação automática, integração central ou inventário concedido.",
+      "headSha": "98c618833f2f147e7949c9c031fc1ab7b183a0fe",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-02T07:30:20-03:00"
     }
   ],
   "handoffRequests": [
@@ -2957,256 +2937,69 @@
     "2026-12-02T01:48:16-03:00: M767 reservado após verificar ausência dos passcodes em metadata/certificações e ausência de PR/reserva concorrente. M765 preservado como agente paralelo; M766 permanece em CI.",
     "2026-12-02T06:33:08-03:00: M770 reservado por CAS no HEAD 8724841614768a4c2f062c6b48d40689c734913f para Gearfried the Iron Knight (00423705/CID5059) e Woodland Sprite (34906152/CID5032). IDs ausentes de metadata/certificações/allowlist e de reservas/PRs/branches. M765/M768/M769 preservados; adapter isolado sem alteração central ou inventário.",
     "2026-12-02T06:35:00-03:00: correção de identidade antes da implementação: Woodland Sprite é 06979239/CID5032; 34906152 é Mass Driver e foi removido do escopo. CAS aplicado sobre ca0adaa15c4087737c5343eb97fe391919e79631.",
-    "2026-12-02T06:53:00-03:00: M771 reservado por CAS no HEAD 8f265d75e9e8be1cc58f7e2f82c32582f92930d7 durante CI M770; The Fiend Megacyber 66362965/CID4761 e Swift Gaia 16589042/CID5243. Escopo independente; nenhum arquivo/reserva de terceiros alterado."
+    "2026-12-02T06:53:00-03:00: M771 reservado por CAS no HEAD 8f265d75e9e8be1cc58f7e2f82c32582f92930d7 durante CI M770; The Fiend Megacyber 66362965/CID4761 e Swift Gaia 16589042/CID5243. Escopo independente; nenhum arquivo/reserva de terceiros alterado.",
+    "2026-12-02T07:30:20-03:00: M770 liberado ao auxiliar após CI focada 75/75, check/build/audit verdes; PR #674 permanece draft. Regressão 7457/7460 com três falhas em testes M696 reservados.",
+    "2026-12-02T07:30:20-03:00: M771 liberado ao auxiliar após correção de dois callbacks inválidos, correção do contador da auditoria e npm ci no job diagnóstico; CI focada 75/75, check/build/audit verdes; PR #675 draft. Regressão 7461/7464 com três falhas M696 reservadas.",
+    "Reconciliação de contagem: snapshot engine-v9 contém 969 IDs; src/cardCertifications.ts contém 959 certificados explícitos; src/releasedCardIds.ts contém 969 IDs. Dez IDs do catálogo não estão em metadata/definitions/registry/certificates; tratá-los como não certificados até implementação e teste.",
+    "M772 reservado por CAS para Element Dragon 30314994/CID6115 e Element Saurus 92755808/CID6183; nenhuma reserva/branch/PR concorrente encontrada."
   ],
   "lastWorkRun": {
-    "schema": 1,
-    "runId": "work-20261202T013234-0300-M766",
-    "mission": "M766",
-    "owner": "Work principal",
+    "runId": "work-20261202T065300-0300-M771",
+    "mission": "M771",
     "priority": "P1",
-    "state": "released-to-auxiliary; PR #670 draft; focused CI green; full regression blocked by M696",
-    "repository": "dareka222778/yugioh-speed-rpg",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
-    "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
-    "baseSha": "149a193bca32221f187b47dd297683a9da893974",
-    "branchHeadSha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
-    "testedSha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-02T01:32:34-03:00",
-    "endedAt": "2026-12-02T02:30:00-03:00",
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": false,
-    "minimumEffectiveWorkMinutes": 60,
-    "minimumWorkTargetMet": false,
-    "reservedFiles": [
-      "src/slateWarriorTagAdapter.ts",
-      "tests/slateWarriorTagAdapter.test.cjs",
-      "docs/evidence/m766-slate-warrior.json",
-      "scripts/audit-slate-warrior-m766.cjs",
-      ".github/workflows/m766-slate-warrior.yml",
-      "coordination/runs/work-20261202T013234-0300-M766.json"
-    ],
-    "cardIds": [
-      "78636495"
-    ],
-    "scope": "Slate Warrior (78636495 / Konami CID 5037): FLIP +500 ATK/DEF; se destruído por batalha, o monstro destruidor perde 500 ATK/DEF. Adapter read-only TagDuel 2v2, eventos idempotentes, bindings UID/epoch e invariantes do proprietário.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
-    "counts": {
-      "engineCertifiedCards": 969,
-      "releasedAllowlistIds": 969,
-      "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 1,
-      "adapterBehaviorScenarios": 70,
-      "inventoryGrants": 0
-    },
-    "tests": {
-      "typecheck": "passed (workflow run 46814644489)",
-      "build": "passed (workflow run 46814644489)",
-      "focused": "70/70 passed (workflow run 46814644489)",
-      "audit": "passed (workflow run 46814644489)",
-      "fullRegression": "failed 7446/7449; 3 failures isolated to M696 tests/ragingFlameSpriteTagAdapter.test.cjs",
-      "discordLive": false
-    },
-    "integration": {
-      "adapterOnly": true,
-      "centralResolverModified": false,
-      "cardMetadataModified": false,
-      "cardCertificationsModified": false,
-      "effectRegistryModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
-    "production": {
-      "discordLive": false,
-      "merge": false,
-      "deploy": false,
-      "backupVerified": false
-    },
-    "pullRequest": {
-      "number": 670,
-      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/670",
-      "draft": true,
-      "merged": false,
-      "headSha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
-      "baseSha": "387ad6f246122f4fe01fac88618e54b7694f8914"
-    },
-    "handoff": "Integração central solicitada cooperativamente no PR #17, comentário 7336129583; aguardando liberação explícita e backup/SHA-base. Nenhum arquivo central foi tocado.",
-    "nextTask": "M769: adapter comportamental isolado para Karate Man e The Little Swordsman of Aile; após CI focada, revalidar HEAD/coordenação e escolher a próxima família livre.",
-    "nextWindow": "2026-12-02T07:30:00-03:00",
-    "sources": [
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5037&ope=2&request_locale=en",
-        "supports": [
-          "Slate Warrior identity and official FLIP/battle text"
-        ]
-      }
-    ],
-    "blocksCompleted": [
-      "Reserva M766 criada com HEAD lease 149a193bca32221f187b47dd297683a9da893974.",
-      "Adapter, 64 testes, auditoria e workflow preparados; CI pendente.",
-      "Revisão adversarial M766: contagem física do Extra Deck corrigida para manter Fusion Monsters contabilizados após saírem da zona Extra; gatilho de batalha agora confirma UID+ID na zona de destino e rejeita destino inválido.",
-      "CI real do PR #670 no SHA 93872ddf832432aed5eb31178ddaf7843f0949b8: typecheck e build passaram; 70/70 cenários focados passaram; auditoria passou.",
-      "Regressão completa diagnóstica permaneceu em 7446/7449, com três falhas na suíte M696 reservada por outro agente; nenhum arquivo M696 foi alterado.",
-      "Escopo M766 liberado para continuação auxiliar; PR #670 permanece draft, sem merge/deploy."
-    ],
-    "limitations": [
-      "Adapter-only; nenhum passcode adicionado à certificação/allowlist.",
-      "Sem Discord live, integração central, merge ou deploy.",
-      "O adapter continua read-only; o resolvedor/host ainda precisa consumir deltas e IDs de evento sem duplicação.",
-      "A regressão completa falha em três fixtures reservadas M696; não corrigir sem handoff explícito.",
-      "A meta mínima de 60 minutos efetivos não foi atingida nesta retomada; minutos efetivos não foram medidos e não foram contabilizados como espera."
-    ],
+    "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
+    "branchHeadSha": "3015ba96f4575e4a0a26a0c8051051041b262bc5",
+    "testedSha": "3015ba96f4575e4a0a26a0c8051051041b262bc5",
+    "state": "released-to-auxiliary; PR #675 draft; focused CI green; full regression 7461/7464 with 3 failures in M696",
+    "pr": 675,
+    "focusedTests": "75/75 passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "passed",
+    "fullRegression": "7461/7464; three failures in tests/ragingFlameSpriteTagAdapter.test.cjs, M696-reserved",
+    "engineCatalogCards": 969,
+    "explicitCardCertificates": 959,
+    "releasedAllowlistIds": 969,
+    "adapterBehaviorVerifiedCards": 2,
+    "adapterBehaviorScenarios": 75,
+    "newEngineCertifiedCards": 0,
+    "inventoryGrants": 0,
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false,
     "scopeReleasedToAuxiliary": [
-      "src/slateWarriorTagAdapter.ts",
-      "tests/slateWarriorTagAdapter.test.cjs",
-      "docs/evidence/m766-slate-warrior.json",
-      "scripts/audit-slate-warrior-m766.cjs",
-      ".github/workflows/m766-slate-warrior.yml",
-      "coordination/runs/work-20261202T013234-0300-M766.json"
+      "src/handFieldSummonConditionTagAdapter.ts",
+      "tests/handFieldSummonConditionTagAdapter.test.cjs",
+      "docs/evidence/m771-hand-field-summons.json",
+      "scripts/audit-hand-field-summon-m771.cjs",
+      ".github/workflows/m771-hand-field-summon.yml",
+      "coordination/runs/work-20261202T065300-0300-M771.json"
     ]
   },
   "nextExecution": {
     "scheduledAt": "2026-12-02T08:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
-    "task": "Validar CI M770/M771, revalidar HEAD e coordenação e seguir para a próxima família livre."
+    "task": "Revalidar HEAD/coordenação e CI; continuar M772 e reconciliar a contagem de certificados explícitos."
   },
   "currentWorkRun": {
     "schema": 1,
-    "runId": "work-20261202T063308-0300-M770",
-    "mission": "M770",
-    "owner": "Work principal",
-    "priority": "P1",
-    "state": "reserved-and-implementing",
-    "repository": "dareka222778/yugioh-speed-rpg",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "8724841614768a4c2f062c6b48d40689c734913f",
-    "branch": "feat/work-m770-gearfried-woodland-equip-interaction-20261202",
-    "baseSha": null,
-    "branchHeadSha": null,
-    "testedSha": null,
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-02T06:33:08-03:00",
-    "endedAt": null,
-    "minimumEffectiveWorkMinutes": 60,
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": false,
-    "minimumWorkTargetMet": false,
-    "reservedFiles": [
-      "src/gearfriedWoodlandEquipTagAdapter.ts",
-      "tests/gearfriedWoodlandEquipTagAdapter.test.cjs",
-      "docs/evidence/m770-gearfried-woodland.json",
-      "scripts/audit-gearfried-woodland-m770.cjs",
-      ".github/workflows/m770-gearfried-woodland.yml",
-      "coordination/runs/work-20261202T063308-0300-M770.json"
-    ],
-    "cardIds": [
-      "00423705",
-      "06979239"
-    ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (06979239/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
-    "counts": {
-      "engineCertifiedCards": 969,
-      "releasedAllowlistIds": 969,
-      "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 0,
-      "adapterBehaviorScenarios": 0,
-      "inventoryGrants": 0
-    },
-    "tests": {
-      "typecheck": "pending",
-      "build": "pending",
-      "focused": "pending",
-      "audit": "pending",
-      "fullRegression": "not-run",
-      "discordLive": false
-    },
-    "integration": {
-      "adapterOnly": true,
-      "centralResolverModified": false,
-      "cardMetadataModified": false,
-      "cardCertificationsModified": false,
-      "effectRegistryModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
-    "production": {
-      "discordLive": false,
-      "merge": false,
-      "deploy": false,
-      "backupVerified": false
-    },
-    "pullRequest": null,
-    "handoff": "M765, M768 e M769 permanecem ativos em branches/arquivos distintos. Nenhuma reserva ou arquivo deles será alterado; não há conflito de escopo que exija transferência.",
-    "nextTask": "Implementar adapter isolado Gearfried/Woodland Sprite, testes comportamentais 60+, auditoria de não-admissão e CI focada; após CI, revalidar HEAD/coordenação e iniciar a próxima família livre.",
-    "nextWindow": "2026-12-02T08:30:00-03:00",
-    "sources": [
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5059&ope=2&request_locale=en",
-        "supports": [
-          "Gearfried the Iron Knight identity, CID 5059, equip-trigger destruction text, TCG release before cutoff"
-        ]
-      },
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5032&ope=2&request_locale=en",
-        "supports": [
-          "Woodland Sprite identity, CID 5032, send an equipped Equip Card to GY and inflict 500 damage; TCG release before cutoff"
-        ]
-      },
-      {
-        "publisher": "Repository historical catalog",
-        "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
-        "supports": [
-          "passcodes, Konami IDs, attributes, stats and historical first-observed dates"
-        ]
-      }
-    ],
-    "blocksCompleted": [
-      "Preflight: passcodes 00423705 and 34906152 absent from metadata, effect definitions, effect registry, certifications and released allowlist; absent from active card reservations, branches and PRs.",
-      "Verificação da coordenação: M765, M768 e M769 ativos em escopos disjuntos; nenhuma reserva de terceiros será tocada."
-    ]
-  },
-  "preparedNextRun": {
-    "schema": 1,
-    "runId": "work-20261202T065300-0300-M771",
-    "mission": "M771",
+    "runId": "work-20261202T073020-0300-M772",
+    "mission": "M772",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-preparing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
-    "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
+    "sharedHeadAtStart": "98c618833f2f147e7949c9c031fc1ab7b183a0fe",
+    "branch": "feat/work-m772-element-attribute-synergy-20261202",
     "baseSha": null,
     "branchHeadSha": null,
+    "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-02T06:53:00-03:00",
+    "startedAt": "2026-12-02T07:30:20-03:00",
+    "effectiveWorkStartedAt": "2026-12-02T07:30:20-03:00",
     "endedAt": null,
     "minimumEffectiveWorkMinutes": 60,
     "effectiveWorkMinutes": 0,
@@ -3214,119 +3007,18 @@
     "minimumWorkTargetMet": false,
     "ciWaitExcluded": true,
     "reservedFiles": [
-      "src/handFieldSummonConditionTagAdapter.ts",
-      "tests/handFieldSummonConditionTagAdapter.test.cjs",
-      "docs/evidence/m771-hand-field-summons.json",
-      "scripts/audit-hand-field-summon-m771.cjs",
-      ".github/workflows/m771-hand-field-summon.yml",
-      "coordination/runs/work-20261202T065300-0300-M771.json"
+      "src/elementAttributeSynergyTagAdapter.ts",
+      "tests/elementAttributeSynergyTagAdapter.test.cjs",
+      "docs/evidence/m772-element-attribute-synergy.json",
+      "scripts/audit-element-attribute-synergy-m772.cjs",
+      ".github/workflows/m772-element-attribute-synergy.yml",
+      "coordination/runs/work-20261202T073020-0300-M772.json"
     ],
     "cardIds": [
-      "66362965",
-      "16589042"
+      "30314994",
+      "92755808"
     ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para The Fiend Megacyber (66362965/CID 4761): Special Summon da mão somente quando a equipe adversária controla pelo menos dois monstros a mais que a equipe controladora; Swift Gaia the Fierce Knight (16589042/CID 5243): Normal Summon sem Tributo somente quando a mão privada do participante ativo contém exatamente esta única carta. Distingue campo compartilhado por equipe de mão privada por assento, respeita limite de zonas e Normal Summon por equipe; sem mutação automática, inventário concedido ou integração central.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "end"
-    },
-    "counts": {
-      "engineCertifiedCards": 969,
-      "releasedAllowlistIds": 969,
-      "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 0,
-      "adapterBehaviorScenarios": 0,
-      "inventoryGrants": 0
-    },
-    "tests": {
-      "typecheck": "pending",
-      "build": "pending",
-      "focused": "pending",
-      "audit": "pending",
-      "fullRegression": "not-run",
-      "discordLive": false
-    },
-    "integration": {
-      "adapterOnly": true,
-      "centralResolverModified": false,
-      "cardMetadataModified": false,
-      "cardCertificationsModified": false,
-      "effectRegistryModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
-    "production": {
-      "discordLive": false,
-      "merge": false,
-      "deploy": false,
-      "backupVerified": false
-    },
-    "pullRequest": null,
-    "handoff": "M770 está em CI em PR #674; M765/M768/M769 seguem ativos em escopos distintos. M771 não toca seus arquivos nem seus passcodes; nenhuma transferência conflitante presumida.",
-    "nextTask": "Implementar as duas condições de Invocação com mão privada/contagem de campo compartilhado, testes 60+, auditoria de não-admissão e CI focada.",
-    "nextWindow": "2026-12-02T08:30:00-03:00",
-    "scopeReleasedToAuxiliary": [],
-    "sources": [
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4761&ope=2&request_locale=en"
-      },
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5243&ope=2&request_locale=en"
-      },
-      {
-        "publisher": "Repository historical catalog",
-        "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json"
-      }
-    ],
-    "blocksCompleted": [
-      "Pré-preparação durante a CI M770: passcodes 66362965 e 16589042 ausentes de metadata, effect definitions, registry, certificações e allowlist.",
-      "Catálogo histórico confirma The Fiend Megacyber (CID 4761, TCG 2002-10-20) e Swift Gaia (CID 5243, TCG 2004-09-01), ambos antes do corte histórico.",
-      "Nenhuma reserva ativa, branch ou PR encontrada para os dois passcodes."
-    ]
-  },
-  "workPrincipalRun": {
-    "schema": 1,
-    "runId": "work-20261202T063308-0300-M770",
-    "mission": "M770",
-    "owner": "Work principal",
-    "priority": "P1",
-    "state": "reserved-and-implementing",
-    "repository": "dareka222778/yugioh-speed-rpg",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "8724841614768a4c2f062c6b48d40689c734913f",
-    "branch": "feat/work-m770-gearfried-woodland-equip-interaction-20261202",
-    "baseSha": null,
-    "branchHeadSha": null,
-    "testedSha": null,
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-02T06:33:08-03:00",
-    "endedAt": null,
-    "minimumEffectiveWorkMinutes": 60,
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": false,
-    "minimumWorkTargetMet": false,
-    "reservedFiles": [
-      "src/gearfriedWoodlandEquipTagAdapter.ts",
-      "tests/gearfriedWoodlandEquipTagAdapter.test.cjs",
-      "docs/evidence/m770-gearfried-woodland.json",
-      "scripts/audit-gearfried-woodland-m770.cjs",
-      ".github/workflows/m770-gearfried-woodland.yml",
-      "coordination/runs/work-20261202T063308-0300-M770.json"
-    ],
-    "cardIds": [
-      "00423705",
-      "06979239"
-    ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (06979239/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
+    "scope": "Adapter read-only TagDuel clássico 2v2 para Element Dragon (30314994/CID 6115): bônus de 500 ATK enquanto houver monstro FIRE face-up no campo compartilhado e ataque consecutivo após destruir monstro adversário em batalha enquanto houver WIND face-up; Element Saurus (92755808/CID 6183): bônus de 500 ATK enquanto houver FIRE face-up e negação dos efeitos de Effect Monsters destruídos por batalha com ele enquanto houver EARTH face-up. Campo compartilhado por equipe, mãos/decks por assento físico, bindings UID/epoch, decisões idempotentes, sem mutação automática, integração central ou inventário concedido.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3338,7 +3030,9 @@
       "handCheck": "End Phase"
     },
     "counts": {
-      "engineCertifiedCards": 969,
+      "engineCertifiedCards": 959,
+      "engineCatalogCards": 969,
+      "explicitCardCertificates": 959,
       "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
@@ -3357,8 +3051,10 @@
       "adapterOnly": true,
       "centralResolverModified": false,
       "cardMetadataModified": false,
-      "cardCertificationsModified": false,
+      "effectDefinitionsModified": false,
       "effectRegistryModified": false,
+      "cardCertificationsModified": false,
+      "releasedAllowlistModified": false,
       "commandsModified": false,
       "sqliteModified": false,
       "playerDataModified": false
@@ -3370,35 +3066,162 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "M765, M768 e M769 permanecem ativos em branches/arquivos distintos. Nenhuma reserva ou arquivo deles será alterado; não há conflito de escopo que exija transferência.",
-    "nextTask": "Implementar adapter isolado Gearfried/Woodland Sprite, testes comportamentais 60+, auditoria de não-admissão e CI focada; após CI, revalidar HEAD/coordenação e iniciar a próxima família livre.",
+    "handoff": "M751 permanece ativo em arquivos separados; M770/M771 liberados ao auxiliar. Handoff dos arquivos centrais segue pendente no PR #17; M772 não toca esses arquivos.",
+    "nextTask": "Implementar efeitos condicionados por atributos para Element Dragon e Element Saurus; testar FIRE/WIND/EARTH face-up/face-down, equipes, batalha, negação, replay, UID/epoch, zonas e inventário; corrigir contagem de milestone para distinguir catálogo de certificados explícitos.",
     "nextWindow": "2026-12-02T08:30:00-03:00",
+    "scopeReleasedToAuxiliary": [],
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5059&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6115&ope=2&request_locale=en",
         "supports": [
-          "Gearfried the Iron Knight identity, CID 5059, equip-trigger destruction text, TCG release before cutoff"
+          "Element Dragon identity, CID 6115, FIRE ATK +500 and WIND consecutive attack condition"
         ]
       },
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5032&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6183&ope=2&request_locale=en",
         "supports": [
-          "Woodland Sprite identity, CID 5032, send an equipped Equip Card to GY and inflict 500 damage; TCG release before cutoff"
+          "Element Saurus identity, CID 6183, FIRE ATK +500 and EARTH effect negation after battle"
         ]
       },
       {
         "publisher": "Repository historical catalog",
         "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
         "supports": [
-          "passcodes, Konami IDs, attributes, stats and historical first-observed dates"
+          "Passcodes, Konami CIDs and first-observed OCG dates before 2004-09-30"
         ]
       }
     ],
     "blocksCompleted": [
-      "Preflight: passcodes 00423705 and 34906152 absent from metadata, effect definitions, effect registry, certifications and released allowlist; absent from active card reservations, branches and PRs.",
-      "Verificação da coordenação: M765, M768 e M769 ativos em escopos disjuntos; nenhuma reserva de terceiros será tocada."
+      "Preflight real: shared HEAD, state, reservations, branches and PRs checked; passcodes 30314994/92755808 absent from metadata, effect definitions, registry, explicit certificates and allowlist; no active reservation, branch or PR found.",
+      "Official Konami text verified for both attribute-conditioned effects; historical catalog places first OCG appearance before 2004-09-30."
+    ],
+    "limitations": [
+      "Adapter-only until central handoff; no command, SQLite, persisted-player-data or Discord-live integration.",
+      "No automatic certification or inventory grant; adapter behavior does not increase the 959 explicit engine certificates.",
+      "No merge, deploy or production backup without current owner authorization."
+    ]
+  },
+  "preparedNextRun": null,
+  "workPrincipalRun": {
+    "schema": 1,
+    "runId": "work-20261202T073020-0300-M772",
+    "mission": "M772",
+    "owner": "Work principal",
+    "priority": "P1",
+    "state": "reserved-and-preparing",
+    "repository": "dareka222778/yugioh-speed-rpg",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedHeadAtStart": "98c618833f2f147e7949c9c031fc1ab7b183a0fe",
+    "branch": "feat/work-m772-element-attribute-synergy-20261202",
+    "baseSha": null,
+    "branchHeadSha": null,
+    "testedSha": null,
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-12-02T07:30:20-03:00",
+    "effectiveWorkStartedAt": "2026-12-02T07:30:20-03:00",
+    "endedAt": null,
+    "minimumEffectiveWorkMinutes": 60,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
+    "minimumWorkTargetMet": false,
+    "ciWaitExcluded": true,
+    "reservedFiles": [
+      "src/elementAttributeSynergyTagAdapter.ts",
+      "tests/elementAttributeSynergyTagAdapter.test.cjs",
+      "docs/evidence/m772-element-attribute-synergy.json",
+      "scripts/audit-element-attribute-synergy-m772.cjs",
+      ".github/workflows/m772-element-attribute-synergy.yml",
+      "coordination/runs/work-20261202T073020-0300-M772.json"
+    ],
+    "cardIds": [
+      "30314994",
+      "92755808"
+    ],
+    "scope": "Adapter read-only TagDuel clássico 2v2 para Element Dragon (30314994/CID 6115): bônus de 500 ATK enquanto houver monstro FIRE face-up no campo compartilhado e ataque consecutivo após destruir monstro adversário em batalha enquanto houver WIND face-up; Element Saurus (92755808/CID 6183): bônus de 500 ATK enquanto houver FIRE face-up e negação dos efeitos de Effect Monsters destruídos por batalha com ele enquanto houver EARTH face-up. Campo compartilhado por equipe, mãos/decks por assento físico, bindings UID/epoch, decisões idempotentes, sem mutação automática, integração central ou inventário concedido.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "counts": {
+      "engineCertifiedCards": 959,
+      "engineCatalogCards": 969,
+      "explicitCardCertificates": 959,
+      "releasedAllowlistIds": 969,
+      "newEngineCertifiedCards": 0,
+      "adapterBehaviorVerifiedCards": 0,
+      "adapterBehaviorScenarios": 0,
+      "inventoryGrants": 0
+    },
+    "tests": {
+      "typecheck": "pending",
+      "build": "pending",
+      "focused": "pending",
+      "audit": "pending",
+      "fullRegression": "not-run",
+      "discordLive": false
+    },
+    "integration": {
+      "adapterOnly": true,
+      "centralResolverModified": false,
+      "cardMetadataModified": false,
+      "effectDefinitionsModified": false,
+      "effectRegistryModified": false,
+      "cardCertificationsModified": false,
+      "releasedAllowlistModified": false,
+      "commandsModified": false,
+      "sqliteModified": false,
+      "playerDataModified": false
+    },
+    "production": {
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
+    },
+    "pullRequest": null,
+    "handoff": "M751 permanece ativo em arquivos separados; M770/M771 liberados ao auxiliar. Handoff dos arquivos centrais segue pendente no PR #17; M772 não toca esses arquivos.",
+    "nextTask": "Implementar efeitos condicionados por atributos para Element Dragon e Element Saurus; testar FIRE/WIND/EARTH face-up/face-down, equipes, batalha, negação, replay, UID/epoch, zonas e inventário; corrigir contagem de milestone para distinguir catálogo de certificados explícitos.",
+    "nextWindow": "2026-12-02T08:30:00-03:00",
+    "scopeReleasedToAuxiliary": [],
+    "sources": [
+      {
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6115&ope=2&request_locale=en",
+        "supports": [
+          "Element Dragon identity, CID 6115, FIRE ATK +500 and WIND consecutive attack condition"
+        ]
+      },
+      {
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6183&ope=2&request_locale=en",
+        "supports": [
+          "Element Saurus identity, CID 6183, FIRE ATK +500 and EARTH effect negation after battle"
+        ]
+      },
+      {
+        "publisher": "Repository historical catalog",
+        "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+        "supports": [
+          "Passcodes, Konami CIDs and first-observed OCG dates before 2004-09-30"
+        ]
+      }
+    ],
+    "blocksCompleted": [
+      "Preflight real: shared HEAD, state, reservations, branches and PRs checked; passcodes 30314994/92755808 absent from metadata, effect definitions, registry, explicit certificates and allowlist; no active reservation, branch or PR found.",
+      "Official Konami text verified for both attribute-conditioned effects; historical catalog places first OCG appearance before 2004-09-30."
+    ],
+    "limitations": [
+      "Adapter-only until central handoff; no command, SQLite, persisted-player-data or Discord-live integration.",
+      "No automatic certification or inventory grant; adapter behavior does not increase the 959 explicit engine certificates.",
+      "No merge, deploy or production backup without current owner authorization."
     ]
   },
   "workPrincipalRuns": [
@@ -6571,14 +6394,14 @@
       "mission": "M770",
       "owner": "Work principal",
       "priority": "P1",
-      "state": "reserved-and-implementing",
+      "state": "released-to-auxiliary; PR #674 draft; focused CI green; full regression 7457/7460 with 3 failures in M696",
       "repository": "dareka222778/yugioh-speed-rpg",
       "sharedBranch": "feat/rea-engine-recovery-20261026",
       "sharedHeadAtStart": "8724841614768a4c2f062c6b48d40689c734913f",
       "branch": "feat/work-m770-gearfried-woodland-equip-interaction-20261202",
       "baseSha": null,
-      "branchHeadSha": null,
-      "testedSha": null,
+      "branchHeadSha": "f36694a3ecca533c5ea202b0dd0c1a9a59adc6b7",
+      "testedSha": "f36694a3ecca533c5ea202b0dd0c1a9a59adc6b7",
       "conditionalHeadUpdate": true,
       "startedAt": "2026-12-02T06:33:08-03:00",
       "endedAt": null,
@@ -6671,6 +6494,31 @@
       "blocksCompleted": [
         "Preflight: passcodes 00423705 and 34906152 absent from metadata, effect definitions, effect registry, certifications and released allowlist; absent from active card reservations, branches and PRs.",
         "Verificação da coordenação: M765, M768 e M769 ativos em escopos disjuntos; nenhuma reserva de terceiros será tocada."
+      ],
+      "pr": 674,
+      "focusedTests": "75/75 passed",
+      "typecheck": "passed",
+      "build": "passed",
+      "audit": "passed",
+      "fullRegression": "7457/7460; three failures in tests/ragingFlameSpriteTagAdapter.test.cjs, M696-reserved",
+      "engineCatalogCards": 969,
+      "explicitCardCertificates": 959,
+      "releasedAllowlistIds": 969,
+      "adapterBehaviorVerifiedCards": 2,
+      "adapterBehaviorScenarios": 75,
+      "newEngineCertifiedCards": 0,
+      "inventoryGrants": 0,
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false,
+      "scopeReleasedToAuxiliary": [
+        "src/gearfriedWoodlandEquipTagAdapter.ts",
+        "tests/gearfriedWoodlandEquipTagAdapter.test.cjs",
+        "docs/evidence/m770-gearfried-woodland.json",
+        "scripts/audit-gearfried-woodland-m770.cjs",
+        ".github/workflows/m770-gearfried-woodland.yml",
+        "coordination/runs/work-20261202T063308-0300-M770.json"
       ]
     },
     {
@@ -6679,13 +6527,13 @@
       "mission": "M771",
       "owner": "Work principal",
       "priority": "P1",
-      "state": "reserved-and-preparing",
+      "state": "released-to-auxiliary; PR #675 draft; focused CI green; full regression 7461/7464 with 3 failures in M696",
       "repository": "dareka222778/yugioh-speed-rpg",
       "sharedBranch": "feat/rea-engine-recovery-20261026",
       "sharedHeadAtStart": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
       "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
       "baseSha": null,
-      "branchHeadSha": null,
+      "branchHeadSha": "3015ba96f4575e4a0a26a0c8051051041b262bc5",
       "conditionalHeadUpdate": true,
       "startedAt": "2026-12-02T06:53:00-03:00",
       "endedAt": null,
@@ -6753,7 +6601,14 @@
       "handoff": "M770 está em CI em PR #674; M765/M768/M769 seguem ativos em escopos distintos. M771 não toca seus arquivos nem seus passcodes; nenhuma transferência conflitante presumida.",
       "nextTask": "Implementar as duas condições de Invocação com mão privada/contagem de campo compartilhado, testes 60+, auditoria de não-admissão e CI focada.",
       "nextWindow": "2026-12-02T08:30:00-03:00",
-      "scopeReleasedToAuxiliary": [],
+      "scopeReleasedToAuxiliary": [
+        "src/handFieldSummonConditionTagAdapter.ts",
+        "tests/handFieldSummonConditionTagAdapter.test.cjs",
+        "docs/evidence/m771-hand-field-summons.json",
+        "scripts/audit-hand-field-summon-m771.cjs",
+        ".github/workflows/m771-hand-field-summon.yml",
+        "coordination/runs/work-20261202T065300-0300-M771.json"
+      ],
       "sources": [
         {
           "publisher": "Konami Official Card Database",
@@ -6772,7 +6627,25 @@
         "Pré-preparação durante a CI M770: passcodes 66362965 e 16589042 ausentes de metadata, effect definitions, registry, certificações e allowlist.",
         "Catálogo histórico confirma The Fiend Megacyber (CID 4761, TCG 2002-10-20) e Swift Gaia (CID 5243, TCG 2004-09-01), ambos antes do corte histórico.",
         "Nenhuma reserva ativa, branch ou PR encontrada para os dois passcodes."
-      ]
+      ],
+      "testedSha": "3015ba96f4575e4a0a26a0c8051051041b262bc5",
+      "pr": 675,
+      "focusedTests": "75/75 passed",
+      "typecheck": "passed",
+      "build": "passed",
+      "audit": "passed",
+      "fullRegression": "7461/7464; three failures in tests/ragingFlameSpriteTagAdapter.test.cjs, M696-reserved",
+      "engineCatalogCards": 969,
+      "explicitCardCertificates": 959,
+      "releasedAllowlistIds": 969,
+      "adapterBehaviorVerifiedCards": 2,
+      "adapterBehaviorScenarios": 75,
+      "newEngineCertifiedCards": 0,
+      "inventoryGrants": 0,
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -6991,24 +6864,24 @@
       ]
     }
   ],
-  "conditionalExpectedHead": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
+  "conditionalExpectedHead": "98c618833f2f147e7949c9c031fc1ab7b183a0fe",
   "lastCheckpoint": {
-    "runId": "work-20261202T013234-0300-M766",
-    "mission": "M766",
-    "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
-    "sha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
-    "pr": 670,
-    "state": "released-to-auxiliary; PR #670 draft; focused CI green; full regression blocked by M696",
+    "runId": "work-20261202T065300-0300-M771",
+    "mission": "M771",
+    "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
+    "sha": "3015ba96f4575e4a0a26a0c8051051041b262bc5",
+    "pr": 675,
+    "state": "released-to-auxiliary; PR #675 draft; focused CI green; full regression 7461/7464 with 3 failures in M696",
     "scopeReleasedToAuxiliary": [
-      "src/slateWarriorTagAdapter.ts",
-      "tests/slateWarriorTagAdapter.test.cjs",
-      "docs/evidence/m766-slate-warrior.json",
-      "scripts/audit-slate-warrior-m766.cjs",
-      ".github/workflows/m766-slate-warrior.yml",
-      "coordination/runs/work-20261202T013234-0300-M766.json"
+      "src/handFieldSummonConditionTagAdapter.ts",
+      "tests/handFieldSummonConditionTagAdapter.test.cjs",
+      "docs/evidence/m771-hand-field-summons.json",
+      "scripts/audit-hand-field-summon-m771.cjs",
+      ".github/workflows/m771-hand-field-summon.yml",
+      "coordination/runs/work-20261202T065300-0300-M771.json"
     ],
-    "nextRunId": "work-20261202T023000-0300-M769",
-    "nextTask": "Implementar adapter para os dois modificadores temporários de ATK, 60+ cenários, auditoria de não-admissão e CI focada; revalidar HEAD/coordenação após cada lote.",
-    "nextWindow": "2026-12-02T07:30:00-03:00"
+    "nextRunId": "work-20261202T073020-0300-M772",
+    "nextTask": "Implementar efeitos condicionados por atributos para Element Dragon e Element Saurus; testar FIRE/WIND/EARTH face-up/face-down, equipes, batalha, negação, replay, UID/epoch, zonas e inventário; corrigir contagem de milestone para distinguir catálogo de certificados explícitos.",
+    "nextWindow": "2026-12-02T08:30:00-03:00"
   }
 }
