@@ -68,8 +68,9 @@ function faceDown(s,uid,team=teamOf(s,uid)){
 function inventory(s){return tag.tagInventory(s).filter(c=>c.entityKind!=='token').map(c=>[c.uid,c.id]).sort((a,b)=>a[0].localeCompare(b[0]));}
 function payTribute(x,uid=x.tribute.uid){moveMonsterToGrave(x.session.duel,uid,teamOf(x.session.duel,uid));}
 function addToken(s,team=0){
- const base=putMonster(s,0,{id:normalIds[2]});const p=s.core.players[team],i=p.monsters.findIndex(c=>c.uid===base.uid);
- const [card]=p.monsters.splice(i,1);p.monsters.push({...card,uid:'token-m769-1',entityKind:'token'});lifetime.synchronizeCardLifetimes(s.core);return p.monsters[p.monsters.length-1];
+ const base=putMonster(s,team===0?0:1,{id:normalIds[2]});const p=s.core.players[team];
+ const token={...base,uid:'token-m769-1',entityKind:'token'};p.monsters.push(token);
+ lifetime.synchronizeCardLifetimes(s.core);return token;
 }
 function moveExtraFusionToMonster(s,seat=0){
  const team=seat%2,p=s.core.players[team],extra=p.extra??[];assert.ok(extra.length);
