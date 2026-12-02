@@ -1,0 +1,28 @@
+name: M707 Don Zaloog battle damage
+on:
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - src/donZaloogBattleDamageTagAdapter.ts
+      - tests/donZaloogBattleDamageTagAdapter.test.cjs
+      - docs/evidence/m707-don-zaloog-battle-damage.json
+      - scripts/audit-don-zaloog-battle-damage-m707.cjs
+      - .github/workflows/m707-don-zaloog-battle-damage.yml
+  push:
+    branches:
+      - feat/work-m707-don-zaloog-battle-damage-20261128
+jobs:
+  don-zaloog-battle-damage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/donZaloogBattleDamageTagAdapter.test.cjs
+      - run: node scripts/audit-don-zaloog-battle-damage-m707.cjs

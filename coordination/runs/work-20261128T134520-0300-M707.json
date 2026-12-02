@@ -1,0 +1,84 @@
+{
+  "runId": "work-20261128T134520-0300-M707",
+  "mission": "M707",
+  "priority": "P1",
+  "status": "adapter-verified-draft-pr-open",
+  "branch": "feat/work-m707-don-zaloog-battle-damage-20261128",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "startedAt": "2026-11-28T13:45:20-03:00",
+  "branchBaseHead": "7294afb297b18d45d68afe4e4a3ab9b601e21bf5",
+  "sharedBaseHead": "7294afb297b18d45d68afe4e4a3ab9b601e21bf5",
+  "conditionalHeadUpdate": true,
+  "scope": "Adapter TagDuel 2v2 isolado para Don Zaloog (76922029 / Konami CID 5426): após dano de batalha positivo, escolher um modo — descartar aleatoriamente uma carta da mão privada do assento adversário ativo ou enviar até duas cartas do topo do Deck físico desse assento ao Cemitério compartilhado. A seleção aleatória usa DuelRandom HMAC já persistido no DuelState; nenhum seed é exposto. Sem resolver central, catálogo/certificações, comandos, banco, inventário ou produção.",
+  "reservedFiles": [
+    "src/donZaloogBattleDamageTagAdapter.ts",
+    "tests/donZaloogBattleDamageTagAdapter.test.cjs",
+    "docs/evidence/m707-don-zaloog-battle-damage.json",
+    "scripts/audit-don-zaloog-battle-damage-m707.cjs",
+    ".github/workflows/m707-don-zaloog-battle-damage.yml",
+    "coordination/runs/work-20261128T134520-0300-M707.json"
+  ],
+  "blocksCompleted": [
+    "Verificado HEAD real da branch compartilhada: 7294afb297b18d45d68afe4e4a3ab9b601e21bf5; M706 continua isolado no PR #626 draft.",
+    "Sem reserva/PR/branch anterior para Don Zaloog (76922029); ausente de cardMetadata.ts e cardCertifications.ts no HEAD compartilhado.",
+    "Texto e primeira impressão TCG confirmados no banco oficial Konami: CID 5426; PGD-029, 2003-07-18.",
+    "Confirmado que DuelState.random já contém fluxo HMAC-SHA256 persistido e server-private; adapter usa randomIndex/ assertDuelRandom, sem Math.random e sem novo segredo fora do estado.",
+    "CI M707 #46167278574: typecheck/build passaram; 16/17 testes passaram. A única falha era a asserção medindo a mão do assento 1 fixo em vez do assento adversário ativo (3); corrigida para usar plan.opponentSeat."
+  ],
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "candidateCards": 1,
+    "adapterBehaviorVerified": 1,
+    "newEngineCertified": 0,
+    "inventoryGranted": 0
+  },
+  "cards": [
+    {
+      "id": "76922029",
+      "konamiId": 5426,
+      "name": "Don Zaloog",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5426&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "tests": {
+    "focused": "PASS — 18/18 (workflow 46167426035; commit 127cf4ddab52849940f0e93a67880103373c4d23)",
+    "typecheck": "PASS — npm run check",
+    "build": "PASS — npm run build",
+    "audit": "PASS — Don Zaloog absent from playable metadata/certifications; 0 automatic certifications and 0 inventory grants",
+    "fullRegression": "not run; shared Engine validation is failing on unrelated M696 tests",
+    "discordLive": false
+  },
+  "pullRequest": {
+    "number": 627,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/627",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "base": "feat/rea-engine-recovery-20261026"
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "Integração/certificação central depende de handoff explícito no PR #17; nenhum arquivo central foi alterado.",
+    "Engine validation do M706 permanece em execução/tem falha de regressão fora do escopo M707; nenhum merge foi autorizado.",
+    "O estado DuelRandom deve ser persistido atomicamente com o movimento de carta na integração central; o adapter isolado não grava SQLite.",
+    "Gateway Discord live não foi executado."
+  ],
+  "nextTask": "Aguardar CI geral; manter PR draft. Próxima família: revisar candidatos de battle-damage ainda não reservados; integração central somente após handoff explícito.",
+  "effectiveWorkMinutes": 30,
+  "changes": [
+    "src/donZaloogBattleDamageTagAdapter.ts",
+    "tests/donZaloogBattleDamageTagAdapter.test.cjs",
+    "docs/evidence/m707-don-zaloog-battle-damage.json",
+    "scripts/audit-don-zaloog-battle-damage-m707.cjs",
+    ".github/workflows/m707-don-zaloog-battle-damage.yml",
+    "coordination/runs/work-20261128T134520-0300-M707.json"
+  ],
+  "branchHeadSha": "127cf4ddab52849940f0e93a67880103373c4d23"
+}
