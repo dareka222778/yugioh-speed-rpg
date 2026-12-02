@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "125852b406a7cbe30645b7c5964511f394ac3a8d",
-  "updatedAt": "2026-12-02T02:30:00-03:00",
+  "observedHead": "8724841614768a4c2f062c6b48d40689c734913f",
+  "updatedAt": "2026-12-02T06:33:08-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -2044,6 +2044,28 @@
         "25109950"
       ],
       "scope": "Adapter TagDuel clássico 2v2, somente leitura do inventário, para Karate Man (23289281/CID 4919: dobra o ATK original uma vez por turno e agenda autodestruição na End Phase se o efeito resolver) e The Little Swordsman of Aile (25109950/CID 4268: tributa um monstro da equipe como custo e concede +700 ATK até o fim do turno). Revalida UID/epoch, equipe controladora, custo físico, replay/idempotência e janela de End Phase; sem concessões de inventário."
+    },
+    {
+      "runId": "work-20261202T063308-0300-M770",
+      "mission": "M770",
+      "branch": "feat/work-m770-gearfried-woodland-equip-interaction-20261202",
+      "state": "reserved-and-implementing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "cardIds": [
+        "00423705",
+        "34906152"
+      ],
+      "reservedFiles": [
+        "src/gearfriedWoodlandEquipTagAdapter.ts",
+        "tests/gearfriedWoodlandEquipTagAdapter.test.cjs",
+        "docs/evidence/m770-gearfried-woodland.json",
+        "scripts/audit-gearfried-woodland-m770.cjs",
+        ".github/workflows/m770-gearfried-woodland.yml",
+        "coordination/runs/work-20261202T063308-0300-M770.json"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (34906152/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
+      "headSha": "8724841614768a4c2f062c6b48d40689c734913f"
     }
   ],
   "handoffRequests": [
@@ -2910,7 +2932,8 @@
     "2026-12-01T21:47:43-03:00: M765 preparado em escopo disjunto durante CI M764: Giant Germ/Nimble Momonga (95178994/22567609), sem reservas ou certificações existentes; branch e run ID reservados por CAS.",
     "2026-12-02 01:32 BRT: M764 liberado após CI focada 62/62; regressão ampla continua bloqueada por três falhas M696. M765 tem PR #669 ativo e permanece intocado.",
     "2026-12-02 01:32 BRT: M766 reservado com HEAD lease 149a193; Slate Warrior não possui PR/branch/reserva concorrente.",
-    "2026-12-02T01:48:16-03:00: M767 reservado após verificar ausência dos passcodes em metadata/certificações e ausência de PR/reserva concorrente. M765 preservado como agente paralelo; M766 permanece em CI."
+    "2026-12-02T01:48:16-03:00: M767 reservado após verificar ausência dos passcodes em metadata/certificações e ausência de PR/reserva concorrente. M765 preservado como agente paralelo; M766 permanece em CI.",
+    "2026-12-02T06:33:08-03:00: M770 reservado por CAS no HEAD 8724841614768a4c2f062c6b48d40689c734913f para Gearfried the Iron Knight (00423705/CID5059) e Woodland Sprite (34906152/CID5032). IDs ausentes de metadata/certificações/allowlist e de reservas/PRs/branches. M765/M768/M769 preservados; adapter isolado sem alteração central ou inventário."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -3032,45 +3055,45 @@
     ]
   },
   "nextExecution": {
-    "scheduledAt": "2026-12-02T07:30:00-03:00",
+    "scheduledAt": "2026-12-02T08:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
-    "task": "Validar CI M769, revalidar HEAD/coordenação e escolher a próxima família livre; central integration remains blocked pending explicit handoff."
+    "task": "Validar CI M770, revalidar HEAD/coordenação e iniciar próxima família livre; integração central segue bloqueada até handoff explícito."
   },
   "currentWorkRun": {
     "schema": 1,
-    "runId": "work-20261202T023000-0300-M769",
-    "mission": "M769",
+    "runId": "work-20261202T063308-0300-M770",
+    "mission": "M770",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "125852b406a7cbe30645b7c5964511f394ac3a8d",
-    "branch": "feat/work-m769-karate-aile-atk-boost-20261202",
+    "sharedHeadAtStart": "8724841614768a4c2f062c6b48d40689c734913f",
+    "branch": "feat/work-m770-gearfried-woodland-equip-interaction-20261202",
     "baseSha": null,
     "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-02T02:30:00-03:00",
+    "startedAt": "2026-12-02T06:33:08-03:00",
     "endedAt": null,
+    "minimumEffectiveWorkMinutes": 60,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
-    "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/karateAileAtkTagAdapter.ts",
-      "tests/karateAileAtkTagAdapter.test.cjs",
-      "docs/evidence/m769-karate-aile-atk.json",
-      "scripts/audit-karate-aile-m769.cjs",
-      ".github/workflows/m769-karate-aile.yml",
-      "coordination/runs/work-20261202T023000-0300-M769.json"
+      "src/gearfriedWoodlandEquipTagAdapter.ts",
+      "tests/gearfriedWoodlandEquipTagAdapter.test.cjs",
+      "docs/evidence/m770-gearfried-woodland.json",
+      "scripts/audit-gearfried-woodland-m770.cjs",
+      ".github/workflows/m770-gearfried-woodland.yml",
+      "coordination/runs/work-20261202T063308-0300-M770.json"
     ],
     "cardIds": [
-      "23289281",
-      "25109950"
+      "00423705",
+      "34906152"
     ],
-    "scope": "Adapter TagDuel clássico 2v2, somente leitura do inventário, para Karate Man (23289281/CID 4919: dobra o ATK original uma vez por turno e agenda autodestruição na End Phase se o efeito resolver) e The Little Swordsman of Aile (25109950/CID 4268: tributa um monstro da equipe como custo e concede +700 ATK até o fim do turno). Revalida UID/epoch, equipe controladora, custo físico, replay/idempotência e janela de End Phase; sem concessões de inventário.",
+    "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (34906152/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3114,42 +3137,35 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Solicitação cooperativa de integração central no PR #17, comentário 7336129583; aguardando liberação explícita, checkpoint/backup e SHA-base. Nenhum arquivo central será alterado antes da transferência.",
-    "nextTask": "Implementar adapter para os dois modificadores temporários de ATK, 60+ cenários, auditoria de não-admissão e CI focada; revalidar HEAD/coordenação após cada lote.",
-    "nextWindow": "2026-12-02T07:30:00-03:00",
+    "handoff": "M765, M768 e M769 permanecem ativos em branches/arquivos distintos. Nenhuma reserva ou arquivo deles será alterado; não há conflito de escopo que exija transferência.",
+    "nextTask": "Implementar adapter isolado Gearfried/Woodland Sprite, testes comportamentais 60+, auditoria de não-admissão e CI focada; após CI, revalidar HEAD/coordenação e iniciar a próxima família livre.",
+    "nextWindow": "2026-12-02T08:30:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4919&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5059&ope=2&request_locale=en",
         "supports": [
-          "Karate Man: double original ATK once per turn; destroy this card during the End Phase if effect used"
+          "Gearfried the Iron Knight identity, CID 5059, equip-trigger destruction text, TCG release before cutoff"
         ]
       },
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4268&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5032&ope=2&request_locale=en",
         "supports": [
-          "The Little Swordsman of Aile: Tribute one monster; +700 ATK until end of turn"
+          "Woodland Sprite identity, CID 5032, send an equipped Equip Card to GY and inflict 500 damage; TCG release before cutoff"
         ]
       },
       {
         "publisher": "Repository historical catalog",
         "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
         "supports": [
-          "Passcodes, Konami IDs and first TCG appearance dates"
+          "passcodes, Konami IDs, attributes, stats and historical first-observed dates"
         ]
       }
     ],
     "blocksCompleted": [
-      "Preflight no HEAD compartilhado 125852b406a7cbe30645b7c5964511f394ac3a8d: ambos os passcodes ausentes das certificações centrais e sem reserva/branch/PR M769.",
-      "Verificação de branches/PRs e reservas não encontrou trabalho concorrente para Karate Man ou The Little Swordsman of Aile.",
-      "Solicitação cooperativa de handoff central publicada no PR #17; trabalho limitado a arquivos próprios até liberação explícita."
-    ],
-    "limitations": [
-      "Adapter-only; 0 novas certificações centrais e 0 concessões de inventário.",
-      "Sem integração ao resolver central, comandos, SQLite, dados de jogadores ou validação live no Discord.",
-      "Sem merge/deploy; CI e backup ainda pendentes.",
-      "A meta mínima de 60 minutos efetivos não foi atingida nesta retomada; minutos efetivos não foram medidos."
+      "Preflight: passcodes 00423705 and 34906152 absent from metadata, effect definitions, effect registry, certifications and released allowlist; absent from active card reservations, branches and PRs.",
+      "Verificação da coordenação: M765, M768 e M769 ativos em escopos disjuntos; nenhuma reserva de terceiros será tocada."
     ]
   },
   "preparedNextRun": {
@@ -3179,38 +3195,38 @@
   },
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-20261202T023000-0300-M769",
-    "mission": "M769",
+    "runId": "work-20261202T063308-0300-M770",
+    "mission": "M770",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "125852b406a7cbe30645b7c5964511f394ac3a8d",
-    "branch": "feat/work-m769-karate-aile-atk-boost-20261202",
+    "sharedHeadAtStart": "8724841614768a4c2f062c6b48d40689c734913f",
+    "branch": "feat/work-m770-gearfried-woodland-equip-interaction-20261202",
     "baseSha": null,
     "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-02T02:30:00-03:00",
+    "startedAt": "2026-12-02T06:33:08-03:00",
     "endedAt": null,
+    "minimumEffectiveWorkMinutes": 60,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
-    "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/karateAileAtkTagAdapter.ts",
-      "tests/karateAileAtkTagAdapter.test.cjs",
-      "docs/evidence/m769-karate-aile-atk.json",
-      "scripts/audit-karate-aile-m769.cjs",
-      ".github/workflows/m769-karate-aile.yml",
-      "coordination/runs/work-20261202T023000-0300-M769.json"
+      "src/gearfriedWoodlandEquipTagAdapter.ts",
+      "tests/gearfriedWoodlandEquipTagAdapter.test.cjs",
+      "docs/evidence/m770-gearfried-woodland.json",
+      "scripts/audit-gearfried-woodland-m770.cjs",
+      ".github/workflows/m770-gearfried-woodland.yml",
+      "coordination/runs/work-20261202T063308-0300-M770.json"
     ],
     "cardIds": [
-      "23289281",
-      "25109950"
+      "00423705",
+      "34906152"
     ],
-    "scope": "Adapter TagDuel clássico 2v2, somente leitura do inventário, para Karate Man (23289281/CID 4919: dobra o ATK original uma vez por turno e agenda autodestruição na End Phase se o efeito resolver) e The Little Swordsman of Aile (25109950/CID 4268: tributa um monstro da equipe como custo e concede +700 ATK até o fim do turno). Revalida UID/epoch, equipe controladora, custo físico, replay/idempotência e janela de End Phase; sem concessões de inventário.",
+    "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (34906152/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3254,42 +3270,35 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Solicitação cooperativa de integração central no PR #17, comentário 7336129583; aguardando liberação explícita, checkpoint/backup e SHA-base. Nenhum arquivo central será alterado antes da transferência.",
-    "nextTask": "Implementar adapter para os dois modificadores temporários de ATK, 60+ cenários, auditoria de não-admissão e CI focada; revalidar HEAD/coordenação após cada lote.",
-    "nextWindow": "2026-12-02T07:30:00-03:00",
+    "handoff": "M765, M768 e M769 permanecem ativos em branches/arquivos distintos. Nenhuma reserva ou arquivo deles será alterado; não há conflito de escopo que exija transferência.",
+    "nextTask": "Implementar adapter isolado Gearfried/Woodland Sprite, testes comportamentais 60+, auditoria de não-admissão e CI focada; após CI, revalidar HEAD/coordenação e iniciar a próxima família livre.",
+    "nextWindow": "2026-12-02T08:30:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4919&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5059&ope=2&request_locale=en",
         "supports": [
-          "Karate Man: double original ATK once per turn; destroy this card during the End Phase if effect used"
+          "Gearfried the Iron Knight identity, CID 5059, equip-trigger destruction text, TCG release before cutoff"
         ]
       },
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4268&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5032&ope=2&request_locale=en",
         "supports": [
-          "The Little Swordsman of Aile: Tribute one monster; +700 ATK until end of turn"
+          "Woodland Sprite identity, CID 5032, send an equipped Equip Card to GY and inflict 500 damage; TCG release before cutoff"
         ]
       },
       {
         "publisher": "Repository historical catalog",
         "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
         "supports": [
-          "Passcodes, Konami IDs and first TCG appearance dates"
+          "passcodes, Konami IDs, attributes, stats and historical first-observed dates"
         ]
       }
     ],
     "blocksCompleted": [
-      "Preflight no HEAD compartilhado 125852b406a7cbe30645b7c5964511f394ac3a8d: ambos os passcodes ausentes das certificações centrais e sem reserva/branch/PR M769.",
-      "Verificação de branches/PRs e reservas não encontrou trabalho concorrente para Karate Man ou The Little Swordsman of Aile.",
-      "Solicitação cooperativa de handoff central publicada no PR #17; trabalho limitado a arquivos próprios até liberação explícita."
-    ],
-    "limitations": [
-      "Adapter-only; 0 novas certificações centrais e 0 concessões de inventário.",
-      "Sem integração ao resolver central, comandos, SQLite, dados de jogadores ou validação live no Discord.",
-      "Sem merge/deploy; CI e backup ainda pendentes.",
-      "A meta mínima de 60 minutos efetivos não foi atingida nesta retomada; minutos efetivos não foram medidos."
+      "Preflight: passcodes 00423705 and 34906152 absent from metadata, effect definitions, effect registry, certifications and released allowlist; absent from active card reservations, branches and PRs.",
+      "Verificação da coordenação: M765, M768 e M769 ativos em escopos disjuntos; nenhuma reserva de terceiros será tocada."
     ]
   },
   "workPrincipalRuns": [
@@ -6455,6 +6464,114 @@
       "engineCertifiedCards": 969,
       "newEngineCertifiedCards": 0,
       "inventoryGrants": 0
+    },
+    {
+      "schema": 1,
+      "runId": "work-20261202T063308-0300-M770",
+      "mission": "M770",
+      "owner": "Work principal",
+      "priority": "P1",
+      "state": "reserved-and-implementing",
+      "repository": "dareka222778/yugioh-speed-rpg",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedHeadAtStart": "8724841614768a4c2f062c6b48d40689c734913f",
+      "branch": "feat/work-m770-gearfried-woodland-equip-interaction-20261202",
+      "baseSha": null,
+      "branchHeadSha": null,
+      "testedSha": null,
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-02T06:33:08-03:00",
+      "endedAt": null,
+      "minimumEffectiveWorkMinutes": 60,
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumWorkTargetMet": false,
+      "reservedFiles": [
+        "src/gearfriedWoodlandEquipTagAdapter.ts",
+        "tests/gearfriedWoodlandEquipTagAdapter.test.cjs",
+        "docs/evidence/m770-gearfried-woodland.json",
+        "scripts/audit-gearfried-woodland-m770.cjs",
+        ".github/workflows/m770-gearfried-woodland.yml",
+        "coordination/runs/work-20261202T063308-0300-M770.json"
+      ],
+      "cardIds": [
+        "00423705",
+        "34906152"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (34906152/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "counts": {
+        "engineCertifiedCards": 969,
+        "releasedAllowlistIds": 969,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 0,
+        "adapterBehaviorScenarios": 0,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "typecheck": "pending",
+        "build": "pending",
+        "focused": "pending",
+        "audit": "pending",
+        "fullRegression": "not-run",
+        "discordLive": false
+      },
+      "integration": {
+        "adapterOnly": true,
+        "centralResolverModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "effectRegistryModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "pullRequest": null,
+      "handoff": "M765, M768 e M769 permanecem ativos em branches/arquivos distintos. Nenhuma reserva ou arquivo deles será alterado; não há conflito de escopo que exija transferência.",
+      "nextTask": "Implementar adapter isolado Gearfried/Woodland Sprite, testes comportamentais 60+, auditoria de não-admissão e CI focada; após CI, revalidar HEAD/coordenação e iniciar a próxima família livre.",
+      "nextWindow": "2026-12-02T08:30:00-03:00",
+      "sources": [
+        {
+          "publisher": "Konami Official Card Database",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5059&ope=2&request_locale=en",
+          "supports": [
+            "Gearfried the Iron Knight identity, CID 5059, equip-trigger destruction text, TCG release before cutoff"
+          ]
+        },
+        {
+          "publisher": "Konami Official Card Database",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5032&ope=2&request_locale=en",
+          "supports": [
+            "Woodland Sprite identity, CID 5032, send an equipped Equip Card to GY and inflict 500 damage; TCG release before cutoff"
+          ]
+        },
+        {
+          "publisher": "Repository historical catalog",
+          "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+          "supports": [
+            "passcodes, Konami IDs, attributes, stats and historical first-observed dates"
+          ]
+        }
+      ],
+      "blocksCompleted": [
+        "Preflight: passcodes 00423705 and 34906152 absent from metadata, effect definitions, effect registry, certifications and released allowlist; absent from active card reservations, branches and PRs.",
+        "Verificação da coordenação: M765, M768 e M769 ativos em escopos disjuntos; nenhuma reserva de terceiros será tocada."
+      ]
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -6673,7 +6790,7 @@
       ]
     }
   ],
-  "conditionalExpectedHead": "125852b406a7cbe30645b7c5964511f394ac3a8d",
+  "conditionalExpectedHead": "8724841614768a4c2f062c6b48d40689c734913f",
   "lastCheckpoint": {
     "runId": "work-20261202T013234-0300-M766",
     "mission": "M766",
