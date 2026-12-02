@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "runId": "work-20261202T073020-0300-M772",
+  "mission": "M772",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "reserved-and-preparing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "98c618833f2f147e7949c9c031fc1ab7b183a0fe",
+  "branch": "feat/work-m772-element-attribute-synergy-20261202",
+  "baseSha": "242a5cfd0938870e62bf686515a9beb0756ead7f",
+  "branchHeadSha": "242a5cfd0938870e62bf686515a9beb0756ead7f",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-02T07:30:20-03:00",
+  "effectiveWorkStartedAt": "2026-12-02T07:30:20-03:00",
+  "endedAt": null,
+  "minimumEffectiveWorkMinutes": 60,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumWorkTargetMet": false,
+  "ciWaitExcluded": true,
+  "reservedFiles": [
+    "src/elementAttributeSynergyTagAdapter.ts",
+    "tests/elementAttributeSynergyTagAdapter.test.cjs",
+    "docs/evidence/m772-element-attribute-synergy.json",
+    "scripts/audit-element-attribute-synergy-m772.cjs",
+    ".github/workflows/m772-element-attribute-synergy.yml",
+    "coordination/runs/work-20261202T073020-0300-M772.json"
+  ],
+  "cardIds": [
+    "30314994",
+    "92755808"
+  ],
+  "scope": "Adapter read-only TagDuel clássico 2v2 para Element Dragon (30314994/CID 6115): bônus de 500 ATK enquanto houver monstro FIRE face-up no campo compartilhado e ataque consecutivo após destruir monstro adversário em batalha enquanto houver WIND face-up; Element Saurus (92755808/CID 6183): bônus de 500 ATK enquanto houver FIRE face-up e negação dos efeitos de Effect Monsters destruídos por batalha com ele enquanto houver EARTH face-up. Campo compartilhado por equipe, mãos/decks por assento físico, bindings UID/epoch, decisões idempotentes, sem mutação automática, integração central ou inventário concedido.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "engineCatalogCards": 969,
+    "explicitCardCertificates": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "effectDefinitionsModified": false,
+    "effectRegistryModified": false,
+    "cardCertificationsModified": false,
+    "releasedAllowlistModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "M751 permanece ativo em arquivos separados; M770/M771 liberados ao auxiliar. Handoff dos arquivos centrais segue pendente no PR #17; M772 não toca esses arquivos.",
+  "nextTask": "Implementar efeitos condicionados por atributos para Element Dragon e Element Saurus; testar FIRE/WIND/EARTH face-up/face-down, equipes, batalha, negação, replay, UID/epoch, zonas e inventário; corrigir contagem de milestone para distinguir catálogo de certificados explícitos.",
+  "nextWindow": "2026-12-02T08:30:00-03:00",
+  "scopeReleasedToAuxiliary": [],
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6115&ope=2&request_locale=en",
+      "supports": [
+        "Element Dragon identity, CID 6115, FIRE ATK +500 and WIND consecutive attack condition"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6183&ope=2&request_locale=en",
+      "supports": [
+        "Element Saurus identity, CID 6183, FIRE ATK +500 and EARTH effect negation after battle"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "Passcodes, Konami CIDs and first-observed OCG dates before 2004-09-30"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight real: shared HEAD, state, reservations, branches and PRs checked; passcodes 30314994/92755808 absent from metadata, effect definitions, registry, explicit certificates and allowlist; no active reservation, branch or PR found.",
+    "Official Konami text verified for both attribute-conditioned effects; historical catalog places first OCG appearance before 2004-09-30."
+  ],
+  "limitations": [
+    "Adapter-only until central handoff; no command, SQLite, persisted-player-data or Discord-live integration.",
+    "No automatic certification or inventory grant; adapter behavior does not increase the 959 explicit engine certificates.",
+    "No merge, deploy or production backup without current owner authorization."
+  ]
+}
