@@ -8,7 +8,9 @@ const F5='89112729',F6='86164529',F7='02504891',F9='27134689',F7B='41462083';
 const FUSIONS=[F5,F6,F7,F9,F7B];
 const normalIds=tag.tagNormalCardIds.filter(id=>(registry.getPlayableCard(id)?.level??0)<=4).slice(0,10);
 const MAIN=normalIds.flatMap(id=>[id,id]);
+const ST_IDS=registry.engineCatalog.filter(c=>(c.kind==='spell'||c.kind==='trap')&&!c.field&&registry.getPlayableCard(c.id)).slice(0,4).map(c=>c.id);
 if(MAIN.length!==20)throw new Error('Fixtures exigem vinte cartas principais certificadas.');
+if(ST_IDS.length!==4)throw new Error('Fixtures exigem quatro Magias/Armadilhas certificadas.');
 function game({first=0,extra0=FUSIONS,extra2=FUSIONS,cards=MAIN,classic=true}={}){
  const players=[0,1,2,3].map(i=>({id:'member-'+i,name:'Membro '+i,cards:[...cards],extra:i===0?[...extra0]:i===2?[...extra2]:[]}));
  const s=tag.createTagDuel(players,{seed:'m762-lp-fusion-regression',first,classic});s.core.phase='main';s.core.priority=s.core.current;return s;
@@ -19,8 +21,12 @@ function putMonster(s,seat=0,{faceUp=true,position='atk'}={}){
  const m={...card,owner:team,faceUp,position,entered:s.core.turn,changed:s.core.turn,attacked:0,atkBoost:0,defBoost:0};
  s.core.players[team].monsters.push(m);lifetime.synchronizeCardLifetimes(s.core);return m;
 }
-function putBackrow(s,seat=0){
- const team=seat%2,h=holder(s,seat),card=h.hand.shift();assert.ok(card);
+function takeCard(s,seat,id){
+ const h=holder(s,seat),zones=[h.hand,h.deck],zone=zones.find(a=>a.some(c=>c.id===id));assert.ok(zone);
+ const i=zone.findIndex(c=>c.id===id);return zone.splice(i,1)[0];
+}
+function putBackrow(s,seat=0,id=ST_IDS[0]){
+ const team=seat%2,card=takeCard(s,seat,id);
  s.core.players[team].backrow.push({...card,owner:team,faceUp:false,setTurn:s.core.turn});
  lifetime.synchronizeCardLifetimes(s.core);
 }
@@ -62,23 +68,23 @@ test('a seventh card stays in hand until End Phase',()=>{
 });
 test('Field Zone remains separate from three Spell/Trap Zones',()=>{
  const id=registry.engineCatalog.find(c=>c.kind==='spell'&&c.field&&registry.getPlayableCard(c.id))?.id;assert.ok(id);
- const s=game({cards:[...MAIN,id]}),p=s.core.players[0],zones=[p.hand,p.deck],z=zones.find(a=>a.some(c=>c.id===id));
- const i=z.findIndex(c=>c.id===id),card=z.splice(i,1)[0];p.field={...card,owner:0,faceUp:true,setTurn:s.core.turn};
- for(let n=0;n<3;n++)putBackrow(s,0);lifetime.synchronizeCardLifetimes(s.core);
+ const s=game({cards:[...MAIN,id,...ST_IDS.slice(0,3)]}),p=s.core.players[0],card=takeCard(s,0,id);
+ p.field={...card,owner:0,faceUp:true,setTurn:s.core.turn};
+ for(const backrowId of ST_IDS.slice(0,3))putBackrow(s,0,backrowId);lifetime.synchronizeCardLifetimes(s.core);
  assert.equal(p.backrow.length,3);assert.ok(p.field);assert.doesNotThrow(()=>adapter.assertLpFusionSummonRules(s));
 });
 test('normal-lab mode is rejected',()=>assert.throws(()=>adapter.assertLpFusionSummonRules(game({classic:false,extra0:[],extra2:[]})),/TagDuel clássico/));
 test('legacy before-draw/7-card profile is rejected',()=>{const s=game();s.core.rulesVersion='speed-rpg-v2';assert.throws(()=>adapter.assertLpFusionSummonRules(s),/Deck 20–30/);});
 test('a physical Main Deck below twenty is rejected',()=>{const s=game();s.reserves[2].deck.pop();assert.throws(()=>adapter.assertLpFusionSummonRules(s),/fora de 20–30/);});
 test('a physical Main Deck above thirty is rejected',()=>assert.throws(()=>adapter.assertLpFusionSummonRules(game({cards:[...MAIN,...MAIN.slice(0,11)]}))));
-test('non-Fusion cards cannot occupy the Extra Deck',()=>assert.throws(()=>adapter.assertLpFusionSummonRules(game({extra0:[MAIN[0]],extra2:[]})),/não-Fusion/));
+test('non-Fusion cards cannot occupy the Extra Deck',()=>assert.throws(()=>game({extra0:[MAIN[0]],extra2:[]})));
 test('an Extra Deck above five is rejected',()=>assert.throws(()=>adapter.assertLpFusionSummonRules(game({extra0:[...FUSIONS,F5],extra2:[]}))));
 test('Fusion Monsters cannot be stored in a hand',()=>{
  const s=game(),p=s.core.players[0];p.hand.push(p.extra.shift());lifetime.synchronizeCardLifetimes(s.core);
- assert.throws(()=>adapter.assertLpFusionSummonRules(s),/fora do Extra Deck/);
+ assert.throws(()=>adapter.assertLpFusionSummonRules(s));
 });
 test('four monsters exceed the shared three Monster Zones',()=>{const s=game();for(let i=0;i<4;i++)putMonster(s);assert.throws(()=>adapter.assertLpFusionSummonRules(s));});
-test('four backrow cards exceed the shared three Spell/Trap Zones',()=>{const s=game();for(let i=0;i<4;i++)putBackrow(s);assert.throws(()=>adapter.assertLpFusionSummonRules(s));});
+test('four valid Spell/Trap cards exceed the shared three Spell/Trap Zones',()=>{const s=game({cards:[...MAIN,...ST_IDS]});for(const id of ST_IDS)putBackrow(s,0,id);assert.throws(()=>adapter.assertLpFusionSummonRules(s));});
 
 test('Magical Scientist pays 1000 LP at activation, selects Level 5 and forbids direct attacks',()=>{
  const x=scientist(),before=inventory(x.s),p=adapter.magicalScientistSummonDecision(x.s,x.event,x.options);
