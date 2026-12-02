@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "runId": "work-20261202T021217-0300-M768",
+  "mission": "M768",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "implementation-committed; focused CI pending",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "0e3f6277beba1338a3e320b1b0e40e6dd2057706",
+  "branch": "feat/work-m768-chaosrider-gustaph-20261202",
+  "baseSha": "125852b406a7cbe30645b7c5964511f394ac3a8d",
+  "branchBaseHead": "125852b406a7cbe30645b7c5964511f394ac3a8d",
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-02T02:12:17-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/chaosriderGustaphTagAdapter.ts",
+    "tests/chaosriderGustaphTagAdapter.test.cjs",
+    "docs/evidence/m768-chaosrider-gustaph.json",
+    "scripts/audit-chaosrider-gustaph-m768.cjs",
+    ".github/workflows/m768-chaosrider-gustaph.yml",
+    "coordination/runs/work-20261202T021217-0300-M768.json"
+  ],
+  "cardIds": [
+    "47829960"
+  ],
+  "scope": "Chaosrider Gustaph (47829960/CID5828): uma vez por turno, banir até duas Magias do Cemitério compartilhado da equipe e ganhar +300 ATK por carta até o final do próximo turno oponente. Adapter TagDuel clássico isolado com custo, UID/epoch, ownership físico, janela Main, duração e idempotência.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 48,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "M680 reserva Bazoo/Skull Lair; M768 cobre apenas Chaosrider Gustaph e arquivos próprios. M696 permanece reservado e bloqueia a regressão integral; nenhum arquivo de terceiros foi alterado. Integração central aguarda liberação explícita no PR #17.",
+  "nextTask": "Executar CI focada de 48 cenários, auditoria e regressão diagnóstica; confirmar contagem de 969 certificações e ausência de concessões; depois atualizar checkpoint/coordenação e liberar M768.",
+  "nextWindow": "2026-12-02T03:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5828&ope=2&request_locale=pt",
+      "supports": [
+        "Passcode 47829960; CID 5828; official effect and 2004-03-01 TCG first appearance"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight sem sobreposição: passcode ausente dos arquivos centrais, sem reserva ativa, PR ou branch M768.",
+    "Implementação isolada do custo de banir 1–2 Magias e bônus de +300 ATK por carta até o fim do próximo turno oponente.",
+    "48 cenários comportamentais escritos, incluindo ownership, idempotência, custo pago mesmo após negação/saída, controle, duração, Extra 5 e conservação de inventário."
+  ],
+  "limitations": [
+    "O passcode 47829960 permanece fora da metadata/certificação/allowlist centrais.",
+    "O adapter muta somente uma sessão clonada; o host ainda precisa integrar pagamento do custo, delta de ATK e expiração no resolver.",
+    "Sem comandos Discord, Discord live, merge ou deploy; nenhuma concessão de inventário."
+  ]
+}
