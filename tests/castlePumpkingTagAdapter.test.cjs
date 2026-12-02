@@ -465,7 +465,7 @@ const scenarios=[
   assert.deepEqual({lp:x.duel.core.players.map(p=>p.lp),phase:x.duel.core.phase,
    hands:x.duel.core.players.map(p=>p.hand.length),decks:x.duel.core.players.map(p=>p.deck.length),
    extras:x.duel.core.players.map(p=>p.extra.length)},before);
- }]
+ }],
  ['FLIP replay remains idempotent after Castle leaves the field',()=>{
   const x=setup();flip(x,'flip-replay-after-leave');moveToGrave(x.duel,x.castle.uid);
   const replay=flip(x,'flip-replay-after-leave');assert.equal(replay.replayed,true);
