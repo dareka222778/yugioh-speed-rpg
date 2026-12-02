@@ -124,9 +124,9 @@ const scenarios=[
  }],
  ['rejects a thirty-one-card physical Main Deck',()=>{
   const s=game();
-  for(const [i,id] of tag.tagNormalCardIds.slice(10,21).entries()){
-   const card=registry.getPlayableCard(id);s.core.players[0].deck.push({...card,uid:'m0:extra-'+(21+i)});
-  }
+  const overflowCards=registry.engineCatalog.filter(c=>c.kind==='monster'&&c.monsterType!=='fusion'&&!MAIN.includes(c.id)&&registry.getPlayableCard(c.id)).slice(0,11);
+  assert.equal(overflowCards.length,11);
+  for(const [i,card] of overflowCards.entries())s.core.players[0].deck.push({...card,uid:'m0:extra-'+(21+i)});
   assert.throws(()=>mod.assertCastlePumpkingTagRules(s));
  }],
  ['rejects a sixth Fusion in one physical Extra Deck',()=>{
