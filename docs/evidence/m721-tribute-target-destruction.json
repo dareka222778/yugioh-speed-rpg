@@ -1,0 +1,88 @@
+{
+  "mission": "M721",
+  "scope": "Adapter isolado de efeitos de Tributo direcionados para TagDuel clássico 2v2: Exiled Force, Zaborg e Mobius.",
+  "cards": [
+    {
+      "id": "74131780",
+      "name": "Exiled Force",
+      "konamiCid": 5323,
+      "firstTCGRelease": "2003-06-06",
+      "eligibleBeforeCutoff": "2004-09-30",
+      "effect": "Tribute this card as activation cost; target one monster on the field; destroy that target.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5323&ope=2&request_locale=en"
+    },
+    {
+      "id": "51945556",
+      "name": "Zaborg the Thunder Monarch",
+      "konamiCid": 5965,
+      "firstOCGRelease": "2003-11-20",
+      "firstTCGRelease": "2004-06-01",
+      "eligibleBeforeCutoff": "2004-09-30",
+      "effect": "When Tribute Summoned, target one monster on the field and destroy it.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5965&ope=2&request_locale=en"
+    },
+    {
+      "id": "04929256",
+      "name": "Mobius the Frost Monarch",
+      "konamiCid": 6114,
+      "firstOCGRelease": "2004-05-27",
+      "firstTCGRelease": "2004-10-01",
+      "eligibleBeforeCutoff": "2004-09-30 via OCG; first TCG printing is one day after the cutoff",
+      "effect": "When this card is Tribute Summoned: You can target up to 2 Spell/Trap Cards on the field; destroy those targets.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6114&ope=2&request_locale=en"
+    }
+  ],
+  "baseline": {
+    "engineVersion": "engine-v9",
+    "certifiedCards": 969,
+    "remainingTo1000": 31,
+    "catalogRevision": "3af4ee461ba728be019de373b6c9652c3a7fd21b94fd475aac6af22b5127ca99"
+  },
+  "behavioralContract": [
+    "Exiled Force pays its own Tribute as cost before target selection; activation negation does not refund it.",
+    "Exiled Force cannot activate without another monster remaining on the field after its cost.",
+    "Zaborg requires a verified Tribute Summon event for the active physical seat.",
+    "Both effects bind the chosen monster by UID and zone epoch; a departed/re-entered target is not retargeted.",
+    "Zaborg may target itself; either card can target a face-down monster.",
+    "A source leaving after Zaborg activation does not cancel the already-activated effect.",
+    "Physical owner seat is tracked separately from controller team; the shared team Graveyard receives cards according to physical ownership.",
+    "Resolution is idempotent and preserves hands and total physical inventory.",
+    "Test fixtures inject the two effect identities onto enabled Normal Monsters; this verifies the isolated adapter contract only and does not admit either card to the engine.",
+    "Mobius accepts one or two Spell/Trap targets across both teams and the independent Field Zone; monsters are never legal targets.",
+    "Mobius resolves each selected target independently; one lost target does not replace or cancel another surviving target.",
+    "Mobius sends destroyed backrow/Field cards to the physical owner's shared team Graveyard, not merely the current controller's Graveyard.",
+    "Mobius target bindings detect departure/re-entry and team-control changes; face-down cards remain legal targets."
+  ],
+  "ownerRules": {
+    "mainDeck": "20–30 per physical seat",
+    "handLimit": 6,
+    "handCheck": "End Phase only",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZone": "separate",
+    "extraDeckMax": 5
+  },
+  "safety": {
+    "centralResolverModified": false,
+    "catalogModified": false,
+    "certificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false,
+    "inventoryGrants": 0,
+    "productionTouched": false,
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "adapterBehaviorVerifiedCards": 3,
+    "engineCertifiedCards": 969,
+    "newEngineCertifications": 0
+  },
+  "testSuite": "tests/tributeTargetDestructionTagAdapter.test.cjs (48 cenários comportamentais)",
+  "minimumScenarios": 48,
+  "sources": [
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5323&ope=2&request_locale=en",
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5965&ope=2&request_locale=en",
+    "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=6114&ope=2&request_locale=en"
+  ]
+}
