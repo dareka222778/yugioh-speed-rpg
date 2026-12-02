@@ -93,7 +93,7 @@ test('a physical Main Deck below twenty is rejected',()=>{
 });
 test('a physical Main Deck above thirty is rejected',()=>assert.throws(()=>adapter.assertSlateWarriorRules(game({cards:[...MAIN,...MAIN.slice(0,11)]}))));
 test('a sixth Fusion in one physical Extra Deck is rejected',()=>{
- assert.throws(()=>game({extra0:[...FUSIONS.slice(0,5),FUSIONS[0]]),/máximo de 5/);
+ assert.throws(()=>game({extra0:[...FUSIONS.slice(0,5),FUSIONS[0]]}),/máximo de 5/);
 });
 test('a non-Fusion card cannot occupy the Extra Deck',()=>assert.throws(()=>adapter.assertSlateWarriorRules(game({extra0:[MAIN[0]]})),/não-Fusion/));
 test('four monsters exceed the shared three Monster Zones',()=>{
