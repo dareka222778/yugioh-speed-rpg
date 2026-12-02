@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "mission": "M774",
+  "title": "Castle of Dark Illusions + Pumpking TagDuel behavior adapter",
+  "status": "pending-ci",
+  "cards": [
+    {
+      "name": "Castle of Dark Illusions",
+      "passcode": "00062121",
+      "konamiCid": 4089,
+      "tcgFirstRelease": "2002-06-26",
+      "role": "FLIP +200 ATK/DEF to face-up Zombies; then +200 at each of the controller team's next four Standby Phases while this Castle remains face-up."
+    },
+    {
+      "name": "Pumpking the King of Ghosts",
+      "passcode": "29155212",
+      "konamiCid": 4105,
+      "tcgFirstRelease": "2002-06-26",
+      "role": "+100 ATK/DEF while a face-up Castle is on the field; +100 on each of four own Standby Phases, counting the first; gains disappear and the sequence resets when Castle leaves."
+    }
+  ],
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "implementation": {
+    "adapter": "src/castlePumpkingTagAdapter.ts",
+    "tests": "tests/castlePumpkingTagAdapter.test.cjs",
+    "audit": "scripts/audit-castle-pumpking-m774.cjs",
+    "workflow": ".github/workflows/m774-castle-pumpking.yml",
+    "readOnly": true,
+    "trustedHostEvents": [
+      "Castle FLIP resolution",
+      "Standby Phase with explicit phase:'standby', current team and turn"
+    ],
+    "identity": "UID + zone epoch",
+    "idempotency": "event IDs and one Standby window per team/turn",
+    "statCalculation": "base stats + existing per-card boosts + continuous modifiers + adapter deltas"
+  },
+  "counts": {
+    "engineCatalogCards": 969,
+    "explicitEngineCertificates": 959,
+    "releasedAllowlistIds": 969,
+    "adapterBehaviorCandidates": 2,
+    "namedBehaviorScenarios": 83,
+    "newEngineCertificates": 0,
+    "inventoryGrants": 0
+  },
+  "verification": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focusedTests": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "effectDefinitionsModified": false,
+    "effectRegistryModified": false,
+    "cardCertificationsModified": false,
+    "releasedAllowlistModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4089&ope=2&request_locale=en",
+      "supports": "FLIP +200 ATK/DEF to Zombie-Type monsters; continuing +200 during each of the controller's Standby Phases while face-up, through the fourth turn after activation; TCG release 2002-06-26."
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4105&ope=2&request_locale=en",
+      "supports": "+100 ATK/DEF while Castle is on the field; +100 on four own Standby Phases counting the first; Castle must be present to activate and resolve; gain disappears and resets if Castle leaves; TCG release 2002-06-26."
+    }
+  ],
+  "limitations": [
+    "Adapter-only: no central resolver, card metadata, effect definitions, certifications or distribution allowlist changes.",
+    "The current resolver does not expose a Standby Phase event. A trusted host must call the explicit Standby adapter method; this commit does not synthesize phase transitions.",
+    "No command, SQLite/player-data persistence, live Discord session, merge or deploy.",
+    "The two adapter behavior candidates are not engine-certified cards and do not raise the 959 explicit engine certificates."
+  ]
+}\n
