@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "mission": "M767",
+  "status": "pending-focused-ci",
+  "cards": [
+    {
+      "name": "Cure Mermaid",
+      "passcode": "85802526",
+      "konamiId": 5204,
+      "kind": "Fish / Effect",
+      "firstTcg": "2003-03-01",
+      "officialText": "As long as this card remains face-up on your side of the field, increase your Life Points by 800 points during each of your Standby Phases.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5204&ope=2&request_locale=en"
+    },
+    {
+      "name": "Skull-Mark Ladybug",
+      "passcode": "64306248",
+      "konamiId": 4770,
+      "kind": "Insect / Effect",
+      "firstTcg": "2004-03-01",
+      "officialText": "When this card is sent to the Graveyard, increase your Life Points by 1000 points.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4770&ope=2&request_locale=en"
+    }
+  ],
+  "behavior": {
+    "scenarioCount": 67,
+    "cureMermaid": "While face-up on the controller team's field, +800 LP once in each Standby Phase. The adapter binds the physical card by UID/epoch, verifies current team and face-up state, and returns a read-only team LP delta.",
+    "skullMarkLadybug": "When sent to the Graveyard from a non-Graveyard zone, +1000 LP to the physical owner's team. The owner seat is derived from the UID; the destination team must be the owner's team, even if the card was controlled by the opposing team before being sent.",
+    "idempotency": "Host-supplied standbyEventId/graveEventId and deterministic Cure Mermaid standby keys prevent replay; the adapter does not consume IDs or mutate LP.",
+    "privacy": "No hand or Deck contents are returned. The Skull-Mark trigger accepts a trusted movement event and returns only the owner team and LP delta."
+  },
+  "rules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 67,
+    "inventoryGrants": 0
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "validation": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run"
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "Os passcodes 85802526 e 64306248 continuam fora da metadata/certificação/allowlist centrais.",
+    "Sem integração central, comandos, SQLite, dados de jogadores ou Discord live.",
+    "Zero concessões de inventário; merge e deploy não autorizados."
+  ]
+}

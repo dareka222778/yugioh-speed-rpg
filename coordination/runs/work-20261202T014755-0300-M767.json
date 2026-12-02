@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "runId": "work-20261202T014755-0300-M767",
+  "mission": "M767",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "reserved-and-implementing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "387ad6f246122f4fe01fac88618e54b7694f8914",
+  "branch": "feat/work-m767-lp-gain-triggers-20261202",
+  "baseSha": "387ad6f246122f4fe01fac88618e54b7694f8914",
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-02T01:48:16-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/lpGainTriggersTagAdapter.ts",
+    "tests/lpGainTriggersTagAdapter.test.cjs",
+    "docs/evidence/m767-lp-gain-triggers.json",
+    "scripts/audit-lp-gain-triggers-m767.cjs",
+    ".github/workflows/m767-lp-gain-triggers.yml",
+    "coordination/runs/work-20261202T014755-0300-M767.json"
+  ],
+  "cardIds": [
+    "85802526",
+    "64306248"
+  ],
+  "scope": "Cure Mermaid (85802526/CID5204): +800 LP ao time controlador em cada Standby enquanto permanecer face-up. Skull-Mark Ladybug (64306248/CID4770): +1000 LP ao time do proprietário físico quando enviada ao Cemitério de qualquer zona não-Cemitério. Adapter read-only com UID/epoch, eventos idempotentes, privacidade e regras do proprietário.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 67,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Integração central aguarda liberação explícita no PR #17. M765 permanece agente paralelo no PR #669; M766 está com CI em andamento. Nenhuma reserva de terceiros foi alterada.",
+  "nextTask": "Validar 67 cenários focados, auditoria e regressão diagnóstica; depois revalidar HEAD/coordenação e seguir para a próxima família livre.",
+  "nextWindow": "2026-12-02T06:32:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5204&ope=2&request_locale=en",
+      "supports": [
+        "Cure Mermaid +800 LP in each Standby while face-up"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4770&ope=2&request_locale=en",
+      "supports": [
+        "Skull-Mark Ladybug +1000 LP when sent to the Graveyard"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "Passcodes, Konami IDs and historical cutoff"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Adapter comum, 67 cenários, auditoria de não-admissão e workflow criados; CI pendente."
+  ],
+  "limitations": [
+    "Adapter-only; nenhum passcode adicionado à certificação/allowlist.",
+    "Sem Discord live, integração central, merge ou deploy."
+  ]
+}
