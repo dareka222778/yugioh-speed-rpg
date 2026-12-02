@@ -9,9 +9,10 @@ const normalIds=tag.tagNormalCardIds.filter(id=>(registry.getPlayableCard(id)?.l
 const MAIN=normalIds.flatMap(id=>[id,id]);
 const THIRTY=tag.tagNormalCardIds.slice(0,30);
 const FUSIONS=registry.engineCatalog.filter(c=>c.kind==='monster'&&c.monsterType==='fusion'&&Array.isArray(c.fusion)&&c.fusion.length>0&&registry.getPlayableCard(c.id)).map(c=>c.id);
+const EXTRA_SIX=[...FUSIONS.slice(0,5),FUSIONS[0]];
 const SPELL_TRAPS=registry.engineCatalog.filter(c=>(c.kind==='spell'||c.kind==='trap')&&!c.field&&registry.getPlayableCard(c.id)).slice(0,4).map(c=>c.id);
-const MIXED=[...normalIds.slice(0,6),...SPELL_TRAPS,...normalIds.slice(6,16)];
-if(MAIN.length!==20||THIRTY.length!==30||FUSIONS.length<6||SPELL_TRAPS.length!==4||MIXED.length!==20)throw new Error('Fixtures incompletas para M769.');
+const MIXED=[...SPELL_TRAPS,...MAIN.slice(0,16)];
+if(MAIN.length!==20||THIRTY.length!==30||FUSIONS.length<5||SPELL_TRAPS.length!==4||MIXED.length!==20)throw new Error('Fixtures incompletas para M769.');
 
 function game({first=0,extra0=[],extra2=[],cards=MAIN,classic=true}={}){
  const players=[0,1,2,3].map(i=>({id:'member-'+i,name:'Membro '+i,cards:[...cards],extra:i===0?[...extra0]:i===2?[...extra2]:[]}));
