@@ -21,7 +21,7 @@
     "binding": "UID/zone epoch revalidation before host movement; decisions are read-only."
   },
   "counts": {
-    "engineCertifiedCards": 959,
+    "engineCertifiedCards": 969,
     "releasedAllowlistIds": 969,
     "newEngineCertifiedCards": 0,
     "adapterBehaviorVerifiedCards": 1,
@@ -39,10 +39,10 @@
     "handCheck": "End Phase"
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "62/62 passed",
+    "audit": "pending correction and rerun",
     "fullRegression": "not-run",
     "discordLive": false
   },
