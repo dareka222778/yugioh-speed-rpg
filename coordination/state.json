@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "0e3f6277beba1338a3e320b1b0e40e6dd2057706",
-  "updatedAt": "2026-12-02T02:12:17-03:00",
+  "observedHead": "125852b406a7cbe30645b7c5964511f394ac3a8d",
+  "updatedAt": "2026-12-02T02:30:00-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1909,28 +1909,6 @@
       "scope": "Giant Germ (95178994/CID4921) e Nimble Momonga (22567609/CID4922): gatilho de destruição por batalha enviado ao Cemitério; dano de 500 ou ganho de 1000 LP por equipe; busca opcional de qualquer número de cópias homônimas no Deck do participante físico ativo; limite de zonas 3; posições ATK face-up/DEF face-down; UID/epoch, deck privacy e seleção sem concessão automática."
     },
     {
-      "runId": "work-20261202T013234-0300-M766",
-      "mission": "M766",
-      "priority": "P1",
-      "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
-      "state": "reserved-and-implementing",
-      "conditionalHeadUpdate": true,
-      "cardIds": [
-        "78636495"
-      ],
-      "reservedFiles": [
-        "src/slateWarriorTagAdapter.ts",
-        "tests/slateWarriorTagAdapter.test.cjs",
-        "docs/evidence/m766-slate-warrior.json",
-        "scripts/audit-slate-warrior-m766.cjs",
-        ".github/workflows/m766-slate-warrior.yml",
-        "coordination/runs/work-20261202T013234-0300-M766.json"
-      ],
-      "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
-      "startedAt": "2026-12-02T01:32:34-03:00",
-      "scope": "Slate Warrior (78636495 / Konami CID 5037): FLIP ganha 500 ATK/DEF; se destruído por batalha, o monstro que o destruiu perde 500 ATK/DEF. Adapter read-only TagDuel 2v2, com eventos idempotentes, bindings UID/epoch, verificação do Cemitério e do monstro destruidor no campo. Preserva Deck 20–30, Extra 5, zonas 3+3, Field Zone separada e mão 6 somente na End Phase."
-    },
-    {
       "runId": "work-20261202T014755-0300-M767",
       "mission": "M767",
       "priority": "P1",
@@ -2045,6 +2023,27 @@
         "Adapter read-only: o host ainda precisa aplicar o banimento e o ATK delta, consumir o once-per-turn key e encerrar o bônus no próximo turno oponente.",
         "Sem integração central, comandos, Discord live, merge ou deploy."
       ]
+    },
+    {
+      "runId": "work-20261202T023000-0300-M769",
+      "mission": "M769",
+      "branch": "feat/work-m769-karate-aile-atk-boost-20261202",
+      "state": "reserved-and-implementing",
+      "priority": "P1",
+      "conditionalHeadUpdate": true,
+      "reservedFiles": [
+        "src/karateAileAtkTagAdapter.ts",
+        "tests/karateAileAtkTagAdapter.test.cjs",
+        "docs/evidence/m769-karate-aile-atk.json",
+        "scripts/audit-karate-aile-m769.cjs",
+        ".github/workflows/m769-karate-aile.yml",
+        "coordination/runs/work-20261202T023000-0300-M769.json"
+      ],
+      "cardIds": [
+        "23289281",
+        "25109950"
+      ],
+      "scope": "Adapter TagDuel clássico 2v2, somente leitura do inventário, para Karate Man (23289281/CID 4919: dobra o ATK original uma vez por turno e agenda autodestruição na End Phase se o efeito resolver) e The Little Swordsman of Aile (25109950/CID 4268: tributa um monstro da equipe como custo e concede +700 ATK até o fim do turno). Revalida UID/epoch, equipe controladora, custo físico, replay/idempotência e janela de End Phase; sem concessões de inventário."
     }
   ],
   "handoffRequests": [
@@ -2867,6 +2866,25 @@
       "observedHead": "b85ee21df3d39241a8612f61df56810923e23809",
       "reason": "Branch M763 stub encontrada sem commits/PR/reserva; pedido de confirmação e transferência cooperativa no PR #17.",
       "commentId": 7330706662
+    },
+    {
+      "requestId": "handoff-20261202T023000-M769-central",
+      "runId": "work-20261202T023000-0300-M769",
+      "mission": "M769",
+      "prNumber": 17,
+      "commentId": 7336129583,
+      "requestedAt": "2026-12-02T02:30:00-03:00",
+      "status": "requested-awaiting-explicit-release",
+      "paths": [
+        "src/duelEngineCurrent.ts",
+        "src/effectRegistry.ts",
+        "src/cardMetadata.ts",
+        "src/effectDefinitions.ts",
+        "src/monsterEffects.ts",
+        "src/cardCertifications.ts",
+        "src/releasedCardIds.ts"
+      ],
+      "reason": "Integração futura dos dois modificadores temporários de ATK; adapter isolado até handoff explícito com checkpoint/backup e SHA-base."
     }
   ],
   "notes": [
@@ -2896,37 +2914,37 @@
   ],
   "lastWorkRun": {
     "schema": 1,
-    "runId": "work-202612012131-0300-M764",
-    "mission": "M764",
+    "runId": "work-20261202T013234-0300-M766",
+    "mission": "M766",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "released-to-auxiliary; PR #668 draft; focused CI green; full regression blocked by M696",
+    "state": "released-to-auxiliary; PR #670 draft; focused CI green; full regression blocked by M696",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "b85ee21df3d39241a8612f61df56810923e23809",
-    "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
-    "baseSha": "b85ee21df3d39241a8612f61df56810923e23809",
-    "branchHeadSha": "3b0ea7b0fde199f1921db77695c6869b34dd0678",
-    "testedSha": "3b0ea7b0fde199f1921db77695c6869b34dd0678",
+    "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
+    "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
+    "baseSha": "149a193bca32221f187b47dd297683a9da893974",
+    "branchHeadSha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
+    "testedSha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T21:31:19-03:00",
-    "endedAt": "2026-12-02T01:32:34-03:00",
+    "startedAt": "2026-12-02T01:32:34-03:00",
+    "endedAt": "2026-12-02T02:30:00-03:00",
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/guardianSphinxTagAdapter.ts",
-      "tests/guardianSphinxTagAdapter.test.cjs",
-      "docs/evidence/m764-guardian-sphinx.json",
-      "scripts/audit-guardian-sphinx-m764.cjs",
-      ".github/workflows/m764-guardian-sphinx.yml",
-      "coordination/runs/work-202612012131-0300-M764.json"
+      "src/slateWarriorTagAdapter.ts",
+      "tests/slateWarriorTagAdapter.test.cjs",
+      "docs/evidence/m766-slate-warrior.json",
+      "scripts/audit-slate-warrior-m766.cjs",
+      ".github/workflows/m766-slate-warrior.yml",
+      "coordination/runs/work-20261202T013234-0300-M766.json"
     ],
     "cardIds": [
-      "40659562"
+      "78636495"
     ],
-    "scope": "Guardian Sphinx (40659562/CID 5422): efeito de Flip Summon não-alvo que devolve todos os monstros atualmente controlados pela equipe adversária à mão dos proprietários físicos; efeito Ignition uma vez por turno para virar a própria carta face-down Defense. Adapter read-only, resolução 2v2, UID/epoch, privacidade de monstros face-down, tokens removidos do campo e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase.",
+    "scope": "Slate Warrior (78636495 / Konami CID 5037): FLIP +500 ATK/DEF; se destruído por batalha, o monstro destruidor perde 500 ATK/DEF. Adapter read-only TagDuel 2v2, eventos idempotentes, bindings UID/epoch e invariantes do proprietário.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2942,15 +2960,15 @@
       "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 1,
-      "adapterBehaviorScenarios": 62,
+      "adapterBehaviorScenarios": 70,
       "inventoryGrants": 0
     },
     "tests": {
-      "typecheck": "passed",
-      "build": "passed",
-      "focused": "62/62 passed",
-      "audit": "passed",
-      "fullRegression": "7444/7447; 3 failures in M696 tests/ragingFlameSpriteTagAdapter.test.cjs",
+      "typecheck": "passed (workflow run 46814644489)",
+      "build": "passed (workflow run 46814644489)",
+      "focused": "70/70 passed (workflow run 46814644489)",
+      "audit": "passed (workflow run 46814644489)",
+      "fullRegression": "failed 7446/7449; 3 failures isolated to M696 tests/ragingFlameSpriteTagAdapter.test.cjs",
       "discordLive": false
     },
     "integration": {
@@ -2970,93 +2988,89 @@
       "backupVerified": false
     },
     "pullRequest": {
-      "number": 668,
-      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/668",
+      "number": 670,
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/670",
       "draft": true,
       "merged": false,
-      "headSha": "3b0ea7b0fde199f1921db77695c6869b34dd0678",
-      "baseSha": "6eca3dcdc6274313dfef62e69625d4abed0d615c"
+      "headSha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
+      "baseSha": "387ad6f246122f4fe01fac88618e54b7694f8914"
     },
-    "handoff": "Escopo M763 não tocado: branch `feat/work-m763-valkyrion-magnet-warrior-20261201` existe no HEAD compartilhado sem commits próprios, PR ou reserva em state.json. Pedido cooperativo de confirmação/transferência publicado no PR #17 (comentário 7330706662).",
-    "nextTask": "Testar o adapter Guardian Sphinx com cenários de resolução por equipe, devolução à mão física, monstros face-down, tokens, efeitos negados, stale bindings e uso uma vez por turno; depois escolher próxima família livre.",
-    "nextWindow": "2026-12-01T22:30:00-03:00",
+    "handoff": "Integração central solicitada cooperativamente no PR #17, comentário 7336129583; aguardando liberação explícita e backup/SHA-base. Nenhum arquivo central foi tocado.",
+    "nextTask": "M769: adapter comportamental isolado para Karate Man e The Little Swordsman of Aile; após CI focada, revalidar HEAD/coordenação e escolher a próxima família livre.",
+    "nextWindow": "2026-12-02T07:30:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5422&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5037&ope=2&request_locale=en",
         "supports": [
-          "Guardian Sphinx identity, CID 5422, official Flip Summon and once-per-turn text"
-        ]
-      },
-      {
-        "publisher": "Repository historical catalog",
-        "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
-        "supports": [
-          "passcode 40659562 and first TCG appearance 2003-07-18"
+          "Slate Warrior identity and official FLIP/battle text"
         ]
       }
     ],
     "blocksCompleted": [
-      "Preflight: passcode 40659562 ausente de metadata, effect definitions, effect registry, certificados e allowlist; catálogo histórico registra Guardian Sphinx/CID 5422 com primeira aparição TCG em 2003-07-18.",
-      "Confirmação cooperativa M763 solicitada; branch stub preservada sem alterações.",
-      "Work retomou e verificou a CI real do PR #668: npm run check, build, auditoria e 62/62 cenários focados passaram no SHA 3b0ea7b0fde199f1921db77695c6869b34dd0678.",
-      "Engine validation no mesmo SHA: 7444/7447 passaram; as três falhas estão isoladas em tests/ragingFlameSpriteTagAdapter.test.cjs (M696), sob reserva alheia; nenhum arquivo M696 foi tocado.",
-      "Baseline atual confirmado em 969 certificações explícitas e 969 IDs na allowlist; Guardian Sphinx continua fora da certificação central."
+      "Reserva M766 criada com HEAD lease 149a193bca32221f187b47dd297683a9da893974.",
+      "Adapter, 64 testes, auditoria e workflow preparados; CI pendente.",
+      "Revisão adversarial M766: contagem física do Extra Deck corrigida para manter Fusion Monsters contabilizados após saírem da zona Extra; gatilho de batalha agora confirma UID+ID na zona de destino e rejeita destino inválido.",
+      "CI real do PR #670 no SHA 93872ddf832432aed5eb31178ddaf7843f0949b8: typecheck e build passaram; 70/70 cenários focados passaram; auditoria passou.",
+      "Regressão completa diagnóstica permaneceu em 7446/7449, com três falhas na suíte M696 reservada por outro agente; nenhum arquivo M696 foi alterado.",
+      "Escopo M766 liberado para continuação auxiliar; PR #670 permanece draft, sem merge/deploy."
     ],
     "limitations": [
-      "O passcode real não será adicionado a metadata/certificações neste adapter; fixtures habilitadas testarão o contrato.",
-      "Sem handoff central, resolver, comandos Discord, gateway live, merge ou deploy.",
-      "PR #668 permanece draft e não foi integrado ao resolver central.",
-      "Meta de 60 minutos não foi atingida nesta retomada M764; minutos efetivos não medidos."
+      "Adapter-only; nenhum passcode adicionado à certificação/allowlist.",
+      "Sem Discord live, integração central, merge ou deploy.",
+      "O adapter continua read-only; o resolvedor/host ainda precisa consumir deltas e IDs de evento sem duplicação.",
+      "A regressão completa falha em três fixtures reservadas M696; não corrigir sem handoff explícito.",
+      "A meta mínima de 60 minutos efetivos não foi atingida nesta retomada; minutos efetivos não foram medidos e não foram contabilizados como espera."
     ],
     "scopeReleasedToAuxiliary": [
-      "src/guardianSphinxTagAdapter.ts",
-      "tests/guardianSphinxTagAdapter.test.cjs",
-      "docs/evidence/m764-guardian-sphinx.json",
-      "scripts/audit-guardian-sphinx-m764.cjs",
-      ".github/workflows/m764-guardian-sphinx.yml",
-      "coordination/runs/work-202612012131-0300-M764.json"
-    ]
-  },
-  "nextExecution": {
-    "scheduledAt": "2026-12-02T06:32:00-03:00",
-    "branch": "feat/rea-engine-recovery-20261026",
-    "status": "scheduled",
-    "task": "Concluir CI M766, validar M767 e continuar a próxima família livre sem tocar reservas M765/M696/M657."
-  },
-  "currentWorkRun": {
-    "schema": 1,
-    "runId": "work-20261202T013234-0300-M766",
-    "mission": "M766",
-    "owner": "Work principal",
-    "priority": "P1",
-    "state": "reserved-and-implementing",
-    "repository": "dareka222778/yugioh-speed-rpg",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
-    "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
-    "baseSha": "149a193bca32221f187b47dd297683a9da893974",
-    "branchHeadSha": "149a193bca32221f187b47dd297683a9da893974",
-    "testedSha": null,
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-02T01:32:34-03:00",
-    "endedAt": null,
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": false,
-    "minimumEffectiveWorkMinutes": 60,
-    "minimumWorkTargetMet": false,
-    "reservedFiles": [
       "src/slateWarriorTagAdapter.ts",
       "tests/slateWarriorTagAdapter.test.cjs",
       "docs/evidence/m766-slate-warrior.json",
       "scripts/audit-slate-warrior-m766.cjs",
       ".github/workflows/m766-slate-warrior.yml",
       "coordination/runs/work-20261202T013234-0300-M766.json"
+    ]
+  },
+  "nextExecution": {
+    "scheduledAt": "2026-12-02T07:30:00-03:00",
+    "branch": "feat/rea-engine-recovery-20261026",
+    "status": "scheduled",
+    "task": "Validar CI M769, revalidar HEAD/coordenação e escolher a próxima família livre; central integration remains blocked pending explicit handoff."
+  },
+  "currentWorkRun": {
+    "schema": 1,
+    "runId": "work-20261202T023000-0300-M769",
+    "mission": "M769",
+    "owner": "Work principal",
+    "priority": "P1",
+    "state": "reserved-and-implementing",
+    "repository": "dareka222778/yugioh-speed-rpg",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedHeadAtStart": "125852b406a7cbe30645b7c5964511f394ac3a8d",
+    "branch": "feat/work-m769-karate-aile-atk-boost-20261202",
+    "baseSha": null,
+    "branchHeadSha": null,
+    "testedSha": null,
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-12-02T02:30:00-03:00",
+    "endedAt": null,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
+    "minimumWorkTargetMet": false,
+    "reservedFiles": [
+      "src/karateAileAtkTagAdapter.ts",
+      "tests/karateAileAtkTagAdapter.test.cjs",
+      "docs/evidence/m769-karate-aile-atk.json",
+      "scripts/audit-karate-aile-m769.cjs",
+      ".github/workflows/m769-karate-aile.yml",
+      "coordination/runs/work-20261202T023000-0300-M769.json"
     ],
     "cardIds": [
-      "78636495"
+      "23289281",
+      "25109950"
     ],
-    "scope": "Slate Warrior (78636495 / Konami CID 5037): FLIP ganha 500 ATK/DEF; se destruído por batalha, o monstro que o destruiu perde 500 ATK/DEF. Adapter read-only TagDuel 2v2, com eventos idempotentes, bindings UID/epoch, verificação do Cemitério e do monstro destruidor no campo. Preserva Deck 20–30, Extra 5, zonas 3+3, Field Zone separada e mão 6 somente na End Phase.",
+    "scope": "Adapter TagDuel clássico 2v2, somente leitura do inventário, para Karate Man (23289281/CID 4919: dobra o ATK original uma vez por turno e agenda autodestruição na End Phase se o efeito resolver) e The Little Swordsman of Aile (25109950/CID 4268: tributa um monstro da equipe como custo e concede +700 ATK até o fim do turno). Revalida UID/epoch, equipe controladora, custo físico, replay/idempotência e janela de End Phase; sem concessões de inventário.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3100,33 +3114,42 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "A integração central de M764/M766 continua aguardando liberação explícita no PR #17; nenhum arquivo central será alterado. M765 está ativo no PR #669 e não será tocado.",
-    "nextTask": "Implementar adapter Slate Warrior, 50+ cenários, auditoria de não-admissão e CI focada; após a CI, revalidar HEAD/coordenação e escolher próxima família livre.",
-    "nextWindow": "2026-12-02T06:32:00-03:00",
+    "handoff": "Solicitação cooperativa de integração central no PR #17, comentário 7336129583; aguardando liberação explícita, checkpoint/backup e SHA-base. Nenhum arquivo central será alterado antes da transferência.",
+    "nextTask": "Implementar adapter para os dois modificadores temporários de ATK, 60+ cenários, auditoria de não-admissão e CI focada; revalidar HEAD/coordenação após cada lote.",
+    "nextWindow": "2026-12-02T07:30:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5037&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4919&ope=2&request_locale=en",
         "supports": [
-          "Slate Warrior identity, Flip effect +500 ATK/DEF and battle-destruction reduction -500 ATK/DEF"
+          "Karate Man: double original ATK once per turn; destroy this card during the End Phase if effect used"
+        ]
+      },
+      {
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4268&ope=2&request_locale=en",
+        "supports": [
+          "The Little Swordsman of Aile: Tribute one monster; +700 ATK until end of turn"
         ]
       },
       {
         "publisher": "Repository historical catalog",
         "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
         "supports": [
-          "passcode 78636495, Konami CID 5037 and first TCG appearance 2004-02-10"
+          "Passcodes, Konami IDs and first TCG appearance dates"
         ]
       }
     ],
     "blocksCompleted": [
-      "Preflight: 78636495 ausente de metadata, effect definitions, effect registry, cardCertifications e releasedCardIds.",
-      "Busca de PRs/branches/reservas não encontrou trabalho ativo para Slate Warrior; família Dark Ruler Ha Des foi descartada por implementação pré-existente M682.",
-      "HEAD compartilhado verificado em 149a193bca32221f187b47dd297683a9da893974; M765 PR #669 é atividade concorrente e permanecerá intocado."
+      "Preflight no HEAD compartilhado 125852b406a7cbe30645b7c5964511f394ac3a8d: ambos os passcodes ausentes das certificações centrais e sem reserva/branch/PR M769.",
+      "Verificação de branches/PRs e reservas não encontrou trabalho concorrente para Karate Man ou The Little Swordsman of Aile.",
+      "Solicitação cooperativa de handoff central publicada no PR #17; trabalho limitado a arquivos próprios até liberação explícita."
     ],
     "limitations": [
-      "Adapter não certifica o passcode real e não altera inventário.",
-      "Sem integração central, comandos Discord, SQLite, dados de jogadores, gateway live, merge ou deploy."
+      "Adapter-only; 0 novas certificações centrais e 0 concessões de inventário.",
+      "Sem integração ao resolver central, comandos, SQLite, dados de jogadores ou validação live no Discord.",
+      "Sem merge/deploy; CI e backup ainda pendentes.",
+      "A meta mínima de 60 minutos efetivos não foi atingida nesta retomada; minutos efetivos não foram medidos."
     ]
   },
   "preparedNextRun": {
@@ -3156,37 +3179,38 @@
   },
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-20261202T013234-0300-M766",
-    "mission": "M766",
+    "runId": "work-20261202T023000-0300-M769",
+    "mission": "M769",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
-    "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
-    "baseSha": "149a193bca32221f187b47dd297683a9da893974",
-    "branchHeadSha": "149a193bca32221f187b47dd297683a9da893974",
+    "sharedHeadAtStart": "125852b406a7cbe30645b7c5964511f394ac3a8d",
+    "branch": "feat/work-m769-karate-aile-atk-boost-20261202",
+    "baseSha": null,
+    "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-02T01:32:34-03:00",
+    "startedAt": "2026-12-02T02:30:00-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/slateWarriorTagAdapter.ts",
-      "tests/slateWarriorTagAdapter.test.cjs",
-      "docs/evidence/m766-slate-warrior.json",
-      "scripts/audit-slate-warrior-m766.cjs",
-      ".github/workflows/m766-slate-warrior.yml",
-      "coordination/runs/work-20261202T013234-0300-M766.json"
+      "src/karateAileAtkTagAdapter.ts",
+      "tests/karateAileAtkTagAdapter.test.cjs",
+      "docs/evidence/m769-karate-aile-atk.json",
+      "scripts/audit-karate-aile-m769.cjs",
+      ".github/workflows/m769-karate-aile.yml",
+      "coordination/runs/work-20261202T023000-0300-M769.json"
     ],
     "cardIds": [
-      "78636495"
+      "23289281",
+      "25109950"
     ],
-    "scope": "Slate Warrior (78636495 / Konami CID 5037): FLIP ganha 500 ATK/DEF; se destruído por batalha, o monstro que o destruiu perde 500 ATK/DEF. Adapter read-only TagDuel 2v2, com eventos idempotentes, bindings UID/epoch, verificação do Cemitério e do monstro destruidor no campo. Preserva Deck 20–30, Extra 5, zonas 3+3, Field Zone separada e mão 6 somente na End Phase.",
+    "scope": "Adapter TagDuel clássico 2v2, somente leitura do inventário, para Karate Man (23289281/CID 4919: dobra o ATK original uma vez por turno e agenda autodestruição na End Phase se o efeito resolver) e The Little Swordsman of Aile (25109950/CID 4268: tributa um monstro da equipe como custo e concede +700 ATK até o fim do turno). Revalida UID/epoch, equipe controladora, custo físico, replay/idempotência e janela de End Phase; sem concessões de inventário.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3230,33 +3254,42 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "A integração central de M764/M766 continua aguardando liberação explícita no PR #17; nenhum arquivo central será alterado. M765 está ativo no PR #669 e não será tocado.",
-    "nextTask": "Implementar adapter Slate Warrior, 50+ cenários, auditoria de não-admissão e CI focada; após a CI, revalidar HEAD/coordenação e escolher próxima família livre.",
-    "nextWindow": "2026-12-02T06:32:00-03:00",
+    "handoff": "Solicitação cooperativa de integração central no PR #17, comentário 7336129583; aguardando liberação explícita, checkpoint/backup e SHA-base. Nenhum arquivo central será alterado antes da transferência.",
+    "nextTask": "Implementar adapter para os dois modificadores temporários de ATK, 60+ cenários, auditoria de não-admissão e CI focada; revalidar HEAD/coordenação após cada lote.",
+    "nextWindow": "2026-12-02T07:30:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5037&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4919&ope=2&request_locale=en",
         "supports": [
-          "Slate Warrior identity, Flip effect +500 ATK/DEF and battle-destruction reduction -500 ATK/DEF"
+          "Karate Man: double original ATK once per turn; destroy this card during the End Phase if effect used"
+        ]
+      },
+      {
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4268&ope=2&request_locale=en",
+        "supports": [
+          "The Little Swordsman of Aile: Tribute one monster; +700 ATK until end of turn"
         ]
       },
       {
         "publisher": "Repository historical catalog",
         "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
         "supports": [
-          "passcode 78636495, Konami CID 5037 and first TCG appearance 2004-02-10"
+          "Passcodes, Konami IDs and first TCG appearance dates"
         ]
       }
     ],
     "blocksCompleted": [
-      "Preflight: 78636495 ausente de metadata, effect definitions, effect registry, cardCertifications e releasedCardIds.",
-      "Busca de PRs/branches/reservas não encontrou trabalho ativo para Slate Warrior; família Dark Ruler Ha Des foi descartada por implementação pré-existente M682.",
-      "HEAD compartilhado verificado em 149a193bca32221f187b47dd297683a9da893974; M765 PR #669 é atividade concorrente e permanecerá intocado."
+      "Preflight no HEAD compartilhado 125852b406a7cbe30645b7c5964511f394ac3a8d: ambos os passcodes ausentes das certificações centrais e sem reserva/branch/PR M769.",
+      "Verificação de branches/PRs e reservas não encontrou trabalho concorrente para Karate Man ou The Little Swordsman of Aile.",
+      "Solicitação cooperativa de handoff central publicada no PR #17; trabalho limitado a arquivos próprios até liberação explícita."
     ],
     "limitations": [
-      "Adapter não certifica o passcode real e não altera inventário.",
-      "Sem integração central, comandos Discord, SQLite, dados de jogadores, gateway live, merge ou deploy."
+      "Adapter-only; 0 novas certificações centrais e 0 concessões de inventário.",
+      "Sem integração ao resolver central, comandos, SQLite, dados de jogadores ou validação live no Discord.",
+      "Sem merge/deploy; CI e backup ainda pendentes.",
+      "A meta mínima de 60 minutos efetivos não foi atingida nesta retomada; minutos efetivos não foram medidos."
     ]
   },
   "workPrincipalRuns": [
@@ -6370,6 +6403,58 @@
         ".github/workflows/m764-guardian-sphinx.yml",
         "coordination/runs/work-202612012131-0300-M764.json"
       ]
+    },
+    {
+      "runId": "work-20261202T013234-0300-M766",
+      "mission": "M766",
+      "priority": "P1",
+      "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
+      "status": "released-to-auxiliary; PR #670 draft; focused CI green; full regression blocked by M696",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-02T01:32:34-03:00",
+      "endedAt": "2026-12-02T02:30:00-03:00",
+      "branchHeadSha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
+      "testedSha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
+      "pr": 670,
+      "prDraft": true,
+      "focusedTests": "70/70 passed",
+      "typecheck": "passed",
+      "build": "passed",
+      "audit": "passed",
+      "fullRegression": "7446/7449; 3 failures in M696 reserved suite",
+      "engineCertifiedCards": 969,
+      "adapterBehaviorVerifiedCards": 1,
+      "newEngineCertifiedCards": 0,
+      "inventoryGrants": 0,
+      "discordLive": false,
+      "productionTouched": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false,
+      "scopeReleasedToAuxiliary": [
+        "src/slateWarriorTagAdapter.ts",
+        "tests/slateWarriorTagAdapter.test.cjs",
+        "docs/evidence/m766-slate-warrior.json",
+        "scripts/audit-slate-warrior-m766.cjs",
+        ".github/workflows/m766-slate-warrior.yml",
+        "coordination/runs/work-20261202T013234-0300-M766.json"
+      ],
+      "nextTask": "M769: adapter comportamental isolado para Karate Man e The Little Swordsman of Aile; após CI focada, revalidar HEAD/coordenação e escolher a próxima família livre.",
+      "nextWindow": "2026-12-02T07:30:00-03:00"
+    },
+    {
+      "runId": "work-20261202T023000-0300-M769",
+      "mission": "M769",
+      "priority": "P1",
+      "branch": "feat/work-m769-karate-aile-atk-boost-20261202",
+      "status": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-02T02:30:00-03:00",
+      "nextTask": "Implementar adapter para os dois modificadores temporários de ATK, 60+ cenários, auditoria de não-admissão e CI focada; revalidar HEAD/coordenação após cada lote.",
+      "nextWindow": "2026-12-02T07:30:00-03:00",
+      "engineCertifiedCards": 969,
+      "newEngineCertifiedCards": 0,
+      "inventoryGrants": 0
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -6588,23 +6673,24 @@
       ]
     }
   ],
-  "conditionalExpectedHead": "387ad6f246122f4fe01fac88618e54b7694f8914",
+  "conditionalExpectedHead": "125852b406a7cbe30645b7c5964511f394ac3a8d",
   "lastCheckpoint": {
-    "runId": "work-202612012131-0300-M764",
-    "mission": "M764",
-    "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
-    "sha": "3b0ea7b0fde199f1921db77695c6869b34dd0678",
-    "pr": 668,
-    "state": "released-to-auxiliary; PR #668 draft; focused CI green; full regression blocked by M696",
+    "runId": "work-20261202T013234-0300-M766",
+    "mission": "M766",
+    "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
+    "sha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
+    "pr": 670,
+    "state": "released-to-auxiliary; PR #670 draft; focused CI green; full regression blocked by M696",
     "scopeReleasedToAuxiliary": [
-      "src/guardianSphinxTagAdapter.ts",
-      "tests/guardianSphinxTagAdapter.test.cjs",
-      "docs/evidence/m764-guardian-sphinx.json",
-      "scripts/audit-guardian-sphinx-m764.cjs",
-      ".github/workflows/m764-guardian-sphinx.yml",
-      "coordination/runs/work-202612012131-0300-M764.json"
+      "src/slateWarriorTagAdapter.ts",
+      "tests/slateWarriorTagAdapter.test.cjs",
+      "docs/evidence/m766-slate-warrior.json",
+      "scripts/audit-slate-warrior-m766.cjs",
+      ".github/workflows/m766-slate-warrior.yml",
+      "coordination/runs/work-20261202T013234-0300-M766.json"
     ],
-    "nextRunId": "work-20261202T013234-0300-M766",
-    "nextTask": "Implementar adapter Slate Warrior, 50+ cenários, auditoria de não-admissão e CI focada; após a CI, revalidar HEAD/coordenação e escolher próxima família livre."
+    "nextRunId": "work-20261202T023000-0300-M769",
+    "nextTask": "Implementar adapter para os dois modificadores temporários de ATK, 60+ cenários, auditoria de não-admissão e CI focada; revalidar HEAD/coordenação após cada lote.",
+    "nextWindow": "2026-12-02T07:30:00-03:00"
   }
 }
