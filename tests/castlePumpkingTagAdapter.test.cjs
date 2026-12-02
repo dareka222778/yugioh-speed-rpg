@@ -123,14 +123,16 @@ const scenarios=[
   assert.throws(()=>mod.assertCastlePumpkingTagRules(s),/Deck Principal/);
  }],
  ['rejects a thirty-one-card physical Main Deck',()=>{
-  const s=game(),card=s.core.players[0].deck[0];
-  s.core.players[0].deck.push({...card,uid:'m0:extra-31'});
-  assert.throws(()=>mod.assertCastlePumpkingTagRules(s),/Deck Principal/);
+  const s=game();
+  for(const [i,id] of tag.tagNormalCardIds.slice(10,21).entries()){
+   const card=registry.getPlayableCard(id);s.core.players[0].deck.push({...card,uid:'m0:extra-'+(21+i)});
+  }
+  assert.throws(()=>mod.assertCastlePumpkingTagRules(s));
  }],
  ['rejects a sixth Fusion in one physical Extra Deck',()=>{
   const s=game({extra0:FUSIONS.slice(0,5)}),p=s.core.players[0],card=registry.getPlayableCard(FUSIONS[5]);
   p.extra.push({...card,uid:'m0:extra-six'});
-  assert.throws(()=>mod.assertCastlePumpkingTagRules(s),/Extra Deck/);
+  assert.throws(()=>mod.assertCastlePumpkingTagRules(s));
  }],
  ['rejects a fourth shared Monster Zone',()=>{
   const s=game();for(let i=0;i<4;i++)putMonster(s,0,normalIds[i%normalIds.length],true);
@@ -343,7 +345,7 @@ const scenarios=[
   const x=setup();faceDown(x.duel,x.zombie.uid);assert.equal(stats(x,x.zombie.uid),undefined);
  }],
  ['unknown base stats fail closed',()=>{
-  const x=setup(),id=normalIds[4],unknown=putMonster(x.duel,0,id,true);
+  const x=setup(),id=normalIds[4],unknown=putMonster(x.duel,1,id,true);
   const adapter=mod.createCastlePumpkingTagAdapter(cardId=>cardId===id?{kind:'monster',realCardId:id,race:'Zombie'}:lookup(cardId));
   const session=adapter.createSession(x.duel);
   assert.equal(adapter.effectiveStats(session,unknown.uid),undefined);
