@@ -191,6 +191,10 @@ function addBonus(session:CastlePumpkingSession,eventId:string,sourceUid:string,
 export function synchronizeCastlePumpkingField(session:CastlePumpkingSession):{resetPumpkingUids:string[]}{
  assertSession(session);
  const castlesPresent=faceUpCastles(session).length>0,resetPumpkingUids:string[]=[];
+ for(const activation of Object.values(session.castleActivations)){
+  const source=findMonster(session.duel,activation.sourceUid);
+  if(!source||!targetBindingValid(session.duel.core,activation.sourceBinding)||!source.monster.faceUp)activation.active=false;
+ }
  for(const [uid,state] of Object.entries(session.pumpkingStates)){
   const source=findMonster(session.duel,uid);
   if(!source||!targetBindingValid(session.duel.core,state.sourceBinding)){
@@ -221,15 +225,17 @@ export function createCastlePumpkingTagAdapter(lookup:CastlePumpkingLookup=defau
  function onCastleFlipResolved(session:CastlePumpkingSession,eventId:string,sourceUid:string,options:{effectNegated?:boolean}={}):FlipReceipt{
   assertSession(session);assertId(eventId,'ID do evento FLIP');assertId(sourceUid,'UID da fonte');
   if(options.effectNegated!==undefined&&typeof options.effectNegated!=='boolean')throw new Error('Estado de negação inválido.');
-  const source=findMonster(session.duel,sourceUid);
-  if(!source||!source.monster.faceUp||!isCastle(infoFor(session,source.monster.id)))throw new Error('O evento FLIP exige Castle of Dark Illusions face-up no campo.');
-  const binding=sourceBinding(session.duel,sourceUid),turn=session.duel.core.turn,effectNegated=options.effectNegated===true;
-  const fingerprint=JSON.stringify([sourceUid,binding.epoch,turn,effectNegated]);
-  const previous=session.flipReceipts[eventId];
+  const effectNegated=options.effectNegated===true,previous=session.flipReceipts[eventId];
   if(previous){
-   if(!sameFingerprint(previous.fingerprint,fingerprint))throw new Error('ID de FLIP reutilizado com fatos diferentes.');
+   if(previous.receipt.sourceUid!==sourceUid||(previous.receipt.status==='effect-negated')!==effectNegated){
+    throw new Error('ID de FLIP reutilizado com fatos diferentes.');
+   }
    return {...clone(previous.receipt),replayed:true};
   }
+  const source=findMonster(session.duel,sourceUid);
+  if(!source||!source.monster.faceUp||!isCastle(infoFor(session,source.monster.id)))throw new Error('O evento FLIP exige Castle of Dark Illusions face-up no campo.');
+  const binding=sourceBinding(session.duel,sourceUid),turn=session.duel.core.turn;
+  const fingerprint=JSON.stringify([sourceUid,binding.epoch,turn,effectNegated]);
   const targetUids:string[]=[];
   if(!effectNegated){
    for(const target of faceUpZombies(session)){
@@ -248,9 +254,6 @@ export function createCastlePumpkingTagAdapter(lookup:CastlePumpkingLookup=defau
   phase:'standby';effectNegatedUids?:readonly string[]
  } ):CastlePumpkingStandbyReceipt{
   assertSession(session);assertId(eventId,'ID de Standby');
-  if(!Number.isSafeInteger(turn)||turn<1||turn!==session.duel.core.turn||!isTeam(team)||session.duel.core.current!==team){
-   throw new Error('Standby deve pertencer ao turno e à equipe ativos.');
-  }
   if(!options||options.phase!=='standby')throw new Error('O host deve confirmar explicitamente a janela Standby.');
   const negatedUids=options.effectNegatedUids??[];
   if(!Array.isArray(negatedUids)||negatedUids.some(uid=>typeof uid!=='string'||!uid.trim())||new Set(negatedUids).size!==negatedUids.length){
@@ -261,6 +264,9 @@ export function createCastlePumpkingTagAdapter(lookup:CastlePumpkingLookup=defau
   if(previous){
    if(!sameFingerprint(previous.fingerprint,fingerprint))throw new Error('ID de Standby reutilizado com fatos diferentes.');
    return {...clone(previous.receipt),replayed:true};
+  }
+  if(!Number.isSafeInteger(turn)||turn<1||turn!==session.duel.core.turn||!isTeam(team)||session.duel.core.current!==team){
+   throw new Error('Standby deve pertencer ao turno e à equipe ativos.');
   }
   const windowKey=turn+':'+team,used=session.standbyWindows[windowKey];
   if(used&&used!==eventId)throw new Error('A Standby Phase desta equipe/turno já foi processada.');
