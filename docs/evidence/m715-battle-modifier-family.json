@@ -1,0 +1,128 @@
+{
+  "format": 1,
+  "mission": "M715",
+  "runId": "work-20261128T225631-0300-M715",
+  "branch": "feat/work-m715-battle-modifier-family-20261128",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "scope": "Adapter TagDuel clássico 2v2 para três efeitos de batalha independentes, sem integração ao resolver.",
+  "historicalCutoff": "2004-09-30",
+  "cards": [
+    {
+      "id": "01525329",
+      "konamiCid": 5324,
+      "name": "The Hunter with 7 Weapons",
+      "firstTCGRelease": "2003-06-06",
+      "firstOCGRelease": "2001-09-20",
+      "historicallyEligible": true,
+      "officialText": "When this card is Normal Summoned, declare 1 Type of monster. When battling that Type of monster, increase the ATK of this card by 1000 points during Damage Calculation.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5324&ope=2&request_locale=en",
+      "adapterBehavior": "Normal Summon declaration bound to UID/epoch; +1000 ATK only during Damage Calculation against a face-up monster of the declared race.",
+      "admitted": false,
+      "certified": false,
+      "behaviorVerified": true
+    },
+    {
+      "id": "94004268",
+      "konamiCid": 5284,
+      "name": "Amazoness Swords Woman",
+      "firstTCGRelease": "2003-10-10",
+      "firstOCGRelease": "2002-09-19",
+      "historicallyEligible": true,
+      "officialText": "Your opponent takes any battle damage you would have taken from battles involving this card instead.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5284&ope=2&request_locale=en",
+      "adapterBehavior": "Redirects only positive battle damage that the controller's team would take from a battle involving the face-up, non-negated instance.",
+      "admitted": false,
+      "certified": false,
+      "behaviorVerified": true
+    },
+    {
+      "id": "30860696",
+      "konamiCid": 5067,
+      "name": "Rocket Warrior",
+      "firstTCGRelease": "2005-09-05",
+      "firstOCGRelease": "2000-12-21",
+      "historicallyEligible": true,
+      "historicalBasis": "OCG first release before cutoff; TCG first release is after cutoff.",
+      "officialText": "During your Battle Phase, this card cannot be destroyed by battle, also you take no damage from battles involving this card. If this card attacks a monster, after damage calculation: That attack target loses 500 ATK until the end of this turn.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5067&ope=2&request_locale=en",
+      "ocgOfficialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5067&ope=2&request_locale=ja",
+      "adapterBehavior": "Own Battle Phase battle protection and controller battle-damage prevention; after its attack, the still-face-up target receives a -500 ATK plan until End Phase.",
+      "admitted": false,
+      "certified": false,
+      "behaviorVerified": true
+    }
+  ],
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 3,
+    "newEngineCertifiedCards": 0,
+    "inventoryGranted": 0
+  },
+  "behaviorTests": {
+    "suite": "tests/battleModifierTagAdapter.test.cjs",
+    "authoredCases": 43,
+    "passedCases": 43,
+    "failedCases": 0,
+    "workflowRun": 46215019078,
+    "verifiedCards": 3
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "handLimit": 6,
+    "handCheck": "End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "extraDeckMax": 5
+  },
+  "invariants": {
+    "preservePhysicalUid": true,
+    "preserveOwnerSeat": true,
+    "preserveHands": true,
+    "preserveDecks": true,
+    "preserveLP": true,
+    "preservePublicState": true,
+    "noInventoryGrant": true,
+    "noRandomness": true
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "releasedCardIdsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "verification": {
+    "status": "verified",
+    "typecheck": "passed",
+    "build": "passed",
+    "focusedTests": "43/43 passed",
+    "audit": "passed",
+    "workflowRun": 46215019078,
+    "fullRegression": "not run"
+  },
+  "limitations": [
+    "O resolver central ainda precisa emitir o evento de declaração do Hunter no Normal Summon.",
+    "O resolver central ainda precisa aplicar o plano de +1000 ATK durante Damage Calculation.",
+    "O roteamento de dano de Amazoness e a proteção/diminuição de ATK de Rocket Warrior ainda não foram conectados ao cálculo central de batalha.",
+    "As três cartas continuam fora do catálogo jogável e sem certificação engine-v9.",
+    "Discord live, SQLite e produção não foram acessados."
+  ],
+  "blockers": [
+    "Handoff central solicitado no PR #17 (comentário 7249196569), ainda sem liberação explícita.",
+    "A regressão ampla do HEAD compartilhado possui três falhas reservadas por M696; M696 não será alterado."
+  ]
+}
