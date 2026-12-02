@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "mission": "M740",
+  "title": "Cipher Soldier / Kinetic Soldier — mandatory Damage Calculation Trigger",
+  "card": {
+    "id": "79853073",
+    "konamiId": 5034,
+    "name": "Cipher Soldier",
+    "historicalName": "Kinetic Soldier",
+    "attribute": "EARTH",
+    "race": "Machine",
+    "level": 3,
+    "atk": 1350,
+    "def": 1800,
+    "firstTcgRelease": "2004-02-10",
+    "effect": "If this card battles a Warrior-Type monster, during damage calculation: This card gains 2000 ATK and DEF during that damage calculation only.",
+    "officialCardUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5034&ope=2&request_locale=en",
+    "officialFaqUrl": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?cid=5034&ope=4&request_locale=ja"
+  },
+  "ruling": {
+    "type": "mandatory-trigger-effect",
+    "timing": "damage-calculation",
+    "targeting": false,
+    "attacksWarrior": true,
+    "defendsAgainstWarrior": true,
+    "bonus": {
+      "atk": 2000,
+      "def": 2000
+    },
+    "duration": "this damage calculation only",
+    "faqDate": "2020-04-01"
+  },
+  "scenarioCount": 28,
+  "rules": {
+    "mainDeck": "20–30 por assento físico",
+    "hand": "limite 6; descarte somente na End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "extraDeckMax": 5,
+    "fieldZoneIndependent": true,
+    "tagDuel": "2v2 com quatro proprietários físicos"
+  },
+  "integrity": {
+    "battleParticipantsBoundByUidAndEpoch": true,
+    "controllerSeatValidated": true,
+    "physicalOwnerPreserved": true,
+    "privateHandsPreserved": true,
+    "inventoryGrants": 0,
+    "permanentStatMutation": false,
+    "randomness": false
+  },
+  "certification": {
+    "status": "adapter-behavior-pending-ci",
+    "engineCertifiedCardsBefore": 969,
+    "newEngineCertifications": 0,
+    "enabledRegistryChanged": false,
+    "releaseAllowlistChanged": false
+  },
+  "integration": {
+    "status": "isolated-adapter-only",
+    "duelEngineCurrentChanged": false,
+    "monsterEffectsChanged": false,
+    "cardMetadataChanged": false,
+    "cardCertificationsChanged": false,
+    "effectRegistryChanged": false,
+    "commandsChanged": false,
+    "sqliteChanged": false,
+    "playerDataChanged": false,
+    "discordLiveValidation": false
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "O host precisa chamar prepareCipherSoldierDamageCalculation quando pending.kind=attack, stage=calculation, damageStep=true e a cadeia do Damage Calculation abre.",
+    "Depois da resolução do Trigger Effect, o host deve aplicar os dois bônus ao cálculo de combate somente; nunca gravá-los em Monster.atkBoost/defBoost.",
+    "A integração ao resolver central e o registro/certificação da carta aguardam handoff explícito dos arquivos centrais no PR #17.",
+    "O adapter não executa sozinho o cálculo de batalha nem substitui a política central de negação; o host fornece o evento de batalha e o resultado da cadeia.",
+    "Não houve validação live no gateway Discord, merge ou deploy."
+  ]
+}

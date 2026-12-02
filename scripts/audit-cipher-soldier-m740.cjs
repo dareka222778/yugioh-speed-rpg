@@ -1,0 +1,32 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {getEnabledCardIds,getPlayableCard}=require('../dist/effectRegistry');
+const evidence=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/evidence/m740-cipher-soldier.json'),'utf8'));
+const results=JSON.parse(fs.readFileSync(path.join(__dirname,'../artifacts/m740-cipher-soldier-results.json'),'utf8'));
+assert.equal(evidence.mission,'M740');
+assert.equal(results.mission,'M740');
+assert.equal(results.scenarioCount,evidence.scenarioCount);
+assert.equal(results.completed,results.scenarioCount);
+assert.equal(results.failed,0);
+assert.ok(results.scenarioCount>=25);
+assert.ok(results.inventoryConservationChecks>=4);
+assert.equal(results.noInventoryGrants,true);
+assert.equal(results.physicalInventoryConserved,true);
+assert.equal(results.privateHandsPreserved,true);
+assert.equal(results.engineCertifications,0);
+assert.equal(results.certification,'not-certified');
+assert.equal(results.integration,'isolated-adapter-only');
+assert.equal(getPlayableCard('79853073'),undefined);
+assert.equal(getEnabledCardIds().includes('79853073'),false);
+const source=fs.readFileSync(path.join(__dirname,'../src/cipherSoldierDamageCalculationTagAdapter.ts'),'utf8');
+assert.equal(source.includes('Math.random'),false);
+assert.ok(source.includes("timing:'damage-calculation'"));
+assert.ok(source.includes('targetBindingValid'));
+assert.ok(source.includes('atkBonus:2000,defBonus:2000'));
+assert.ok(source.includes("duration:'damage-calculation-only'"));
+assert.ok(source.includes('mandatory:true,targeting:false'));
+console.log(JSON.stringify({mission:'M740',scenarioCount:results.scenarioCount,completed:results.completed,
+ inventoryConservationChecks:results.inventoryConservationChecks,engineCertifiedCards:969,
+ newEngineCertifications:0,adapterBehaviorVerifiedCards:1,inventoryGrants:0},null,2));
