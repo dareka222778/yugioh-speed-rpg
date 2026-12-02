@@ -464,5 +464,18 @@ const scenarios=[
    hands:x.duel.core.players.map(p=>p.hand.length),decks:x.duel.core.players.map(p=>p.deck.length),
    extras:x.duel.core.players.map(p=>p.extra.length)},before);
  }]
-];
-for(const [name,run] of scenarios)test(name,run);
+ ['FLIP replay remains idempotent after Castle leaves the field',()=>{
+  const x=setup();flip(x,'flip-replay-after-leave');moveToGrave(x.duel,x.castle.uid);
+  const replay=flip(x,'flip-replay-after-leave');assert.equal(replay.replayed,true);
+ }],
+ ['Standby replay remains idempotent after the active team and turn advance',()=>{
+  const x=setup();standby(x,0,3,'standby-replay-after-turn');standby(x,1,4,'other-team-turn');
+  const replay=x.adapter.onStandbyPhase(x.session,'standby-replay-after-turn',3,0,{phase:'standby'});
+  assert.equal(replay.replayed,true);
+ }],
+ ['field synchronization permanently stops a Castle schedule when it turns face-down',()=>{
+  const x=setup();flip(x);faceDown(x.duel,x.castle.uid);x.adapter.synchronizeField(x.session);
+  faceUp(x.duel,x.castle.uid);const receipt=standby(x,0,3);
+  assert.equal(receipt.castleBoosts.length,0);
+ }]
+];\nfor(const [name,run] of scenarios)test(name,run);
