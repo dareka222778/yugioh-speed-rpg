@@ -306,7 +306,7 @@ export function createDefensiveImmunityTagAdapter(lookup:DefensiveImmunityLookup
     const target=findMonster(duel,plan.targetUid!);
     if(!target||target.monster.faceUp!==(plan.payload.targetFaceUp===true))return fail('A carta mudou de posição desde a avaliação.');
     const info=infoFor(session,target.monster.id);
-    if(info?.effect!==plan.payload.effect)return fail('A identidade da carta alvo mudou.');
+    if(!info||info.effect!==plan.payload.effect)return fail('A identidade da carta alvo mudou.');
     const sourceKind=plan.payload.sourceKind as EffectSourceKind,operation=plan.payload.operation as EffectOperation;
     const targetsSource=plan.payload.targetsSource===true,negated=plan.payload.targetEffectNegated===true;
     const active=target.monster.faceUp&&!negated;
