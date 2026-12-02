@@ -4,13 +4,13 @@
   "mission": "M769",
   "owner": "Work principal",
   "priority": "P1",
-  "state": "reserved-and-implementing",
+  "state": "implementation committed; focused CI pending",
   "repository": "dareka222778/yugioh-speed-rpg",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedHeadAtStart": "125852b406a7cbe30645b7c5964511f394ac3a8d",
   "branch": "feat/work-m769-karate-aile-atk-boost-20261202",
   "baseSha": "8724841614768a4c2f062c6b48d40689c734913f",
-  "branchHeadSha": null,
+  "branchHeadSha": "ad8296e741c1b8ce193fc481dd354892a2a2a937",
   "testedSha": null,
   "conditionalHeadUpdate": true,
   "startedAt": "2026-12-02T02:30:00-03:00",
@@ -47,13 +47,13 @@
     "releasedAllowlistIds": 969,
     "newEngineCertifiedCards": 0,
     "adapterBehaviorVerifiedCards": 0,
-    "adapterBehaviorScenarios": 0,
+    "adapterBehaviorScenarios": 91,
     "inventoryGrants": 0
   },
   "tests": {
     "typecheck": "pending",
     "build": "pending",
-    "focused": "pending",
+    "focused": "pending (91 scenarios prepared)",
     "audit": "pending",
     "fullRegression": "not-run",
     "discordLive": false
@@ -104,7 +104,10 @@
   "blocksCompleted": [
     "Preflight no HEAD compartilhado 125852b406a7cbe30645b7c5964511f394ac3a8d: ambos os passcodes ausentes das certificações centrais e sem reserva/branch/PR M769.",
     "Verificação de branches/PRs e reservas não encontrou trabalho concorrente para Karate Man ou The Little Swordsman of Aile.",
-    "Solicitação cooperativa de handoff central publicada no PR #17; trabalho limitado a arquivos próprios até liberação explícita."
+    "Solicitação cooperativa de handoff central publicada no PR #17; trabalho limitado a arquivos próprios até liberação explícita.",
+    "Adapter próprio implementado para Karate Man e The Little Swordsman of Aile; não altera resolver, catálogo, certificações, allowlist ou comandos.",
+    "91 cenários comportamentais escritos para custos, ATK temporário, idempotência, End Phase, ownership e invariantes 2v2.",
+    "Auditoria de não-admissão e workflow focado M769 adicionados; CI ainda pendente."
   ],
   "limitations": [
     "Adapter-only; 0 novas certificações centrais e 0 concessões de inventário.",
