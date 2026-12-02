@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "runId": "work-202612011637-0300-M759",
+  "mission": "M759",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "completed-focused-adapter; released to auxiliary; PR draft; rebased onto latest shared HEAD",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "e3d5d19f56ee2e5f2553837c647125d8c83939ee",
+  "branch": "feat/work-m759-temporary-attack-locks-20261201",
+  "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "branchHeadSha": "3805efc10ae358b4e4aafa4f4fb6a675dad74fe3",
+  "testedSha": "e8492d8b003c91dcf9d60e336730504592160928",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T16:37:00-03:00",
+  "endedAt": "2026-12-01T16:48:10-03:00",
+  "effectiveWorkMinutes": 8,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/turnCountAttackLockTagAdapter.ts",
+    "tests/turnCountAttackLockTagAdapter.test.cjs",
+    "docs/evidence/m759-temporary-attack-locks.json",
+    "scripts/audit-temporary-attack-locks-m759.cjs",
+    ".github/workflows/m759-temporary-attack-locks.yml",
+    "coordination/runs/work-202612011637-0300-M759.json"
+  ],
+  "cardIds": [
+    "72302403",
+    "58775978"
+  ],
+  "scope": "Adapters isolados TagDuel 2v2 para Swords of Revealing Light e Nightmare's Steelcage; bloqueio de ataques por duração de turnos adversários, revelação condicional Swords, expiração na End Phase, múltiplas fontes, remoção/negação e preservação de inventário/privacidade.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "20/20 passed on e8492d8; repeated on PR head 6cf0aed",
+    "audit": "passed on e8492d8; 959 explicit certificates, 969 allowlist IDs, no admission, zero grants",
+    "fullRegression": "failed in 3 unrelated M696 Raging Flame Sprite tests (7402/7405 passed)",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "continuousEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": {
+    "number": 664,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/664",
+    "draft": true,
+    "merged": false
+  },
+  "handoff": "Integração central aguardando handoff explícito no PR #17; nenhum arquivo central será alterado.",
+  "nextTask": "M760: adapter isolado de defesa de declaração de ataque para Threatening Roar (36361633) e Scrap-Iron Scarecrow (98427577); monitorar PR #664 em branch auxiliar.",
+  "nextWindow": "2026-12-01T17:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4354&ope=2&request_locale=en",
+      "supports": [
+        "Swords of Revealing Light identity",
+        "CID 4354",
+        "official card text",
+        "Normal Spell classification"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5120&ope=2&request_locale=en",
+      "supports": [
+        "Nightmare's Steelcage identity",
+        "CID 5120",
+        "official card text",
+        "Normal Spell classification"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Card Guide",
+      "url": "https://www.yugiohcardguide.com/single/swords-of-revealing-light.html",
+      "supports": [
+        "passcode 72302403"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Card Guide",
+      "url": "https://www.yugiohcardguide.com/single/nightmares-steelcage.html",
+      "supports": [
+        "passcode 58775978"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: passcodes 72302403 e 58775978 ausentes de metadata/certificações e sem reservas ativas; fontes oficiais CID 4354 e 5120 verificadas.",
+    "No SHA e8492d8: npm run check e build passaram; os 20 cenários focados passaram e a auditoria confirmou 959 certificados explícitos, 969 IDs de allowlist, duas cartas não admitidas e zero concessões.",
+    "CI focada no SHA e8492d8: npm run check e build passaram; 20/20 cenários passaram; audit passou com 959 certificados explícitos, 969 IDs de allowlist, 2 passcodes não admitidos e zero concessões.",
+    "PR #664 aberto como draft, head 6cf0aed; nenhum merge/deploy executado.",
+    "Regressão integral: 7402/7405 passaram; as três falhas são exclusivamente tests/ragingFlameSpriteTagAdapter.test.cjs (M696), fora da reserva M759."
+  ],
+  "limitations": [
+    "Os passcodes reais continuam fora do catálogo; fixtures Spell já habilitadas validam o contrato do adapter, não certificam as cartas no motor.",
+    "O host precisa fornecer activationTurns/activationTeams e chamar atEndPhase; esses eventos não são persistidos pelo adapter nem pelo core atual.",
+    "A negação por Spell Canceller ou outro efeito precisa ser fornecida em negatedSourceUids até o handoff central.",
+    "Sem integração ao resolver, comandos Discord, validação live, merge, deploy ou backup de produção.",
+    "Este bloco consumiu aproximadamente 8 minutos efetivos estimados; meta de 60 minutos não atingida. A espera de CI não foi contada.",
+    "O PR #664 continua draft; sua regressão integral ainda pode falhar por M696, sem alterar o escopo M696."
+  ],
+  "scopeReleasedToAuxiliary": [
+    "src/turnCountAttackLockTagAdapter.ts",
+    "tests/turnCountAttackLockTagAdapter.test.cjs",
+    "docs/evidence/m759-temporary-attack-locks.json",
+    "scripts/audit-temporary-attack-locks-m759.cjs",
+    ".github/workflows/m759-temporary-attack-locks.yml",
+    "coordination/runs/work-202612011637-0300-M759.json"
+  ],
+  "rebaseBaseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33"
+}

@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "mission": "M759",
+  "runId": "work-202612011637-0300-M759",
+  "priority": "P1",
+  "branch": "feat/work-m759-temporary-attack-locks-20261201",
+  "baseBranch": "feat/rea-engine-recovery-20261026",
+  "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "cards": [
+    {
+      "id": "72302403",
+      "name": "Swords of Revealing Light",
+      "konamiCid": 4354,
+      "type": "Normal Spell",
+      "officialEffect": "After activation, it remains on the field until the End Phase of the opponent's 3rd turn. If the opponent controls a face-down monster when activated, flip all monsters they control face-up. While face-up, the opponent's monsters cannot declare attacks.",
+      "admitted": false,
+      "certified": false,
+      "distributionAuthorized": false
+    },
+    {
+      "id": "58775978",
+      "name": "Nightmare's Steelcage",
+      "konamiCid": 5120,
+      "type": "Normal Spell",
+      "officialEffect": "Remains on the field for 2 of the opponent's turns; while face-up, no monsters can attack.",
+      "admitted": false,
+      "certified": false,
+      "distributionAuthorized": false
+    }
+  ],
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4354&ope=2&request_locale=en",
+      "supports": [
+        "Swords of Revealing Light identity",
+        "CID 4354",
+        "official card text",
+        "Normal Spell classification"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5120&ope=2&request_locale=en",
+      "supports": [
+        "Nightmare's Steelcage identity",
+        "CID 5120",
+        "official card text",
+        "Normal Spell classification"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Card Guide",
+      "url": "https://www.yugiohcardguide.com/single/swords-of-revealing-light.html",
+      "supports": [
+        "passcode 72302403"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Card Guide",
+      "url": "https://www.yugiohcardguide.com/single/nightmares-steelcage.html",
+      "supports": [
+        "passcode 58775978"
+      ]
+    }
+  ],
+  "behavior": [
+    "Swords blocks attacks only by monsters of the opponent team that faced the activation; the controller team's monsters remain eligible.",
+    "On Swords activation, if at least one opponent monster is face-down, all opponent monster UIDs are returned for reveal; the adapter exposes no hidden card identities and does not perform the flip.",
+    "Swords duration counts three opponent team turns, not three global turns or partner-seat rotations; destruction is signalled at the third opponent End Phase.",
+    "Nightmare's Steelcage blocks every monster on both teams and expires at the second opponent End Phase.",
+    "Sources must be face-up and resolved; removed, face-down, unresolved, or explicitly negated sources do not apply.",
+    "Multiple copies are tracked independently; one removed/expired copy does not suppress another active copy.",
+    "The adapter is read-only, preserves UIDs and private hands, and does not auto-discard a hand above six before End Phase.",
+    "Owner rules: Main Deck 20–30 per physical seat, Extra Deck at most five, 3 Monster Zones + 3 Spell/Trap Zones, separate Field Zone, hand limit six at End Phase."
+  ],
+  "scenarioCount": 20,
+  "verification": {
+    "focusedScenarios": 20,
+    "focusedTestResult": "20/20 passed on e8492d8 and PR head 6cf0aed",
+    "typecheck": "passed",
+    "build": "passed",
+    "fullRegression": "7402/7405 passed; three failures only in M696 Raging Flame Sprite tests",
+    "audit": "passed on e8492d8",
+    "testedSha": "e8492d8b003c91dcf9d60e336730504592160928",
+    "adapterBehaviorVerifiedCards": 0,
+    "behaviorCertifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "automaticCertifications": 0,
+    "inventoryGranted": 0,
+    "liveDiscordValidation": false
+  },
+  "catalogAtStart": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "target": 1000,
+    "remaining": 41,
+    "newCertifications": 0
+  },
+  "scope": {
+    "newFilesOnly": true,
+    "catalogRegistration": false,
+    "certificateAdded": false,
+    "releaseAllowlistChanged": false,
+    "automaticCertification": false,
+    "resolverIntegration": false,
+    "discordIntegration": false,
+    "persistentPlayerDataChanged": false,
+    "inventoryGranted": 0,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false,
+    "liveDiscordValidation": false
+  },
+  "limitations": [
+    "Os passcodes reais continuam fora do catálogo; fixtures Spell já habilitadas validam o contrato do adapter, não certificam as cartas no motor.",
+    "O host precisa fornecer activationTurns/activationTeams e chamar atEndPhase; esses eventos não são persistidos pelo adapter nem pelo core atual.",
+    "A negação por Spell Canceller ou outro efeito precisa ser fornecida em negatedSourceUids até o handoff central.",
+    "Sem integração ao resolver, comandos Discord, validação live, merge, deploy ou backup de produção."
+  ],
+  "pr": {
+    "number": 664,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/664",
+    "draft": true,
+    "merged": false
+  }
+}
