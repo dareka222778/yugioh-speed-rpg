@@ -1,0 +1,31 @@
+name: M718 Amazoness Chain Master private hand transfer
+on:
+  push:
+    branches:
+      - feat/work-m718-amazoness-chain-master-private-hand-20261129
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - src/amazonessChainMasterTagAdapter.ts
+      - tests/amazonessChainMasterTagAdapter.test.cjs
+      - docs/evidence/m718-amazoness-chain-master.json
+      - scripts/audit-amazoness-chain-master-m718.cjs
+      - .github/workflows/m718-amazoness-chain-master.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/amazonessChainMasterTagAdapter.test.cjs
+      - run: node scripts/audit-amazoness-chain-master-m718.cjs
