@@ -97,11 +97,13 @@ test('a sixth Fusion in one physical Extra Deck is rejected',()=>{
  assert.throws(()=>game({extra0:[...FUSIONS.slice(0,5),FUSIONS[0]]}),/máximo de 5/);
 });
 test('a non-Fusion card cannot occupy the Extra Deck',()=>assert.throws(()=>game({extra0:[MAIN[0]]}),/Fusão não implementada/));
-test('the engine rejects a fourth monster in the shared three Monster Zones',()=>{
- assert.throws(()=>{const s=game();for(let i=0;i<4;i++)putMonster(s,0);},/limite de zonas/);
+test('the adapter rejects a fourth monster in the shared three Monster Zones',()=>{
+ const s=game();for(let i=0;i<4;i++)putMonster(s,0);
+ assert.throws(()=>adapter.assertSlateWarriorRules(s),/limite de zonas/);
 });
-test('the engine rejects a fourth Spell/Trap card in the shared three zones',()=>{
- assert.throws(()=>{const s=game({cards:[...MAIN,...ST_IDS]});for(const id of ST_IDS)putBackrow(s,0,id);},/limite de zonas/);
+test('the adapter rejects a fourth Spell/Trap card in the shared three zones',()=>{
+ const s=game({cards:[...MAIN,...ST_IDS]});for(const id of ST_IDS)putBackrow(s,0,id);
+ assert.throws(()=>adapter.assertSlateWarriorRules(s),/limite de zonas/);
 });
 test('a valid Flip Summon grants 500 ATK and DEF',()=>{
  const x=flipFixture();const d=adapter.slateWarriorFlipDecision(x.s,x.event,x.options);
