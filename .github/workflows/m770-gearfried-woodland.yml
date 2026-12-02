@@ -1,0 +1,39 @@
+name: M770 Gearfried and Woodland Sprite equip interactions
+on:
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - 'src/gearfriedWoodlandEquipTagAdapter.ts'
+      - 'tests/gearfriedWoodlandEquipTagAdapter.test.cjs'
+      - 'docs/evidence/m770-gearfried-woodland.json'
+      - 'scripts/audit-gearfried-woodland-m770.cjs'
+      - '.github/workflows/m770-gearfried-woodland.yml'
+      - 'coordination/runs/work-20261202T063308-0300-M770.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/gearfriedWoodlandEquipTagAdapter.test.cjs
+      - run: node scripts/audit-gearfried-woodland-m770.cjs
+  full-regression-diagnostic:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "mission": "M770",
+  "runId": "work-20261202T063308-0300-M770",
+  "title": "Gearfried the Iron Knight + Woodland Sprite — Equip interaction",
+  "cards": [
+    {
+      "id": "00423705",
+      "name": "Gearfried the Iron Knight",
+      "namePt": "Gearfried, o Cavaleiro de Ferro",
+      "konamiCid": 5059,
+      "kind": "monster",
+      "attribute": "earth",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1600,
+      "firstTcg": "2002-10-20",
+      "officialText": "If either player equips an Equip Card(s) to this card: Destroy that Equip Card(s).",
+      "officialUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5059&ope=2&request_locale=en"
+    },
+    {
+      "id": "06979239",
+      "name": "Woodland Sprite",
+      "namePt": "Duende da Floresta",
+      "konamiCid": 5032,
+      "kind": "monster",
+      "attribute": "earth",
+      "race": "plant",
+      "level": 3,
+      "atk": 900,
+      "def": 400,
+      "firstTcg": "2003-06-06",
+      "officialText": "Send 1 Equip Card equipped to this card to the Graveyard. Inflict 500 points of damage to your opponent's Life Points.",
+      "officialUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5032&ope=2&request_locale=en"
+    }
+  ],
+  "scope": "Adapter read-only para TagDuel clássico 2v2; Gearfried reage a Equip Cards equipadas à própria instância; Woodland Sprite paga uma Equip Card ligada à própria instância e causa 500 de dano à equipe oponente. Sem resolver central, metadata, certificações, allowlist, comandos, SQLite, dados persistentes, inventário concedido, merge ou deploy.",
+  "rules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "handLimit": 6,
+    "handCheck": "end",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "extraDeckMax": 5,
+    "physicalOwnerUids": "m0–m3",
+    "sharedField": true,
+    "sharedLP": true
+  },
+  "coverage": [
+    "evento de equip por qualquer equipe e múltiplas Equip Cards",
+    "source/equip UID e epoch, movimento, rebind, face-up e saída da fonte",
+    "negação de ativação/efeito e replay idempotente",
+    "custo enviado ao Cemitério da equipe do proprietário físico",
+    "dano 500 à equipe oponente do ativador, mesmo após troca de controle",
+    "Main Phase e assento ativo, sem cláusula once-per-turn inventada",
+    "conservação de inventário, mão 6 apenas na End Phase, zonas 3+3, Field Zone separada, Extra 5"
+  ],
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "verification": {
+    "status": "pending-focused-ci",
+    "targetScenarios": 60,
+    "verifiedScenarios": 0,
+    "typecheck": "pending",
+    "build": "pending",
+    "focusedTests": "pending",
+    "audit": "pending",
+    "fullRegression": "diagnostic-not-gating",
+    "discordLive": false
+  },
+  "limitations": [
+    "O adapter produz decisões/recibos; o host ainda executa a destruição, movimento para GY e alteração de LP.",
+    "Os dois passcodes permanecem fora de metadata, effect definitions, registry, certificações e allowlist; portanto, ainda não são certificações do resolver engine.",
+    "Discord live, merge, deploy e backup de produção não foram executados."
+  ],
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5059&ope=2&request_locale=en"
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5032&ope=2&request_locale=en"
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json"
+    }
+  ]
+}
