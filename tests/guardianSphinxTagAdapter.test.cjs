@@ -86,7 +86,7 @@ test('four monsters exceed the shared three Monster Zones',()=>{
 });
 test('four Spell/Trap cards exceed the shared three Spell/Trap Zones',()=>{
  const s=game({cards:[...MAIN,...ST_IDS]});for(const id of ST_IDS)putBackrow(s,0,id);
- assert.throws(()=>adapter.assertGuardianSphinxRules(s),/Spell\/Trap Zones/);
+ assert.throws(()=>adapter.assertGuardianSphinxRules(s),/limite de zonas/);
 });
 test('valid Flip Summon resolves and returns the opponent team field',()=>{
  const x=flipFixture({targetSeats:[1]});const p=adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options);
