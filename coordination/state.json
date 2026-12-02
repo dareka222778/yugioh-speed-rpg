@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "8724841614768a4c2f062c6b48d40689c734913f",
-  "updatedAt": "2026-12-02T06:33:08-03:00",
+  "observedHead": "ca0adaa15c4087737c5343eb97fe391919e79631",
+  "updatedAt": "2026-12-02T06:35:00-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -2054,7 +2054,7 @@
       "conditionalHeadUpdate": true,
       "cardIds": [
         "00423705",
-        "34906152"
+        "06979239"
       ],
       "reservedFiles": [
         "src/gearfriedWoodlandEquipTagAdapter.ts",
@@ -2064,7 +2064,7 @@
         ".github/workflows/m770-gearfried-woodland.yml",
         "coordination/runs/work-20261202T063308-0300-M770.json"
       ],
-      "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (34906152/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
+      "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (06979239/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
       "headSha": "8724841614768a4c2f062c6b48d40689c734913f"
     }
   ],
@@ -2933,7 +2933,8 @@
     "2026-12-02 01:32 BRT: M764 liberado após CI focada 62/62; regressão ampla continua bloqueada por três falhas M696. M765 tem PR #669 ativo e permanece intocado.",
     "2026-12-02 01:32 BRT: M766 reservado com HEAD lease 149a193; Slate Warrior não possui PR/branch/reserva concorrente.",
     "2026-12-02T01:48:16-03:00: M767 reservado após verificar ausência dos passcodes em metadata/certificações e ausência de PR/reserva concorrente. M765 preservado como agente paralelo; M766 permanece em CI.",
-    "2026-12-02T06:33:08-03:00: M770 reservado por CAS no HEAD 8724841614768a4c2f062c6b48d40689c734913f para Gearfried the Iron Knight (00423705/CID5059) e Woodland Sprite (34906152/CID5032). IDs ausentes de metadata/certificações/allowlist e de reservas/PRs/branches. M765/M768/M769 preservados; adapter isolado sem alteração central ou inventário."
+    "2026-12-02T06:33:08-03:00: M770 reservado por CAS no HEAD 8724841614768a4c2f062c6b48d40689c734913f para Gearfried the Iron Knight (00423705/CID5059) e Woodland Sprite (34906152/CID5032). IDs ausentes de metadata/certificações/allowlist e de reservas/PRs/branches. M765/M768/M769 preservados; adapter isolado sem alteração central ou inventário.",
+    "2026-12-02T06:35:00-03:00: correção de identidade antes da implementação: Woodland Sprite é 06979239/CID5032; 34906152 é Mass Driver e foi removido do escopo. CAS aplicado sobre ca0adaa15c4087737c5343eb97fe391919e79631."
   ],
   "lastWorkRun": {
     "schema": 1,
@@ -3091,9 +3092,9 @@
     ],
     "cardIds": [
       "00423705",
-      "34906152"
+      "06979239"
     ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (34906152/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
+    "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (06979239/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3224,9 +3225,9 @@
     ],
     "cardIds": [
       "00423705",
-      "34906152"
+      "06979239"
     ],
-    "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (34906152/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
+    "scope": "Adapter TagDuel clássico 2v2 isolado para Gearfried the Iron Knight (00423705/CID 5059): quando qualquer jogador equipa uma ou mais Equip Cards ao monstro face-up, gerar decisão de destruição apenas para os equipamentos vinculados ao evento; Woodland Sprite (06979239/CID 5032): enviar como custo uma Equip Card equipada à própria carta e gerar 500 de dano à equipe oponente. Vínculos UID/epoch, assento físico, equipe controladora, GY compartilhado da equipe proprietária, resolução/replay idempotente, sem mutação automática nem concessões de inventário.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -6790,7 +6791,7 @@
       ]
     }
   ],
-  "conditionalExpectedHead": "8724841614768a4c2f062c6b48d40689c734913f",
+  "conditionalExpectedHead": "ca0adaa15c4087737c5343eb97fe391919e79631",
   "lastCheckpoint": {
     "runId": "work-20261202T013234-0300-M766",
     "mission": "M766",
