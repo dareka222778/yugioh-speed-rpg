@@ -1,0 +1,28 @@
+name: M711 banished-count effects
+on:
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - src/banishedCountEffectsTagAdapter.ts
+      - tests/banishedCountEffectsTagAdapter.test.cjs
+      - docs/evidence/m711-banished-count-effects.json
+      - scripts/audit-banished-count-effects-m711.cjs
+      - .github/workflows/m711-banished-count-effects.yml
+  push:
+    branches:
+      - feat/work-m711-banished-count-20261128
+jobs:
+  banished-count-effects:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/banishedCountEffectsTagAdapter.test.cjs
+      - run: node scripts/audit-banished-count-effects-m711.cjs

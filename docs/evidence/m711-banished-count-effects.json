@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "mission": "M711",
+  "status": "adapter-behavior-verified-pending-engine-integration",
+  "scope": "Adapter TagDuel 2v2 isolado para substituição de destino ao Cemitério, eventos de banimento em lote e estatísticas dinâmicas; sem integração central ou admissão no catálogo.",
+  "historicalCutoff": "2004-09-30",
+  "cards": [
+    {
+      "id": "61528025",
+      "name": "Banisher of the Light",
+      "konamiCid": 4914,
+      "firstTCGRelease": "2002-09-16",
+      "set": "Spell Ruler (MRL-078)",
+      "officialText": "Any card sent to the GY is banished instead.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4914&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false,
+      "behaviorVerified": true
+    },
+    {
+      "id": "68073522",
+      "name": "Soul Absorption",
+      "konamiCid": 5850,
+      "firstTCGRelease": "2004-03-01",
+      "set": "Invasion of Chaos (IOC-046)",
+      "officialText": "If a card(s) is banished: Gain 500 LP for each.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5850&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false,
+      "behaviorVerified": true
+    },
+    {
+      "id": "36584821",
+      "name": "Gren Maju Da Eiza",
+      "konamiCid": 5834,
+      "firstTCGRelease": "2004-03-01",
+      "set": "Invasion of Chaos (IOC-024)",
+      "officialText": "This card's ATK/DEF become the number of your banished cards x 400.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5834&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false,
+      "behaviorVerified": true
+    }
+  ],
+  "mechanics": {
+    "banisherOfTheLight": {
+      "replacement": "Any non-token card that would be sent to the GY is moved to its physical owner's banished pile.",
+      "appliesGlobally": true,
+      "checksFaceUpAndNegation": true,
+      "preservesPhysicalOwner": true,
+      "tokenHandling": "tokens cease to exist and are never banished",
+      "preMoveBindingRequired": true,
+      "replayIdempotent": true
+    },
+    "soulAbsorption": {
+      "batchBoundary": "after-chain only",
+      "lpPerBanishedCard": 500,
+      "triggerPerFaceUpCopy": true,
+      "countsOpponentBanishes": true,
+      "requiresFaceUpResolvedSource": true,
+      "checksNegationAtPreparationAndResolution": true,
+      "sourceBoundByUidAndZoneEpoch": true
+    },
+    "grenMaju": {
+      "atkAndDefPerBanishedCard": 400,
+      "countsControllerTeamBanishedZone": true,
+      "recalculatesOnDemand": true,
+      "requiresFaceUpAndNotNegated": true,
+      "controlChangeUsesCurrentControllerTeam": true
+    }
+  },
+  "behaviorTests": {
+    "authoredCases": 38,
+    "passedCases": 38,
+    "adapterBehaviorVerifiedCards": 3,
+    "engineBehaviorCertifiedCards": 0
+  },
+  "counts": {
+    "engineCertifiedCardsAtStart": 969,
+    "engineCertifiedCardsAfter": 969,
+    "newEngineCertificates": 0,
+    "adapterBehaviorVerifiedCards": 3,
+    "automaticCertifications": 0,
+    "inventoryGrants": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "end"
+  },
+  "integration": {
+    "adapterFilesOnly": true,
+    "centralFilesModified": false,
+    "catalogModified": false,
+    "certificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false,
+    "inventoryGranted": false,
+    "productionTouched": false,
+    "discordLive": false
+  },
+  "limitations": [
+    "Behavior is isolated in a TagDuel adapter; no live resolver, catalog admission, engine certification, command routing or SQLite integration.",
+    "Banisher of the Light must intercept a would-be Graveyard move before the caller removes the card from its source zone; the caller must send the returned banished-card transition into the completed chain batch.",
+    "Soul Absorption batch events must be emitted by the future central resolver only after the full chain resolves.",
+    "Gren Maju returns a dynamic stat override; central combat/stat calculation must consume it after explicit handoff.",
+    "Discord Gateway and production deployment were not exercised."
+  ],
+  "verification": {
+    "commit": "f035e78a8a89b3d833450391b639b3b0c324a4ab",
+    "workflowRun": 46193854366,
+    "workflow": "M711 banished-count effects",
+    "focusedTests": 38,
+    "passed": 38,
+    "failed": 0,
+    "npmCheck": "success",
+    "build": "success",
+    "audit": "success",
+    "engineValidation": "in_progress"
+  }
+}
