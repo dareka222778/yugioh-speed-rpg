@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "runId": "work-20261202T023000-0300-M769",
+  "mission": "M769",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "reserved-and-implementing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "125852b406a7cbe30645b7c5964511f394ac3a8d",
+  "branch": "feat/work-m769-karate-aile-atk-boost-20261202",
+  "baseSha": "8724841614768a4c2f062c6b48d40689c734913f",
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-02T02:30:00-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/karateAileAtkTagAdapter.ts",
+    "tests/karateAileAtkTagAdapter.test.cjs",
+    "docs/evidence/m769-karate-aile-atk.json",
+    "scripts/audit-karate-aile-m769.cjs",
+    ".github/workflows/m769-karate-aile.yml",
+    "coordination/runs/work-20261202T023000-0300-M769.json"
+  ],
+  "cardIds": [
+    "23289281",
+    "25109950"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2, somente leitura do inventário, para Karate Man (23289281/CID 4919: dobra o ATK original uma vez por turno e agenda autodestruição na End Phase se o efeito resolver) e The Little Swordsman of Aile (25109950/CID 4268: tributa um monstro da equipe como custo e concede +700 ATK até o fim do turno). Revalida UID/epoch, equipe controladora, custo físico, replay/idempotência e janela de End Phase; sem concessões de inventário.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Solicitação cooperativa de integração central no PR #17, comentário 7336129583; aguardando liberação explícita, checkpoint/backup e SHA-base. Nenhum arquivo central será alterado antes da transferência.",
+  "nextTask": "Implementar adapter para os dois modificadores temporários de ATK, 60+ cenários, auditoria de não-admissão e CI focada; revalidar HEAD/coordenação após cada lote.",
+  "nextWindow": "2026-12-02T07:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4919&ope=2&request_locale=en",
+      "supports": [
+        "Karate Man: double original ATK once per turn; destroy this card during the End Phase if effect used"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4268&ope=2&request_locale=en",
+      "supports": [
+        "The Little Swordsman of Aile: Tribute one monster; +700 ATK until end of turn"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "Passcodes, Konami IDs and first TCG appearance dates"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight no HEAD compartilhado 125852b406a7cbe30645b7c5964511f394ac3a8d: ambos os passcodes ausentes das certificações centrais e sem reserva/branch/PR M769.",
+    "Verificação de branches/PRs e reservas não encontrou trabalho concorrente para Karate Man ou The Little Swordsman of Aile.",
+    "Solicitação cooperativa de handoff central publicada no PR #17; trabalho limitado a arquivos próprios até liberação explícita."
+  ],
+  "limitations": [
+    "Adapter-only; 0 novas certificações centrais e 0 concessões de inventário.",
+    "Sem integração ao resolver central, comandos, SQLite, dados de jogadores ou validação live no Discord.",
+    "Sem merge/deploy; CI e backup ainda pendentes.",
+    "A meta mínima de 60 minutos efetivos não foi atingida nesta retomada; minutos efetivos não foram medidos."
+  ]
+}
