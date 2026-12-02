@@ -110,7 +110,7 @@ const scenarios=[
   assert.throws(()=>mod.assertKarateAileTagRules(game({cards:[...THIRTY,THIRTY[0]]})));
  }],
  ['six physical Extra Deck cards are rejected',()=>{
-  assert.throws(()=>mod.assertKarateAileTagRules(game({extra0:FUSIONS.slice(0,6)})),/Extra Deck/);
+  assert.throws(()=>mod.assertKarateAileTagRules(game({extra0:EXTRA_SIX})),/Extra Deck/);
  }],
  ['a Fusion Monster remains counted toward its owner Extra Deck after leaving that zone',()=>{
   const s=game({extra0:FUSIONS.slice(0,5)});moveExtraFusionToMonster(s,0);
