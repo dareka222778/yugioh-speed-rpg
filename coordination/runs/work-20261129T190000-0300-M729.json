@@ -1,0 +1,107 @@
+{
+  "runId": "work-20261129T190000-0300-M729",
+  "mission": "M729",
+  "priority": "P1",
+  "branch": "feat/work-m729-chaos-envoy-20261129",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
+  "branchBaseHead": "9b5e1ad54de565ab2c9e3a9d503911aba1cfc9f2",
+  "branchHeadSha": "04c5341c7a87a642554e4446d6d8061f59711f8d",
+  "status": "fix committed; focused CI rerun pending",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-29T19:00:04-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "reservedFiles": [
+    "src/chaosEnvoyTagAdapter.ts",
+    "tests/chaosEnvoyTagAdapter.test.cjs",
+    "docs/evidence/m729-chaos-envoy.json",
+    "scripts/audit-chaos-envoy-m729.cjs",
+    ".github/workflows/m729-chaos-envoy.yml",
+    "coordination/runs/work-20261129T190000-0300-M729.json"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Chaos Sorcerer (09596126/CID 5833) e Black Luster Soldier - Envoy of the Beginning (72989439/CID 5835): procedimento LIGHT+DARK do Cemitério compartilhado, banimento de monstro face-up com target binding, bloqueio de ataque, negação de ativação/efeito e segunda declaração consecutiva do BLS. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessão de inventário ou produção.",
+  "nextTask": "Rerun the 43-scenario suite after widening the Extra 6 invariant assertion; verify focused audit and full regression.",
+  "nextWindow": "2026-11-29T23:30:00-03:00",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "cardScope": [
+    {
+      "name": "Chaos Sorcerer",
+      "id": "09596126",
+      "konamiCid": 5833,
+      "tcgDate": "2004-03-01",
+      "ocgDate": "2003-04-24"
+    },
+    {
+      "name": "Black Luster Soldier - Envoy of the Beginning",
+      "id": "72989439",
+      "konamiCid": 5835,
+      "tcgDate": "2004-03-01",
+      "ocgDate": "2003-04-24"
+    }
+  ],
+  "tests": {
+    "focused": "second run: 42/43 passed; only Extra 6 test asserted a narrower message than assertTagDuel's 'limite de zonas'; assertion widened; rerun pending",
+    "typecheck": "success on aa8ce3a",
+    "build": "success on aa8ce3a",
+    "audit": "not run",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "scenarioCount": 43,
+    "inventoryGrants": 0
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": {
+    "number": 642,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/642",
+    "state": "open",
+    "draft": true,
+    "mergeable": true
+  },
+  "scopeReleasedToAuxiliary": [],
+  "handoff": "M726 e M728 continuam ativos em branches/arquivos próprios. Não há sobreposição com os seis caminhos reservados M729. Integração central/certificação não será tentada sem handoff explícito e backup verificável.",
+  "blocksCompleted": [
+    "Leitura do checkpoint/coordenação e auditoria do HEAD, branches, PRs e CI reais",
+    "Verificação de 969 certificados; IDs 09596126 e 72989439 ausentes da certificação e sem reserva concorrente",
+    "Criação da branch isolada e reserva M729",
+    "Adapter inicial e 41 cenários focados preparados; execução CI ainda pendente",
+    "Correção de ownership do Cemitério compartilhado e atualização da suíte para 42 cenários",
+    "Correção da diferença de alvo face-up entre Chaos Sorcerer e BLS; segundo ataque usa o contrato accepted; teste adicional de alvo face-down do BLS",
+    "CI identificou quatro invariantes de contador de ataque; correção para reset de attacked/attackCount sem violar duelIntegrity",
+    "Leitura dos logs de CI; corrigido contador de ataques para respeitar duelIntegrity (attacked=0 e attackCount removido); nova revisão pendente",
+    "43 cenários: 42 passaram; único desvio foi a mensagem de limite de zonas do Extra 6; ajustada a asserção sem alterar regra"
+  ],
+  "implementationCommitSha": "04c5341c7a87a642554e4446d6d8061f59711f8d"
+}
