@@ -28,6 +28,11 @@ function putMonster(s,seat=0,{faceUp=true,position='atk',id}={}){
  assert.ok(card);const m={...card,owner:seat%2,faceUp,position,entered:s.core.turn,changed:s.core.turn,attacked:0,atkBoost:0,defBoost:0};
  s.core.players[seat%2].monsters.push(m);lifetime.synchronizeCardLifetimes(s.core);return m;
 }
+function summonFusionFromExtra(s,seat=0){
+ const h=holder(s,seat),card=h.extra?.shift();assert.ok(card,'fixture Fusion available');
+ const monster={...card,owner:seat%2,faceUp:true,position:'atk',entered:s.core.turn,changed:s.core.turn,attacked:0,atkBoost:0,defBoost:0};
+ s.core.players[seat%2].monsters.push(monster);lifetime.synchronizeCardLifetimes(s.core);return monster;
+}
 function bind(s,uid){const b=lifetime.bindTarget(s.core,uid);assert.ok(b);return b;}
 function inventory(s){return tag.tagInventory(s).map(c=>[c.uid,c.id,c.entityKind??'card']).sort((a,b)=>a[0].localeCompare(b[0]));}
 function sendToGrave(s,seat,uid){
@@ -70,6 +75,15 @@ test('normal-lab mode is rejected',()=>assert.throws(()=>adapter.assertLpGainTag
 test('a Main Deck below twenty is rejected',()=>{const s=game();s.reserves[2].deck.pop();assert.throws(()=>adapter.assertLpGainTagRules(s),/fora de 20–30/);});
 test('a Main Deck above thirty is rejected',()=>assert.throws(()=>game({cards:[...MAIN,...MAIN.slice(0,11)]})));
 test('a sixth Fusion in one physical Extra Deck is rejected',()=>assert.throws(()=>game({extra0:[...FUSIONS.slice(0,5),FUSIONS[0]]})));
+test('a summoned Fusion remains counted against its physical Extra Deck',()=>{
+ const s=game({extra0:FUSIONS.slice(0,5)});const summoned=summonFusionFromExtra(s,0);
+ assert.equal(summoned.id,FUSIONS[0]);assert.doesNotThrow(()=>adapter.assertLpGainTagRules(s));
+});
+test('a sixth original Fusion is rejected after another leaves the Extra Deck',()=>{
+ const s=game({extra0:FUSIONS.slice(0,5)});summonFusionFromExtra(s,0);
+ const h=holder(s,0);h.extra.push({...h.extra[0],uid:'m0:extra-overflow'});
+ assert.throws(()=>adapter.assertLpGainTagRules(s),/Extra Deck físico excedeu cinco/);
+});
 test('a non-Fusion card cannot occupy the Extra Deck',()=>assert.throws(()=>game({extra0:[MAIN[0]]}),/Fusão não implementada/));
 test('the adapter rejects a fourth monster in the shared three Monster Zones',()=>{const s=game();for(let i=0;i<4;i++)putMonster(s,0);assert.throws(()=>adapter.assertLpGainTagRules(s),/limite de zonas/);});
 test('the adapter rejects a fourth Spell/Trap in the shared three zones',()=>{

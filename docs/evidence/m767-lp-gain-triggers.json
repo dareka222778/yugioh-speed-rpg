@@ -23,11 +23,12 @@
     }
   ],
   "behavior": {
-    "scenarioCount": 67,
+    "scenarioCount": 69,
     "cureMermaid": "While face-up on the controller team's field, +800 LP once in each Standby Phase. The adapter binds the physical card by UID/epoch, verifies current team and face-up state, and returns a read-only team LP delta.",
     "skullMarkLadybug": "When sent to the Graveyard from a non-Graveyard zone, +1000 LP to the physical owner's team. The owner seat is derived from the UID; the destination team must be the owner's team, even if the card was controlled by the opposing team before being sent.",
     "idempotency": "Host-supplied standbyEventId/graveEventId and deterministic Cure Mermaid standby keys prevent replay; the adapter does not consume IDs or mutate LP.",
-    "privacy": "No hand or Deck contents are returned. The Skull-Mark trigger accepts a trusted movement event and returns only the owner team and LP delta."
+    "privacy": "No hand or Deck contents are returned. The Skull-Mark trigger accepts a trusted movement event and returns only the owner team and LP delta.",
+    "extraDeck": "Every physical Fusion instance remains counted against its owner's five-card Extra Deck after leaving the Extra zone."
   },
   "rules": {
     "mainDeckMin": 20,
@@ -44,7 +45,7 @@
     "releasedAllowlistIds": 969,
     "newEngineCertifiedCards": 0,
     "adapterBehaviorVerifiedCards": 0,
-    "adapterBehaviorScenarios": 67,
+    "adapterBehaviorScenarios": 69,
     "inventoryGrants": 0
   },
   "integration": {
@@ -62,7 +63,7 @@
     "build": "pending",
     "focused": "pending",
     "audit": "pending",
-    "fullRegression": "not-run"
+    "fullRegression": "7446/7449; three failures in reserved M696 fixture suite"
   },
   "production": {
     "discordLive": false,

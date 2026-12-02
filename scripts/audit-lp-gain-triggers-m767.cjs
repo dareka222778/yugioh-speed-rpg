@@ -11,7 +11,7 @@ assert.equal(new Set(certificationIds).size,969,'Unexpected explicit certificati
 assert.equal(new Set(allowlistIds).size,969,'Unexpected distribution allowlist baseline');
 const tests=read('tests/lpGainTriggersTagAdapter.test.cjs');
 const scenarioCount=(tests.match(/\btest\(/g)||[]).length;
-assert.equal(scenarioCount,67,'Expected 67 executable behavior scenarios');
+assert.equal(scenarioCount,69,'Expected 69 executable behavior scenarios');
 assert.doesNotMatch(tests,/test\.skip|test\.todo|TODO/,'Skipped or TODO scenario found');
 const adapter=read('src/lpGainTriggersTagAdapter.ts');
 for(const required of ['assertLpGainTagRules','cureMermaidStandbyDecision','skullMarkLadybugGraveDecision','targetBindingValid','lpDelta:800','lpDelta:1000','physicalSeat','standbyKey']){
@@ -20,7 +20,7 @@ for(const required of ['assertLpGainTagRules','cureMermaidStandbyDecision','skul
 const evidence=JSON.parse(read('docs/evidence/m767-lp-gain-triggers.json'));
 assert.equal(evidence.cards.length,2);
 assert.deepEqual(evidence.cards.map(c=>c.passcode).sort(),ids.slice().sort());
-assert.equal(evidence.behavior.scenarioCount,67);
+assert.equal(evidence.behavior.scenarioCount,69);
 assert.equal(evidence.counts.engineCertifiedCards,969);
 assert.equal(evidence.counts.releasedAllowlistIds,969);
 assert.equal(evidence.counts.newEngineCertifiedCards,0);

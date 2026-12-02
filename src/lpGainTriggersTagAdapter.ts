@@ -78,15 +78,15 @@ export function assertLpGainTagRules(duel:TagDuel):void{
     rules.handCheck!=='end'||rules.monsterZones!==3||rules.spellTrapZones!==3){
     throw new Error('Perfil incompatível: Deck 20–30, Extra 5, mão 6 na End Phase e zonas 3+3.');
   }
-  const extraUids=new Set<string>(),illegalFusionZones:PhysicalCard[]=[];
+  const illegalFusionZones:PhysicalCard[]=[];
   for(const player of duel.core.players){
-    for(const card of player.extra??[]){if(!cardIsFusion(card.id))throw new Error('Carta não-Fusion no Extra Deck.');extraUids.add(card.uid);}
+    for(const card of player.extra??[]){if(!cardIsFusion(card.id))throw new Error('Carta não-Fusion no Extra Deck.');}
     for(const card of [...player.deck,...player.hand,...player.backrow,...(player.field?[player.field]:[])]){
       if(cardIsFusion(card.id))illegalFusionZones.push(card as PhysicalCard);
     }
   }
   for(const [seat,held] of Object.entries(duel.reserves)){
-    for(const card of held.extra??[]){if(!cardIsFusion(card.id))throw new Error('Carta não-Fusion no Extra Deck.');extraUids.add(card.uid);}
+    for(const card of held.extra??[]){if(!cardIsFusion(card.id))throw new Error('Carta não-Fusion no Extra Deck.');}
     for(const card of [...held.deck,...held.hand])if(cardIsFusion(card.id))illegalFusionZones.push(card as PhysicalCard);
     if(Number(seat)<0||Number(seat)>3)throw new Error('Reserva física inválida para LP.');
   }
@@ -95,7 +95,7 @@ export function assertLpGainTagRules(duel:TagDuel):void{
   for(const card of tagInventory(duel).filter(card=>card.entityKind!=='token')){
     const seat=physicalSeat(card.uid);if(seat===null)throw new Error('Carta sem proprietário físico: '+card.uid);
     if(!getDuelCard(card.id))throw new Error('Carta física sem metadados habilitados: '+card.id);
-    if(extraUids.has(card.uid))extra[seat]++;else if(!cardIsFusion(card.id))main[seat]++;
+    if(cardIsFusion(card.id))extra[seat]++;else main[seat]++;
   }
   for(let seat=0;seat<4;seat++){
     if(main[seat]<rules.mainDeckMin||main[seat]>rules.mainDeckMax)throw new Error('Deck Principal físico fora de 20–30 no assento '+seat+'.');
