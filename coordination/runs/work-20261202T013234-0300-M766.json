@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "runId": "work-20261202T013234-0300-M766",
+  "mission": "M766",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "reserved-and-implementing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
+  "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
+  "baseSha": "149a193bca32221f187b47dd297683a9da893974",
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-02T01:32:34-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/slateWarriorTagAdapter.ts",
+    "tests/slateWarriorTagAdapter.test.cjs",
+    "docs/evidence/m766-slate-warrior.json",
+    "scripts/audit-slate-warrior-m766.cjs",
+    ".github/workflows/m766-slate-warrior.yml",
+    "coordination/runs/work-20261202T013234-0300-M766.json"
+  ],
+  "cardIds": [
+    "78636495"
+  ],
+  "scope": "Slate Warrior (78636495 / Konami CID 5037): FLIP +500 ATK/DEF; se destruído por batalha, o monstro destruidor perde 500 ATK/DEF. Adapter read-only TagDuel 2v2, eventos idempotentes, bindings UID/epoch e invariantes do proprietário.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 64,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "A integração central continua aguardando liberação explícita no PR #17. M765 está ativo no PR #669; sua reserva e seus arquivos permanecem intocados.",
+  "nextTask": "Validar 64 cenários focados, auditar não-admissão e corrigir qualquer falha; depois revalidar HEAD/coordenação e seguir para a próxima família livre.",
+  "nextWindow": "2026-12-02T06:32:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5037&ope=2&request_locale=en",
+      "supports": [
+        "Slate Warrior identity and official FLIP/battle text"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Reserva M766 criada com HEAD lease 149a193bca32221f187b47dd297683a9da893974.",
+    "Adapter, 64 testes, auditoria e workflow preparados; CI pendente."
+  ],
+  "limitations": [
+    "Adapter-only; nenhum passcode adicionado à certificação/allowlist.",
+    "Sem Discord live, integração central, merge ou deploy."
+  ]
+}
