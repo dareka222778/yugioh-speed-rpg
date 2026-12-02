@@ -103,7 +103,7 @@ const scientistRejects=[
  ['no free Monster Zone',x=>{putMonster(x.s,x.seat);putMonster(x.s,x.seat);},'no-monster-zone'],
  ['wrong phase',x=>x.s.core.phase='battle','wrong-phase'],
  ['stale turn',x=>x.event.turn--,'wrong-turn-or-priority'],
- ['missing team priority',x=>x.s.core.priority=1,'wrong-turn-or-priority'],
+ ['wrong active team',x=>x.event.team=1,'wrong-turn-or-priority'],
  ['duplicate activation',x=>x.options.usedActivationIds=[x.event.activationId],'duplicate-activation'],
  ['negated source',x=>x.options.negatedSourceUids=[x.source.uid],'source-negated'],
  ['missing source',x=>x.event.sourceUid='m0:missing','source-not-found'],
