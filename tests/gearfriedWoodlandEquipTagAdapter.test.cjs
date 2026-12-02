@@ -6,14 +6,16 @@ const registry=require('../dist/effectRegistry');
 const mod=require('../dist/gearfriedWoodlandEquipTagAdapter');
 
 const normalIds=tag.tagNormalCardIds.filter(id=>(registry.getPlayableCard(id)?.level??0)<=4).slice(0,10);
-const MAIN=normalIds.flatMap(id=>[id,id]);
+const EQUIP_ID='97687912'; // Fairy Meteor Crush: certified Equip Spell in the shared catalog.
+const EQUIP_IDS=[EQUIP_ID,EQUIP_ID,EQUIP_ID];
+const BACKROW_IDS=['77414722','03819470','44095762','53582587']; // Magic Jammer, Seven Tools, Mirror Force, Torrential Tribute.
+const MAIN=[...normalIds.slice(0,7).flatMap(id=>[id,id]),...EQUIP_IDS,...BACKROW_IDS];
 const THIRTY=tag.tagNormalCardIds.slice(0,30);
 const FUSIONS=registry.engineCatalog.filter(c=>c.kind==='monster'&&c.monsterType==='fusion'&&Array.isArray(c.fusion)&&c.fusion.length>0&&registry.getPlayableCard(c.id)).map(c=>c.id);
 const EXTRA_SIX=[...FUSIONS.slice(0,5),FUSIONS[0]];
-const EQUIP_IDS=normalIds.slice(2,5);
 const GEAR_SOURCE=normalIds[0];
 const WOODLAND_SOURCE=normalIds[1];
-if(normalIds.length!==10||MAIN.length!==20||THIRTY.length!==30||FUSIONS.length<5||EQUIP_IDS.length!==3)throw new Error('Fixtures incompletas para M770.');
+if(normalIds.length!==10||MAIN.length<20||MAIN.length>30||THIRTY.length!==30||FUSIONS.length<5||EQUIP_IDS.length!==3||BACKROW_IDS.length!==4)throw new Error('Fixtures incompletas para M770.');
 
 function game({first=0,cards=MAIN,extra0=[],extra2=[],classic=true}={}){
  const players=[0,1,2,3].map(i=>({id:'m770-'+i,name:'M770 '+i,cards:[...cards],extra:i===0?[...extra0]:i===2?[...extra2]:[]}));
@@ -128,11 +130,11 @@ scenario('owner rules reject a fourth Monster Zone',()=>{
  assert.throws(()=>mod.assertGearfriedWoodlandTagRules(s));
 });
 scenario('owner rules reject a fourth Spell/Trap Zone',()=>{
- const s=game();for(const id of normalIds.slice(2,6))putBackrow(s,0,0,id);
+ const s=game();for(const id of BACKROW_IDS)putBackrow(s,0,0,id);
  assert.throws(()=>mod.assertGearfriedWoodlandTagRules(s));
 });
 scenario('Field Zone remains separate from three Spell/Trap Zones',()=>{
- const s=game();for(const id of normalIds.slice(2,5))putBackrow(s,0,0,id);
+ const s=game();for(const id of BACKROW_IDS.slice(0,3))putBackrow(s,0,0,id);
  const card=takeCard(s,0,normalIds[5]);s.core.players[0].field={...card,setTurn:s.core.turn-1,faceUp:true};
  lifetime.synchronizeCardLifetimes(s.core);
  assert.doesNotThrow(()=>mod.assertGearfriedWoodlandTagRules(s));
@@ -195,7 +197,7 @@ scenario('Gearfried rejects duplicate Equip Card UIDs',()=>{
  const x=gearFixture();assert.throws(()=>x.adapter.planGearfriedEquipTrigger(x.session,'duplicate',x.source.uid,[x.equips[0].uid,x.equips[0].uid]));
 });
 scenario('Gearfried rejects a non-Equip Card attached to it',()=>{
- const s=game(),source=putMonster(s,0,GEAR_SOURCE),other=putEquip(s,0,0,source.uid,normalIds[6]);
+ const s=game(),source=putMonster(s,0,GEAR_SOURCE),other=putEquip(s,0,0,source.uid,BACKROW_IDS[0]);
  const adapter=mod.createGearfriedWoodlandEquipAdapter(lookupFor()),session=adapter.createSession(s);
  assert.throws(()=>adapter.planGearfriedEquipTrigger(session,'not-equip',source.uid,[other.uid]));
 });
@@ -408,7 +410,7 @@ scenario('Woodland Sprite rejects an Equip Card that left before activation',()=
  assert.throws(()=>activateWoodland(x,'stale-equip'));
 });
 scenario('Woodland Sprite rejects a non-Equip Card',()=>{
- const s=game(),source=putMonster(s,0,WOODLAND_SOURCE),other=putEquip(s,0,0,source.uid,normalIds[6]);
+ const s=game(),source=putMonster(s,0,WOODLAND_SOURCE),other=putEquip(s,0,0,source.uid,BACKROW_IDS[0]);
  const adapter=mod.createGearfriedWoodlandEquipAdapter(lookupFor()),session=adapter.createSession(s);
  assert.throws(()=>adapter.activateWoodlandSprite(session,'not-equip',source.uid,0,other.uid));
 });
