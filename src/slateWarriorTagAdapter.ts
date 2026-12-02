@@ -36,6 +36,7 @@ export type SlateWarriorBattleDecision={
   canResolve:boolean;
   reason:'ready'|'wrong-window'|'stale-turn'|'duplicate-battle-event'|'battle-event-negated'|
     'not-destroyed-by-battle'|'source-not-slate-warrior'|'source-owner-unknown'|
+    'invalid-destination'|'destroyed-card-not-in-destination'|
     'source-and-destroyer-same'|'destroyer-not-found'|'stale-destroyer-binding';
   turn:number;destroyedUid:string;destroyerUid:string;battleEventId?:string;
   destroyerBinding?:TargetBinding;atkDelta?:-500;defDelta?:-500;
@@ -62,6 +63,17 @@ function assertBinding(binding:TargetBinding,uid:string,zone:'monsters'):void{
 function bindingValidReadOnly(duel:TagDuel,binding:TargetBinding):boolean{
   return targetBindingValid(structuredClone(duel.core),binding);
 }
+function destroyedCardInDestination(duel:TagDuel,event:SlateWarriorBattleEvent):boolean{
+  const seat=physicalSeat(event.destroyedUid);
+  if(seat===null)return false;
+  const team=seat%2;
+  const holder=duel.active[team]===seat?duel.core.players[team]:duel.reserves[String(seat)];
+  const zone=event.destination==='grave'?duel.core.players[team].grave:
+    event.destination==='banished'?(duel.core.players[team].banished??[]):
+    event.destination==='deck'?(holder?.deck??[]):
+    event.destination==='hand'?(holder?.hand??[]):[];
+  return zone.some(card=>card.uid===event.destroyedUid&&card.id===event.destroyedCardId);
+}
 function cardIsFusion(id:string):boolean{
   const card=engineCard(id);
   return card?.kind==='monster'&&card.monsterType==='fusion'&&Array.isArray(card.fusion)&&card.fusion.length>0;
@@ -75,12 +87,10 @@ export function assertSlateWarriorRules(duel:TagDuel):void{
     rules.handCheck!=='end'||rules.monsterZones!==3||rules.spellTrapZones!==3){
     throw new Error('Perfil incompatível: Deck 20–30, Extra 5, mão 6 na End Phase e zonas 3+3.');
   }
-  const extraUids=new Set<string>();
   const illegalFusionZones:PhysicalCard[]=[];
   for(const player of duel.core.players){
     for(const card of player.extra??[]){
       if(!cardIsFusion(card.id))throw new Error('Carta não-Fusion encontrada no Extra Deck.');
-      extraUids.add(card.uid);
     }
     for(const card of [...player.deck,...player.hand,...player.backrow,...(player.field?[player.field]:[])]){
       if(cardIsFusion(card.id))illegalFusionZones.push(card as PhysicalCard);
@@ -89,7 +99,6 @@ export function assertSlateWarriorRules(duel:TagDuel):void{
   for(const [seat,held] of Object.entries(duel.reserves)){
     for(const card of held.extra??[]){
       if(!cardIsFusion(card.id))throw new Error('Carta não-Fusion encontrada no Extra Deck.');
-      extraUids.add(card.uid);
     }
     for(const card of [...held.deck,...held.hand]){
       if(cardIsFusion(card.id))illegalFusionZones.push(card as PhysicalCard);
@@ -102,8 +111,8 @@ export function assertSlateWarriorRules(duel:TagDuel):void{
     const seat=physicalSeat(card.uid);
     if(seat===null)throw new Error('Carta sem proprietário físico: '+card.uid);
     if(!getDuelCard(card.id))throw new Error('Carta física sem metadados habilitados: '+card.id);
-    if(extraUids.has(card.uid))extra[seat]++;
-    else if(!cardIsFusion(card.id))main[seat]++;
+    if(cardIsFusion(card.id))extra[seat]++;
+    else main[seat]++;
   }
   for(let seat=0;seat<4;seat++){
     if(main[seat]<rules.mainDeckMin||main[seat]>rules.mainDeckMax){
@@ -160,6 +169,8 @@ export function slateWarriorBattleDecision(
   const cardId=options.slateWarriorCardId??SLATE_WARRIOR_ID;assertPasscode(cardId);
   if(event.destroyedCardId!==cardId)return {...base,reason:'source-not-slate-warrior'};
   if(physicalSeat(event.destroyedUid)===null)return {...base,reason:'source-owner-unknown'};
+  if(!['grave','banished','deck','hand'].includes(event.destination))return {...base,reason:'invalid-destination'};
+  if(!destroyedCardInDestination(duel,event))return {...base,reason:'destroyed-card-not-in-destination'};
   if(event.destroyedUid===event.destroyerUid)return {...base,reason:'source-and-destroyer-same'};
   assertBinding(event.destroyerBinding,event.destroyerUid,'monsters');
   const destroyer=duel.core.players.flatMap(player=>player.monsters).find(card=>card.uid===event.destroyerUid);

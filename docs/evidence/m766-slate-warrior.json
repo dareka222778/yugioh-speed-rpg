@@ -15,11 +15,13 @@
     "retrievedAt": "2026-12-02"
   },
   "behavior": {
-    "scenarioCount": 64,
+    "scenarioCount": 70,
     "flip": "FLIP: this card gains 500 ATK and DEF; the adapter returns a read-only +500/+500 instruction for a face-up physical Slate Warrior, with no once-per-turn restriction.",
     "battle": "If Slate Warrior is destroyed by battle, the monster that destroyed it loses 500 ATK and DEF. The adapter binds that exact monster by UID/epoch, does not ask for a target selection, and accepts battle-destruction destinations beyond the Graveyard.",
     "idempotency": "Host-supplied flipEventId and battleEventId are checked against consumed IDs; the adapter never mutates the event ledger or inventory.",
-    "tagDuel": "Physical UIDs preserve the owning seat while the field is shared by the two teams; a destroyer may be controlled by either team or be a token."
+    "tagDuel": "Physical UIDs preserve the owning seat while the field is shared by the two teams; a destroyer may be controlled by either team or be a token.",
+    "extraDeck": "Every physical Fusion instance remains counted against its owner's five-card Extra Deck after moving to field or Graveyard.",
+    "battleDestination": "The battle trigger validates the exact Slate Warrior UID and card identity in its declared physical destination before returning the non-targeting stat instruction."
   },
   "rules": {
     "mainDeckMin": 20,
@@ -36,7 +38,7 @@
     "releasedAllowlistIds": 969,
     "newEngineCertifiedCards": 0,
     "adapterBehaviorVerifiedCards": 0,
-    "adapterBehaviorScenarios": 64,
+    "adapterBehaviorScenarios": 70,
     "inventoryGrants": 0
   },
   "integration": {
@@ -54,7 +56,7 @@
     "build": "pending",
     "focused": "pending",
     "audit": "pending",
-    "fullRegression": "not-run"
+    "fullRegression": "7446/7449; three failures isolated to reserved M696 fixture suite"
   },
   "production": {
     "discordLive": false,

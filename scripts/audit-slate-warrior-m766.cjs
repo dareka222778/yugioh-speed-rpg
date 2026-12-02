@@ -17,7 +17,7 @@ assert.equal(new Set(certificationIds).size,969,'Unexpected explicit certificati
 assert.equal(new Set(allowlistIds).size,969,'Unexpected distribution allowlist baseline');
 const tests=read('tests/slateWarriorTagAdapter.test.cjs');
 const scenarioCount=(tests.match(/\btest\(/g)||[]).length;
-assert.equal(scenarioCount,64,'Expected 64 executable behavior scenarios');
+assert.equal(scenarioCount,70,'Expected 70 executable behavior scenarios');
 assert.doesNotMatch(tests,/test\.skip|test\.todo|TODO/,'Skipped or TODO scenario found');
 const adapter=read('src/slateWarriorTagAdapter.ts');
 for(const required of ['assertSlateWarriorRules','slateWarriorFlipDecision','slateWarriorBattleDecision','targetBindingValid','atkDelta:500','defDelta:500','atkDelta:-500','defDelta:-500']){
@@ -26,7 +26,7 @@ for(const required of ['assertSlateWarriorRules','slateWarriorFlipDecision','sla
 const evidence=JSON.parse(read('docs/evidence/m766-slate-warrior.json'));
 assert.equal(evidence.card.passcode,id);
 assert.equal(evidence.card.konamiId,5037);
-assert.equal(evidence.behavior.scenarioCount,64);
+assert.equal(evidence.behavior.scenarioCount,70);
 assert.equal(evidence.counts.engineCertifiedCards,969);
 assert.equal(evidence.counts.releasedAllowlistIds,969);
 assert.equal(evidence.counts.newEngineCertifiedCards,0);

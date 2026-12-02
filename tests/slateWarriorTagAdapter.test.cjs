@@ -34,6 +34,11 @@ function putMonster(s,seat=0,{faceUp=true,position='atk',id}={}){
  const m={...card,owner:seat%2,faceUp,position,entered:s.core.turn,changed:s.core.turn,attacked:0,atkBoost:0,defBoost:0};
  s.core.players[seat%2].monsters.push(m);lifetime.synchronizeCardLifetimes(s.core);return m;
 }
+function summonFusionFromExtra(s,seat=0){
+ const h=holder(s,seat),card=h.extra?.shift();assert.ok(card,'fixture Fusion available');
+ const monster={...card,owner:seat%2,faceUp:true,position:'atk',entered:s.core.turn,changed:s.core.turn,attacked:0,atkBoost:0,defBoost:0};
+ s.core.players[seat%2].monsters.push(monster);lifetime.synchronizeCardLifetimes(s.core);return monster;
+}
 function putBackrow(s,seat=0,id=ST_IDS[0]){
  const card=takeCard(s,seat,id);s.core.players[seat%2].backrow.push({...card,owner:seat%2,faceUp:false,setTurn:s.core.turn});
  lifetime.synchronizeCardLifetimes(s.core);return card;
@@ -95,6 +100,15 @@ test('a physical Main Deck below twenty is rejected',()=>{
 test('a physical Main Deck above thirty is rejected',()=>assert.throws(()=>adapter.assertSlateWarriorRules(game({cards:[...MAIN,...MAIN.slice(0,11)]}))));
 test('a sixth Fusion in one physical Extra Deck is rejected',()=>{
  assert.throws(()=>game({extra0:[...FUSIONS.slice(0,5),FUSIONS[0]]}),/máximo de 5/);
+});
+test('a summoned Fusion remains counted against its physical Extra Deck',()=>{
+ const s=game({extra0:FUSIONS.slice(0,5)});const summoned=summonFusionFromExtra(s,0);
+ assert.equal(summoned.id,FUSIONS[0]);assert.doesNotThrow(()=>adapter.assertSlateWarriorRules(s));
+});
+test('a sixth original Fusion is rejected even after another leaves the Extra Deck',()=>{
+ const s=game({extra0:FUSIONS.slice(0,5)});summonFusionFromExtra(s,0);
+ const h=holder(s,0);h.extra.push({...h.extra[0],uid:'m0:extra-overflow'});
+ assert.throws(()=>adapter.assertSlateWarriorRules(s),/Extra Deck físico excedeu cinco/);
 });
 test('a non-Fusion card cannot occupy the Extra Deck',()=>assert.throws(()=>game({extra0:[MAIN[0]]}),/Fusão não implementada/));
 test('the adapter rejects a fourth monster in the shared three Monster Zones',()=>{
@@ -207,6 +221,23 @@ test('the battle trigger is not restricted to a Graveyard destination',()=>{
  for(const destination of ['banished','deck','hand']){
   const x=battleFixture({destination});assert.equal(adapter.slateWarriorBattleDecision(x.s,x.event,x.options).canResolve,true);
  }
+});
+test('the battle trigger requires Slate Warrior in the event destination',()=>{
+ const x=battleFixture({destination:'hand'});x.event.destination='grave';
+ assert.equal(adapter.slateWarriorBattleDecision(x.s,x.event,x.options).reason,'destroyed-card-not-in-destination');
+});
+test('the battle trigger follows the physical inactive partner hand',()=>{
+ const x=battleFixture({sourceSeat:2,destroyerSeat:1,destination:'hand'});
+ assert.equal(adapter.slateWarriorBattleDecision(x.s,x.event,x.options).canResolve,true);
+});
+test('the battle trigger checks the physical card identity at its destination',()=>{
+ const x=battleFixture();const held=x.s.core.players[0].grave.find(c=>c.uid===x.source.uid);assert.ok(held);
+ held.id=MAIN.find(id=>id!==x.source.id);
+ assert.equal(adapter.slateWarriorBattleDecision(x.s,x.event,x.options).reason,'destroyed-card-not-in-destination');
+});
+test('unsupported battle destinations are rejected',()=>{
+ const x=battleFixture();x.event.destination='extra';
+ assert.equal(adapter.slateWarriorBattleDecision(x.s,x.event,x.options).reason,'invalid-destination');
 });
 test('effect destruction does not trigger the battle effect',()=>{
  const x=battleFixture();x.event.cause='effect';

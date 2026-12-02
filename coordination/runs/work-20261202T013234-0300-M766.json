@@ -4,7 +4,7 @@
   "mission": "M766",
   "owner": "Work principal",
   "priority": "P1",
-  "state": "reserved-and-implementing",
+  "state": "implementation-expanded; focused CI pending",
   "repository": "dareka222778/yugioh-speed-rpg",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
@@ -46,7 +46,7 @@
     "releasedAllowlistIds": 969,
     "newEngineCertifiedCards": 0,
     "adapterBehaviorVerifiedCards": 0,
-    "adapterBehaviorScenarios": 64,
+    "adapterBehaviorScenarios": 70,
     "inventoryGrants": 0
   },
   "tests": {
@@ -54,7 +54,7 @@
     "build": "pending",
     "focused": "pending",
     "audit": "pending",
-    "fullRegression": "not-run",
+    "fullRegression": "7446/7449; 3 failures in tests/ragingFlameSpriteTagAdapter.test.cjs (M696 reservation)",
     "discordLive": false
   },
   "integration": {
@@ -75,7 +75,7 @@
   },
   "pullRequest": null,
   "handoff": "A integração central continua aguardando liberação explícita no PR #17. M765 está ativo no PR #669; sua reserva e seus arquivos permanecem intocados.",
-  "nextTask": "Validar 64 cenários focados, auditar não-admissão e corrigir qualquer falha; depois revalidar HEAD/coordenação e seguir para a próxima família livre.",
+  "nextTask": "Executar novamente CI focada no commit de correção (typecheck, build, 70 cenários e auditoria); confirmar que a regressão ampla continua limitada às três falhas M696 e registrar SHA/testes; depois liberar M766 e escolher próxima família sem conflito.",
   "nextWindow": "2026-12-02T06:32:00-03:00",
   "sources": [
     {
@@ -88,10 +88,13 @@
   ],
   "blocksCompleted": [
     "Reserva M766 criada com HEAD lease 149a193bca32221f187b47dd297683a9da893974.",
-    "Adapter, 64 testes, auditoria e workflow preparados; CI pendente."
+    "Adapter, 64 testes, auditoria e workflow preparados; CI pendente.",
+    "Revisão adversarial M766: contagem física do Extra Deck corrigida para manter Fusion Monsters contabilizados após saírem da zona Extra; gatilho de batalha agora confirma UID+ID na zona de destino e rejeita destino inválido."
   ],
   "limitations": [
     "Adapter-only; nenhum passcode adicionado à certificação/allowlist.",
-    "Sem Discord live, integração central, merge ou deploy."
+    "Sem Discord live, integração central, merge ou deploy.",
+    "O adapter continua read-only; o resolvedor/host ainda precisa consumir deltas e IDs de evento sem duplicação.",
+    "A regressão completa falha em três fixtures reservadas M696; não corrigir sem handoff explícito."
   ]
 }
