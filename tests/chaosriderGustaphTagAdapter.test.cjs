@@ -74,8 +74,8 @@ test('Field Zone remains separate from the three Spell/Trap zones',()=>{
  lifetime.synchronizeCardLifetimes(s.core);assert.doesNotThrow(()=>adapterModule.assertChaosriderTagRules(s));
 });
 test('normal-lab sessions are rejected',()=>assert.throws(()=>adapterModule.assertChaosriderTagRules(game({classic:false})),/TagDuel clássico/));
-test('a physical Main Deck below twenty is rejected',()=>{const s=game();s.reserves[2].deck.pop();assert.throws(()=>adapterModule.assertChaosriderTagRules(s),/fora de 20–30/);});
-test('a physical Main Deck above thirty is rejected at construction',()=>assert.throws(()=>game({cards:[...MAIN,...MAIN.slice(0,11)]})));
+test('a physical Main Deck below twenty is rejected',()=>{const s=game();s.reserves[2].deck.splice(0,6);assert.throws(()=>adapterModule.assertChaosriderTagRules(s),/fora de 20–30/);});
+test('a physical Main Deck above thirty is rejected at construction',()=>assert.throws(()=>game({cards:[...THIRTY,SPELLS[0]]})));
 test('a sixth Fusion in one physical Extra Deck is rejected at construction',()=>assert.throws(()=>game({extra0:[...FUSIONS.slice(0,5),FUSIONS[0]]})));
 test('a non-Fusion card cannot occupy the Extra Deck',()=>assert.throws(()=>game({extra0:[MAIN[0]]}),/Fusão não implementada/));
 test('a summoned Fusion still counts against its original physical Extra Deck',()=>{
