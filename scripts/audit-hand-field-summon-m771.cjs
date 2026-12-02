@@ -12,7 +12,7 @@ for(const id of ids){
  }
 }
 const staticScenarios=(tests.match(/scenario\('/g)||[]).length;
-const generatedSeatScenarios=tests.includes('for(const seat of [0,1,2,3])scenariosForFiend()')?4:0;
+const generatedSeatScenarios=tests.includes('for(const seat of [0,1,2,3])scenarios.push')?4:0;
 const generatedCountScenarios=tests.includes('for(const [own,opponent] of [[0,0]')?10:0;
 const scenarioCount=staticScenarios+generatedSeatScenarios+generatedCountScenarios;
 if(scenarioCount<60)throw new Error('Menos de 60 cenários comportamentais: '+scenarioCount);

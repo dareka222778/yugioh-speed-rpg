@@ -82,12 +82,12 @@ function gaiaFixture({seat=0,extraInHand=false,partnerInHand=false,opponentInHan
 }
 function scenariosForFiend(){
  const scenarios=[];
- for(const seat of [0,1,2,3])scenarios.push({name:'Fiend Megacyber condition is evaluated for active physical seat '+seat,fn()=>{
+ for(const seat of [0,1,2,3])scenarios.push({name:'Fiend Megacyber condition is evaluated for active physical seat '+seat,fn:()=>{
   const x=fiendFixture({seat,own:0,opponent:2}),before=inventory(x.session.duel);
   const r=x.a.evaluateFiendMegacyber(x.session,'fiend-seat-'+seat,x.candidate.uid,seat);
   assert.equal(r.allowed,true);assert.equal(r.tributeCount,0);assert.equal(r.team,seat%2);assert.deepEqual(inventory(x.session.duel),before);
  }});
- for(const [own,opponent] of [[0,0],[0,1],[1,2],[2,3],[3,3],[3,1],[2,0],[1,3],[0,2],[2,1]])scenarios.push({name:'Fiend Megacyber compares shared team monster counts '+own+' vs '+opponent,fn()=>{
+ for(const [own,opponent] of [[0,0],[0,1],[1,2],[2,3],[3,3],[3,1],[2,0],[1,3],[0,2],[2,1]])scenarios.push({name:'Fiend Megacyber compares shared team monster counts '+own+' vs '+opponent,fn:()=>{
   const x=fiendFixture({own,opponent}),r=x.a.evaluateFiendMegacyber(x.session,'fiend-count-'+own+'-'+opponent,x.candidate.uid,x.seat);
   assert.equal(r.allowed,opponent-own>=2);
  }});
