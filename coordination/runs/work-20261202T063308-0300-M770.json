@@ -4,16 +4,22 @@
   "mission": "M770",
   "owner": "Work principal",
   "priority": "P1",
-  "state": "implementing; awaiting focused CI",
+  "state": "focused-ci-green; draft PR awaiting owner review",
   "repository": "dareka222778/yugioh-speed-rpg",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
   "sharedHeadAtStart": "8724841614768a4c2f062c6b48d40689c734913f",
   "sharedHeadAfterReservation": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
   "branch": "feat/work-m770-gearfried-woodland-equip-interaction-20261202",
   "baseSha": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
-  "branchHeadSha": null,
-  "testedSha": null,
-  "pullRequest": null,
+  "branchHeadSha": "754f07bb6f9a080cbb37d1700f634f622387ad81",
+  "testedSha": "754f07bb6f9a080cbb37d1700f634f622387ad81",
+  "pullRequest": {
+    "number": 674,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/674",
+    "state": "open",
+    "draft": true,
+    "mergeable": true
+  },
   "startedAt": "2026-12-02T06:33:08-03:00",
   "endedAt": null,
   "effectiveWorkMinutes": 0,
@@ -37,8 +43,8 @@
     "engineCertifiedCards": 969,
     "releasedAllowlistIds": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
-    "adapterBehaviorScenarios": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "adapterBehaviorScenarios": 75,
     "inventoryGrants": 0
   },
   "blocksCompleted": [
@@ -46,15 +52,17 @@
     "Reserva M770 registrada em coordination/state.json por CAS; branch atualizada em fast-forward para o novo HEAD 8f265d75e9e8be1cc58f7e2f82c32582f92930d7.",
     "Validação do catálogo histórico e fontes oficiais: Gearfried 00423705/CID5059; Woodland Sprite 06979239/CID5032; corrigido um passcode incorreto antes do commit de código.",
     "Adapter read-only implementado: evento de Gearfried, custo e dano de Woodland Sprite, UID/epoch, proprietário físico, equipe, negação e idempotência.",
-    "Testes escritos com 60 cenários comportamentais; auditoria de não-admissão central e CI focada preparadas."
+    "Testes escritos com 60 cenários comportamentais; auditoria de não-admissão central e CI focada preparadas.",
+    "CI focada M770 no SHA 754f07bb: typecheck, build, 75/75 cenários e auditoria de não-admissão passaram; 2 cartas verificadas no adapter, 0 certificações centrais e 0 inventário concedido.",
+    "Regressão ampla diagnóstica: 7.457/7.460 passaram; 3 falhas permanecem em tests/ragingFlameSpriteTagAdapter.test.cjs (IDs físicos indisponíveis e expectativa de limite do Extra Deck), fora do escopo M770."
   ],
   "handoff": "M765, M768 e M769 permanecem ativos. Escopo M770 não altera os arquivos deles; nenhuma transferência conflitante foi solicitada ou presumida.",
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
-    "fullRegression": "diagnostic-not-run",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "passed: 75/75",
+    "audit": "passed",
+    "fullRegression": "diagnostic-failed: 3 unrelated tests in tests/ragingFlameSpriteTagAdapter.test.cjs",
     "discordLive": false
   },
   "integration": {
@@ -78,7 +86,7 @@
     "Não houve acesso de escrita ao Discord nem teste live.",
     "Tempo efetivo mínimo de 60 minutos não foi atingido nesta execução; tempo de espera de CI não será contado."
   ],
-  "nextTask": "Após CI focada, revalidar HEAD/coordenação e seguir para a próxima família livre de procedimentos de Invocação-Especial, sem tocar reservas de terceiros.",
+  "nextTask": "Manter PR #674 em draft para revisão; não mergear sem autorização do proprietário e CI central adequada. Work segue para M771.",
   "nextWindow": "2026-12-02T08:30:00-03:00",
   "scopeReleasedToAuxiliary": []
 }
