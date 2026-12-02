@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const tag=require('../dist/tagDuel');
 const lifetime=require('../dist/cardLifetime');
 const registry=require('../dist/effectRegistry');
+const tokens=require('../dist/tokens');
 const adapter=require('../dist/slateWarriorTagAdapter');
 
 const normalIds=tag.tagNormalCardIds.filter(id=>(registry.getPlayableCard(id)?.level??0)<=4).slice(0,10);
@@ -95,13 +96,12 @@ test('a physical Main Deck above thirty is rejected',()=>assert.throws(()=>adapt
 test('a sixth Fusion in one physical Extra Deck is rejected',()=>{
  assert.throws(()=>game({extra0:[...FUSIONS.slice(0,5),FUSIONS[0]]}),/máximo de 5/);
 });
-test('a non-Fusion card cannot occupy the Extra Deck',()=>assert.throws(()=>adapter.assertSlateWarriorRules(game({extra0:[MAIN[0]]})),/não-Fusion/));
-test('four monsters exceed the shared three Monster Zones',()=>{
- const s=game();for(let i=0;i<4;i++)putMonster(s,0);assert.throws(()=>adapter.assertSlateWarriorRules(s),/três Monster Zones/);
+test('a non-Fusion card cannot occupy the Extra Deck',()=>assert.throws(()=>game({extra0:[MAIN[0]]}),/Fusão não implementada/));
+test('the engine rejects a fourth monster in the shared three Monster Zones',()=>{
+ assert.throws(()=>{const s=game();for(let i=0;i<4;i++)putMonster(s,0);},/limite de zonas/);
 });
-test('four Spell/Trap cards exceed the shared three Spell/Trap Zones',()=>{
- const s=game({cards:[...MAIN,...ST_IDS]});for(const id of ST_IDS)putBackrow(s,0,id);
- assert.throws(()=>adapter.assertSlateWarriorRules(s),/três Spell\/Trap Zones/);
+test('the engine rejects a fourth Spell/Trap card in the shared three zones',()=>{
+ assert.throws(()=>{const s=game({cards:[...MAIN,...ST_IDS]});for(const id of ST_IDS)putBackrow(s,0,id);},/limite de zonas/);
 });
 test('a valid Flip Summon grants 500 ATK and DEF',()=>{
  const x=flipFixture();const d=adapter.slateWarriorFlipDecision(x.s,x.event,x.options);
@@ -125,7 +125,7 @@ test('a different monster cannot impersonate Slate Warrior',()=>{
  assert.equal(d.reason,'source-not-slate-warrior');
 });
 test('a source that left the field is not found',()=>{
- const x=flipFixture();sendToGrave(x.s,0,x.source.uid);
+ const x=flipFixture();sendToDestination(x.s,0,x.source.uid,'grave');
  assert.equal(adapter.slateWarriorFlipDecision(x.s,x.event,x.options).reason,'source-not-found');
 });
 test('a stale turn cannot resolve a FLIP event',()=>{
@@ -225,7 +225,7 @@ test('a negated battle trigger does not resolve',()=>{
  const x=battleFixture();assert.equal(adapter.slateWarriorBattleDecision(x.s,x.event,{...x.options,negatedBattleEventIds:[x.event.battleEventId]}).reason,'battle-event-negated');
 });
 test('a destroyer that left the field is not affected',()=>{
- const x=battleFixture();sendToGrave(x.s,1,x.destroyer.uid);
+ const x=battleFixture();sendToDestination(x.s,1,x.destroyer.uid,'grave');
  assert.equal(adapter.slateWarriorBattleDecision(x.s,x.event,x.options).reason,'destroyer-not-found');
 });
 test('a destroyer that left and returned has a stale binding',()=>{
@@ -256,8 +256,8 @@ test('an invalid battle passcode is rejected',()=>{
  const x=battleFixture();assert.throws(()=>adapter.slateWarriorBattleDecision(x.s,x.event,{slateWarriorCardId:'bad'}),/Passcode inválido/);
 });
 test('a token may be the monster that destroyed Slate Warrior',()=>{
- const x=battleFixture({cards:MAIN21});x.destroyer.entityKind='token';lifetime.synchronizeCardLifetimes(x.s.core);
- x.event.destroyerBinding=bind(x.s,x.destroyer.uid);
+ const x=battleFixture();const token=tokens.createTokenGroup(x.s.core,1,1,'atk')[0];
+ x.event.destroyerUid=token.uid;x.event.destroyerBinding=bind(x.s,token.uid);
  assert.equal(adapter.slateWarriorBattleDecision(x.s,x.event,x.options).canResolve,true);
 });
 test('an inactive physical partner may own the destroyed Slate Warrior',()=>{
@@ -292,7 +292,7 @@ test('a destroyer on the opposing team is affected without team-side rewriting',
 });
 test('two physical copies can produce independent battle events',()=>{
  const s=game(),sourceA=putMonster(s,0),sourceB=putMonster(s,0),destroyerA=putMonster(s,1),destroyerB=putMonster(s,1);
- sendToGrave(s,0,sourceA.uid);sendToGrave(s,0,sourceB.uid);
+ sendToDestination(s,0,sourceA.uid,'grave');sendToDestination(s,0,sourceB.uid,'grave');
  const eventA={window:'battle-destroyed',turn:s.core.turn,battleEventId:'m766-a',cause:'battle',destroyedUid:sourceA.uid,destroyedCardId:sourceA.id,destroyerUid:destroyerA.uid,destroyerBinding:bind(s,destroyerA.uid),destination:'grave'};
  const eventB={window:'battle-destroyed',turn:s.core.turn,battleEventId:'m766-b',cause:'battle',destroyedUid:sourceB.uid,destroyedCardId:sourceB.id,destroyerUid:destroyerB.uid,destroyerBinding:bind(s,destroyerB.uid),destination:'grave'};
  assert.equal(adapter.slateWarriorBattleDecision(s,eventA,{slateWarriorCardId:sourceA.id}).canResolve,true);
