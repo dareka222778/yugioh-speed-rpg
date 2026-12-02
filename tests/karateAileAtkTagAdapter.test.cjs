@@ -70,7 +70,7 @@ function inventory(s){return tag.tagInventory(s).filter(c=>c.entityKind!=='token
 function payTribute(x,uid=x.tribute.uid){moveMonsterToGrave(x.session.duel,uid,teamOf(x.session.duel,uid));}
 function addToken(s,team=0){
  const p=s.core.players[team],base=p.monsters[0];assert.ok(base);
- const token={...base,uid:'token-m769-1',entityKind:'token'};p.monsters.push(token);
+ const token={...base,uid:'m'+team+':token-m769-1',entityKind:'token'};p.monsters.push(token);
  lifetime.synchronizeCardLifetimes(s.core);return token;
 }
 function moveExtraFusionToMonster(s,seat=0){
