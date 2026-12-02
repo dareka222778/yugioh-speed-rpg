@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
-  "updatedAt": "2026-12-01T23:54:53.085Z",
+  "observedHead": "b85ee21df3d39241a8612f61df56810923e23809",
+  "updatedAt": "2026-12-01T21:31:19-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1888,25 +1888,24 @@
       "scope": "Adapter isolado TagDuel clássico para Non-Spellcasting Area (23171610/CID 5735): determina, sem mutação, quando monstros face-up não-Efeito ficam imunes a efeitos de Magia. Distingue Normal, Fusion/Ritual não-Efeito, Effect Monsters, face-down, ambos os lados, fonte contínua ativa/negada/removida e preserva dados físicos e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem catálogo/certificação, resolver central, comandos, SQLite, concessões, Discord ou produção."
     },
     {
-      "runId": "work-202612012054-0300-M762",
-      "mission": "M762",
-      "branch": "feat/work-m762-lp-fusion-summon-tag-20261201",
+      "runId": "work-202612012131-0300-M764",
+      "mission": "M764",
+      "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
       "state": "reserved-and-implementing",
       "priority": "P1",
-      "headSha": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
+      "headSha": "b85ee21df3d39241a8612f61df56810923e23809",
       "reservedFiles": [
-        "src/lpFusionSummonTagAdapter.ts",
-        "tests/lpFusionSummonTagAdapter.test.cjs",
-        "docs/evidence/m762-lp-fusion-summon.json",
-        "scripts/audit-lp-fusion-summon-m762.cjs",
-        ".github/workflows/m762-lp-fusion-summon.yml",
-        "coordination/runs/work-202612012054-0300-M762.json"
+        "src/guardianSphinxTagAdapter.ts",
+        "tests/guardianSphinxTagAdapter.test.cjs",
+        "docs/evidence/m764-guardian-sphinx.json",
+        "scripts/audit-guardian-sphinx-m764.cjs",
+        ".github/workflows/m764-guardian-sphinx.yml",
+        "coordination/runs/work-202612012131-0300-M764.json"
       ],
       "cardIds": [
-        "34206604",
-        "14644902"
+        "40659562"
       ],
-      "scope": "Família de Fusion summons via efeitos/custos: Magical Scientist (34206604/CID 5657) paga 1000 LP compartilhados para Special Summon de Fusion Level 6 ou menor do Extra Deck do assento físico ativo; não pode atacar diretamente e retorna ao Extra Deck no End Phase. Summoner of Illusions (14644902/CID 5249) resolve FLIP, tributa um outro monstro da equipe e Special Summon um Fusion do Extra Deck do assento físico ativo, destruído no End Phase. Binding UID/epoch para cleanup, zona 3+3, Extra 5, Main Deck 20–30, mão 6 apenas na End Phase, sem grants."
+      "scope": "Guardian Sphinx (40659562/CID 5422): efeito de Flip Summon não-alvo que devolve todos os monstros atualmente controlados pela equipe adversária à mão dos proprietários físicos; efeito Ignition uma vez por turno para virar a própria carta face-down Defense. Adapter read-only, resolução 2v2, UID/epoch, privacidade de monstros face-down, tokens removidos do campo e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase."
     }
   ],
   "handoffRequests": [
@@ -2721,6 +2720,14 @@
         "src/continuousEffects.ts"
       ],
       "reason": "Integrar imunidade contínua de Non-Spellcasting Area somente após adapter/CI e liberação explícita."
+    },
+    {
+      "requestId": "handoff-20261201-M763-valkyrion",
+      "status": "requested-awaiting-explicit-release",
+      "branch": "feat/work-m763-valkyrion-magnet-warrior-20261201",
+      "observedHead": "b85ee21df3d39241a8612f61df56810923e23809",
+      "reason": "Branch M763 stub encontrada sem commits/PR/reserva; pedido de confirmação e transferência cooperativa no PR #17.",
+      "commentId": 7330706662
     }
   ],
   "notes": [
@@ -2741,42 +2748,43 @@
     "M757 liberado: focused 20/20 e audit passaram no SHA 5dbe289; regressão integral encontrou três falhas M696 fora do escopo. PR #663 continua draft. M758 permanece ativo e intocado. M759 reservado para Swords of Revealing Light + Nightmare's Steelcage em branch própria.",
     "M759 liberado após 20/20 cenários focados e audit verde; PR #664 draft, sem merge/deploy; regressão integral 7402/7405 com três falhas da família M696. M758 e M756 permanecem reservados por terceiros. M760 reservado para Threatening Roar + Scrap-Iron Scarecrow.",
     "2026-12-01T20:40:42-03:00: M760 liberado após CI focada 20/20 e auditoria; PR #665 draft. Regressão 7402/7405 com três falhas M696 reservadas; soak 600 passou. Reserva M761 Sasuke Samurai/Sasuke Samurai #2 criada por CAS no HEAD dedebc3308311b67f2a5b2a2b786b4afb1c38a33; M696/M758 e demais reservas preservadas.",
-    "2026-12-01T20:54:53-03:00: M761 liberado ao auxiliar após check/build, 42/42 testes e auditoria verdes; PR #666 draft/mergeable. Regressão 7424/7427 com três falhas M696, sem alteração na reserva. M762 reservado por CAS para Magical Scientist/Summoner of Illusions; M728 e demais reservas preservadas."
+    "2026-12-01T20:54:53-03:00: M761 liberado ao auxiliar após check/build, 42/42 testes e auditoria verdes; PR #666 draft/mergeable. Regressão 7424/7427 com três falhas M696, sem alteração na reserva. M762 reservado por CAS para Magical Scientist/Summoner of Illusions; M728 e demais reservas preservadas.",
+    "2026-12-01T21:31:19-03:00: M762 liberado após CI focada 40/40, check/build e audit verdes; PR #667 draft/mergeable. Regressão ampla 7446/7449 com três falhas M696. Reserva M764 Guardian Sphinx criada por CAS no HEAD b85ee21; M763 branch stub preservada e transferência solicitada."
   ],
   "lastWorkRun": {
     "schema": 1,
-    "runId": "work-202612012040-0300-M761",
-    "mission": "M761",
+    "runId": "work-202612012054-0300-M762",
+    "mission": "M762",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "released-to-auxiliary; focused CI green; broad regression blocked by M696",
+    "state": "released-to-auxiliary; PR #667 draft; focused CI green; broad regression blocked by M696",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
-    "branch": "feat/work-m761-sasuke-samurai-effects-20261201",
-    "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
-    "branchHeadSha": "a4ceb62b4b557e5265fcb9c2dc270c884303e98e",
-    "testedSha": "a4ceb62b4b557e5265fcb9c2dc270c884303e98e",
+    "sharedHeadAtStart": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
+    "branch": "feat/work-m762-lp-fusion-summon-tag-20261201",
+    "baseSha": "b85ee21df3d39241a8612f61df56810923e23809",
+    "branchHeadSha": "dceaf2c1d6c5d4a6b2149b2f9865f8d1b949d78e",
+    "testedSha": "dceaf2c1d6c5d4a6b2149b2f9865f8d1b949d78e",
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T20:40:42-03:00",
-    "endedAt": "2026-12-01T20:54:53-03:00",
-    "effectiveWorkMinutes": 15,
+    "startedAt": "2026-12-01T20:54:53-03:00",
+    "endedAt": "2026-12-01T21:22:22-03:00",
+    "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/sasukeSamuraiTagAdapter.ts",
-      "tests/sasukeSamuraiTagAdapter.test.cjs",
-      "docs/evidence/m761-sasuke-samurai.json",
-      "scripts/audit-sasuke-samurai-m761.cjs",
-      ".github/workflows/m761-sasuke-samurai.yml",
-      "coordination/runs/work-202612012040-0300-M761.json"
+      "src/lpFusionSummonTagAdapter.ts",
+      "tests/lpFusionSummonTagAdapter.test.cjs",
+      "docs/evidence/m762-lp-fusion-summon.json",
+      "scripts/audit-lp-fusion-summon-m762.cjs",
+      ".github/workflows/m762-lp-fusion-summon.yml",
+      "coordination/runs/work-202612012054-0300-M762.json"
     ],
     "cardIds": [
-      "16222645",
-      "11760174"
+      "34206604",
+      "14644902"
     ],
-    "scope": "Adapter isolado TagDuel clássico 2v2 para Sasuke Samurai (16222645/CID 5412): destruição de monstro face-down em Defesa no início da Damage Step sem revelá-lo nem calcular dano; e Sasuke Samurai #2 (11760174/CID 5764): efeito Ignition de Main Phase que paga 800 LP compartilhados e impede ativações de cartas Spell/Trap até a End Phase. Bindings UID/epoch, prioridade/turno, negação, custo, uso por cópia, privacidade e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase.",
+    "scope": "Magical Scientist e Summoner of Illusions: pagamento de 1000 LP, Fusion Level <=6, proibição de ataque direto, tributo de outro monstro da equipe, Extra Deck do assento físico ativo e cleanup de End Phase por UID/epoch.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2791,16 +2799,16 @@
       "engineCertifiedCards": 959,
       "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 0,
-      "adapterBehaviorScenarios": 42,
+      "adapterBehaviorVerifiedCards": 2,
+      "adapterBehaviorScenarios": 40,
       "inventoryGrants": 0
     },
     "tests": {
       "typecheck": "passed",
       "build": "passed",
-      "focused": "42/42 passed",
-      "audit": "passed; 959 explicit certificates, 969 allowlist IDs, both passcodes remain absent",
-      "fullRegression": "7424/7427; exactly 3 M696 failures in tests/ragingFlameSpriteTagAdapter.test.cjs",
+      "focused": "40/40 passed",
+      "audit": "passed; 959 explicit certificates, 969 allowlist IDs, both passcodes absent from central metadata/certificates",
+      "fullRegression": "7446/7449; 3 failures isolated to M696 tests/ragingFlameSpriteTagAdapter.test.cjs",
       "discordLive": false
     },
     "integration": {
@@ -2820,111 +2828,88 @@
       "backupVerified": false
     },
     "pullRequest": {
-      "number": 666,
-      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/666",
+      "number": 667,
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/667",
       "draft": true,
       "merged": false,
       "mergeable": true,
-      "headSha": "a4ceb62b4b557e5265fcb9c2dc270c884303e98e",
-      "baseSha": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425"
+      "headSha": "dceaf2c1d6c5d4a6b2149b2f9865f8d1b949d78e",
+      "baseSha": "b85ee21df3d39241a8612f61df56810923e23809"
     },
-    "handoff": "Integração central permanece pendente de transferência explícita no PR #17; nenhum arquivo central será alterado.",
-    "nextTask": "M762: implementar Magical Scientist e Summoner of Illusions com Extra Deck do assento físico ativo, custo LP/tributo, Fusion Level <=6, restrição de ataque direto, cleanup End Phase por UID/epoch e testes 2v2.",
+    "handoff": "Integração central continua bloqueada por ausência de transferência explícita no PR #17. Cyber-Stein (69015963) permaneceu fora do escopo; M728 e reservas de terceiros foram preservadas.",
+    "nextTask": "M764: Guardian Sphinx (40659562), Flip Summon em TagDuel 2v2; retorno não-alvo de todos os monstros controlados pela equipe adversária à mão dos proprietários físicos e efeito Main Phase de virar a si mesmo para face-down Defense, com UID/epoch e uso uma vez por turno.",
     "nextWindow": "2026-12-01T22:30:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5412&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5657&ope=2&request_locale=en",
         "supports": [
-          "Sasuke Samurai identity",
-          "CID 5412",
-          "official text",
-          "first TCG print 2003-07-18"
+          "Magical Scientist identity and official effect text"
         ]
       },
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5764&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5249&ope=2&request_locale=en",
         "supports": [
-          "Sasuke Samurai #2 identity",
-          "CID 5764",
-          "official text",
-          "first TCG print 2003-12-01"
+          "Summoner of Illusions identity and official effect text"
         ]
       },
       {
-        "publisher": "Yu-Gi-Oh! Wiki",
-        "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai",
+        "publisher": "Repository historical catalog",
+        "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
         "supports": [
-          "passcode 16222645"
-        ]
-      },
-      {
-        "publisher": "Yu-Gi-Oh! Wiki",
-        "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai_2",
-        "supports": [
-          "passcode 11760174"
+          "passcodes and historical cutoff"
         ]
       }
     ],
     "blocksCompleted": [
-      "Preflight: ambos passcodes ausentes de metadata, definições, registry, certificados e allowlist; sem reserva, branch ou PR conflitante. Fontes oficiais Konami CID 5412/5764 verificadas.",
-      "Implementados adapters read-only para Sasuke Samurai e Sasuke Samurai #2; 42 cenários cobrem Damage Step, face-down Defense, UID/epoch, Main Phase, 800 LP compartilhados, uso por cópia, lock Spell/Trap, negação, End Phase e 2v2.",
-      "npm run check e npm run build passaram; 42/42 testes focados passaram; auditoria confirmou 959 certificados, 969 allowlist, dois passcodes não admitidos e zero grants.",
-      "CI push e PR concluídas; full-regression 7424/7427, com três falhas M696 preexistentes. PR #666 atualizado e permanece draft/mergeable.",
-      "Reserva M761 liberada apenas para os seis caminhos próprios; nenhuma reserva de terceiro ou arquivo central foi alterado."
+      "40 cenários focados passaram; npm run check/build passaram; auditoria confirmou 959 certificados explícitos, 969 IDs em allowlist, dois passcodes fora do catálogo central e zero concessões.",
+      "PR #667 aberto como draft; focused CI verde. Regressão ampla encontrou três falhas M696 não relacionadas."
     ],
     "limitations": [
-      "Os passcodes reais continuam fora do catálogo; fixtures habilitadas serão usadas para testar o contrato do adapter sem certificá-los.",
-      "Sem integração ao resolver, comandos Discord, validação live, merge ou deploy.",
-      "A regressão ampla permanece bloqueada por três falhas na reserva M696: cartas físicas indisponíveis 54652250 e 86318356, mais uma expectativa de exceção no Extra Deck.",
-      "Sessão M761 teve aproximadamente 15 minutos ativos registrados; meta de 60 minutos não atingida."
-    ],
-    "workflowRuns": {
-      "push": 46773193498,
-      "pullRequest": 46773199711
-    }
+      "Sessão M762 sem medição confiável de minutos ativos; meta de 60 minutos não certificada.",
+      "Adapter não integrado ao resolver/Discord; sem validação live, merge, deploy ou backup de produção."
+    ]
   },
   "nextExecution": {
     "scheduledAt": "2026-12-01T22:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
-    "task": "Continuar M762 após gates focados; conferir HEAD/coordenação e avançar outra família sem tocar reservas de terceiros."
+    "task": "Continuar M764 após CI focada; revalidar HEAD e coordenação e avançar outra família sem tocar reservas de terceiros."
   },
   "currentWorkRun": {
     "schema": 1,
-    "runId": "work-202612012054-0300-M762",
-    "mission": "M762",
+    "runId": "work-202612012131-0300-M764",
+    "mission": "M764",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
-    "branch": "feat/work-m762-lp-fusion-summon-tag-20261201",
-    "baseSha": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
-    "branchHeadSha": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
+    "sharedHeadAtStart": "b85ee21df3d39241a8612f61df56810923e23809",
+    "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
+    "baseSha": "b85ee21df3d39241a8612f61df56810923e23809",
+    "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T20:54:53-03:00",
+    "startedAt": "2026-12-01T21:31:19-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/lpFusionSummonTagAdapter.ts",
-      "tests/lpFusionSummonTagAdapter.test.cjs",
-      "docs/evidence/m762-lp-fusion-summon.json",
-      "scripts/audit-lp-fusion-summon-m762.cjs",
-      ".github/workflows/m762-lp-fusion-summon.yml",
-      "coordination/runs/work-202612012054-0300-M762.json"
+      "src/guardianSphinxTagAdapter.ts",
+      "tests/guardianSphinxTagAdapter.test.cjs",
+      "docs/evidence/m764-guardian-sphinx.json",
+      "scripts/audit-guardian-sphinx-m764.cjs",
+      ".github/workflows/m764-guardian-sphinx.yml",
+      "coordination/runs/work-202612012131-0300-M764.json"
     ],
     "cardIds": [
-      "34206604",
-      "14644902"
+      "40659562"
     ],
-    "scope": "Família de Fusion summons via efeitos/custos: Magical Scientist (34206604/CID 5657) paga 1000 LP compartilhados para Special Summon de Fusion Level 6 ou menor do Extra Deck do assento físico ativo; não pode atacar diretamente e retorna ao Extra Deck no End Phase. Summoner of Illusions (14644902/CID 5249) resolve FLIP, tributa um outro monstro da equipe e Special Summon um Fusion do Extra Deck do assento físico ativo, destruído no End Phase. Binding UID/epoch para cleanup, zona 3+3, Extra 5, Main Deck 20–30, mão 6 apenas na End Phase, sem grants.",
+    "scope": "Guardian Sphinx (40659562/CID 5422): efeito de Flip Summon não-alvo que devolve todos os monstros atualmente controlados pela equipe adversária à mão dos proprietários físicos; efeito Ignition uma vez por turno para virar a própria carta face-down Defense. Adapter read-only, resolução 2v2, UID/epoch, privacidade de monstros face-down, tokens removidos do campo e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -2968,52 +2953,32 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Sem conflito de arquivos com M728: Cyber-Stein (69015963) foi excluído deste escopo e sua reserva permanece intacta. Integração central continua pendente de handoff explícito no PR #17.",
-    "nextTask": "Implementar decisões read-only para pagamento de 1000 LP, tributo em campo compartilhado, escolha apenas do Extra Deck do assento ativo, Fusion Level <=6 no Scientist e retorno/destruição End Phase com UID/epoch.",
+    "handoff": "Escopo M763 não tocado: branch `feat/work-m763-valkyrion-magnet-warrior-20261201` existe no HEAD compartilhado sem commits próprios, PR ou reserva em state.json. Pedido cooperativo de confirmação/transferência publicado no PR #17 (comentário 7330706662).",
+    "nextTask": "Testar o adapter Guardian Sphinx com cenários de resolução por equipe, devolução à mão física, monstros face-down, tokens, efeitos negados, stale bindings e uso uma vez por turno; depois escolher próxima família livre.",
     "nextWindow": "2026-12-01T22:30:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5657&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5422&ope=2&request_locale=en",
         "supports": [
-          "Magical Scientist identity",
-          "CID 5657",
-          "official TCG effect text",
-          "TCG first print 2003-10-10"
-        ]
-      },
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5249&ope=2&request_locale=en",
-        "supports": [
-          "Summoner of Illusions identity",
-          "CID 5249",
-          "official effect text",
-          "TCG first print 2003-03-01"
+          "Guardian Sphinx identity, CID 5422, official Flip Summon and once-per-turn text"
         ]
       },
       {
         "publisher": "Repository historical catalog",
         "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
         "supports": [
-          "passcodes 34206604 and 14644902",
-          "TCG dates within 2004-09-30 cutoff"
+          "passcode 40659562 and first TCG appearance 2003-07-18"
         ]
       }
     ],
-    "excludedCards": [
-      {
-        "name": "Cyber-Stein",
-        "id": "69015963",
-        "reason": "TCG first print 2005-07-22 is outside the 2004-09-30 historical cutoff; M728 reservation preserved and not touched."
-      }
-    ],
     "blocksCompleted": [
-      "Preflight: Magical Scientist e Summoner of Illusions estão ausentes de metadata, effect definitions, registry, certificações, allowlist, branches, PRs e reservas. Fontes oficiais CID 5657/5249 e datas TCG 2003-10-10/2003-03-01 confirmadas."
+      "Preflight: passcode 40659562 ausente de metadata, effect definitions, effect registry, certificados e allowlist; catálogo histórico registra Guardian Sphinx/CID 5422 com primeira aparição TCG em 2003-07-18.",
+      "Confirmação cooperativa M763 solicitada; branch stub preservada sem alterações."
     ],
     "limitations": [
-      "Os dois passcodes reais continuam fora do catálogo; testes usarão fixtures habilitadas e não certificarão os passcodes.",
-      "Sem integração ao resolver central, comandos Discord, validação live, merge ou deploy."
+      "O passcode real não será adicionado a metadata/certificações neste adapter; fixtures habilitadas testarão o contrato.",
+      "Sem handoff central, resolver, comandos Discord, gateway live, merge ou deploy."
     ]
   },
   "preparedNextRun": {
@@ -3084,38 +3049,37 @@
   },
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-202612012054-0300-M762",
-    "mission": "M762",
+    "runId": "work-202612012131-0300-M764",
+    "mission": "M764",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
-    "branch": "feat/work-m762-lp-fusion-summon-tag-20261201",
-    "baseSha": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
-    "branchHeadSha": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
+    "sharedHeadAtStart": "b85ee21df3d39241a8612f61df56810923e23809",
+    "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
+    "baseSha": "b85ee21df3d39241a8612f61df56810923e23809",
+    "branchHeadSha": null,
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T20:54:53-03:00",
+    "startedAt": "2026-12-01T21:31:19-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/lpFusionSummonTagAdapter.ts",
-      "tests/lpFusionSummonTagAdapter.test.cjs",
-      "docs/evidence/m762-lp-fusion-summon.json",
-      "scripts/audit-lp-fusion-summon-m762.cjs",
-      ".github/workflows/m762-lp-fusion-summon.yml",
-      "coordination/runs/work-202612012054-0300-M762.json"
+      "src/guardianSphinxTagAdapter.ts",
+      "tests/guardianSphinxTagAdapter.test.cjs",
+      "docs/evidence/m764-guardian-sphinx.json",
+      "scripts/audit-guardian-sphinx-m764.cjs",
+      ".github/workflows/m764-guardian-sphinx.yml",
+      "coordination/runs/work-202612012131-0300-M764.json"
     ],
     "cardIds": [
-      "34206604",
-      "14644902"
+      "40659562"
     ],
-    "scope": "Família de Fusion summons via efeitos/custos: Magical Scientist (34206604/CID 5657) paga 1000 LP compartilhados para Special Summon de Fusion Level 6 ou menor do Extra Deck do assento físico ativo; não pode atacar diretamente e retorna ao Extra Deck no End Phase. Summoner of Illusions (14644902/CID 5249) resolve FLIP, tributa um outro monstro da equipe e Special Summon um Fusion do Extra Deck do assento físico ativo, destruído no End Phase. Binding UID/epoch para cleanup, zona 3+3, Extra 5, Main Deck 20–30, mão 6 apenas na End Phase, sem grants.",
+    "scope": "Guardian Sphinx (40659562/CID 5422): efeito de Flip Summon não-alvo que devolve todos os monstros atualmente controlados pela equipe adversária à mão dos proprietários físicos; efeito Ignition uma vez por turno para virar a própria carta face-down Defense. Adapter read-only, resolução 2v2, UID/epoch, privacidade de monstros face-down, tokens removidos do campo e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3159,52 +3123,32 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Sem conflito de arquivos com M728: Cyber-Stein (69015963) foi excluído deste escopo e sua reserva permanece intacta. Integração central continua pendente de handoff explícito no PR #17.",
-    "nextTask": "Implementar decisões read-only para pagamento de 1000 LP, tributo em campo compartilhado, escolha apenas do Extra Deck do assento ativo, Fusion Level <=6 no Scientist e retorno/destruição End Phase com UID/epoch.",
+    "handoff": "Escopo M763 não tocado: branch `feat/work-m763-valkyrion-magnet-warrior-20261201` existe no HEAD compartilhado sem commits próprios, PR ou reserva em state.json. Pedido cooperativo de confirmação/transferência publicado no PR #17 (comentário 7330706662).",
+    "nextTask": "Testar o adapter Guardian Sphinx com cenários de resolução por equipe, devolução à mão física, monstros face-down, tokens, efeitos negados, stale bindings e uso uma vez por turno; depois escolher próxima família livre.",
     "nextWindow": "2026-12-01T22:30:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5657&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5422&ope=2&request_locale=en",
         "supports": [
-          "Magical Scientist identity",
-          "CID 5657",
-          "official TCG effect text",
-          "TCG first print 2003-10-10"
-        ]
-      },
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5249&ope=2&request_locale=en",
-        "supports": [
-          "Summoner of Illusions identity",
-          "CID 5249",
-          "official effect text",
-          "TCG first print 2003-03-01"
+          "Guardian Sphinx identity, CID 5422, official Flip Summon and once-per-turn text"
         ]
       },
       {
         "publisher": "Repository historical catalog",
         "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
         "supports": [
-          "passcodes 34206604 and 14644902",
-          "TCG dates within 2004-09-30 cutoff"
+          "passcode 40659562 and first TCG appearance 2003-07-18"
         ]
       }
     ],
-    "excludedCards": [
-      {
-        "name": "Cyber-Stein",
-        "id": "69015963",
-        "reason": "TCG first print 2005-07-22 is outside the 2004-09-30 historical cutoff; M728 reservation preserved and not touched."
-      }
-    ],
     "blocksCompleted": [
-      "Preflight: Magical Scientist e Summoner of Illusions estão ausentes de metadata, effect definitions, registry, certificações, allowlist, branches, PRs e reservas. Fontes oficiais CID 5657/5249 e datas TCG 2003-10-10/2003-03-01 confirmadas."
+      "Preflight: passcode 40659562 ausente de metadata, effect definitions, effect registry, certificados e allowlist; catálogo histórico registra Guardian Sphinx/CID 5422 com primeira aparição TCG em 2003-07-18.",
+      "Confirmação cooperativa M763 solicitada; branch stub preservada sem alterações."
     ],
     "limitations": [
-      "Os dois passcodes reais continuam fora do catálogo; testes usarão fixtures habilitadas e não certificarão os passcodes.",
-      "Sem integração ao resolver central, comandos Discord, validação live, merge ou deploy."
+      "O passcode real não será adicionado a metadata/certificações neste adapter; fixtures habilitadas testarão o contrato.",
+      "Sem handoff central, resolver, comandos Discord, gateway live, merge ou deploy."
     ]
   },
   "workPrincipalRuns": [
@@ -6117,6 +6061,63 @@
         "coordination/runs/work-202612012040-0300-M761.json"
       ],
       "centralFilesReleased": []
+    },
+    {
+      "runId": "work-202612012054-0300-M762",
+      "mission": "M762",
+      "priority": "P1",
+      "branch": "feat/work-m762-lp-fusion-summon-tag-20261201",
+      "sharedBaseHead": "b85ee21df3d39241a8612f61df56810923e23809",
+      "status": "released-to-auxiliary; PR #667 draft; focused CI green; broad regression blocked by M696",
+      "conditionalHeadUpdate": true,
+      "branchHeadSha": "dceaf2c1d6c5d4a6b2149b2f9865f8d1b949d78e",
+      "startedAt": "2026-12-01T20:54:53-03:00",
+      "endedAt": "2026-12-01T21:22:22-03:00",
+      "pr": 667,
+      "prDraft": true,
+      "focusedTests": "40/40 passed",
+      "typecheck": "passed",
+      "build": "passed",
+      "audit": "passed",
+      "fullRegression": "7446/7449; 3 failures isolated to M696 tests/ragingFlameSpriteTagAdapter.test.cjs",
+      "engineCertifiedCards": 959,
+      "adapterBehaviorVerifiedCards": 2,
+      "adapterBehaviorScenarios": 40,
+      "newEngineCertifiedCards": 0,
+      "inventoryGrants": 0,
+      "discordLive": false,
+      "productionTouched": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false,
+      "scopeReleasedToAuxiliary": [
+        "src/lpFusionSummonTagAdapter.ts",
+        "tests/lpFusionSummonTagAdapter.test.cjs",
+        "docs/evidence/m762-lp-fusion-summon.json",
+        "scripts/audit-lp-fusion-summon-m762.cjs",
+        ".github/workflows/m762-lp-fusion-summon.yml",
+        "coordination/runs/work-202612012054-0300-M762.json"
+      ],
+      "centralFilesReleased": []
+    },
+    {
+      "runId": "work-202612012131-0300-M764",
+      "mission": "M764",
+      "priority": "P1",
+      "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
+      "sharedBaseHead": "b85ee21df3d39241a8612f61df56810923e23809",
+      "status": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "cardIds": [
+        "40659562"
+      ],
+      "engineCertifiedCards": 959,
+      "newEngineCertifiedCards": 0,
+      "adapterBehaviorVerifiedCards": 0,
+      "inventoryGrants": 0,
+      "discordLive": false,
+      "merge": false,
+      "deploy": false
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -6223,23 +6224,23 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
+  "conditionalExpectedHead": "b85ee21df3d39241a8612f61df56810923e23809",
   "lastCheckpoint": {
-    "runId": "work-202612012040-0300-M761",
-    "mission": "M761",
-    "branch": "feat/work-m761-sasuke-samurai-effects-20261201",
-    "sha": "a4ceb62b4b557e5265fcb9c2dc270c884303e98e",
-    "pr": 666,
-    "state": "released-to-auxiliary; focused CI green; broad regression blocked by M696",
+    "runId": "work-202612012054-0300-M762",
+    "mission": "M762",
+    "branch": "feat/work-m762-lp-fusion-summon-tag-20261201",
+    "sha": "dceaf2c1d6c5d4a6b2149b2f9865f8d1b949d78e",
+    "pr": 667,
+    "state": "released-to-auxiliary; PR #667 draft; focused CI green; broad regression blocked by M696",
     "scopeReleasedToAuxiliary": [
-      "src/sasukeSamuraiTagAdapter.ts",
-      "tests/sasukeSamuraiTagAdapter.test.cjs",
-      "docs/evidence/m761-sasuke-samurai.json",
-      "scripts/audit-sasuke-samurai-m761.cjs",
-      ".github/workflows/m761-sasuke-samurai.yml",
-      "coordination/runs/work-202612012040-0300-M761.json"
+      "src/lpFusionSummonTagAdapter.ts",
+      "tests/lpFusionSummonTagAdapter.test.cjs",
+      "docs/evidence/m762-lp-fusion-summon.json",
+      "scripts/audit-lp-fusion-summon-m762.cjs",
+      ".github/workflows/m762-lp-fusion-summon.yml",
+      "coordination/runs/work-202612012054-0300-M762.json"
     ],
-    "nextRunId": "work-202612012054-0300-M762",
-    "nextTask": "Implementar decisões read-only para pagamento de 1000 LP, tributo em campo compartilhado, escolha apenas do Extra Deck do assento ativo, Fusion Level <=6 no Scientist e retorno/destruição End Phase com UID/epoch."
+    "nextRunId": "work-202612012131-0300-M764",
+    "nextTask": "Testar o adapter Guardian Sphinx com cenários de resolução por equipe, devolução à mão física, monstros face-down, tokens, efeitos negados, stale bindings e uso uma vez por turno; depois escolher próxima família livre."
   }
 }

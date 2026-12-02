@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "runId": "work-202612012131-0300-M764",
+  "mission": "M764",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "reserved-and-implementing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "b85ee21df3d39241a8612f61df56810923e23809",
+  "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
+  "baseSha": "b85ee21df3d39241a8612f61df56810923e23809",
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T21:31:19-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/guardianSphinxTagAdapter.ts",
+    "tests/guardianSphinxTagAdapter.test.cjs",
+    "docs/evidence/m764-guardian-sphinx.json",
+    "scripts/audit-guardian-sphinx-m764.cjs",
+    ".github/workflows/m764-guardian-sphinx.yml",
+    "coordination/runs/work-202612012131-0300-M764.json"
+  ],
+  "cardIds": [
+    "40659562"
+  ],
+  "scope": "Guardian Sphinx (40659562/CID 5422): efeito de Flip Summon não-alvo que devolve todos os monstros atualmente controlados pela equipe adversária à mão dos proprietários físicos; efeito Ignition uma vez por turno para virar a própria carta face-down Defense. Adapter read-only, resolução 2v2, UID/epoch, privacidade de monstros face-down, tokens removidos do campo e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Escopo M763 não tocado: branch `feat/work-m763-valkyrion-magnet-warrior-20261201` existe no HEAD compartilhado sem commits próprios, PR ou reserva em state.json. Pedido cooperativo de confirmação/transferência publicado no PR #17 (comentário 7330706662).",
+  "nextTask": "Testar o adapter Guardian Sphinx com cenários de resolução por equipe, devolução à mão física, monstros face-down, tokens, efeitos negados, stale bindings e uso uma vez por turno; depois escolher próxima família livre.",
+  "nextWindow": "2026-12-01T22:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5422&ope=2&request_locale=en",
+      "supports": [
+        "Guardian Sphinx identity, CID 5422, official Flip Summon and once-per-turn text"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "passcode 40659562 and first TCG appearance 2003-07-18"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: passcode 40659562 ausente de metadata, effect definitions, effect registry, certificados e allowlist; catálogo histórico registra Guardian Sphinx/CID 5422 com primeira aparição TCG em 2003-07-18.",
+    "Confirmação cooperativa M763 solicitada; branch stub preservada sem alterações."
+  ],
+  "limitations": [
+    "O passcode real não será adicionado a metadata/certificações neste adapter; fixtures habilitadas testarão o contrato.",
+    "Sem handoff central, resolver, comandos Discord, gateway live, merge ou deploy."
+  ]
+}
