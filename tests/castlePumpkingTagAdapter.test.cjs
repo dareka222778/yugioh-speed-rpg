@@ -177,11 +177,11 @@ const scenarios=[
   assert.equal(stats(x,x.zombie.uid).atk,700);
  }],
  ['FLIP event ID cannot be reused for another physical source',()=>{
-  const x=setup(),secondCastle=putMonster(x.duel,2,normalIds[0],true);
+  const x=setup(),secondCastle=putMonster(x.duel,1,normalIds[0],true);
   flip(x,'fixed-id');assert.throws(()=>flip(x,'fixed-id',secondCastle.uid));
  }],
  ['two Castle copies stack independent FLIP bonuses',()=>{
-  const x=setup(),second=putMonster(x.duel,2,normalIds[0],true);
+  const x=setup(),second=putMonster(x.duel,1,normalIds[0],true);
   flip(x,'castle-a',x.castle.uid);flip(x,'castle-b',second.uid);
   assert.equal(stats(x,x.zombie.uid).atk,900);
  }],
@@ -236,7 +236,7 @@ const scenarios=[
   const applied=standby(x,0,5);assert.equal(applied.castleBoosts[0].standbyCount,1);
  }],
  ['Castle Standby snapshots Zombies present at that Standby',()=>{
-  const x=setup();flip(x);const later=putMonster(x.duel,2,normalIds[2],true);
+  const x=setup();flip(x);const later=putMonster(x.duel,1,normalIds[2],true);
   const receipt=standby(x,0,3);assert.ok(receipt.castleBoosts[0].targetUids.includes(later.uid));
   assert.equal(stats(x,later.uid).atk,700);
  }],
@@ -395,10 +395,10 @@ const scenarios=[
   mod.assertCastlePumpkingTagRules(x.duel);assert.equal(p.hand.length,6);
  }],
  ['multiple Castle schedules stack on the same Standby Phase',()=>{
-  const x=setup(),second=putMonster(x.duel,2,normalIds[0],true);
+  const x=setup({pumpking:false}),second=putMonster(x.duel,2,normalIds[0],true);
   flip(x,'multi-a',x.castle.uid);flip(x,'multi-b',second.uid);
   const receipt=standby(x,0,3);assert.equal(receipt.castleBoosts.length,2);
-  assert.equal(stats(x,x.zombie.uid).atk,1100);
+  assert.equal(stats(x,x.zombie.uid).atk,1300);
  }],
  ['Pumpking trigger is not counted twice in one team turn',()=>{
   const x=setup();standby(x,0,3);
@@ -414,7 +414,7 @@ const scenarios=[
   assert.deepEqual(inventory(x.duel),before);
  }],
  ['a Castle with no remaining Zombie targets still records its four-turn schedule',()=>{
-  const x=setup({zombie:false});flip(x);
+  const x=setup({zombie:false,pumpking:false});flip(x);
   const receipt=standby(x,0,3);assert.equal(receipt.castleBoosts.length,1);
   assert.deepEqual(receipt.castleBoosts[0].targetUids,[]);
  }],
