@@ -5,17 +5,19 @@
   "priority": "P1",
   "branch": "feat/work-m734-spirit-reaper-family-20261130",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "sharedBaseHead": "4d4b734dc2a72a7a618f1916ad8248ea5286010d",
-  "branchBaseHead": "4d4b734dc2a72a7a618f1916ad8248ea5286010d",
-  "branchHeadSha": null,
+  "sharedBaseHead": "8d747c9213abc1e14cfcd3165f7c4ff22f0f079b",
+  "branchBaseHead": "8d747c9213abc1e14cfcd3165f7c4ff22f0f079b",
+  "branchHeadSha": "846138bf2f9a3136e597035d24167c96fc58aee0",
+  "testedSha": "846138bf2f9a3136e597035d24167c96fc58aee0",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-11-30T00:46:11-03:00",
-  "endedAt": null,
+  "resumedAt": "2026-11-30T09:29:26-03:00",
+  "endedAt": "2026-11-30T14:37:54-03:00",
   "effectiveWorkMinutes": 0,
   "effectiveWorkMeasured": false,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
-  "state": "reserved-and-implementing",
+  "state": "completed-adapter-only; focused CI passed; repository regression blocked by reserved M696 tests; central handoff pending",
   "reservedFiles": [
     "src/spiritReaperFamilyTagAdapter.ts",
     "tests/spiritReaperFamilyTagAdapter.test.cjs",
@@ -28,7 +30,7 @@
     "23205979",
     "85684223"
   ],
-  "scope": "Adapter TagDuel clássico 2v2 isolado para Spirit Reaper (23205979; Konami CID 5526) e Reaper on the Nightmare (85684223; Konami CID 5528): proteção contra destruição em batalha enquanto face-up e não negados; autodestruição após resolução de efeito que os tenha escolhido como alvo, condicionada à face-up no início e ao fim; Reaper on the Nightmare pode atacar diretamente apesar de monstros adversários; ambos descartam uma carta aleatória da mão privada do representante adversário ativo somente após dano direto positivo. Preservar UID/epoch, ownerSeat, cemitérios por equipe, privacidade das mãos, aleatoriedade persistida e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5. Sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Spirit Reaper e Reaper on the Nightmare: proteção contra destruição em batalha enquanto face-up e não negados; autodestruição após resolução de efeito que os tenha escolhido como alvo, condicionada à face-up no início e ao fim; Reaper on the Nightmare pode atacar diretamente apesar de monstros adversários; ambos descartam uma carta aleatória da mão privada do representante adversário ativo somente após dano direto positivo. Preservar UID/epoch, ownerSeat, cemitérios por equipe, privacidade das mãos, aleatoriedade persistida e regras 20–30 / mão 6 End Phase / 3+3 / Field Zone separada / Extra 5. Sem resolver central, catálogo/certificação, comandos, SQLite, inventário concedido ou produção.",
   "ownerRules": {
     "mainDeckMin": 20,
     "mainDeckMax": 30,
@@ -42,15 +44,15 @@
   "counts": {
     "engineCertifiedCards": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
     "inventoryGrants": 0
   },
   "tests": {
-    "focused": "pending",
-    "typecheck": "pending",
-    "build": "pending",
-    "audit": "pending",
-    "fullRegression": "not run",
+    "typecheck": "passed (workflow 46421521570)",
+    "build": "passed (workflow 46421521570)",
+    "behavior": "29/29 passed",
+    "audit": "passed (workflow 46421521570)",
+    "fullRegression": "failed: 3 tests in tests/ragingFlameSpriteTagAdapter.test.cjs (M696 reservation): two unavailable physical-card fixtures and one missing expected exception",
     "discordLive": false
   },
   "integration": {
@@ -69,6 +71,29 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
-  "handoff": "IDs 23205979 e 85684223 e os seis caminhos M734 não aparecem nas reservas ativas nem em PRs abertos. Integração/certificação central continua condicionada ao handoff do PR #17."
+  "pullRequest": {
+    "number": 646,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/646",
+    "state": "open",
+    "draft": true,
+    "merged": false
+  },
+  "handoff": "Pedido de handoff central publicado no PR #17 (comentário 7278767870); sem liberação explícita. A regressão M696 permanece sob reserva de terceiro. M734 libera apenas seus seis arquivos próprios.",
+  "blocksCompleted": [
+    "Leitura do checkpoint e verificação do HEAD compartilhado, branches, PRs, CI e estado de produção.",
+    "Correção do limiar da auditoria de privacidade e commit seguro 846138bf2f9a3136e597035d24167c96fc58aee0.",
+    "CI focada do PR #646 concluída: npm ci, typecheck, build, 29/29 cenários e auditoria passaram (workflow 46421521570).",
+    "Regressão do repositório executada e falhou em três testes da suíte M696 reservada: dois fixtures físicos indisponíveis e uma expectativa de exceção ausente; nenhum arquivo M696 foi alterado.",
+    "PR #646 permanece draft; sem merge, deploy ou validação live do Discord."
+  ],
+  "scopeReleasedToAuxiliary": [
+    "src/spiritReaperFamilyTagAdapter.ts",
+    "tests/spiritReaperFamilyTagAdapter.test.cjs",
+    "docs/evidence/m734-spirit-reaper-family.json",
+    "scripts/audit-spirit-reaper-family-m734.cjs",
+    ".github/workflows/m734-spirit-reaper-family.yml",
+    "coordination/runs/work-20261130T004611-0300-M734.json"
+  ],
+  "nextTask": "Aguardar liberação explícita do handoff central no PR #17 e da suíte M696; não tocar nos arquivos reservados. Próximo bloco Work: M735 Dark Mimic, corrigir CI focada antes de abrir PR.",
+  "updatedAt": "2026-11-30T14:37:54-03:00"
 }
