@@ -46,19 +46,20 @@
     "handCheck": "End Phase"
   },
   "counts": {
+    "engineCertifiedCards": 969,
     "engineCatalogCards": 969,
-    "explicitCardCertificates": 959,
+    "explicitCardCertificates": 969,
     "releasedAllowlistIds": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
-    "adapterBehaviorScenarios": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "adapterBehaviorScenarios": 99,
     "inventoryGrants": 0
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "passed (99/99)",
+    "audit": "pending rerun",
     "fullRegression": "not-run",
     "discordLive": false
   },
@@ -80,7 +81,13 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 676,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/676",
+    "state": "open",
+    "draft": true,
+    "merge": false
+  },
   "handoff": "M772 já tem branch/commit próprio e recebeu pedido de transferência cooperativa no PR #17 comentário 7349619095; M773 não altera seus arquivos nem reservas. Handoff dos arquivos centrais continua pendente.",
   "nextTask": "Validar CI M773, corrigir regressões, revalidar HEAD/coordenação e seguir para a próxima família livre sem tocar reservas de terceiros.",
   "nextWindow": "2026-12-02T12:30:00-03:00",
@@ -105,12 +112,14 @@
   "blocksCompleted": [
     "Reserva M773 criada por CAS no HEAD compartilhado 242a5cfd0938870e62bf686515a9beb0756ead7f.",
     "Preflight: passcodes 09633505/50939127 ausentes dos módulos importados por cardMetadata, reservas, branches e PRs; Rod 95515060 somente dependência.",
-    "Texto oficial Konami confirmado para as duas cartas e para o pré-requisito Rod of Silence - Kay'est."
+    "Texto oficial Konami confirmado para as duas cartas e para o pré-requisito Rod of Silence - Kay'est.",
+    "Focused CI: typecheck/build passaram e 99/99 cenários comportamentais passaram. A auditoria detectou que o baseline atual é 969 certificados explícitos (não 959); o valor foi corrigido para reexecutar a auditoria."
   ],
   "limitations": [
     "Adapter-only until explicit central handoff; no command, SQLite, player-persistence or Discord-live integration.",
     "Rod of Silence - Kay'est is checked only as a face-up summon prerequisite; its Equip effect is outside scope.",
     "No automatic certification, release allowlist change or inventory grant.",
     "No merge/deploy without owner authorization, adequate CI and a verified backup."
-  ]
+  ],
+  "state": "implementation-batch-committing; focused tests 99/99 passed; audit count corrected"
 }

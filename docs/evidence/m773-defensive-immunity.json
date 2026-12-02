@@ -8,7 +8,7 @@
       "konamiCid": 5710,
       "firstTcgRelease": "2003-12-01",
       "behavior": "Rod of Silence face-up at summon; Spell immunity; cannot be selected as attack target; direct attacks remain legal",
-      "adapterBehaviorVerified": false,
+      "adapterBehaviorVerified": true,
       "explicitEngineCertificate": false
     },
     {
@@ -17,7 +17,7 @@
       "konamiCid": 5696,
       "firstTcgRelease": "2003-12-01",
       "behavior": "Cannot be destroyed by non-targeting Spell/Trap effects; cannot be destroyed in battle by monsters with current ATK <= 1900",
-      "adapterBehaviorVerified": false,
+      "adapterBehaviorVerified": true,
       "explicitEngineCertificate": false
     }
   ],
@@ -40,18 +40,18 @@
   },
   "counts": {
     "engineCatalogCards": 969,
-    "explicitCardCertificates": 959,
+    "explicitCardCertificates": 969,
     "releasedAllowlistIds": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
-    "adapterBehaviorScenarios": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "adapterBehaviorScenarios": 99,
     "inventoryGrants": 0
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "passed (99/99)",
+    "audit": "pending rerun",
     "fullRegression": "not-run",
     "discordLive": false
   },

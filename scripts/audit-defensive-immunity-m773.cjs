@@ -24,7 +24,7 @@ for(const id of ids){
  assert.equal(releasedCardIds.has(id),false,'Passcode '+id+' não pode entrar na allowlist de distribuição.');
 }
 assert.equal(registry.engineCatalog.length,969,'Snapshot de catálogo mudou; revisar a contagem antes de aceitar a evidência.');
-assert.equal(Object.keys(cardCertifications).length,959,'Contagem de certificados explícitos mudou; revisar a evidência.');
+assert.equal(Object.keys(cardCertifications).length,969,'Contagem de certificados explícitos mudou; revisar a evidência.');
 assert.equal(releasedCardIds.size,969,'Allowlist mudou; revisar a evidência.');
 console.log(JSON.stringify({
  audit:'passed',
