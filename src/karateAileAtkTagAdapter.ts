@@ -225,7 +225,7 @@ export function createKarateAileAtkAdapter(lookup:KarateAileLookup=defaultKarate
  function effectiveAtk(session:KarateAileSession,uid:string):number|undefined{
   assertSession(session);const found=findMonster(session.duel,uid);if(!found||!found.monster.faceUp)return;
   const rule=lookup(found.monster.id),base=rule?.originalAtk??engineCard(found.monster.id)?.atk;
-  if(!Number.isSafeInteger(base)||base===undefined)return;
+  if(typeof base!=='number'||!Number.isSafeInteger(base))return;
   const bonus=(session.bonuses[uid]??[]).filter(b=>b.turn===session.duel.core.turn&&targetBindingValid(session.duel.core,b.sourceBinding))
    .reduce((sum,b)=>sum+b.amount,0);
   return Math.max(0,base+found.monster.atkBoost+bonus);
