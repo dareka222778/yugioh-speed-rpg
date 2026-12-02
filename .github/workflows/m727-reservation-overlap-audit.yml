@@ -1,0 +1,46 @@
+name: M727 reservation overlap audit
+
+on:
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - coordination/state.json
+      - scripts/audit-reservation-overlaps.cjs
+      - tests/reservationOverlapAudit.test.cjs
+      - .github/workflows/m727-reservation-overlap-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test overlap detection
+        run: node --test tests/reservationOverlapAudit.test.cjs
+      - name: Snapshot open pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts
+          gh pr list --state open --limit 1000 --json number,title,body,headRefName,headRefOid > artifacts/open-prs.json
+      - name: Audit active reservations and open PRs (advisory)
+        env:
+          CURRENT_HEAD_BRANCH: ${{ github.head_ref }}
+        run: |
+          node scripts/audit-reservation-overlaps.cjs --prs-json artifacts/open-prs.json --exclude-head-branch "$CURRENT_HEAD_BRANCH" --json artifacts/reservation-overlaps.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m727-reservation-overlap-report
+          path: |
+            artifacts/reservation-overlaps.json
+            artifacts/open-prs.json
+          if-no-files-found: ignore

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "mission": "M727",
+  "runId": "work-20261129T140501-0300-M727",
+  "createdAt": "2026-11-29T14:05:01-03:00",
+  "purpose": "Auditoria advisory de sobreposição de passcodes e caminhos em reservas ativas; não altera reservas nem cartas.",
+  "source": {
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedHeadBeforeReservation": "31bbf37a4a5034a8440ea34e5b2f4cf7b702b4cc",
+    "reservationCommit": "91b71b7328a8d890a7572535c240e668d90742a3"
+  },
+  "observedActiveReservations": 73,
+  "observedCardOverlaps": [
+    {
+      "cardId": "03773196",
+      "cardName": "D.D. Scout Plane",
+      "missions": [
+        "M701",
+        "M725"
+      ],
+      "status": "owner-resolution-required"
+    },
+    {
+      "cardId": "94192409",
+      "cardName": "Compulsory Evacuation Device",
+      "missions": [
+        "M676",
+        "M681"
+      ],
+      "status": "owner-resolution-required"
+    }
+  ],
+  "observedReservedFileOverlaps": 0,
+  "policy": {
+    "advisoryOnly": true,
+    "noAutomaticReservationRelease": true,
+    "noAutomaticCertification": true,
+    "noInventoryMutation": true,
+    "strictModeAvailable": true
+  },
+  "verification": {
+    "localNodeTest": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "command": "node --test tests/reservationOverlapAudit.test.cjs"
+    },
+    "cliFixture": {
+      "reservationCardOverlaps": 2,
+      "openPullRequestCardOverlaps": 1,
+      "strictModeExitCode": 1,
+      "verified": true
+    },
+    "workflow": "reservation-only run 46288155059 succeeded; PR-aware workflow rerun pending on new head"
+  },
+  "engineV9": {
+    "certifiedBaseline": 969,
+    "target": 1000,
+    "newCertifiedCards": 0
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false,
+    "discordLiveValidation": false
+  },
+  "limitations": [
+    "O relatório extrai IDs de oito dígitos do escopo e de campos estruturados; colisões exigem revisão humana.",
+    "A auditoria não distingue, por si só, carta principal de carta mencionada como dependência; não libera reservas.",
+    "Nenhuma integração central ou certificação foi executada.",
+    "A varredura de PRs é baseada em passcodes de oito dígitos em título/corpo e é advisory; referências a cartas auxiliares podem gerar falsos positivos.",
+    "A varredura de PRs é baseada em passcodes de oito dígitos em título/corpo e é advisory; referências a cartas auxiliares podem gerar falsos positivos."
+  ],
+  "observedOpenPullRequestOverlaps": [
+    {
+      "cardId": "86988864",
+      "cardName": "3-Hump Lacooda",
+      "pullRequests": [
+        {
+          "number": 380,
+          "mission": "M432",
+          "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/380"
+        },
+        {
+          "number": 464,
+          "mission": "M517",
+          "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/464"
+        }
+      ],
+      "status": "owner-resolution-required"
+    }
+  ]
+}
