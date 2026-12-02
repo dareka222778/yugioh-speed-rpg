@@ -1,0 +1,105 @@
+{
+  "mission": "M769",
+  "cards": [
+    {
+      "name": "Karate Man",
+      "passcode": "23289281",
+      "konamiId": 4919,
+      "firstTcg": "2002-09-16",
+      "originalAtk": 1000,
+      "behavior": "Once per turn, doubles original ATK; if the effect resolves, schedule destruction of the same physical instance during that turn's End Phase."
+    },
+    {
+      "name": "The Little Swordsman of Aile",
+      "passcode": "25109950",
+      "konamiId": 4268,
+      "firstTcg": "2002-06-26",
+      "originalAtk": 800,
+      "behavior": "Tribute one other monster on the controller's team as cost; on successful resolution, add +700 ATK until that turn's End Phase. No once-per-turn clause is added."
+    }
+  ],
+  "behavior": {
+    "scenarioCount": 91,
+    "suites": [
+      "tests/karateAileAtkTagAdapter.test.cjs"
+    ],
+    "families": [
+      "once-per-turn original-ATK doubling with delayed self-destruction",
+      "team-controlled Tribute cost and repeatable +700 ATK until End Phase"
+    ],
+    "contracts": [
+      "UID/epoch-bound source identity",
+      "physical owner seat remains distinct from controller team",
+      "cost is proposed, not automatically moved",
+      "activation/effect negation does not refund a paid Tribute",
+      "resolution and End Phase receipts are idempotent",
+      "no automatic stat mutation or inventory grant"
+    ]
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "adapterBehaviorScenarios": 91,
+    "inventoryGrants": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "handLimit": 6,
+    "handCheck": "End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "extraDeckMax": 5,
+    "fusionCountPersistsAfterLeavingExtra": true
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "effectDefinitionsModified": false,
+    "effectRegistryModified": false,
+    "monsterEffectsModified": false,
+    "cardCertificationsModified": false,
+    "releasedCardIdsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4919&ope=2&request_locale=en",
+      "supports": [
+        "Karate Man current official card text and stats"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4268&ope=2&request_locale=ae",
+      "supports": [
+        "The Little Swordsman of Aile official OCG text and stats"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "path": "catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "Passcodes, Konami IDs and historical TCG dates"
+      ]
+    }
+  ],
+  "limitations": [
+    "The adapters are not admitted to the central card registry or distribution allowlist.",
+    "The host must pay the returned Tribute cost, apply the returned ATK delta and execute the End Phase destruction decision.",
+    "No live Discord session, merge or production deployment was performed."
+  ]
+}
