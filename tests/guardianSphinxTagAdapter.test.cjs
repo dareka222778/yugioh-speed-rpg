@@ -3,13 +3,16 @@ const assert=require('node:assert/strict');
 const tag=require('../dist/tagDuel');
 const lifetime=require('../dist/cardLifetime');
 const registry=require('../dist/effectRegistry');
+const tokens=require('../dist/tokens');
 const adapter=require('../dist/guardianSphinxTagAdapter');
 
 const normalIds=tag.tagNormalCardIds.filter(id=>(registry.getPlayableCard(id)?.level??0)<=4).slice(0,10);
 const MAIN=normalIds.flatMap(id=>[id,id]);
+const THIRTY=tag.tagNormalCardIds.slice(0,30);
 const ST_IDS=registry.engineCatalog.filter(c=>(c.kind==='spell'||c.kind==='trap')&&!c.field&&registry.getPlayableCard(c.id)).slice(0,4).map(c=>c.id);
 const FUSIONS=registry.engineCatalog.filter(c=>c.kind==='monster'&&c.monsterType==='fusion'&&Array.isArray(c.fusion)&&c.fusion.length>0).map(c=>c.id);
 if(MAIN.length!==20)throw new Error('Fixtures exigem vinte cartas Main Deck certificadas.');
+if(THIRTY.length!==30)throw new Error('Fixtures exigem trinta cartas Main Deck distintas.');
 if(ST_IDS.length!==4)throw new Error('Fixtures exigem quatro Magias/Armadilhas certificadas.');
 if(FUSIONS.length<5)throw new Error('Fixtures exigem cinco Fusion Monsters certificados.');
 
@@ -60,7 +63,7 @@ test('classic 2v2 accepts twenty Main Deck cards and an Extra Deck of five',()=>
  const s=game({extra0:FUSIONS.slice(0,5)});assert.doesNotThrow(()=>adapter.assertGuardianSphinxRules(s));
 });
 test('a seventh card remains in hand until End Phase',()=>{
- const s=game({cards:[...MAIN,...MAIN.slice(0,10)]}),p=s.core.players[0];while(p.hand.length<7)p.hand.push(p.deck.shift());assert.equal(p.hand.length,7);
+ const s=game({cards:THIRTY}),p=s.core.players[0];while(p.hand.length<7)p.hand.push(p.deck.shift());assert.equal(p.hand.length,7);
  assert.doesNotThrow(()=>adapter.assertGuardianSphinxRules(s));assert.equal(p.hand.length,7);
 });
 test('Field Zone is independent from the three Spell/Trap Zones',()=>{
@@ -115,14 +118,12 @@ test('face-up opponent monsters include their public card ID',()=>{
  assert.equal(r.faceUp,true);assert.equal(r.cardId,x.targets[0].id);
 });
 test('tokens leave the field instead of being returned to a hand',()=>{
- const x=flipFixture({targetSeats:[]}),token={id:MAIN[0],uid:'m1:token-m764-one',entityKind:'token',owner:1,faceUp:true,position:'atk',entered:x.s.core.turn,changed:x.s.core.turn};
- x.s.core.players[1].monsters.push(token);lifetime.synchronizeCardLifetimes(x.s.core);
+ const x=flipFixture({targetSeats:[]});tokens.createTokenGroup(x.s.core,1,1,'atk');lifetime.synchronizeCardLifetimes(x.s.core);
  const r=adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options).returns[0];
  assert.equal(r.destination,'remove-token');assert.equal(Object.hasOwn(r,'ownerSeat'),false);
 });
 test('mixed monster and token fields produce distinct return destinations',()=>{
- const x=flipFixture({targetSeats:[1]});const token={id:MAIN[0],uid:'m1:token-m764-two',entityKind:'token',owner:1,faceUp:true,position:'atk',entered:x.s.core.turn,changed:x.s.core.turn};
- x.s.core.players[1].monsters.push(token);lifetime.synchronizeCardLifetimes(x.s.core);
+ const x=flipFixture({targetSeats:[1]});tokens.createTokenGroup(x.s.core,1,1,'atk');lifetime.synchronizeCardLifetimes(x.s.core);
  const p=adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options);
  assert.deepEqual(p.returns.map(r=>r.destination).sort(),['owner-hand','remove-token']);
 });
@@ -216,7 +217,7 @@ test('the effect resolves for the second active physical teammate in 2v2',()=>{
  assert.equal(p.canResolve,true);assert.equal(p.team,0);assert.equal(p.returns[0].ownerSeat,3);
 });
 test('a seventh card in the physical owner hand is not discarded before End Phase',()=>{
- const x=flipFixture({targetSeats:[1],cards:[...MAIN,...MAIN.slice(0,10)]});const owner=holder(x.s,1);while(owner.hand.length<7)owner.hand.push(owner.deck.shift());
+ const x=flipFixture({targetSeats:[1],cards:THIRTY});const owner=holder(x.s,1);while(owner.hand.length<7)owner.hand.push(owner.deck.shift());
  assert.equal(owner.hand.length,7);assert.equal(adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options).canResolve,true);
 });
 test('the once-per-turn position effect changes only the requested action plan',()=>{
