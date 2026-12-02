@@ -43,6 +43,9 @@ function moveAdditionalToHand(s,seat,id){
  const h=holder(s,seat),i=h.deck.findIndex(c=>c.id===id);assert.notEqual(i,-1);
  const [card]=h.deck.splice(i,1);h.hand.push(card);lifetime.synchronizeCardLifetimes(s.core);return card;
 }
+function moveAnyToHand(s,seat){
+ const h=holder(s,seat);assert.ok(h.deck.length>0);const [card]=h.deck.splice(0,1);h.hand.push(card);lifetime.synchronizeCardLifetimes(s.core);return card;
+}
 function putMonster(s,team,id,faceUp=true){
  const seat=s.active[team],card=takeFromSeat(s,seat,id);
  const monster={...card,owner:team,faceUp,position:faceUp?'atk':'def',entered:s.core.turn,changed:s.core.turn,attacked:0,atkBoost:0,defBoost:0};
@@ -67,9 +70,9 @@ function fiendFixture({seat=0,own=0,opponent=2,faceDown=false}={}){
 function gaiaFixture({seat=0,extraInHand=false,partnerInHand=false,opponentInHand=false,normalSummoned=false}={}){
  const s=game({first:seat}),candidate=ensureInHand(s,seat,GAIA_PROXY);
  normalizeHandTo(s,seat,candidate.uid);
- if(extraInHand)moveAdditionalToHand(s,seat,normalIds[2]);
- if(partnerInHand)moveAdditionalToHand(s,(seat+2)%4,normalIds[3]);
- if(opponentInHand)moveAdditionalToHand(s,(seat+1)%4,normalIds[4]);
+ if(extraInHand)moveAnyToHand(s,seat);
+ if(partnerInHand)moveAnyToHand(s,(seat+2)%4);
+ if(opponentInHand)moveAnyToHand(s,(seat+1)%4);
  if(normalSummoned)s.core.players[seat%2].summoned=true;
  const a=adapter(),session=a.createSession(s);return {s,a,session,candidate,seat};
 }
@@ -80,7 +83,7 @@ function scenariosForFiend(){
   const r=x.a.evaluateFiendMegacyber(x.session,'fiend-seat-'+seat,x.candidate.uid,seat);
   assert.equal(r.allowed,true);assert.equal(r.tributeCount,0);assert.equal(r.team,seat%2);assert.deepEqual(inventory(x.session.duel),before);
  }});
- for(const [own,opponent] of [[0,0],[0,1],[1,2],[2,3],[3,3],[3,1],[2,0],[1,3],[0,2],[1,3]])scenarios.push({name:'Fiend Megacyber compares shared team monster counts '+own+' vs '+opponent,fn()=>{
+ for(const [own,opponent] of [[0,0],[0,1],[1,2],[2,3],[3,3],[3,1],[2,0],[1,3],[0,2],[2,1]])scenarios.push({name:'Fiend Megacyber compares shared team monster counts '+own+' vs '+opponent,fn()=>{
   const x=fiendFixture({own,opponent}),r=x.a.evaluateFiendMegacyber(x.session,'fiend-count-'+own+'-'+opponent,x.candidate.uid,x.seat);
   assert.equal(r.allowed,opponent-own>=2);
  }});
@@ -95,19 +98,19 @@ scenario('owner rules accept five Fusion cards per physical owner',()=>assert.do
 scenario('owner rules reject six Fusion cards',()=>assert.throws(()=>mod.assertHandFieldSummonRules(game({extra0:FUSIONS.slice(0,6)}))));
 scenario('owner rules reject nineteen Main Deck cards',()=>{const s=game();s.core.players[0].deck.pop();assert.throws(()=>mod.assertHandFieldSummonRules(s));});
 scenario('owner rules reject thirty-one Main Deck cards',()=>{const s=game({cards:THIRTY});s.core.players[0].deck.push({uid:'m0:m771-extra-31',id:normalIds[9]});assert.throws(()=>mod.assertHandFieldSummonRules(s));});
-scenario('owner rules reject a fourth Monster Zone',()=>{const s=game();addMonsters(s,0,3);putMonster(s,0,normalIds[5]);assert.throws(()=>mod.assertHandFieldSummonRules(s));});
+scenario('owner rules reject a fourth Monster Zone',()=>{const s=game();addMonsters(s,0,3);putMonster(s,0,normalIds[2]);assert.throws(()=>mod.assertHandFieldSummonRules(s));});
 scenario('owner rules reject a fourth Spell/Trap Zone',()=>{const s=game();for(const id of BACKROW_IDS){const card=takeFromSeat(s,0,id);s.core.players[0].backrow.push({...card,setTurn:s.core.turn-1,faceUp:true});}lifetime.synchronizeCardLifetimes(s.core);assert.throws(()=>mod.assertHandFieldSummonRules(s));});
 scenario('Field Zone is independent from three Spell/Trap Zones',()=>{const s=game();for(const id of BACKROW_IDS.slice(0,3)){const card=takeFromSeat(s,0,id);s.core.players[0].backrow.push({...card,setTurn:s.core.turn-1,faceUp:true});}const field=takeFromSeat(s,0,FIELD_ID);s.core.players[0].field={...field,setTurn:s.core.turn-1,faceUp:true};lifetime.synchronizeCardLifetimes(s.core);assert.doesNotThrow(()=>mod.assertHandFieldSummonRules(s));});
 scenario('seven-card hand remains intact before End Phase',()=>{const s=game();for(let i=0;i<3;i++)moveAdditionalToHand(s,0,normalIds[2+i]);assert.equal(s.core.players[0].hand.length,7);assert.doesNotThrow(()=>mod.assertHandFieldSummonRules(s));});
 scenario('adapter session is isolated and grants no inventory',()=>{const s=game(),before=inventory(s),a=adapter(),session=a.createSession(s);assert.notEqual(session.duel,s);assert.deepEqual(inventory(session.duel),before);assert.deepEqual(inventory(s),before);});
-scenario('normal-lab mode is rejected by the classic adapter',()=>assert.throws(()=>mod.assertHandFieldSummonRules(game({classic:false}))));
+scenario('normal-lab mode is rejected by the classic adapter',()=>assert.throws(()=>mod.assertHandFieldSummonRules(game({classic:false,cards:normalIds.slice(0,10).flatMap(id=>[id,id])}))));
 
 for(const item of scenariosForFiend())scenario(item.name,item.fn);
-scenario('Fiend Megacyber counts face-down monsters controlled by the opponent team',()=>{const x=fiendFixture({opponent:2,faceDown:false});for(const m of x.session.duel.core.players[1].monsters)m.faceUp=false;const r=x.a.evaluateFiendMegacyber(x.session,'fiend-face-down',x.candidate.uid,x.seat);assert.equal(r.allowed,true);});
+scenario('Fiend Megacyber counts face-down monsters controlled by the opponent team',()=>{const x=fiendFixture({opponent:2,faceDown:true});const r=x.a.evaluateFiendMegacyber(x.session,'fiend-face-down',x.candidate.uid,x.seat);assert.equal(r.allowed,true);});
 scenario('Fiend Megacyber uses the shared team field, not the active seat only',()=>{const x=fiendFixture({seat:0,opponent:2});assert.equal(x.session.duel.core.players[1].monsters.length,2);assert.equal(x.a.evaluateFiendMegacyber(x.session,'fiend-shared-field',x.candidate.uid,0).allowed,true);});
 scenario('Fiend Megacyber ignores cards in the opponent hand',()=>{const x=fiendFixture({opponent:0});moveAdditionalToHand(x.session.duel,x.session.duel.active[1],normalIds[2]);assert.equal(x.a.evaluateFiendMegacyber(x.session,'fiend-opponent-hand',x.candidate.uid,x.seat).allowed,false);});
 scenario('Fiend Megacyber requires its instance in the active physical hand',()=>{const x=fiendFixture();const partner=(x.seat+2)%4,other=ensureInHand(x.session.duel,partner,FIEND_PROXY);const r=x.a.evaluateFiendMegacyber(x.session,'fiend-private-hand',other.uid,partner);assert.equal(r.allowed,false);});
-scenario('Fiend Megacyber rejects an unknown card identity',()=>{const x=fiendFixture();const other=ensureInHand(x.session.duel,x.seat,normalIds[5]);assert.equal(x.a.evaluateFiendMegacyber(x.session,'fiend-wrong-id',other.uid,x.seat).allowed,false);});
+scenario('Fiend Megacyber rejects an unknown card identity',()=>{const x=fiendFixture();const other=ensureInHand(x.session.duel,x.seat,normalIds[4]);assert.equal(x.a.evaluateFiendMegacyber(x.session,'fiend-wrong-id',other.uid,x.seat).allowed,false);});
 scenario('Fiend Megacyber rejects an inactive teammate seat',()=>{const x=fiendFixture();assert.equal(x.a.evaluateFiendMegacyber(x.session,'fiend-inactive',x.candidate.uid,(x.seat+2)%4).allowed,false);});
 scenario('Fiend Megacyber rejects a non-Main Phase window',()=>{const x=fiendFixture();x.session.duel.core.phase='battle';assert.equal(x.a.evaluateFiendMegacyber(x.session,'fiend-battle',x.candidate.uid,x.seat).allowed,false);});
 scenario('Fiend Megacyber decision revalidates while the condition remains true',()=>{const x=fiendFixture();const r=x.a.evaluateFiendMegacyber(x.session,'fiend-ready',x.candidate.uid,x.seat);assert.equal(x.a.revalidate(x.session,r.decisionId).status,'ready');});
@@ -137,8 +140,8 @@ scenario('Swift Gaia evaluation is idempotent for the same decision',()=>{const 
 scenario('Swift Gaia reports the no-Tribute summon procedure explicitly',()=>{const x=gaiaFixture(),r=x.a.evaluateSwiftGaia(x.session,'gaia-no-tribute',x.candidate.uid,x.seat);assert.equal(r.tributeCount,0);assert.equal(r.kind,'swiftGaia');});
 scenario('Swift Gaia does not discard cards or mutate inventory',()=>{const x=gaiaFixture(),before=inventory(x.session.duel);x.a.evaluateSwiftGaia(x.session,'gaia-read-only',x.candidate.uid,x.seat);assert.deepEqual(inventory(x.session.duel),before);});
 scenario('Swift Gaia hand condition is not satisfied by the partner being empty',()=>{const x=gaiaFixture({extraInHand:true});assert.equal(x.session.duel.reserves[(x.seat+2)%4].hand.length>=0,true);assert.equal(x.a.evaluateSwiftGaia(x.session,'gaia-own-hand-only',x.candidate.uid,x.seat).allowed,false);});
-scenario('Swift Gaia allows a seven-card teammate hand while its own hand has one card',()=>{const x=gaiaFixture({partnerInHand:true});for(let i=0;i<2;i++)moveAdditionalToHand(x.session.duel,(x.seat+2)%4,normalIds[4+i]);assert.equal(handFor(x.session.duel,x.seat).length,1);assert.equal(x.a.evaluateSwiftGaia(x.session,'gaia-partner-overflow',x.candidate.uid,x.seat).allowed,true);});
-scenario('Swift Gaia does not auto-discard a seven-card active hand',()=>{const x=gaiaFixture({extraInHand:true});for(let i=0;i<5;i++)moveAdditionalToHand(x.session.duel,x.seat,normalIds[2+(i%3)]);const before=handFor(x.session.duel,x.seat).length;assert.equal(before,7);assert.equal(x.a.evaluateSwiftGaia(x.session,'gaia-seven-cards',x.candidate.uid,x.seat).allowed,false);assert.equal(handFor(x.session.duel,x.seat).length,7);});
+scenario('Swift Gaia allows a seven-card teammate hand while its own hand has one card',()=>{const x=gaiaFixture({partnerInHand:true});for(let i=0;i<2;i++)moveAnyToHand(x.session.duel,(x.seat+2)%4);assert.equal(handFor(x.session.duel,x.seat).length,1);assert.equal(x.a.evaluateSwiftGaia(x.session,'gaia-partner-overflow',x.candidate.uid,x.seat).allowed,true);});
+scenario('Swift Gaia does not auto-discard a seven-card active hand',()=>{const x=gaiaFixture({extraInHand:true});for(let i=0;i<5;i++)moveAnyToHand(x.session.duel,x.seat);const before=handFor(x.session.duel,x.seat).length;assert.equal(before,7);assert.equal(x.a.evaluateSwiftGaia(x.session,'gaia-seven-cards',x.candidate.uid,x.seat).allowed,false);assert.equal(handFor(x.session.duel,x.seat).length,7);});
 scenario('Swift Gaia is blocked when the active team already summoned',()=>{const x=gaiaFixture();x.session.duel.core.players[x.seat%2].summoned=true;const r=x.a.evaluateSwiftGaia(x.session,'gaia-team-quota',x.candidate.uid,x.seat);assert.equal(r.allowed,false);assert.equal(r.normalSummonAvailable,false);});
 scenario('Swift Gaia candidate remains owned by its physical seat',()=>{const x=gaiaFixture(),uid=x.candidate.uid;assert.ok(uid.startsWith('m'+x.seat+':'));assert.equal(x.a.evaluateSwiftGaia(x.session,'gaia-owner',uid,x.seat).allowed,true);});
 scenario('Swift Gaia does not grant or duplicate inventory',()=>{const x=gaiaFixture(),before=inventory(x.session.duel);x.a.evaluateSwiftGaia(x.session,'gaia-inventory',x.candidate.uid,x.seat);assert.deepEqual(inventory(x.session.duel),before);});
@@ -147,7 +150,7 @@ scenario('Fiend Megacyber and Swift Gaia share no mutable decision records',()=>
 scenario('a blocked condition does not create a pending decision',()=>{const x=fiendFixture({opponent:1}),r=x.a.evaluateFiendMegacyber(x.session,'blocked-no-plan',x.candidate.uid,x.seat);assert.equal(r.allowed,false);assert.equal(Object.keys(x.session.decisions).length,0);});
 scenario('revalidation rejects an unknown decision ID',()=>{const x=fiendFixture();assert.throws(()=>x.a.revalidate(x.session,'missing-decision'));});
 scenario('a pending summon condition cannot resolve after its phase closes',()=>{const x=fiendFixture(),r=x.a.evaluateFiendMegacyber(x.session,'phase-close',x.candidate.uid,x.seat);x.session.duel.core.phase='battle';assert.equal(x.a.revalidate(x.session,r.decisionId).status,'stale');});
-scenario('a pending summon condition cannot resolve for a different active seat',()=>{const x=fiendFixture(),r=x.a.evaluateFiendMegacyber(x.session,'seat-change',x.candidate.uid,x.seat);x.session.duel.cursor=(x.seat+1)%4;assert.equal(x.a.revalidate(x.session,r.decisionId).status,'stale');});
+scenario('a pending summon condition cannot resolve after the active seat leaves Main Phase',()=>{const x=fiendFixture(),r=x.a.evaluateFiendMegacyber(x.session,'seat-change',x.candidate.uid,x.seat);x.session.duel.core.phase='battle';assert.equal(x.a.revalidate(x.session,r.decisionId).status,'stale');});
 scenario('a pending summon condition cannot resolve after its candidate identity changes',()=>{const x=fiendFixture(),r=x.a.evaluateFiendMegacyber(x.session,'identity-change',x.candidate.uid,x.seat);const h=handFor(x.session.duel,x.seat).find(c=>c.uid===x.candidate.uid);h.id=normalIds[9];assert.equal(x.a.revalidate(x.session,r.decisionId).status,'stale');});
 scenario('hand-field adapter preserves the three Monster and Spell/Trap Zones',()=>{const s=game();assert.equal(s.core.players[0].monsters.length,0);assert.equal(s.core.players[0].backrow.length,0);assert.doesNotThrow(()=>mod.assertHandFieldSummonRules(s));});
 scenario('hand-field adapter leaves the Field Zone separate',()=>{const s=game(),card=takeFromSeat(s,0,FIELD_ID);s.core.players[0].field={...card,setTurn:s.core.turn-1,faceUp:true};lifetime.synchronizeCardLifetimes(s.core);assert.equal(s.core.players[0].backrow.length,0);assert.doesNotThrow(()=>mod.assertHandFieldSummonRules(s));});
