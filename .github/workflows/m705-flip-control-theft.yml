@@ -1,0 +1,43 @@
+name: M705 FLIP control-theft adapter
+on:
+  push:
+    branches:
+      - feat/work-m705-flip-control-theft-20261128
+    paths:
+      - "src/flipControlTheftTagAdapter.ts"
+      - "tests/flipControlTheftTagAdapter.test.cjs"
+      - "docs/evidence/m705-flip-control-theft.json"
+      - "scripts/audit-flip-control-theft-m705.cjs"
+      - ".github/workflows/m705-flip-control-theft.yml"
+  pull_request:
+    branches:
+      - feat/rea-engine-recovery-20261026
+    paths:
+      - "src/flipControlTheftTagAdapter.ts"
+      - "tests/flipControlTheftTagAdapter.test.cjs"
+      - "docs/evidence/m705-flip-control-theft.json"
+      - "scripts/audit-flip-control-theft-m705.cjs"
+      - ".github/workflows/m705-flip-control-theft.yml"
+permissions:
+  contents: read
+concurrency:
+  group: m705-flip-control-theft-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/flipControlTheftTagAdapter.test.cjs
+      - run: node scripts/audit-flip-control-theft-m705.cjs
+      - run: npm run audit:tag-classic
+      - name: Full regression suite
+        run: npm test

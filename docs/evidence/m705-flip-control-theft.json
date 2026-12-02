@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "mission": "M705",
+  "runId": "work-20261128T092215-0300-M705",
+  "priority": "P1",
+  "branch": "feat/work-m705-flip-control-theft-20261128",
+  "baseBranch": "feat/rea-engine-recovery-20261026",
+  "baseSha": "0e79ea473368988024dc1d9ca12c1e34c418bf81",
+  "cards": [
+    {
+      "id": "05257687",
+      "konamiId": 5035,
+      "name": "Jowls of Dark Demise",
+      "namePt": "Mandíbulas da Escuridão",
+      "type": "Effect Monster / Fiend",
+      "firstOCGRelease": "2002-03-21",
+      "firstTCGRelease": "2003-07-18",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5035&request_locale=en",
+      "text": "FLIP: Target 1 monster your opponent controls; gain control of it until the End Phase, and if you do, it can attack your opponent directly this turn.",
+      "admitted": false,
+      "certified": false
+    },
+    {
+      "id": "37620434",
+      "konamiId": 5325,
+      "name": "Shadow Tamer",
+      "namePt": "Domador das Sombras",
+      "type": "Effect Monster / Fiend (always treated as Archfiend)",
+      "firstOCGRelease": "2001-09-20",
+      "firstTCGRelease": "2003-06-06",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5325&request_locale=en",
+      "text": "This card is always treated as an Archfiend card. FLIP: Target 1 face-up Fiend-Type monster your opponent controls; take control of it until the End Phase.",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "behavior": [
+    "Apenas uma Flip Summon real, recém-resolvida e pertencente ao assento ativo pode preparar o gatilho.",
+    "Jowls seleciona qualquer monstro da equipe adversária, inclusive face-down; Shadow Tamer exige Fiend face-up.",
+    "O alvo é escolhido na preparação e vinculado por UID/epoch; saída e retorno não permitem retargeting.",
+    "O controle muda somente na resolução e somente se houver espaço entre as três Monster Zones compartilhadas.",
+    "Jowls concede permissão de ataque direto apenas ao monstro tomado, no turno da ativação; Shadow Tamer não concede essa permissão.",
+    "O controle retorna ao time controlador original na End Phase; se a zona original estiver cheia, a carta vai ao Cemitério de seu proprietário físico.",
+    "A resolução e a liberação de End Phase são idempotentes; negação, alvo perdido, mudança de controle e zonas cheias são tratados.",
+    "UID, proprietário físico, quatro mãos privadas, Decks físicos, Extra Deck e inventário são conservados."
+  ],
+  "scenarioCount": 30,
+  "verification": {
+    "focusedScenarios": 0,
+    "focusedTestResult": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "fullTestSuite": "pending",
+    "classicTagAudit": "pending",
+    "evidenceValidation": "pending",
+    "adapterBehaviorVerifiedCards": 0,
+    "behaviorCertifiedCards": 0,
+    "automaticCertifications": 0,
+    "inventoryGranted": 0,
+    "liveDiscordValidation": false
+  },
+  "catalogAtStart": {
+    "engineV9Certified": 969,
+    "releasedCardIds": 969,
+    "target": 1000,
+    "remaining": 31
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false,
+    "liveDiscordValidation": false
+  },
+  "limits": [
+    "Adapter isolado: não altera resolver central, effect registry, metadata, certificações, comandos, SQLite ou produção.",
+    "As duas cartas permanecem fora do catálogo jogável e não são certificadas por importação.",
+    "As fixtures usam IDs já habilitados para testar os efeitos candidatos sem admitir as cartas históricas.",
+    "Shadow Tamer ainda precisa de metadata alwaysTreatedAs=Archfiend na futura admissão.",
+    "A integração central precisa chamar o hook após a Flip Summon e consumir a permissão de ataque direto de Jowls.",
+    "A integração depende de handoff explícito dos arquivos centrais; não houve validação de gateway Discord ao vivo."
+  ]
+}
