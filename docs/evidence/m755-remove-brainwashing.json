@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "mission": "M755",
+  "card": {
+    "id": "94739788",
+    "name": "Remove Brainwashing",
+    "konamiCid": 5682,
+    "kind": "Continuous Trap",
+    "firstTcgRelease": "2003-10-10",
+    "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5682&request_locale=en"
+  },
+  "relatedRules": [
+    {"id":"35215622","name":"Blindly Loyal Goblin","konamiCid":5714},
+    {"id":"22609617","name":"Mataza the Zapper","konamiCid":5898}
+  ],
+  "scope": "Adapter puro TagDuel clássico 2v2; sem integração central, catálogo, certificações, comandos, SQLite, dados de jogadores, concessões de inventário ou produção.",
+  "behaviors": [
+    "retorno de monstros face-up pela propriedade física m0-m3, não pelo campo owner potencialmente obsoleto",
+    "exclusão de monstros face-down",
+    "respeito à negação global de Armadilhas e à imunidade a Armadilhas",
+    "exceções de Blindly Loyal Goblin e Mataza the Zapper",
+    "retorno de fichas por owner do token ledger",
+    "overflow sequencial com escolha explícita da equipe que recupera o controle",
+    "destruição do monstro escolhido e envio ao Cemitério do proprietário físico",
+    "limpeza de Equip Cards órfãos para o Cemitério de seus proprietários",
+    "idempotência, conservação de UIDs e inventário"
+  ],
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 1,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "plannedFocusedScenarios": 20,
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "limitations": [
+    "O passcode 94739788 continua fora do catálogo e das certificações; o fixture de Trap dos testes não o admite.",
+    "A política de overflow exige escolha explícita da equipe que recebe o monstro; a escolha fica vinculada por SHA-256 ao snapshot exato do duelo e é rejeitada após qualquer mudança de estado.",
+    "Sem integração com resolver central, comandos, SQLite ou gateway Discord ao vivo."
+  ]
+}
