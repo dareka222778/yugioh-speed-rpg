@@ -57,7 +57,6 @@ const builtins:Record<string,DefensiveCardInfo>={
  [ROD_OF_SILENCE_KAYEST_ID]:{kind:'spell',realCardId:ROD_OF_SILENCE_KAYEST_ID,effect:'rodOfSilence'}
 };
 const isTeam=(value:unknown):value is DefensiveTeam=>value===0||value===1;
-const isSeat=(value:unknown):value is DefensiveSeat=>typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<=3;
 function assertId(value:unknown,label:string,max=128):asserts value is string{
  if(typeof value!=='string'||!value.trim()||value.length>max||!/^[a-zA-Z0-9:_-]+$/.test(value))throw new Error(label+' inválido.');
 }
@@ -116,12 +115,6 @@ function findMonster(duel:TagDuel,uid:string):LocatedMonster|undefined{
  for(const team of [0,1] as const){
   const monster=duel.core.players[team].monsters.find(item=>item.uid===uid);
   if(monster)return {team,monster};
- }
-}
-function findBackrow(duel:TagDuel,uid:string):LocatedBackrow|undefined{
- for(const team of [0,1] as const){
-  const card=duel.core.players[team].backrow.find(item=>item.uid===uid) as BackrowRef|undefined;
-  if(card)return {team,card};
  }
 }
 function findFaceUpRod(session:DefensiveImmunitySession,team:DefensiveTeam):LocatedBackrow|undefined{
@@ -202,13 +195,14 @@ export function createDefensiveImmunityTagAdapter(lookup:DefensiveImmunityLookup
    const info=infoFor(session,card.id);
    if(info?.effect!=='guardianKayest')return blocked('A instância não corresponde a Guardian Kay’est.',decisionId,'guardianKayest',uid,uid,team);
    if(!sourceZoneCanSummon(binding))return blocked('A carta já está em uma zona de campo ou não pode ser Invocada desta zona.',decisionId,'guardianKayest',uid,uid,team);
+   if(binding.zone==='hand'){const seat=physicalSeat(uid);if(teamForSeat(seat)!==team||session.duel.cursor!==seat)return blocked('A mão é privada do assento físico ativo da equipe.',decisionId,'guardianKayest',uid,uid,team);}
    const rod=findFaceUpRod(session,team);
    if(!rod)return blocked('A equipe não controla Rod of Silence - Kay’est face-up.',decisionId,'guardianKayest',uid,uid,team);
    if(session.duel.core.players[team].monsters.length>=3)return blocked('A equipe não possui Zona de Monstro livre.',decisionId,'guardianKayest',uid,uid,team);
    const fingerprint=JSON.stringify(['summon',uid,team,session.duel.core.turn]);
    const result:DefensivePolicyDecision={status:'allowed',allowed:true,protected:false,reason:'Rod of Silence - Kay’est face-up satisfaz a condição de Invocação.',decisionId,effect:'guardianKayest',sourceUid:uid,targetUid:uid,team,replayed:false};
    const record:DecisionRecord={kind:'summon',fingerprint,turn:session.duel.core.turn,sourceUid:uid,targetUid:uid,sourceBinding:binding,team,
-    payload:{sourceZone:binding.zone,rodUid:rod.card.uid},result};
+    payload:{sourceZone:binding.zone,rodUid:rod.card.uid,...binding.zone==='hand'?{handSeat:physicalSeat(uid)}:{}},result};
    const output=remember(session,decisionId,record);assertSameInventory(before,session.duel);return output;
   },
   evaluateGuardianAttackTarget(session:DefensiveImmunitySession,decisionId:string,attackerUid:string,targetUid:string,targetEffectNegated=false):DefensivePolicyDecision{
@@ -228,7 +222,7 @@ export function createDefensiveImmunityTagAdapter(lookup:DefensiveImmunityLookup
    };
    const record:DecisionRecord={kind:'attackTarget',fingerprint,turn:session.duel.core.turn,sourceUid:attackerUid,targetUid,
     sourceBinding:bindTarget(session.duel.core,attackerUid)!,targetBinding:bindTarget(session.duel.core,targetUid)!,team:target.team,
-    payload:{targetEffectNegated,attackerTeam:attacker.team},result};
+    payload:{targetEffectNegated,targetFaceUp:target.monster.faceUp,attackerTeam:attacker.team},result};
    const output=remember(session,decisionId,record);assertSameInventory(before,session.duel);return output;
   },
   evaluateEffectProtection(
@@ -257,7 +251,7 @@ export function createDefensiveImmunityTagAdapter(lookup:DefensiveImmunityLookup
    const fingerprint=JSON.stringify(['effect',targetUid,sourceKind,operation,targetsSource,targetEffectNegated,session.duel.core.turn]);
    const record:DecisionRecord={kind:'effect',fingerprint,turn:session.duel.core.turn,sourceUid:targetUid,targetUid,
     sourceBinding:binding,targetBinding:binding,team:target.team,
-    payload:{sourceKind,operation,targetsSource,targetEffectNegated,effect:info.effect},result};
+    payload:{sourceKind,operation,targetsSource,targetEffectNegated,targetFaceUp:target.monster.faceUp,effect:info.effect},result};
    const output=remember(session,decisionId,record);assertSameInventory(before,session.duel);return output;
   },
   evaluateBattleProtection(
@@ -279,7 +273,7 @@ export function createDefensiveImmunityTagAdapter(lookup:DefensiveImmunityLookup
     decisionId,effect:'differentDimensionDragon',sourceUid:attackerUid,targetUid,team:target.team,currentAtk:value,threshold:1900,replayed:false};
    const record:DecisionRecord={kind:'battle',fingerprint,turn:session.duel.core.turn,sourceUid:attackerUid,targetUid,
     sourceBinding:bindTarget(session.duel.core,attackerUid)!,targetBinding:bindTarget(session.duel.core,targetUid)!,team:target.team,
-    payload:{targetEffectNegated,attackerTeam:attacker.team,attackerAtk:value},result};
+    payload:{targetEffectNegated,targetFaceUp:target.monster.faceUp,attackerTeam:attacker.team,attackerAtk:value},result};
    const output=remember(session,decisionId,record);assertSameInventory(before,session.duel);return output;
   },
   revalidate(session:DefensiveImmunitySession,decisionId:string):DefensivePolicyRevalidation{
@@ -294,6 +288,7 @@ export function createDefensiveImmunityTagAdapter(lookup:DefensiveImmunityLookup
    if(plan.kind==='summon'){
     const info=infoFor(session,tagInventory(duel).find(card=>card.uid===plan.sourceUid)?.id??'');
     if(info?.effect!=='guardianKayest'||!sourceZoneCanSummon(plan.sourceBinding))return fail('Guardian Kay’est saiu da zona de Invocação.');
+    if(plan.sourceBinding.zone==='hand'){const seat=physicalSeat(plan.sourceUid);if(teamForSeat(seat)!==plan.team||duel.cursor!==seat)return fail('A mão privada deixou de pertencer ao assento físico ativo da equipe.');}
     if(!findFaceUpRod(session,plan.team!))return fail('Rod of Silence - Kay’est deixou de estar face-up sob controle da equipe.');
     if(duel.core.players[plan.team!].monsters.length>=3)return fail('A Zona de Monstro deixou de estar livre.');
     assertSameInventory(before,duel);return ready(plan,'Condição de Invocação continua satisfeita.',true,false);
@@ -302,18 +297,21 @@ export function createDefensiveImmunityTagAdapter(lookup:DefensiveImmunityLookup
     const attacker=findMonster(duel,plan.sourceUid),target=findMonster(duel,plan.targetUid!);
     if(!attacker||!target||duel.core.phase!=='battle'||duel.core.current!==attacker.team||attacker.team===target.team)return fail('A janela de ataque ou a relação entre equipes mudou.');
     const info=infoFor(session,target.monster.id),negated=plan.payload.targetEffectNegated===true;
-    if(info?.effect!=='guardianKayest'||!target.monster.faceUp||negated)return fail('A proteção de alvo de ataque deixou de estar ativa.');
-    assertSameInventory(before,duel);return ready(plan,'Guardian Kay’est continua protegido contra seleção de ataque.',false,true);
+    if(info?.effect!=='guardianKayest'||target.monster.faceUp!==(plan.payload.targetFaceUp===true))return fail('A identidade ou posição do alvo mudou.');
+    const protectedValue=target.monster.faceUp&&!negated;
+    if(protectedValue!==plan.result.protected)return fail('A proteção de alvo de ataque mudou desde a avaliação.');
+    assertSameInventory(before,duel);return ready(plan,plan.result.reason,!protectedValue,protectedValue);
    }
    if(plan.kind==='effect'){
     const target=findMonster(duel,plan.targetUid!);
-    if(!target||!target.monster.faceUp||plan.payload.targetEffectNegated===true)return fail('A carta deixou de estar face-up ou sua proteção foi negada.');
+    if(!target||target.monster.faceUp!==(plan.payload.targetFaceUp===true))return fail('A carta mudou de posição desde a avaliação.');
     const info=infoFor(session,target.monster.id);
     if(info?.effect!==plan.payload.effect)return fail('A identidade da carta alvo mudou.');
     const sourceKind=plan.payload.sourceKind as EffectSourceKind,operation=plan.payload.operation as EffectOperation;
-    const targetsSource=plan.payload.targetsSource===true;
-    const protectedValue=info.effect==='guardianKayest'&&sourceKind==='spell'||
-     info.effect==='differentDimensionDragon'&&(sourceKind==='spell'||sourceKind==='trap')&&operation==='destroy'&&!targetsSource;
+    const targetsSource=plan.payload.targetsSource===true,negated=plan.payload.targetEffectNegated===true;
+    const active=target.monster.faceUp&&!negated;
+    const protectedValue=active&&(info.effect==='guardianKayest'&&sourceKind==='spell'||
+     info.effect==='differentDimensionDragon'&&(sourceKind==='spell'||sourceKind==='trap')&&operation==='destroy'&&!targetsSource);
     if(protectedValue!==plan.result.protected)return fail('A política de proteção mudou desde a avaliação.');
     assertSameInventory(before,duel);return ready(plan,plan.result.reason,!protectedValue,protectedValue);
    }
@@ -321,9 +319,9 @@ export function createDefensiveImmunityTagAdapter(lookup:DefensiveImmunityLookup
     const attacker=findMonster(duel,plan.sourceUid),target=findMonster(duel,plan.targetUid!);
     if(!attacker||!target||duel.core.phase!=='battle'||duel.core.current!==attacker.team||attacker.team===target.team)return fail('A batalha deixou de ser válida.');
     const info=infoFor(session,target.monster.id);
-    if(info?.effect!=='differentDimensionDragon'||!target.monster.faceUp||plan.payload.targetEffectNegated===true)return fail('A proteção de batalha deixou de estar ativa.');
-    const value=currentAtk(session,attacker.monster),protectedValue=value<=1900;
-    if(protectedValue!==plan.result.protected)return fail('O ATK do atacante mudou e exige nova avaliação.');
+    if(info?.effect!=='differentDimensionDragon'||target.monster.faceUp!==(plan.payload.targetFaceUp===true))return fail('A identidade ou posição do alvo mudou.');
+    const value=currentAtk(session,attacker.monster),active=target.monster.faceUp&&plan.payload.targetEffectNegated!==true,protectedValue=active&&value<=1900;
+    if(protectedValue!==plan.result.protected)return fail('O ATK do atacante ou o estado de negação mudou e exige nova avaliação.');
     assertSameInventory(before,duel);return ready(plan,plan.result.reason,!protectedValue,protectedValue,value);
    }
    return fail('Tipo de decisão defensiva desconhecido.');

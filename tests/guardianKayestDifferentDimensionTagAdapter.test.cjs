@@ -89,7 +89,7 @@ function setBattlePhase(s,team){
 }
 function inventory(s){return tag.tagInventory(s).map(c=>[c.uid,c.id,c.entityKind??'']).sort((a,b)=>a[0].localeCompare(b[0]));}
 function adapter(){return mod.createDefensiveImmunityTagAdapter(lookup);}
-function summonFixture({seat=0,team=seat%2,withRod=true,rodFaceUp=true,rodResolved=true,rodOwnerSeat=safeActive(seat),sourceZone='hand'}={}){
+function summonFixture({seat=0,team=seat%2,withRod=true,rodTeam=team,rodFaceUp=true,rodResolved=true,rodOwnerSeat=safeActive(seat),sourceZone='hand'}={}){
  const s=game({first:seat});
  let candidate=ensureInHand(s,sourceZone==='hand'?seat:seat,KAYEST_PROXY);
  if(sourceZone==='deck')moveHandCardToDeck(s,seat,candidate.uid);
@@ -98,7 +98,7 @@ function summonFixture({seat=0,team=seat%2,withRod=true,rodFaceUp=true,rodResolv
   (sourceZone==='grave'?s.core.players[seat%2].grave:(s.core.players[seat%2].banished??=[])).push(card);
   lifetime.synchronizeCardLifetimes(s.core);
  }
- if(withRod)putBackrow(s,team,ROD_PROXY,rodFaceUp,rodOwnerSeat,rodResolved);
+ if(withRod)putBackrow(s,rodTeam,ROD_PROXY,rodFaceUp,rodOwnerSeat,rodResolved);
  const a=adapter(),session=a.createSession(s);
  return {s,a,session,candidate,seat,team};
 }
@@ -121,9 +121,7 @@ function battleFixture({atk=1900,faceUp=true,negated=false}={}){
  const s=game({first:1});
  const target=putMonster(s,0,DRAGON_PROXY,faceUp);
  const attacker=putMonster(s,1,atk<=1900?ATK_1900_PROXY:ATK_1901_PROXY,true);
- if(atk===0)attacker.atkBoost=-1900;
- if(atk===1500)attacker.atkBoost=-400;
- if(atk===1901&&attacker.id===ATK_1901_PROXY)attacker.atkBoost=0;
+ const baseAtk=atk<=1900?1900:1901;attacker.atkBoost=atk-baseAtk;
  setBattlePhase(s,1);
  const a=adapter(),session=a.createSession(s);
  return {s,a,session,target,attacker,negated};
@@ -137,20 +135,20 @@ scenario('owner rules accept five Fusion cards per physical owner',()=>assert.do
 scenario('owner rules reject six Fusion cards',()=>assert.throws(()=>mod.assertDefensiveImmunityRules(game({extra0:FUSIONS.slice(0,6)}))));
 scenario('owner rules reject nineteen Main Deck cards',()=>{const s=game();s.core.players[0].deck.pop();assert.throws(()=>mod.assertDefensiveImmunityRules(s));});
 scenario('owner rules reject thirty-one Main Deck cards',()=>{const s=game({cards:THIRTY});s.core.players[0].deck.push({uid:'m0:m773-extra-31',id:normalIds[9]});assert.throws(()=>mod.assertDefensiveImmunityRules(s));});
-scenario('owner rules reject a fourth Monster Zone',()=>{const s=game();addMonsters(s,0,3);putMonster(s,0,OTHER_PROXY);assert.throws(()=>mod.assertDefensiveImmunityRules(s));});
+scenario('owner rules reject a fourth Monster Zone',()=>{const s=game();addMonsters(s,0,3);putMonster(s,0,ATK_1901_PROXY);assert.throws(()=>mod.assertDefensiveImmunityRules(s));});
 scenario('owner rules reject a fourth Spell/Trap Zone',()=>{const s=game();for(const id of BACKROW_IDS){const card=takeFromSeat(s,0,id);s.core.players[0].backrow.push({...card,setTurn:s.core.turn-1,faceUp:true});}lifetime.synchronizeCardLifetimes(s.core);assert.throws(()=>mod.assertDefensiveImmunityRules(s));});
 scenario('Field Zone is independent from three Spell/Trap Zones',()=>{const s=game();for(const id of BACKROW_IDS.slice(0,3))putBackrow(s,0,id,true);putField(s,0,FIELD_ID,true);assert.doesNotThrow(()=>mod.assertDefensiveImmunityRules(s));});
 scenario('seven-card hand remains intact before End Phase',()=>{const s=game();for(let i=0;i<3;i++)moveAnyToHand(s,0);assert.equal(s.core.players[0].hand.length,7);assert.doesNotThrow(()=>mod.assertDefensiveImmunityRules(s));});
 scenario('adapter session is isolated and grants no inventory',()=>{const s=game(),before=inventory(s),a=adapter(),session=a.createSession(s);assert.notEqual(session.duel,s);assert.deepEqual(inventory(session.duel),before);assert.deepEqual(inventory(s),before);});
 scenario('normal-lab mode is rejected by the classic adapter',()=>assert.throws(()=>mod.assertDefensiveImmunityRules(game({classic:false,cards:normalIds.slice(0,10).flatMap(id=>[id,id])}))));
 scenario('each physical seat retains twenty Main Deck cards',()=>{const s=game();for(let seat=0;seat<4;seat++)assert.equal(tag.tagInventory(s).filter(c=>c.uid.startsWith('m'+seat+':')&&c.entityKind!=='token').length,20);});
-scenario('adapter does not auto-discard a seven-card hand',()=>{const x=summonFixture(),before=inventory(x.session.duel);for(let i=0;i<3;i++)moveAnyToHand(x.session.duel,0);const count=x.session.duel.core.players[0].hand.length;x.a.evaluateGuardianKayestSummon(x.session,'seven-hand',x.candidate.uid,0);assert.equal(x.session.duel.core.players[0].hand.length,count);assert.deepEqual(inventory(x.session.duel),before.concat(inventory(x.session.duel).filter(x=>false)));});
+scenario('adapter does not auto-discard a seven-card hand',()=>{const x=summonFixture(),beforeMoves=inventory(x.session.duel);for(let i=0;i<3;i++)moveAnyToHand(x.session.duel,0);const afterMoves=inventory(x.session.duel),count=x.session.duel.core.players[0].hand.length;x.a.evaluateGuardianKayestSummon(x.session,'seven-hand',x.candidate.uid,0);assert.equal(x.session.duel.core.players[0].hand.length,count);assert.deepEqual(inventory(x.session.duel),afterMoves);assert.deepEqual(beforeMoves,afterMoves);});
 
 scenario('Guardian Kay’est summon condition accepts a face-up Rod controlled by its team',()=>{const x=summonFixture();assert.equal(x.a.evaluateGuardianKayestSummon(x.session,'kayest-summon',x.candidate.uid,x.team).allowed,true);});
 scenario('Guardian Kay’est accepts a Rod controlled by its active teammate',()=>{const x=summonFixture({rodOwnerSeat:2});assert.equal(x.a.evaluateGuardianKayestSummon(x.session,'kayest-partner-rod',x.candidate.uid,0).allowed,true);});
 scenario('Guardian Kay’est is blocked without Rod of Silence - Kay’est',()=>{const x=summonFixture({withRod:false});assert.equal(x.a.evaluateGuardianKayestSummon(x.session,'kayest-no-rod',x.candidate.uid,x.team).allowed,false);});
 scenario('Guardian Kay’est is blocked by a face-down Rod',()=>{const x=summonFixture({rodFaceUp:false});assert.equal(x.a.evaluateGuardianKayestSummon(x.session,'kayest-set-rod',x.candidate.uid,x.team).allowed,false);});
-scenario('Guardian Kay’est ignores a Rod controlled by the opponent team',()=>{const x=summonFixture({team:0,rodOwnerSeat:1});assert.equal(x.a.evaluateGuardianKayestSummon(x.session,'kayest-opponent-rod',x.candidate.uid,0).allowed,false);});
+scenario('Guardian Kay’est ignores a Rod controlled by the opponent team',()=>{const x=summonFixture({team:0,rodTeam:1,rodOwnerSeat:1});assert.equal(x.a.evaluateGuardianKayestSummon(x.session,'kayest-opponent-rod',x.candidate.uid,0).allowed,false);});
 scenario('Guardian Kay’est requires the Rod to have resolved',()=>{const x=summonFixture({rodResolved:false});assert.equal(x.a.evaluateGuardianKayestSummon(x.session,'kayest-unresolved-rod',x.candidate.uid,x.team).allowed,false);});
 scenario('Guardian Kay’est is blocked when all three Monster Zones are occupied',()=>{const x=summonFixture();addMonsters(x.session.duel,x.team,3);assert.equal(x.a.evaluateGuardianKayestSummon(x.session,'kayest-full-field',x.candidate.uid,x.team).allowed,false);});
 scenario('Guardian Kay’est rejects an unrelated card identity',()=>{const x=summonFixture(),other=ensureInHand(x.session.duel,x.seat,OTHER_PROXY);assert.equal(x.a.evaluateGuardianKayestSummon(x.session,'kayest-wrong-id',other.uid,x.team).allowed,false);});
