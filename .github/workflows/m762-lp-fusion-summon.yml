@@ -1,0 +1,50 @@
+name: M762 LP Fusion summon adapters
+on:
+  push:
+    branches: [feat/work-m762-lp-fusion-summon-tag-20261201]
+    paths: ['src/lpFusionSummonTagAdapter.ts','tests/lpFusionSummonTagAdapter.test.cjs','docs/evidence/m762-lp-fusion-summon.json','scripts/audit-lp-fusion-summon-m762.cjs','.github/workflows/m762-lp-fusion-summon.yml']
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths: ['src/lpFusionSummonTagAdapter.ts','tests/lpFusionSummonTagAdapter.test.cjs','docs/evidence/m762-lp-fusion-summon.json','scripts/audit-lp-fusion-summon-m762.cjs','.github/workflows/m762-lp-fusion-summon.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: m762-lp-fusion-summon-\${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/lpFusionSummonTagAdapter.test.cjs
+      - name: Audit scope, behavior evidence, and no-admission boundary
+        env:
+          M762_BASE_SHA: b85ee21df3d39241a8612f61df56810923e23809
+        run: node scripts/audit-lp-fusion-summon-m762.cjs
+  full-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test

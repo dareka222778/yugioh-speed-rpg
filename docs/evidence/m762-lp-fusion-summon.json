@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "mission": "M762",
+  "adapter": "src/lpFusionSummonTagAdapter.ts",
+  "cardIds": [
+    "34206604",
+    "14644902"
+  ],
+  "cards": [
+    {
+      "id": "34206604",
+      "name": "Magical Scientist",
+      "konamiId": 5657,
+      "behaviorVerified": true,
+      "engineCertified": false
+    },
+    {
+      "id": "14644902",
+      "name": "Summoner of Illusions",
+      "konamiId": 5249,
+      "behaviorVerified": true,
+      "engineCertified": false
+    }
+  ],
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "end"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "adapterBehaviorScenarios": 40,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limits": [
+    "Os dois passcodes reais continuam fora de metadata, effect registry, cardCertifications e releasedCardIds.",
+    "A suíte focada usa IDs de fixture já habilitados para testar o contrato sem admitir nem certificar os passcodes reais.",
+    "O adapter retorna decisões read-only; o host ainda precisa persistir custo/tributo, invocação, restrição de ataque e cleanup de forma atômica.",
+    "Sem integração ao resolver central, comandos Discord, gateway live, merge ou deploy."
+  ],
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5657&ope=2&request_locale=en",
+      "supports": [
+        "Magical Scientist identity",
+        "CID 5657",
+        "official effect text"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5249&ope=2&request_locale=en",
+      "supports": [
+        "Summoner of Illusions identity",
+        "CID 5249",
+        "official effect text"
+      ]
+    }
+  ]
+}
