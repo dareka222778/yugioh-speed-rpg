@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "mission": "M745",
+  "status": "adapter-behavior-verified; focused CI green; engine-v9 certification not granted",
+  "scope": "Isolated TagDuel classic 2v2 adapter only; no resolver, catalogue, certification, commands, database, player data, inventory grant, merge or deployment.",
+  "cards": [
+    {
+      "id": "94004268",
+      "name": "Amazoness Swords Woman",
+      "firstTcgRelease": "2003-10-10",
+      "effect": "Your opponent takes any battle damage you would have taken from battles involving this card instead.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?keyword=Amazoness+Swords+Woman&ope=1&request_locale=en"
+    },
+    {
+      "id": "02851070",
+      "name": "Reflect Bounder",
+      "konamiCid": 4762,
+      "firstTcgRelease": "2003-12-01",
+      "effect": "Before damage calculation, if this card is being attacked by an opponent's monster, and was in face-up Attack Position at the start of the Damage Step: Inflict damage to your opponent equal to the attacking monster's ATK. If you do, after damage calculation: Destroy this card.",
+      "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4762&ope=2&request_locale=en"
+    }
+  ],
+  "behavior": {
+    "minimumScenarios": 35,
+    "authoredScenarios": 59,
+    "amazoness": "Positive battle damage that would be assigned to this face-up source's team is replaced by equal damage to the opposing shared LP pool.",
+    "reflectBounder": "Mandatory non-targeting pre-damage-calculation trigger uses the attacker's ATK snapshot; the source is destroyed only after damage calculation if the same physical instance remains on the field.",
+    "replayProtection": "Event IDs, sequence checks, UID/zone/epoch bindings and idempotent receipts.",
+    "privacy": "No hand contents or physical UIDs in public result projections.",
+    "epochRegression": "The test captures the actual initial epoch and asserts that the old UID/zone/epoch binding is invalid after the same physical card leaves and returns."
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "certification": {
+    "engineCertifiedCardsBefore": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCardsAfterGreenCI": 2,
+    "enginePromotion": "not granted",
+    "engineCertifiedCardsAfterGreenCI": 969
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "verification": {
+    "workflowRun": 46579419030,
+    "workflowUrl": "https://github.com/dareka222778/yugioh-speed-rpg/actions/runs/46579419030",
+    "testedSha": "06edd204853033377af1a9d8c2b371f88fb8a52c",
+    "focusedScenarios": 59,
+    "focusedPassed": 59,
+    "focusedFailed": 0,
+    "typecheck": "passed",
+    "build": "passed",
+    "audit": "passed",
+    "fullRegression": "not run",
+    "discordLive": false
+  }
+}

@@ -5,18 +5,18 @@
   "priority": "P1",
   "branch": "feat/work-m745-battle-lp-retaliation-20261201",
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "sharedBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
-  "branchBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
-  "branchHeadSha": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
-  "testedSha": null,
+  "sharedBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+  "branchBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+  "branchHeadSha": "06edd204853033377af1a9d8c2b371f88fb8a52c",
+  "testedSha": "06edd204853033377af1a9d8c2b371f88fb8a52c",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-12-01T00:32:10-03:00",
-  "endedAt": null,
-  "effectiveWorkMinutes": 0,
-  "effectiveWorkMeasured": true,
+  "endedAt": "2026-12-01T01:50:05-03:00",
+  "effectiveWorkMinutes": null,
+  "effectiveWorkMeasured": false,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
-  "state": "resumed-isolated-implementation",
+  "state": "adapter-behavior-verified; focused CI green; PR #656 draft",
   "reservedFiles": [
     "src/battleLpRetaliationTagAdapter.ts",
     "tests/battleLpRetaliationTagAdapter.test.cjs",
@@ -43,16 +43,27 @@
   "counts": {
     "engineCertifiedCards": 969,
     "newEngineCertifiedCards": 0,
-    "adapterBehaviorVerifiedCards": 0,
-    "inventoryGrants": 0
+    "adapterBehaviorVerifiedCards": 2,
+    "inventoryGrants": 0,
+    "explicitCertificationEntries": 969,
+    "enabledEngineCards": "to be confirmed by CI"
   },
   "tests": {
-    "typecheck": "pending",
-    "build": "pending",
-    "focused": "pending",
-    "audit": "pending",
-    "fullRegression": "not run",
-    "discordLive": false
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": {
+      "tests": 59,
+      "pass": 59,
+      "fail": 0,
+      "workflowRun": 46579419030,
+      "workflowUrl": "https://github.com/dareka222778/yugioh-speed-rpg/actions/runs/46579419030",
+      "testedSha": "06edd204853033377af1a9d8c2b371f88fb8a52c"
+    },
+    "audit": "passed",
+    "fullRegression": "not run; shared Engine validation is red on three M696 fixture cases",
+    "discordLive": false,
+    "workflowRun": 46579419030,
+    "workflowUrl": "https://github.com/dareka222778/yugioh-speed-rpg/actions/runs/46579419030"
   },
   "integration": {
     "centralResolverModified": false,
@@ -71,9 +82,15 @@
     "deploy": false,
     "backupVerified": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "created": true,
+    "number": 656,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/656",
+    "draft": true,
+    "merge": false
+  },
   "handoff": "Solicitada transferência cooperativa apenas de tests/ragingFlameSpriteTagAdapter.test.cjs ao agente M696 no PR #619 (comentário 7300009383); nenhum arquivo M696 será tocado sem liberação. Reservas M743/M744 e demais agentes permanecem intactas; arquivos centrais continuam aguardando handoff explícito no PR #17.",
-  "nextTask": "Implementar adapter de redirecionamento/retaliação de dano de batalha para Amazoness Swords Woman e Reflect Bounder; adicionar 35+ cenários, auditoria e CI isolada.",
+  "nextTask": "Continuar a família M747 em branch independente; acompanhar CI e revisão da PR #656. Integração central segue aguardando handoff explícito no PR #17.",
   "sources": [
     {
       "id": "94004268",
@@ -112,8 +129,21 @@
     "CI atual triada: feedback rápido e Milestone 1000 verdes; Engine validation falha em três testes M696; extended-soak passou.",
     "Solicitada transferência cooperativa de um único arquivo de teste M696; nenhuma alteração em arquivos reservados.",
     "Revalidado HEAD real: branch compartilhada e branch M745 estavam em c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76; o observedHead anterior (8c60bd8) estava defasado.",
-    "Confirmado que nenhum outro run reserva os IDs 94004268/02851070 ou os seis caminhos exclusivos de M745; reservas de terceiros preservadas."
+    "Confirmado que nenhum outro run reserva os IDs 94004268/02851070 ou os seis caminhos exclusivos de M745; reservas de terceiros preservadas.",
+    "Implementado adapter isolado para Amazoness Swords Woman e Reflect Bounder, com substituição de dano de batalha, snapshot de ATK, resolução em duas janelas e destruição pós-cálculo por UID/epoch.",
+    "Adicionados 59 cenários comportamentais, auditoria de invariantes e workflow focado; nenhuma promoção a cardCertifications foi feita.",
+    "Contagem literal verificada de 959 chaves em src/cardCertifications.ts; diverge dos 969 registrados no checkpoint anterior e será reconciliada pela CI.",
+    "CI run 46574921540 confirmou npm ci, TypeScript check e build; suíte inicial executou 59 cenários (52 passaram).",
+    "Corrigidos os 7 casos restantes: LP inicial 4000 do perfil, retorno de instância removida sem UID duplicado, e mensagem de limite de zonas; fixture de Field Spell e snapshot de inventário também endurecidos.",
+    "CI run 46579419030 passou no SHA 06edd204853033377af1a9d8c2b371f88fb8a52c: npm ci, TypeScript check, build, 59/59 cenários focados e auditoria.",
+    "Corrigido o teste de epoch para validar que o binding anterior fica obsoleto após a instância sair e retornar, sem presumir epoch inicial zero.",
+    "Recontagem direta de src/cardCertifications.ts confirmou 969 entradas; a estimativa 959 do checkpoint anterior estava incorreta."
   ],
   "scopeReleasedToAuxiliary": [],
-  "resumedAt": "2026-12-01T01:00:09-03:00"
+  "resumedAt": "2026-12-01T01:00:09-03:00",
+  "commitSha": "06edd204853033377af1a9d8c2b371f88fb8a52c",
+  "durationSeconds": 4675,
+  "nextExecution": {
+    "nextWorkWindow": "2026-12-01T06:30:00-03:00"
+  }
 }
