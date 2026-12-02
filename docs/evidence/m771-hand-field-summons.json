@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "mission": "M771",
+  "cards": [
+    {
+      "id": "66362965",
+      "konamiId": 4761,
+      "name": "The Fiend Megacyber",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4761&ope=2&request_locale=en",
+      "historicalFirstObserved": {
+        "tcg": "2002-10-20",
+        "ocg": "2000-12-14"
+      },
+      "behavior": "Special Summon from its controller's hand only while the opposing team controls at least two more monsters."
+    },
+    {
+      "id": "16589042",
+      "konamiId": 5243,
+      "name": "Swift Gaia the Fierce Knight",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5243&ope=2&request_locale=en",
+      "historicalFirstObserved": {
+        "tcg": "2004-09-01",
+        "ocg": "2001-06-28"
+      },
+      "behavior": "Normal Summon without Tributing only while it is the sole card in the active physical player's private hand."
+    }
+  ],
+  "rules": {
+    "mainDeck": {
+      "min": 20,
+      "max": 30
+    },
+    "extraDeckMax": 5,
+    "monsterZonesPerTeam": 3,
+    "spellTrapZonesPerTeam": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase only",
+    "normalSummonQuota": "one per shared team turn"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 0,
+    "inventoryGrants": 0
+  },
+  "verification": {
+    "status": "pending-focused-ci",
+    "scenarioCount": 75,
+    "verifiedScenarios": 0,
+    "focusedSuite": "tests/handFieldSummonConditionTagAdapter.test.cjs",
+    "method": "Isolated 2v2 TagDuel fixture tests with UID/epoch binding, physical-seat private hands, shared team field counts, revalidation, no-mutation snapshots, owner deck/zone invariants and negative cases."
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "effectDefinitionsModified": false,
+    "cardCertificationsModified": false,
+    "releasedAllowlistModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "limitations": [
+    "The two passcodes are deliberately absent from the central metadata, effect definitions, registry, certification table and release allowlist.",
+    "The adapter emits a read-only summon decision; the duel host must perform the actual card movement and update its normal-summon state.",
+    "No Discord live session, merge, deployment or inventory grant is included."
+  ]
+}
