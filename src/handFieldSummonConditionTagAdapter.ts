@@ -37,7 +37,6 @@ export type HandFieldSummonSession={
  duel:TagDuel;lookup:HandFieldSummonLookup;decisions:Record<string,DecisionPlan>
 };
 
-const isTeam=(value:unknown):value is HandFieldTeam=>value===0||value===1;
 const isSeat=(value:unknown):value is HandFieldSeat=>typeof value==='number'&&Number.isInteger(value)&&value>=0&&value<=3;
 function assertId(value:unknown,label:string,max=128):asserts value is string{
  if(typeof value!=='string'||!value.trim()||value.length>max||!/^[a-zA-Z0-9:_-]+$/.test(value))throw new Error(label+' inválido.');
@@ -108,10 +107,11 @@ function evaluate(
 ):HandFieldSummonEvaluation{
  assertId(decisionId,'ID de decisão');
  assertId(uid,'UID da carta');
- const duel=session.duel,team=teamForSeat(seat),realCardId=kind==='fiendMegacyber'?FIEND_MEGACYBER_ID:SWIFT_GAIA_ID;
+ const realCardId=kind==='fiendMegacyber'?FIEND_MEGACYBER_ID:SWIFT_GAIA_ID;
+ if(!isSeat(seat))return blocked(kind,0,'Assento físico inválido.',realCardId,0);
+ const duel=session.duel,team=teamForSeat(seat);
  assertHandFieldSummonRules(duel);
  const before=inventorySnapshot(duel);
- if(!isSeat(seat))return blocked(kind,0,'Assento físico inválido.',realCardId,0);
  if(duel.cursor!==seat)return blocked(kind,seat,'Somente o participante físico ativo pode Invocar.',realCardId,team);
  if(duel.core.phase!=='main'||duel.core.pending.kind!=='none')return blocked(kind,seat,'A condição só pode ser avaliada em uma Main Phase aberta.',realCardId,team);
  const located=locateHandCard(duel,seat,uid);
@@ -166,7 +166,8 @@ export function createHandFieldSummonAdapter(lookup:HandFieldSummonLookup){
    return evaluate(session,'swiftGaia',decisionId,uid,seat);
   },
   revalidate(session:HandFieldSummonSession,decisionId:string):HandFieldSummonRevalidation{
-   assertClassicShape(session.duel);
+   assertId(decisionId,'ID de decisão');
+   assertHandFieldSummonRules(session.duel);
    const before=inventorySnapshot(session.duel),plan=session.decisions[decisionId];
    if(!plan)throw new Error('Decisão de Invocação desconhecida.');
    const duel=session.duel,team=plan.team,hand=handForSeat(duel,plan.seat);
