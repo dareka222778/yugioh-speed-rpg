@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
-  "updatedAt": "2026-12-01T21:47:43-03:00",
+  "observedHead": "149a193bca32221f187b47dd297683a9da893974",
+  "updatedAt": "2026-12-02T01:32:34-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -1888,26 +1888,6 @@
       "scope": "Adapter isolado TagDuel clássico para Non-Spellcasting Area (23171610/CID 5735): determina, sem mutação, quando monstros face-up não-Efeito ficam imunes a efeitos de Magia. Distingue Normal, Fusion/Ritual não-Efeito, Effect Monsters, face-down, ambos os lados, fonte contínua ativa/negada/removida e preserva dados físicos e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem catálogo/certificação, resolver central, comandos, SQLite, concessões, Discord ou produção."
     },
     {
-      "runId": "work-202612012131-0300-M764",
-      "mission": "M764",
-      "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
-      "state": "reserved-and-implementing",
-      "priority": "P1",
-      "headSha": "b85ee21df3d39241a8612f61df56810923e23809",
-      "reservedFiles": [
-        "src/guardianSphinxTagAdapter.ts",
-        "tests/guardianSphinxTagAdapter.test.cjs",
-        "docs/evidence/m764-guardian-sphinx.json",
-        "scripts/audit-guardian-sphinx-m764.cjs",
-        ".github/workflows/m764-guardian-sphinx.yml",
-        "coordination/runs/work-202612012131-0300-M764.json"
-      ],
-      "cardIds": [
-        "40659562"
-      ],
-      "scope": "Guardian Sphinx (40659562/CID 5422): efeito de Flip Summon não-alvo que devolve todos os monstros atualmente controlados pela equipe adversária à mão dos proprietários físicos; efeito Ignition uma vez por turno para virar a própria carta face-down Defense. Adapter read-only, resolução 2v2, UID/epoch, privacidade de monstros face-down, tokens removidos do campo e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase."
-    },
-    {
       "runId": "work-202612012147-0300-M765",
       "mission": "M765",
       "branch": "feat/work-m765-battle-destroyed-swarmers-20261201",
@@ -1927,6 +1907,28 @@
         "22567609"
       ],
       "scope": "Giant Germ (95178994/CID4921) e Nimble Momonga (22567609/CID4922): gatilho de destruição por batalha enviado ao Cemitério; dano de 500 ou ganho de 1000 LP por equipe; busca opcional de qualquer número de cópias homônimas no Deck do participante físico ativo; limite de zonas 3; posições ATK face-up/DEF face-down; UID/epoch, deck privacy e seleção sem concessão automática."
+    },
+    {
+      "runId": "work-20261202T013234-0300-M766",
+      "mission": "M766",
+      "priority": "P1",
+      "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
+      "state": "reserved-and-implementing",
+      "conditionalHeadUpdate": true,
+      "cardIds": [
+        "78636495"
+      ],
+      "reservedFiles": [
+        "src/slateWarriorTagAdapter.ts",
+        "tests/slateWarriorTagAdapter.test.cjs",
+        "docs/evidence/m766-slate-warrior.json",
+        "scripts/audit-slate-warrior-m766.cjs",
+        ".github/workflows/m766-slate-warrior.yml",
+        "coordination/runs/work-20261202T013234-0300-M766.json"
+      ],
+      "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
+      "startedAt": "2026-12-02T01:32:34-03:00",
+      "scope": "Slate Warrior (78636495 / Konami CID 5037): FLIP ganha 500 ATK/DEF; se destruído por batalha, o monstro que o destruiu perde 500 ATK/DEF. Adapter read-only TagDuel 2v2, com eventos idempotentes, bindings UID/epoch, verificação do Cemitério e do monstro destruidor no campo. Preserva Deck 20–30, Extra 5, zonas 3+3, Field Zone separada e mão 6 somente na End Phase."
     }
   ],
   "handoffRequests": [
@@ -2771,151 +2773,27 @@
     "2026-12-01T20:40:42-03:00: M760 liberado após CI focada 20/20 e auditoria; PR #665 draft. Regressão 7402/7405 com três falhas M696 reservadas; soak 600 passou. Reserva M761 Sasuke Samurai/Sasuke Samurai #2 criada por CAS no HEAD dedebc3308311b67f2a5b2a2b786b4afb1c38a33; M696/M758 e demais reservas preservadas.",
     "2026-12-01T20:54:53-03:00: M761 liberado ao auxiliar após check/build, 42/42 testes e auditoria verdes; PR #666 draft/mergeable. Regressão 7424/7427 com três falhas M696, sem alteração na reserva. M762 reservado por CAS para Magical Scientist/Summoner of Illusions; M728 e demais reservas preservadas.",
     "2026-12-01T21:31:19-03:00: M762 liberado após CI focada 40/40, check/build e audit verdes; PR #667 draft/mergeable. Regressão ampla 7446/7449 com três falhas M696. Reserva M764 Guardian Sphinx criada por CAS no HEAD b85ee21; M763 branch stub preservada e transferência solicitada.",
-    "2026-12-01T21:47:43-03:00: M765 preparado em escopo disjunto durante CI M764: Giant Germ/Nimble Momonga (95178994/22567609), sem reservas ou certificações existentes; branch e run ID reservados por CAS."
+    "2026-12-01T21:47:43-03:00: M765 preparado em escopo disjunto durante CI M764: Giant Germ/Nimble Momonga (95178994/22567609), sem reservas ou certificações existentes; branch e run ID reservados por CAS.",
+    "2026-12-02 01:32 BRT: M764 liberado após CI focada 62/62; regressão ampla continua bloqueada por três falhas M696. M765 tem PR #669 ativo e permanece intocado.",
+    "2026-12-02 01:32 BRT: M766 reservado com HEAD lease 149a193; Slate Warrior não possui PR/branch/reserva concorrente."
   ],
   "lastWorkRun": {
-    "schema": 1,
-    "runId": "work-202612012054-0300-M762",
-    "mission": "M762",
-    "owner": "Work principal",
-    "priority": "P1",
-    "state": "released-to-auxiliary; PR #667 draft; focused CI green; broad regression blocked by M696",
-    "repository": "dareka222778/yugioh-speed-rpg",
-    "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425",
-    "branch": "feat/work-m762-lp-fusion-summon-tag-20261201",
-    "baseSha": "b85ee21df3d39241a8612f61df56810923e23809",
-    "branchHeadSha": "dceaf2c1d6c5d4a6b2149b2f9865f8d1b949d78e",
-    "testedSha": "dceaf2c1d6c5d4a6b2149b2f9865f8d1b949d78e",
-    "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T20:54:53-03:00",
-    "endedAt": "2026-12-01T21:22:22-03:00",
-    "effectiveWorkMinutes": 0,
-    "effectiveWorkMeasured": false,
-    "minimumEffectiveWorkMinutes": 60,
-    "minimumWorkTargetMet": false,
-    "reservedFiles": [
-      "src/lpFusionSummonTagAdapter.ts",
-      "tests/lpFusionSummonTagAdapter.test.cjs",
-      "docs/evidence/m762-lp-fusion-summon.json",
-      "scripts/audit-lp-fusion-summon-m762.cjs",
-      ".github/workflows/m762-lp-fusion-summon.yml",
-      "coordination/runs/work-202612012054-0300-M762.json"
-    ],
-    "cardIds": [
-      "34206604",
-      "14644902"
-    ],
-    "scope": "Magical Scientist e Summoner of Illusions: pagamento de 1000 LP, Fusion Level <=6, proibição de ataque direto, tributo de outro monstro da equipe, Extra Deck do assento físico ativo e cleanup de End Phase por UID/epoch.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
-    "counts": {
-      "engineCertifiedCards": 959,
-      "releasedAllowlistIds": 969,
-      "newEngineCertifiedCards": 0,
-      "adapterBehaviorVerifiedCards": 2,
-      "adapterBehaviorScenarios": 40,
-      "inventoryGrants": 0
-    },
-    "tests": {
-      "typecheck": "passed",
-      "build": "passed",
-      "focused": "40/40 passed",
-      "audit": "passed; 959 explicit certificates, 969 allowlist IDs, both passcodes absent from central metadata/certificates",
-      "fullRegression": "7446/7449; 3 failures isolated to M696 tests/ragingFlameSpriteTagAdapter.test.cjs",
-      "discordLive": false
-    },
-    "integration": {
-      "adapterOnly": true,
-      "centralResolverModified": false,
-      "cardMetadataModified": false,
-      "cardCertificationsModified": false,
-      "effectRegistryModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
-    "production": {
-      "discordLive": false,
-      "merge": false,
-      "deploy": false,
-      "backupVerified": false
-    },
-    "pullRequest": {
-      "number": 667,
-      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/667",
-      "draft": true,
-      "merged": false,
-      "mergeable": true,
-      "headSha": "dceaf2c1d6c5d4a6b2149b2f9865f8d1b949d78e",
-      "baseSha": "b85ee21df3d39241a8612f61df56810923e23809"
-    },
-    "handoff": "Integração central continua bloqueada por ausência de transferência explícita no PR #17. Cyber-Stein (69015963) permaneceu fora do escopo; M728 e reservas de terceiros foram preservadas.",
-    "nextTask": "M764: Guardian Sphinx (40659562), Flip Summon em TagDuel 2v2; retorno não-alvo de todos os monstros controlados pela equipe adversária à mão dos proprietários físicos e efeito Main Phase de virar a si mesmo para face-down Defense, com UID/epoch e uso uma vez por turno.",
-    "nextWindow": "2026-12-01T22:30:00-03:00",
-    "sources": [
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5657&ope=2&request_locale=en",
-        "supports": [
-          "Magical Scientist identity and official effect text"
-        ]
-      },
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5249&ope=2&request_locale=en",
-        "supports": [
-          "Summoner of Illusions identity and official effect text"
-        ]
-      },
-      {
-        "publisher": "Repository historical catalog",
-        "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
-        "supports": [
-          "passcodes and historical cutoff"
-        ]
-      }
-    ],
-    "blocksCompleted": [
-      "40 cenários focados passaram; npm run check/build passaram; auditoria confirmou 959 certificados explícitos, 969 IDs em allowlist, dois passcodes fora do catálogo central e zero concessões.",
-      "PR #667 aberto como draft; focused CI verde. Regressão ampla encontrou três falhas M696 não relacionadas."
-    ],
-    "limitations": [
-      "Sessão M762 sem medição confiável de minutos ativos; meta de 60 minutos não certificada.",
-      "Adapter não integrado ao resolver/Discord; sem validação live, merge, deploy ou backup de produção."
-    ]
-  },
-  "nextExecution": {
-    "scheduledAt": "2026-12-01T22:30:00-03:00",
-    "branch": "feat/rea-engine-recovery-20261026",
-    "status": "scheduled",
-    "task": "Validar M764 focado e concluir M765 battle-destroyed swarmers; revalidar HEAD e liberar apenas reservas próprias."
-  },
-  "currentWorkRun": {
     "schema": 1,
     "runId": "work-202612012131-0300-M764",
     "mission": "M764",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "reserved-and-implementing",
+    "state": "released-to-auxiliary; PR #668 draft; focused CI green; full regression blocked by M696",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
     "sharedHeadAtStart": "b85ee21df3d39241a8612f61df56810923e23809",
     "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
     "baseSha": "b85ee21df3d39241a8612f61df56810923e23809",
-    "branchHeadSha": null,
-    "testedSha": null,
+    "branchHeadSha": "3b0ea7b0fde199f1921db77695c6869b34dd0678",
+    "testedSha": "3b0ea7b0fde199f1921db77695c6869b34dd0678",
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-01T21:31:19-03:00",
-    "endedAt": null,
+    "endedAt": "2026-12-02T01:32:34-03:00",
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
@@ -2943,7 +2821,137 @@
       "handCheck": "End Phase"
     },
     "counts": {
-      "engineCertifiedCards": 959,
+      "engineCertifiedCards": 969,
+      "releasedAllowlistIds": 969,
+      "newEngineCertifiedCards": 0,
+      "adapterBehaviorVerifiedCards": 1,
+      "adapterBehaviorScenarios": 62,
+      "inventoryGrants": 0
+    },
+    "tests": {
+      "typecheck": "passed",
+      "build": "passed",
+      "focused": "62/62 passed",
+      "audit": "passed",
+      "fullRegression": "7444/7447; 3 failures in M696 tests/ragingFlameSpriteTagAdapter.test.cjs",
+      "discordLive": false
+    },
+    "integration": {
+      "adapterOnly": true,
+      "centralResolverModified": false,
+      "cardMetadataModified": false,
+      "cardCertificationsModified": false,
+      "effectRegistryModified": false,
+      "commandsModified": false,
+      "sqliteModified": false,
+      "playerDataModified": false
+    },
+    "production": {
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false
+    },
+    "pullRequest": {
+      "number": 668,
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/668",
+      "draft": true,
+      "merged": false,
+      "headSha": "3b0ea7b0fde199f1921db77695c6869b34dd0678",
+      "baseSha": "6eca3dcdc6274313dfef62e69625d4abed0d615c"
+    },
+    "handoff": "Escopo M763 não tocado: branch `feat/work-m763-valkyrion-magnet-warrior-20261201` existe no HEAD compartilhado sem commits próprios, PR ou reserva em state.json. Pedido cooperativo de confirmação/transferência publicado no PR #17 (comentário 7330706662).",
+    "nextTask": "Testar o adapter Guardian Sphinx com cenários de resolução por equipe, devolução à mão física, monstros face-down, tokens, efeitos negados, stale bindings e uso uma vez por turno; depois escolher próxima família livre.",
+    "nextWindow": "2026-12-01T22:30:00-03:00",
+    "sources": [
+      {
+        "publisher": "Konami Official Card Database",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5422&ope=2&request_locale=en",
+        "supports": [
+          "Guardian Sphinx identity, CID 5422, official Flip Summon and once-per-turn text"
+        ]
+      },
+      {
+        "publisher": "Repository historical catalog",
+        "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+        "supports": [
+          "passcode 40659562 and first TCG appearance 2003-07-18"
+        ]
+      }
+    ],
+    "blocksCompleted": [
+      "Preflight: passcode 40659562 ausente de metadata, effect definitions, effect registry, certificados e allowlist; catálogo histórico registra Guardian Sphinx/CID 5422 com primeira aparição TCG em 2003-07-18.",
+      "Confirmação cooperativa M763 solicitada; branch stub preservada sem alterações.",
+      "Work retomou e verificou a CI real do PR #668: npm run check, build, auditoria e 62/62 cenários focados passaram no SHA 3b0ea7b0fde199f1921db77695c6869b34dd0678.",
+      "Engine validation no mesmo SHA: 7444/7447 passaram; as três falhas estão isoladas em tests/ragingFlameSpriteTagAdapter.test.cjs (M696), sob reserva alheia; nenhum arquivo M696 foi tocado.",
+      "Baseline atual confirmado em 969 certificações explícitas e 969 IDs na allowlist; Guardian Sphinx continua fora da certificação central."
+    ],
+    "limitations": [
+      "O passcode real não será adicionado a metadata/certificações neste adapter; fixtures habilitadas testarão o contrato.",
+      "Sem handoff central, resolver, comandos Discord, gateway live, merge ou deploy.",
+      "PR #668 permanece draft e não foi integrado ao resolver central.",
+      "Meta de 60 minutos não foi atingida nesta retomada M764; minutos efetivos não medidos."
+    ],
+    "scopeReleasedToAuxiliary": [
+      "src/guardianSphinxTagAdapter.ts",
+      "tests/guardianSphinxTagAdapter.test.cjs",
+      "docs/evidence/m764-guardian-sphinx.json",
+      "scripts/audit-guardian-sphinx-m764.cjs",
+      ".github/workflows/m764-guardian-sphinx.yml",
+      "coordination/runs/work-202612012131-0300-M764.json"
+    ]
+  },
+  "nextExecution": {
+    "scheduledAt": "2026-12-02T06:32:00-03:00",
+    "branch": "feat/rea-engine-recovery-20261026",
+    "status": "scheduled",
+    "task": "Validar CI focada M766, registrar SHA/contagens, revisar coordenação e seguir para a próxima família sem tocar M765/M696."
+  },
+  "currentWorkRun": {
+    "schema": 1,
+    "runId": "work-20261202T013234-0300-M766",
+    "mission": "M766",
+    "owner": "Work principal",
+    "priority": "P1",
+    "state": "reserved-and-implementing",
+    "repository": "dareka222778/yugioh-speed-rpg",
+    "sharedBranch": "feat/rea-engine-recovery-20261026",
+    "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
+    "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
+    "baseSha": "149a193bca32221f187b47dd297683a9da893974",
+    "branchHeadSha": "149a193bca32221f187b47dd297683a9da893974",
+    "testedSha": null,
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-12-02T01:32:34-03:00",
+    "endedAt": null,
+    "effectiveWorkMinutes": 0,
+    "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
+    "minimumWorkTargetMet": false,
+    "reservedFiles": [
+      "src/slateWarriorTagAdapter.ts",
+      "tests/slateWarriorTagAdapter.test.cjs",
+      "docs/evidence/m766-slate-warrior.json",
+      "scripts/audit-slate-warrior-m766.cjs",
+      ".github/workflows/m766-slate-warrior.yml",
+      "coordination/runs/work-20261202T013234-0300-M766.json"
+    ],
+    "cardIds": [
+      "78636495"
+    ],
+    "scope": "Slate Warrior (78636495 / Konami CID 5037): FLIP ganha 500 ATK/DEF; se destruído por batalha, o monstro que o destruiu perde 500 ATK/DEF. Adapter read-only TagDuel 2v2, com eventos idempotentes, bindings UID/epoch, verificação do Cemitério e do monstro destruidor no campo. Preserva Deck 20–30, Extra 5, zonas 3+3, Field Zone separada e mão 6 somente na End Phase.",
+    "ownerRules": {
+      "mainDeckMin": 20,
+      "mainDeckMax": 30,
+      "extraDeckMax": 5,
+      "monsterZones": 3,
+      "spellTrapZones": 3,
+      "fieldZoneSeparate": true,
+      "handLimit": 6,
+      "handCheck": "End Phase"
+    },
+    "counts": {
+      "engineCertifiedCards": 969,
       "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
@@ -2975,32 +2983,33 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Escopo M763 não tocado: branch `feat/work-m763-valkyrion-magnet-warrior-20261201` existe no HEAD compartilhado sem commits próprios, PR ou reserva em state.json. Pedido cooperativo de confirmação/transferência publicado no PR #17 (comentário 7330706662).",
-    "nextTask": "Testar o adapter Guardian Sphinx com cenários de resolução por equipe, devolução à mão física, monstros face-down, tokens, efeitos negados, stale bindings e uso uma vez por turno; depois escolher próxima família livre.",
-    "nextWindow": "2026-12-01T22:30:00-03:00",
+    "handoff": "A integração central de M764/M766 continua aguardando liberação explícita no PR #17; nenhum arquivo central será alterado. M765 está ativo no PR #669 e não será tocado.",
+    "nextTask": "Implementar adapter Slate Warrior, 50+ cenários, auditoria de não-admissão e CI focada; após a CI, revalidar HEAD/coordenação e escolher próxima família livre.",
+    "nextWindow": "2026-12-02T06:32:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5422&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5037&ope=2&request_locale=en",
         "supports": [
-          "Guardian Sphinx identity, CID 5422, official Flip Summon and once-per-turn text"
+          "Slate Warrior identity, Flip effect +500 ATK/DEF and battle-destruction reduction -500 ATK/DEF"
         ]
       },
       {
         "publisher": "Repository historical catalog",
         "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
         "supports": [
-          "passcode 40659562 and first TCG appearance 2003-07-18"
+          "passcode 78636495, Konami CID 5037 and first TCG appearance 2004-02-10"
         ]
       }
     ],
     "blocksCompleted": [
-      "Preflight: passcode 40659562 ausente de metadata, effect definitions, effect registry, certificados e allowlist; catálogo histórico registra Guardian Sphinx/CID 5422 com primeira aparição TCG em 2003-07-18.",
-      "Confirmação cooperativa M763 solicitada; branch stub preservada sem alterações."
+      "Preflight: 78636495 ausente de metadata, effect definitions, effect registry, cardCertifications e releasedCardIds.",
+      "Busca de PRs/branches/reservas não encontrou trabalho ativo para Slate Warrior; família Dark Ruler Ha Des foi descartada por implementação pré-existente M682.",
+      "HEAD compartilhado verificado em 149a193bca32221f187b47dd297683a9da893974; M765 PR #669 é atividade concorrente e permanecerá intocado."
     ],
     "limitations": [
-      "O passcode real não será adicionado a metadata/certificações neste adapter; fixtures habilitadas testarão o contrato.",
-      "Sem handoff central, resolver, comandos Discord, gateway live, merge ou deploy."
+      "Adapter não certifica o passcode real e não altera inventário.",
+      "Sem integração central, comandos Discord, SQLite, dados de jogadores, gateway live, merge ou deploy."
     ]
   },
   "preparedNextRun": {
@@ -3009,13 +3018,13 @@
     "mission": "M765",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "prepared-next-run; implementation reserved",
+    "state": "active-parallel-agent; PR #669 open; focused CI currently failing; reservation retained and untouched",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
     "sharedHeadAtStart": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
     "branch": "feat/work-m765-battle-destroyed-swarmers-20261201",
     "baseSha": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
-    "branchHeadSha": null,
+    "branchHeadSha": "10c4b55e61eea470d83d778c7d01aabca9107f0a",
     "testedSha": null,
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-01T21:47:43-03:00",
@@ -3079,7 +3088,7 @@
       "deploy": false,
       "backupVerified": false
     },
-    "pullRequest": null,
+    "pullRequest": 669,
     "handoff": "Adapter separado; passcodes reais permanecem fora do catálogo central. O Deck pesquisado será o do participante físico ativo da equipe que controla o efeito; fonte fora do Cemitério ou com proprietário físico da equipe oposta falha fechada para evitar ambiguidade de GY compartilhado.",
     "nextTask": "Implementar e testar 50+ cenários para gatilho de batalha, LP, seleção opcional, deck privado, 3 Monster Zones, face-up/face-down, assento ativo e bindings.",
     "nextWindow": "2026-12-01T22:30:00-03:00",
@@ -3117,37 +3126,37 @@
   },
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-202612012131-0300-M764",
-    "mission": "M764",
+    "runId": "work-20261202T013234-0300-M766",
+    "mission": "M766",
     "owner": "Work principal",
     "priority": "P1",
     "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "b85ee21df3d39241a8612f61df56810923e23809",
-    "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
-    "baseSha": "b85ee21df3d39241a8612f61df56810923e23809",
-    "branchHeadSha": null,
+    "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
+    "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
+    "baseSha": "149a193bca32221f187b47dd297683a9da893974",
+    "branchHeadSha": "149a193bca32221f187b47dd297683a9da893974",
     "testedSha": null,
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-01T21:31:19-03:00",
+    "startedAt": "2026-12-02T01:32:34-03:00",
     "endedAt": null,
     "effectiveWorkMinutes": 0,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "reservedFiles": [
-      "src/guardianSphinxTagAdapter.ts",
-      "tests/guardianSphinxTagAdapter.test.cjs",
-      "docs/evidence/m764-guardian-sphinx.json",
-      "scripts/audit-guardian-sphinx-m764.cjs",
-      ".github/workflows/m764-guardian-sphinx.yml",
-      "coordination/runs/work-202612012131-0300-M764.json"
+      "src/slateWarriorTagAdapter.ts",
+      "tests/slateWarriorTagAdapter.test.cjs",
+      "docs/evidence/m766-slate-warrior.json",
+      "scripts/audit-slate-warrior-m766.cjs",
+      ".github/workflows/m766-slate-warrior.yml",
+      "coordination/runs/work-20261202T013234-0300-M766.json"
     ],
     "cardIds": [
-      "40659562"
+      "78636495"
     ],
-    "scope": "Guardian Sphinx (40659562/CID 5422): efeito de Flip Summon não-alvo que devolve todos os monstros atualmente controlados pela equipe adversária à mão dos proprietários físicos; efeito Ignition uma vez por turno para virar a própria carta face-down Defense. Adapter read-only, resolução 2v2, UID/epoch, privacidade de monstros face-down, tokens removidos do campo e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase.",
+    "scope": "Slate Warrior (78636495 / Konami CID 5037): FLIP ganha 500 ATK/DEF; se destruído por batalha, o monstro que o destruiu perde 500 ATK/DEF. Adapter read-only TagDuel 2v2, com eventos idempotentes, bindings UID/epoch, verificação do Cemitério e do monstro destruidor no campo. Preserva Deck 20–30, Extra 5, zonas 3+3, Field Zone separada e mão 6 somente na End Phase.",
     "ownerRules": {
       "mainDeckMin": 20,
       "mainDeckMax": 30,
@@ -3159,7 +3168,7 @@
       "handCheck": "End Phase"
     },
     "counts": {
-      "engineCertifiedCards": 959,
+      "engineCertifiedCards": 969,
       "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
@@ -3191,32 +3200,33 @@
       "backupVerified": false
     },
     "pullRequest": null,
-    "handoff": "Escopo M763 não tocado: branch `feat/work-m763-valkyrion-magnet-warrior-20261201` existe no HEAD compartilhado sem commits próprios, PR ou reserva em state.json. Pedido cooperativo de confirmação/transferência publicado no PR #17 (comentário 7330706662).",
-    "nextTask": "Testar o adapter Guardian Sphinx com cenários de resolução por equipe, devolução à mão física, monstros face-down, tokens, efeitos negados, stale bindings e uso uma vez por turno; depois escolher próxima família livre.",
-    "nextWindow": "2026-12-01T22:30:00-03:00",
+    "handoff": "A integração central de M764/M766 continua aguardando liberação explícita no PR #17; nenhum arquivo central será alterado. M765 está ativo no PR #669 e não será tocado.",
+    "nextTask": "Implementar adapter Slate Warrior, 50+ cenários, auditoria de não-admissão e CI focada; após a CI, revalidar HEAD/coordenação e escolher próxima família livre.",
+    "nextWindow": "2026-12-02T06:32:00-03:00",
     "sources": [
       {
         "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5422&ope=2&request_locale=en",
+        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5037&ope=2&request_locale=en",
         "supports": [
-          "Guardian Sphinx identity, CID 5422, official Flip Summon and once-per-turn text"
+          "Slate Warrior identity, Flip effect +500 ATK/DEF and battle-destruction reduction -500 ATK/DEF"
         ]
       },
       {
         "publisher": "Repository historical catalog",
         "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
         "supports": [
-          "passcode 40659562 and first TCG appearance 2003-07-18"
+          "passcode 78636495, Konami CID 5037 and first TCG appearance 2004-02-10"
         ]
       }
     ],
     "blocksCompleted": [
-      "Preflight: passcode 40659562 ausente de metadata, effect definitions, effect registry, certificados e allowlist; catálogo histórico registra Guardian Sphinx/CID 5422 com primeira aparição TCG em 2003-07-18.",
-      "Confirmação cooperativa M763 solicitada; branch stub preservada sem alterações."
+      "Preflight: 78636495 ausente de metadata, effect definitions, effect registry, cardCertifications e releasedCardIds.",
+      "Busca de PRs/branches/reservas não encontrou trabalho ativo para Slate Warrior; família Dark Ruler Ha Des foi descartada por implementação pré-existente M682.",
+      "HEAD compartilhado verificado em 149a193bca32221f187b47dd297683a9da893974; M765 PR #669 é atividade concorrente e permanecerá intocado."
     ],
     "limitations": [
-      "O passcode real não será adicionado a metadata/certificações neste adapter; fixtures habilitadas testarão o contrato.",
-      "Sem handoff central, resolver, comandos Discord, gateway live, merge ou deploy."
+      "Adapter não certifica o passcode real e não altera inventário.",
+      "Sem integração central, comandos Discord, SQLite, dados de jogadores, gateway live, merge ou deploy."
     ]
   },
   "workPrincipalRuns": [
@@ -6206,6 +6216,130 @@
       "discordLive": false,
       "merge": false,
       "deploy": false
+    },
+    {
+      "schema": 1,
+      "runId": "work-202612012131-0300-M764",
+      "mission": "M764",
+      "owner": "Work principal",
+      "priority": "P1",
+      "state": "released-to-auxiliary; PR #668 draft; focused CI green; full regression blocked by M696",
+      "repository": "dareka222778/yugioh-speed-rpg",
+      "sharedBranch": "feat/rea-engine-recovery-20261026",
+      "sharedHeadAtStart": "b85ee21df3d39241a8612f61df56810923e23809",
+      "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
+      "baseSha": "b85ee21df3d39241a8612f61df56810923e23809",
+      "branchHeadSha": "3b0ea7b0fde199f1921db77695c6869b34dd0678",
+      "testedSha": "3b0ea7b0fde199f1921db77695c6869b34dd0678",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-01T21:31:19-03:00",
+      "endedAt": "2026-12-02T01:32:34-03:00",
+      "effectiveWorkMinutes": 0,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "minimumWorkTargetMet": false,
+      "reservedFiles": [
+        "src/guardianSphinxTagAdapter.ts",
+        "tests/guardianSphinxTagAdapter.test.cjs",
+        "docs/evidence/m764-guardian-sphinx.json",
+        "scripts/audit-guardian-sphinx-m764.cjs",
+        ".github/workflows/m764-guardian-sphinx.yml",
+        "coordination/runs/work-202612012131-0300-M764.json"
+      ],
+      "cardIds": [
+        "40659562"
+      ],
+      "scope": "Guardian Sphinx (40659562/CID 5422): efeito de Flip Summon não-alvo que devolve todos os monstros atualmente controlados pela equipe adversária à mão dos proprietários físicos; efeito Ignition uma vez por turno para virar a própria carta face-down Defense. Adapter read-only, resolução 2v2, UID/epoch, privacidade de monstros face-down, tokens removidos do campo e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase.",
+      "ownerRules": {
+        "mainDeckMin": 20,
+        "mainDeckMax": 30,
+        "extraDeckMax": 5,
+        "monsterZones": 3,
+        "spellTrapZones": 3,
+        "fieldZoneSeparate": true,
+        "handLimit": 6,
+        "handCheck": "End Phase"
+      },
+      "counts": {
+        "engineCertifiedCards": 969,
+        "releasedAllowlistIds": 969,
+        "newEngineCertifiedCards": 0,
+        "adapterBehaviorVerifiedCards": 1,
+        "adapterBehaviorScenarios": 62,
+        "inventoryGrants": 0
+      },
+      "tests": {
+        "typecheck": "passed",
+        "build": "passed",
+        "focused": "62/62 passed",
+        "audit": "passed",
+        "fullRegression": "7444/7447; 3 failures in M696 tests/ragingFlameSpriteTagAdapter.test.cjs",
+        "discordLive": false
+      },
+      "integration": {
+        "adapterOnly": true,
+        "centralResolverModified": false,
+        "cardMetadataModified": false,
+        "cardCertificationsModified": false,
+        "effectRegistryModified": false,
+        "commandsModified": false,
+        "sqliteModified": false,
+        "playerDataModified": false
+      },
+      "production": {
+        "discordLive": false,
+        "merge": false,
+        "deploy": false,
+        "backupVerified": false
+      },
+      "pullRequest": {
+        "number": 668,
+        "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/668",
+        "draft": true,
+        "merged": false,
+        "headSha": "3b0ea7b0fde199f1921db77695c6869b34dd0678",
+        "baseSha": "6eca3dcdc6274313dfef62e69625d4abed0d615c"
+      },
+      "handoff": "Escopo M763 não tocado: branch `feat/work-m763-valkyrion-magnet-warrior-20261201` existe no HEAD compartilhado sem commits próprios, PR ou reserva em state.json. Pedido cooperativo de confirmação/transferência publicado no PR #17 (comentário 7330706662).",
+      "nextTask": "Testar o adapter Guardian Sphinx com cenários de resolução por equipe, devolução à mão física, monstros face-down, tokens, efeitos negados, stale bindings e uso uma vez por turno; depois escolher próxima família livre.",
+      "nextWindow": "2026-12-01T22:30:00-03:00",
+      "sources": [
+        {
+          "publisher": "Konami Official Card Database",
+          "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5422&ope=2&request_locale=en",
+          "supports": [
+            "Guardian Sphinx identity, CID 5422, official Flip Summon and once-per-turn text"
+          ]
+        },
+        {
+          "publisher": "Repository historical catalog",
+          "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+          "supports": [
+            "passcode 40659562 and first TCG appearance 2003-07-18"
+          ]
+        }
+      ],
+      "blocksCompleted": [
+        "Preflight: passcode 40659562 ausente de metadata, effect definitions, effect registry, certificados e allowlist; catálogo histórico registra Guardian Sphinx/CID 5422 com primeira aparição TCG em 2003-07-18.",
+        "Confirmação cooperativa M763 solicitada; branch stub preservada sem alterações.",
+        "Work retomou e verificou a CI real do PR #668: npm run check, build, auditoria e 62/62 cenários focados passaram no SHA 3b0ea7b0fde199f1921db77695c6869b34dd0678.",
+        "Engine validation no mesmo SHA: 7444/7447 passaram; as três falhas estão isoladas em tests/ragingFlameSpriteTagAdapter.test.cjs (M696), sob reserva alheia; nenhum arquivo M696 foi tocado.",
+        "Baseline atual confirmado em 969 certificações explícitas e 969 IDs na allowlist; Guardian Sphinx continua fora da certificação central."
+      ],
+      "limitations": [
+        "O passcode real não será adicionado a metadata/certificações neste adapter; fixtures habilitadas testarão o contrato.",
+        "Sem handoff central, resolver, comandos Discord, gateway live, merge ou deploy.",
+        "PR #668 permanece draft e não foi integrado ao resolver central.",
+        "Meta de 60 minutos não foi atingida nesta retomada M764; minutos efetivos não medidos."
+      ],
+      "scopeReleasedToAuxiliary": [
+        "src/guardianSphinxTagAdapter.ts",
+        "tests/guardianSphinxTagAdapter.test.cjs",
+        "docs/evidence/m764-guardian-sphinx.json",
+        "scripts/audit-guardian-sphinx-m764.cjs",
+        ".github/workflows/m764-guardian-sphinx.yml",
+        "coordination/runs/work-202612012131-0300-M764.json"
+      ]
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -6312,23 +6446,23 @@
       "handoff": "Escopo sem sobreposição com reservas atuais; integração central e certificação aguardam handoff explícito no PR #17."
     }
   ],
-  "conditionalExpectedHead": "6eca3dcdc6274313dfef62e69625d4abed0d615c",
+  "conditionalExpectedHead": "149a193bca32221f187b47dd297683a9da893974",
   "lastCheckpoint": {
-    "runId": "work-202612012054-0300-M762",
-    "mission": "M762",
-    "branch": "feat/work-m762-lp-fusion-summon-tag-20261201",
-    "sha": "dceaf2c1d6c5d4a6b2149b2f9865f8d1b949d78e",
-    "pr": 667,
-    "state": "released-to-auxiliary; PR #667 draft; focused CI green; broad regression blocked by M696",
+    "runId": "work-202612012131-0300-M764",
+    "mission": "M764",
+    "branch": "feat/work-m764-guardian-sphinx-flip-bounce-20261201",
+    "sha": "3b0ea7b0fde199f1921db77695c6869b34dd0678",
+    "pr": 668,
+    "state": "released-to-auxiliary; PR #668 draft; focused CI green; full regression blocked by M696",
     "scopeReleasedToAuxiliary": [
-      "src/lpFusionSummonTagAdapter.ts",
-      "tests/lpFusionSummonTagAdapter.test.cjs",
-      "docs/evidence/m762-lp-fusion-summon.json",
-      "scripts/audit-lp-fusion-summon-m762.cjs",
-      ".github/workflows/m762-lp-fusion-summon.yml",
-      "coordination/runs/work-202612012054-0300-M762.json"
+      "src/guardianSphinxTagAdapter.ts",
+      "tests/guardianSphinxTagAdapter.test.cjs",
+      "docs/evidence/m764-guardian-sphinx.json",
+      "scripts/audit-guardian-sphinx-m764.cjs",
+      ".github/workflows/m764-guardian-sphinx.yml",
+      "coordination/runs/work-202612012131-0300-M764.json"
     ],
-    "nextRunId": "work-202612012131-0300-M764",
-    "nextTask": "Testar o adapter Guardian Sphinx com cenários de resolução por equipe, devolução à mão física, monstros face-down, tokens, efeitos negados, stale bindings e uso uma vez por turno; depois escolher próxima família livre."
+    "nextRunId": "work-20261202T013234-0300-M766",
+    "nextTask": "Implementar adapter Slate Warrior, 50+ cenários, auditoria de não-admissão e CI focada; após a CI, revalidar HEAD/coordenação e escolher próxima família livre."
   }
 }
