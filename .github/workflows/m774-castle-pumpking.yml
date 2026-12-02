@@ -1,5 +1,13 @@
 name: M774 Castle and Pumpking Tag Adapter
 on:
+  push:
+    branches: [feat/work-m774-castle-pumpking-aura-adapter-20261202]
+    paths:
+      - "src/castlePumpkingTagAdapter.ts"
+      - "tests/castlePumpkingTagAdapter.test.cjs"
+      - "scripts/audit-castle-pumpking-m774.cjs"
+      - "docs/evidence/m774-castle-pumpking.json"
+      - ".github/workflows/m774-castle-pumpking.yml"
   pull_request:
     branches: [feat/rea-engine-recovery-20261026]
     paths:
