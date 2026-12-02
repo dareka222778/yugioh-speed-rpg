@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "mission": "M714",
+  "status": "candidate-tests-authored-awaiting-ci",
+  "card": {
+    "id": "51351302",
+    "name": "A Man with Wdjat",
+    "konamiCid": 5518,
+    "firstTCGRelease": "2003-07-18",
+    "set": "PGD-068 / Pharaonic Guardian",
+    "officialText": "When you Normal Summon this card, and during each of your Standby Phases, select 1 Set card on your opponent's side of the field. Pick it up and look at it, then return it to its original position.",
+    "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5518&ope=2&request_locale=en"
+  },
+  "behavior": {
+    "triggers": [
+      "Normal Summon",
+      "each Standby Phase while face-up"
+    ],
+    "selection": "one Set card on the opposing team's field; selection options are opaque and identity is returned only in the private resolution payload",
+    "zones": [
+      "face-down Defense Monster Zone",
+      "Set Spell/Trap Zone",
+      "Set Field Zone"
+    ],
+    "privacy": "only the active physical seat on the controlling team receives the private reveal",
+    "restoration": "the adapter does not flip, move, or otherwise mutate the selected card",
+    "staleSelection": "selection options are bound by UID+epoch and become stale if the card leaves/returns or is flipped face-up"
+  },
+  "behaviorTests": {
+    "path": "tests/wdjatPrivatePeekTagAdapter.test.cjs",
+    "authoredCases": 38,
+    "passedCases": 0,
+    "failedCases": 0,
+    "engineBehaviorCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "engineCertifiedAfter": 969,
+    "newEngineCertified": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "handLimit": 6,
+    "handCheck": "end",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "extraDeckMax": 5
+  },
+  "integrity": {
+    "privateViewerSeat": true,
+    "publicStateMutation": false,
+    "physicalUidAndEpochBindings": true,
+    "inventoryGranted": 0,
+    "inventoryMutation": false,
+    "playerDataMutation": false
+  },
+  "admission": {
+    "playable": false,
+    "duelDefinition": false,
+    "enabled": false,
+    "engineCertified": false
+  },
+  "integration": {
+    "centralResolver": false,
+    "monsterEffectsRegistry": false,
+    "cardMetadata": false,
+    "cardCertifications": false,
+    "releasedCardIds": false,
+    "discordCommands": false,
+    "privateDmRouting": false,
+    "sqlite": false,
+    "production": false
+  },
+  "verification": {
+    "focusedTests": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "blockers": [
+    "Central handoff requested on PR #17 (comment 7249022182); no central files changed.",
+    "The adapter returns a private payload for viewerSeat but does not send a Discord DM; private routing requires authorized integration."
+  ]
+}
