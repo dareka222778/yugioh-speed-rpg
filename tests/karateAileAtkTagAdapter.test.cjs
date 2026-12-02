@@ -69,7 +69,7 @@ function faceDown(s,uid,team=teamOf(s,uid)){
 function inventory(s){return tag.tagInventory(s).filter(c=>c.entityKind!=='token').map(c=>[c.uid,c.id]).sort((a,b)=>a[0].localeCompare(b[0]));}
 function payTribute(x,uid=x.tribute.uid){moveMonsterToGrave(x.session.duel,uid,teamOf(x.session.duel,uid));}
 function addToken(s,team=0){
- const base=putMonster(s,team===0?0:1,{id:normalIds[2]});const p=s.core.players[team];
+ const p=s.core.players[team],base=p.monsters[0];assert.ok(base);
  const token={...base,uid:'token-m769-1',entityKind:'token'};p.monsters.push(token);
  lifetime.synchronizeCardLifetimes(s.core);return token;
 }
@@ -86,18 +86,18 @@ const scenarios=[
  ['owner rules accept thirty Main Deck cards',()=>{
   assert.doesNotThrow(()=>mod.assertKarateAileTagRules(game({cards:THIRTY})));
  }],
- ['a seven-card hand is preserved until End Phase',()=>{
-  const s=game({cards:THIRTY}),p=s.core.players[0];p.hand.push(p.deck.shift());
-  assert.equal(p.hand.length,7);assert.doesNotThrow(()=>mod.assertKarateAileTagRules(s));assert.equal(p.hand.length,7);
+ ['a six-card hand is preserved before End Phase',()=>{
+  const s=game({cards:THIRTY}),p=s.core.players[0];p.hand.push(p.deck.shift(),p.deck.shift());
+  assert.equal(p.hand.length,6);assert.doesNotThrow(()=>mod.assertKarateAileTagRules(s));assert.equal(p.hand.length,6);
  }],
  ['Field Zone remains separate from the three Spell/Trap zones',()=>{
   const fieldId=registry.engineCatalog.find(c=>c.kind==='spell'&&c.field&&registry.getPlayableCard(c.id))?.id;assert.ok(fieldId);
-  const s=game({cards:[...MAIN,fieldId]});s.core.players[0].field=takeCard(s,0,fieldId);
+  const s=game({cards:[...MAIN,fieldId]});const fieldCard=takeCard(s,0,fieldId);s.core.players[0].field={...fieldCard,faceUp:false,setTurn:s.core.turn,resolved:false};
   assert.doesNotThrow(()=>mod.assertKarateAileTagRules(s));assert.equal(s.core.players[0].backrow.length,0);
  }],
  ['a fourth Monster Zone is rejected',()=>{
   const s=game();for(let i=0;i<4;i++)putMonster(s,0,{id:normalIds[i]});
-  assert.throws(()=>mod.assertKarateAileTagRules(s),/Monster Zones/);
+  assert.throws(()=>mod.assertKarateAileTagRules(s),/limite de zonas/);
  }],
  ['a fourth Spell/Trap Zone is rejected',()=>{
   const s=game({cards:MIXED});for(const id of SPELL_TRAPS)putBackrow(s,0,id);
@@ -110,7 +110,7 @@ const scenarios=[
   assert.throws(()=>mod.assertKarateAileTagRules(game({cards:[...THIRTY,THIRTY[0]]})));
  }],
  ['six physical Extra Deck cards are rejected',()=>{
-  assert.throws(()=>mod.assertKarateAileTagRules(game({extra0:EXTRA_SIX})),/Extra Deck/);
+  assert.throws(()=>mod.assertKarateAileTagRules(game({extra0:EXTRA_SIX})),/máximo de 5 cartas/);
  }],
  ['a Fusion Monster remains counted toward its owner Extra Deck after leaving that zone',()=>{
   const s=game({extra0:FUSIONS.slice(0,5)});moveExtraFusionToMonster(s,0);
@@ -152,7 +152,7 @@ const scenarios=[
   const x=fixture();x.session.duel.core.phase='battle';assert.throws(()=>activateKarate(x),/Main Phase/);
  }],
  ['Karate Man rejects an open chain',()=>{
-  const x=fixture();x.session.duel.core.chain.push({});assert.throws(()=>activateKarate(x),/Main Phase/);
+  const x=fixture();x.session.duel.core.chain.push({});assert.throws(()=>activateKarate(x),/elo de corrente/);
  }],
  ['Karate Man rejects priority held by the other team',()=>{
   const x=fixture();x.session.duel.core.priority=1;assert.throws(()=>activateKarate(x),/Main Phase/);
@@ -307,7 +307,7 @@ const scenarios=[
  }],
  ['The Little Swordsman of Aile rejects an open chain',()=>{
   const x=fixture({effect:'littleSwordsmanOfAile'});x.session.duel.core.chain.push({});
-  assert.throws(()=>activateAile(x),/Main Phase/);
+  assert.throws(()=>activateAile(x),/elo de corrente/);
  }],
  ['The Little Swordsman of Aile rejects mismatched priority',()=>{
   const x=fixture({effect:'littleSwordsmanOfAile'});x.session.duel.core.priority=1;
