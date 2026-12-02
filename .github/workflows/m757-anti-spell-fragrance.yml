@@ -1,0 +1,64 @@
+name: M757 Anti-Spell Fragrance adapter
+on:
+  push:
+    branches: [feat/work-m757-anti-spell-fragrance-20261201]
+    paths:
+      - 'src/antiSpellFragranceTagAdapter.ts'
+      - 'tests/antiSpellFragranceTagAdapter.test.cjs'
+      - 'docs/evidence/m757-anti-spell-fragrance.json'
+      - 'scripts/audit-anti-spell-fragrance-m757.cjs'
+      - '.github/workflows/m757-anti-spell-fragrance.yml'
+      - 'coordination/runs/work-20261201T155843-0300-M757.json'
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - 'src/antiSpellFragranceTagAdapter.ts'
+      - 'tests/antiSpellFragranceTagAdapter.test.cjs'
+      - 'docs/evidence/m757-anti-spell-fragrance.json'
+      - 'scripts/audit-anti-spell-fragrance-m757.cjs'
+      - '.github/workflows/m757-anti-spell-fragrance.yml'
+      - 'coordination/runs/work-20261201T155843-0300-M757.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: m757-anti-spell-fragrance-\${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # Audit the actual PR head; the synthetic merge commit also contains
+          # unrelated coordination changes from the moving shared base branch.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/antiSpellFragranceTagAdapter.test.cjs
+      - name: Audit scope, counts, and no-admission boundary
+        env:
+          M757_BASE_SHA: cc1694b7e9427c3139370bbb00bbc524e2d96a29
+        run: node scripts/audit-anti-spell-fragrance-m757.cjs
+  full-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Full test suite (reported independently from focused adapter gate)
+        run: npm test
+      - name: Classic TagDuel audit
+        run: npm run audit:tag-classic

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "runId": "work-20261201T155843-0300-M757",
+  "mission": "M757",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "completed-isolated-adapter; focused CI and audit green; full regression externally blocked by M696",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "1ec00f310c5312a98854c08915361eeee48bf85d",
+  "branch": "feat/work-m757-anti-spell-fragrance-20261201",
+  "baseSha": "cc1694b7e9427c3139370bbb00bbc524e2d96a29",
+  "branchHeadSha": "2b65ceaaec882189236943c1b4a0c11ceb644481",
+  "testedSha": "5dbe289fbb0119c941dd267642258a89d8acf8cb",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T15:58:43-03:00",
+  "endedAt": "2026-12-01T16:36:43-03:00",
+  "effectiveWorkMinutes": 6,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/antiSpellFragranceTagAdapter.ts",
+    "tests/antiSpellFragranceTagAdapter.test.cjs",
+    "docs/evidence/m757-anti-spell-fragrance.json",
+    "scripts/audit-anti-spell-fragrance-m757.cjs",
+    ".github/workflows/m757-anti-spell-fragrance.yml",
+    "coordination/runs/work-20261201T155843-0300-M757.json"
+  ],
+  "cardIds": [
+    "58921041"
+  ],
+  "scope": "Adapter isolado TagDuel clássico 2v2 para Anti-Spell Fragrance (58921041/CID 5008): gate somente leitura para ativação de Magias; exige Set antes de ativar e espera até o próximo turno da equipe que Setou, distinguindo Set em turno próprio e adversário. Considera fontes face-up/resolvidas, negação por Jinzo/Royal Decree, mãos privadas, conservação de inventário e regras 20–30, Extra 5, zonas 3+3 e mão 6 na End Phase. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões, Discord ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "20/20 passed",
+    "audit": "passed on PR head SHA 5dbe289",
+    "fullRegression": "failed only in 3 M696 Raging Flame Sprite tests; M757 focused suite remained green",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "continuousEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": {
+    "number": 663,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/663",
+    "draft": true
+  },
+  "handoff": "Solicitado no PR #17 (comentário 7322167678) para futura integração central; aguardando liberação explícita e checkpoint/backup.",
+  "nextTask": "M759: desenvolver adapters isolados para Swords of Revealing Light (72302403) e Nightmare's Steelcage (58775978), duração por turnos da equipe adversária e bloqueio de ataque; não tocar em arquivos centrais sem handoff explícito.",
+  "nextWindow": "2026-12-01T17:30:00-03:00",
+  "blocksCompleted": [
+    "Preflight e contagem direta de certificados (959) versus allowlist (969).",
+    "Implementado adapter read-only com gate para Magias da mão, Set em turno próprio/adversário, Quick-Play e Field Spell.",
+    "Adicionados 20 cenários Node test: negação, remoção, múltiplas fontes, turnos 2v2, mão privada, conservação e limites do proprietário.",
+    "Criada auditoria de não-admissão e CI focada + regressão completa reportada separadamente.",
+    "CI encontrou quatro falhas focadas: Royal Decree ainda não está exposto pelo registry atual, remoção de fontes precisava preservar GY, fixture de mão 7 e espelhamento do Extra Deck. Corrigido por ledger explícito de fontes negadas e fixtures sem mutação de inventário.",
+    "Diagnóstico CI M757: 18/20 cenários focados passaram; falhas restantes eram um nome de zona incorreto no fixture (graveyard em vez de grave) e ordem de validação que deixava o core emitir erro genérico antes das regras físicas do adapter.",
+    "Reordenei a validação para aplicar primeiro Deck 20–30, Extra 5 e zonas 3+3 por assento físico, preservando assertTagDuel como validação integral final; corrigi o fixture de envio ao GY e a expectativa de erro de overflow.",
+    "A suíte focada M757 passou 20/20 no SHA 7e92b4d; auditoria falhou somente porque o checkout de pull_request usava o merge sintético e incluía mudanças de coordenação do branch base. Workflow alterado para testar/auditar o SHA real do PR; aguardando rerun.",
+    "No SHA 7e92b4d, npm run check e build passaram e a suíte focada passou 20/20.",
+    "O audit inicial falhou porque pull_request fazia checkout do merge sintético; ajustei o workflow para checkout do SHA real do PR.",
+    "No SHA 5dbe289, focused CI e audit de escopo/não-admissão passaram; o workflow M757 concluiu success.",
+    "A regressão integral falhou em exatamente 3 testes de tests/ragingFlameSpriteTagAdapter.test.cjs (M696): duas fixtures sem cartas físicas disponíveis e um limite de Extra Deck. Não alterei esse escopo reservado.",
+    "PR #663 permanece draft; nenhum merge, deploy, inventário, certificação nova ou validação live do Discord."
+  ],
+  "limitations": [
+    "Adapter isolado e somente de consulta: não altera resolver central, card registry, catálogo, certificações, allowlist, comandos Discord, SQLite ou dados persistentes.",
+    "O passcode real permanece fora do catálogo; os testes injetam a identidade mecânica por meio de um Trap fixture já habilitado. Isso verifica o contrato do adapter, não certifica a carta no motor.",
+    "O host deve fornecer setTeamAtSet quando um efeito Setar uma Magia por uma equipe diferente da equipe ativa no turno; sem histórico de setter persistido, o fallback infere o jogador do turno.",
+    "O adapter não decide janela geral de ativação, custos, Quick-Play timing ou legalidade de cadeia; isso continua no resolver central.",
+    "Sem validação live do Discord, merge, deploy ou backup de produção.",
+    "A execução deste ciclo durou aproximadamente 6 minutos de trabalho efetivo estimado; a meta de 60 minutos não foi atingida e não foi contada espera de CI.",
+    "O card passcode 58921041 permanece fora de metadata/certificações; portanto o adapter/teste não incrementa o total de cartas certificadas por comportamento."
+  ],
+  "scopeReleasedToAuxiliary": [
+    "src/antiSpellFragranceTagAdapter.ts",
+    "tests/antiSpellFragranceTagAdapter.test.cjs",
+    "docs/evidence/m757-anti-spell-fragrance.json",
+    "scripts/audit-anti-spell-fragrance-m757.cjs",
+    ".github/workflows/m757-anti-spell-fragrance.yml",
+    "coordination/runs/work-20261201T155843-0300-M757.json"
+  ]
+}

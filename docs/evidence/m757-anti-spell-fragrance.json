@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "mission": "M757",
+  "runId": "work-20261201T155843-0300-M757",
+  "priority": "P1",
+  "branch": "feat/work-m757-anti-spell-fragrance-20261201",
+  "baseBranch": "feat/rea-engine-recovery-20261026",
+  "baseSha": "cc1694b7e9427c3139370bbb00bbc524e2d96a29",
+  "cards": [
+    {
+      "id": "58921041",
+      "name": "Anti-Spell Fragrance",
+      "konamiCid": 5008,
+      "type": "Continuous Trap",
+      "firstTcgRelease": "2003-11-18",
+      "officialEffect": "Both players must Set Spell Cards before activating them, and cannot activate them until their next turn after Setting them.",
+      "admitted": false,
+      "certified": false,
+      "distributionAuthorized": false
+    }
+  ],
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5008&ope=2&request_locale=en",
+      "supports": [
+        "card identity",
+        "CID 5008",
+        "Continuous Trap classification",
+        "official card text",
+        "TCG printing 2003-11-18"
+      ]
+    },
+    {
+      "publisher": "Yugipedia",
+      "url": "https://ftp.yugipedia.com/wiki/Anti-Spell_Fragrance",
+      "supports": [
+        "passcode 58921041",
+        "PCY-002 printing 2003-11-18",
+        "Japanese text and setter-turn nuance"
+      ]
+    }
+  ],
+  "behavior": [
+    "While at least one resolved face-up Anti-Spell Fragrance is active and not negated, Spell Cards cannot be activated from the hand; they must first be Set.",
+    "A Set Spell remains blocked until the next turn of the team that Set it; own-turn and opponent-turn Set events have distinct turn offsets.",
+    "An optional setTeamAtSet stamp supports effect-driven Sets whose setter differs from the turn player; absent a stamp, the adapter infers the active turn team.",
+    "The restriction applies to Normal, Quick-Play and Field Spell cards, while ordinary activation windows remain with the core engine.",
+    "A face-down or unresolved source does not apply; source removal or explicit host negation (for example Royal Decree) releases the restriction; existing Jinzo trap-negation rules are also respected.",
+    "Jinzo prevents activation of the Continuous Trap; Royal Decree permits activation but negates the Trap effect.",
+    "Any active teammate may activate a partner-set Continuous Trap, while a partner's private hand remains inaccessible.",
+    "The adapter is read-only and preserves physical card UIDs, ownership, private hands, shared team fields and Graveyards.",
+    "Decks remain 20–30 per physical seat, Extra Deck at most five, zones 3+3, Field Zone independent, and hand limit six checked only in End Phase."
+  ],
+  "scenarioCount": 20,
+  "verification": {
+    "focusedScenarios": 20,
+    "focusedTestResult": "20/20 passed on 7e92b4d; repeated on 5dbe289",
+    "typecheck": "passed",
+    "build": "passed",
+    "fullRegression": "failed in 3 unrelated M696 Raging Flame Sprite tests; M757 focused suite passed",
+    "audit": "passed on PR head SHA 5dbe289",
+    "adapterBehaviorVerifiedCards": 0,
+    "behaviorCertifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "automaticCertifications": 0,
+    "inventoryGranted": 0,
+    "liveDiscordValidation": false,
+    "testedSha": "5dbe289fbb0119c941dd267642258a89d8acf8cb"
+  },
+  "catalogAtStart": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "target": 1000,
+    "remaining": 41,
+    "newCertifications": 0
+  },
+  "scope": {
+    "newFilesOnly": true,
+    "catalogRegistration": false,
+    "certificateAdded": false,
+    "releaseAllowlistChanged": false,
+    "automaticCertification": false,
+    "resolverIntegration": false,
+    "discordIntegration": false,
+    "persistentPlayerDataChanged": false,
+    "inventoryGranted": 0,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false,
+    "liveDiscordValidation": false
+  },
+  "limitations": [
+    "Adapter isolado e somente de consulta: não altera resolver central, card registry, catálogo, certificações, allowlist, comandos Discord, SQLite ou dados persistentes.",
+    "O passcode real permanece fora do catálogo; os testes injetam a identidade mecânica por meio de um Trap fixture já habilitado. Isso verifica o contrato do adapter, não certifica a carta no motor.",
+    "O host deve fornecer setTeamAtSet quando um efeito Setar uma Magia por uma equipe diferente da equipe ativa no turno; sem histórico de setter persistido, o fallback infere o jogador do turno.",
+    "O adapter não decide janela geral de ativação, custos, Quick-Play timing ou legalidade de cadeia; isso continua no resolver central.",
+    "Sem validação live do Discord, merge, deploy ou backup de produção.",
+    "Royal Decree and other Trap-effect negators must be represented by negatedSourceUids until the central continuous-effect registry exposes that negation to this adapter.",
+    "CI completa permanece bloqueada por três testes da família M696, fora do escopo reservado M757; nenhum desses arquivos foi alterado."
+  ]
+}
