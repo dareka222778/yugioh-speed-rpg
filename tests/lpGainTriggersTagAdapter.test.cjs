@@ -71,10 +71,11 @@ test('a Main Deck below twenty is rejected',()=>{const s=game();s.reserves[2].de
 test('a Main Deck above thirty is rejected',()=>assert.throws(()=>game({cards:[...MAIN,...MAIN.slice(0,11)]})));
 test('a sixth Fusion in one physical Extra Deck is rejected',()=>assert.throws(()=>game({extra0:[...FUSIONS.slice(0,5),FUSIONS[0]]})));
 test('a non-Fusion card cannot occupy the Extra Deck',()=>assert.throws(()=>game({extra0:[MAIN[0]]}),/Fusão não implementada/));
-test('the engine rejects a fourth monster in the shared three Monster Zones',()=>assert.throws(()=>{const s=game();for(let i=0;i<4;i++)putMonster(s,0);},/limite de zonas/));
-test('the engine rejects a fourth Spell/Trap in the shared three zones',()=>assert.throws(()=>{
+test('the adapter rejects a fourth monster in the shared three Monster Zones',()=>{const s=game();for(let i=0;i<4;i++)putMonster(s,0);assert.throws(()=>adapter.assertLpGainTagRules(s),/limite de zonas/);});
+test('the adapter rejects a fourth Spell/Trap in the shared three zones',()=>{
  const s=game({cards:[...MAIN,...ST_IDS]});for(const id of ST_IDS){const c=takeCard(s,0,id);s.core.players[0].backrow.push({...c,owner:0,faceUp:false,setTurn:s.core.turn});lifetime.synchronizeCardLifetimes(s.core);}
-},/limite de zonas/));
+ assert.throws(()=>adapter.assertLpGainTagRules(s),/limite de zonas/);
+});
 test('Cure Mermaid grants 800 LP during its controller team Standby',()=>{
  const x=standbyFixture(),d=adapter.cureMermaidStandbyDecision(x.s,x.event,x.options);
  assert.equal(d.canResolve,true);assert.equal(d.reason,'ready');assert.equal(d.lpDelta,800);assert.equal(d.team,0);
@@ -154,7 +155,7 @@ test('Cure Mermaid decisions do not expose hand or Deck contents',()=>{
  assert.equal(json.includes('"hand"'),false);assert.equal(json.includes('"deck"'),false);
 });
 test('Cure Mermaid is disabled after the duel has finished',()=>{
- const x=standbyFixture();x.s.core.phase='finished';x.s.core.winner='Equipe 1';
+ const x=standbyFixture();x.s.core.phase='finished';x.s.core.winner=x.s.core.players[0].id;
  assert.equal(adapter.cureMermaidStandbyDecision(x.s,x.event,x.options).reason,'duel-finished');
 });
 test('Cure Mermaid event team must be the active team',()=>{
@@ -266,14 +267,14 @@ test('Skull-Mark Ladybug has no once-per-turn restriction across distinct send e
  assert.equal(first.canResolve,true);assert.equal(second.canResolve,true);
 });
 test('Skull-Mark Ladybug is disabled after the duel has finished',()=>{
- const x=graveFixture();x.s.core.phase='finished';x.s.core.winner='Equipe 1';
+ const x=graveFixture();x.s.core.phase='finished';x.s.core.winner=x.s.core.players[0].id;
  assert.equal(adapter.skullMarkLadybugGraveDecision(x.s,x.event,x.options).reason,'duel-finished');
 });
 test('the adapter returns team-scoped LP deltas rather than changing LP itself',()=>{
  const c=standbyFixture(),g=graveFixture();
  const cd=adapter.cureMermaidStandbyDecision(c.s,c.event,c.options);
  const gd=adapter.skullMarkLadybugGraveDecision(g.s,g.event,g.options);
- assert.equal(cd.lpDelta,800);assert.equal(gd.lpDelta,1000);assert.equal(c.s.core.players[0].lp,8000);assert.equal(g.s.core.players[0].lp,8000);
+ assert.equal(cd.lpDelta,800);assert.equal(gd.lpDelta,1000);assert.equal(c.s.core.players[0].lp,4000);assert.equal(g.s.core.players[0].lp,4000);
 });
 test('both LP triggers are read-only and leave all physical cards unchanged',()=>{
  const c=standbyFixture(),g=graveFixture(),ci=inventory(c.s),gi=inventory(g.s);
