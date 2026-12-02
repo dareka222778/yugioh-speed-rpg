@@ -480,4 +480,5 @@ const scenarios=[
   faceUp(x.duel,x.castle.uid);const receipt=standby(x,0,3);
   assert.equal(receipt.castleBoosts.length,0);
  }]
-];\nfor(const [name,run] of scenarios)test(name,run);
+];
+for(const [name,run] of scenarios)test(name,run);
