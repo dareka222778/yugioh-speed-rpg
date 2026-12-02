@@ -79,7 +79,7 @@ test('four monsters exceed the shared three Monster Zones',()=>{
 });
 test('four Spell/Trap cards exceed the shared three Spell/Trap Zones',()=>{
  const s=game({cards:[...MAIN,...ST_IDS]});for(const id of ST_IDS)putBackrow(s,0,id);
- assert.throws(()=>adapter.assertGuardianSphinxRules(s),/Spell\\/Trap Zones/);
+ assert.throws(()=>adapter.assertGuardianSphinxRules(s),/Spell\/Trap Zones/);
 });
 test('valid Flip Summon resolves and returns the opponent team field',()=>{
  const x=flipFixture({targetSeats:[1]});const p=adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options);
@@ -192,11 +192,11 @@ test('a face-up Defense source is not a successful Flip Summon event',()=>{
 });
 test('a forged source binding zone is rejected',()=>{
  const x=flipFixture();x.event.sourceBinding={...x.event.sourceBinding,zone:'grave'};
- assert.throws(()=>adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options),/Binding UID\\/epoch inválido/);
+ assert.throws(()=>adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options),/Binding UID\/epoch inválido/);
 });
 test('a forged source binding UID is rejected',()=>{
  const x=flipFixture();x.event.sourceBinding={...x.event.sourceBinding,uid:'m0:forged'};
- assert.throws(()=>adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options),/Binding UID\\/epoch inválido/);
+ assert.throws(()=>adapter.guardianSphinxFlipSummonDecision(x.s,x.event,x.options),/Binding UID\/epoch inválido/);
 });
 test('a missing Flip Event ID is rejected as malformed input',()=>{
  const x=flipFixture();x.event.flipEventId='';
@@ -280,7 +280,7 @@ test('the position effect rejects malformed activation IDs',()=>{
 });
 test('the position effect rejects a forged binding zone',()=>{
  const x=setFixture();x.event.sourceBinding={...x.event.sourceBinding,zone:'grave'};
- assert.throws(()=>adapter.guardianSphinxSetDecision(x.s,x.event,x.options),/Binding UID\\/epoch inválido/);
+ assert.throws(()=>adapter.guardianSphinxSetDecision(x.s,x.event,x.options),/Binding UID\/epoch inválido/);
 });
 test('the position effect is read-only and does not flip the source itself',()=>{
  const x=setFixture(),before=inventory(x.s),faceUp=x.source.faceUp,position=x.source.position;

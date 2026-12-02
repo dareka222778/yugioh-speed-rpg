@@ -43,7 +43,7 @@ function assertTeam(value:number):asserts value is Team{
   if(value!==0&&value!==1)throw new Error('Equipe inválida para o adapter Guardian Sphinx.');
 }
 function assertPasscode(value:string):void{
-  if(typeof value!=='string'||! /^\d{8}$/.test(value))throw new Error('Passcode inválido para o adapter Guardian Sphinx.');
+  if(typeof value!=='string'||!/^[0-9]{8}$/.test(value))throw new Error('Passcode inválido para o adapter Guardian Sphinx.');
 }
 function physicalSeat(uid:string):Seat|null{
   const match=/^m([0-3]):/.exec(uid);return match?Number(match[1]) as Seat:null;
@@ -149,7 +149,7 @@ export function guardianSphinxFlipSummonDecision(
     if(ownerSeat===null)return {...base,reason:'target-owner-unknown'};
     const owner=physicalHolder(duel,ownerSeat);
     if(!owner||!Array.isArray(owner.hand))return {...base,reason:'owner-hand-unavailable'};
-    returns.push({uid:target.uid,binding,destination:'owner-hand',ownerSeat,faceUp:target.faceUp===true,...target.faceUp===true?{cardId:target.id}:{}});
+    returns.push({uid:target.uid,binding,destination:'owner-hand',ownerSeat,faceUp:target.faceUp===true,...(target.faceUp===true?{cardId:target.id}:{})});
   }
   return {...base,canResolve:true,reason:'ready',flipEventId:event.flipEventId,returns};
 }
