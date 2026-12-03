@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "a70e8c55db15dcc0b9745b43a12abdd5b51b6cf0",
-  "updatedAt": "2026-12-03T02:40:00.993-03:00",
+  "observedHead": "bebcf2e10d165c21ffa753fa4a4aab04137ec264",
+  "updatedAt": "2026-12-03T02:40:00-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -3115,7 +3115,7 @@
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-03T02:34:27-03:00",
     "endedAt": "2026-12-03T02:40:00.993-03:00",
-    "effectiveWorkMinutes": 2,
+    "effectiveWorkMinutes": 5,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
@@ -3164,7 +3164,7 @@
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-03T02:34:27-03:00",
     "endedAt": "2026-12-03T02:40:00.993-03:00",
-    "effectiveWorkMinutes": 2,
+    "effectiveWorkMinutes": 5,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
@@ -3247,7 +3247,7 @@
     "conditionalHeadUpdate": true,
     "startedAt": "2026-12-03T02:34:27-03:00",
     "endedAt": "2026-12-03T02:40:00.993-03:00",
-    "effectiveWorkMinutes": 2,
+    "effectiveWorkMinutes": 5,
     "effectiveWorkMeasured": false,
     "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
@@ -6997,7 +6997,7 @@
       "conditionalHeadUpdate": true,
       "startedAt": "2026-12-03T02:34:27-03:00",
       "endedAt": "2026-12-03T02:40:00.993-03:00",
-      "effectiveWorkMinutes": 2,
+      "effectiveWorkMinutes": 5,
       "effectiveWorkMeasured": false,
       "minimumEffectiveWorkMinutes": 60,
       "minimumWorkTargetMet": false,
@@ -7242,7 +7242,7 @@
       ]
     }
   ],
-  "conditionalExpectedHead": "a70e8c55db15dcc0b9745b43a12abdd5b51b6cf0",
+  "conditionalExpectedHead": "bebcf2e10d165c21ffa753fa4a4aab04137ec264",
   "lastCheckpoint": {
     "runId": "work-20261203T023427-0300-M774-CI1",
     "mission": "M774-CI1",
