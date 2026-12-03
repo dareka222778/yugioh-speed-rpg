@@ -36,8 +36,8 @@
     "PR #681 criado em draft; CI focada M775 executou npm ci, 4 testes Node e auditoria do ledger com sucesso."
   ],
   "tests": {
-    "unit": "passed (4 tests) in workflow 47087746094",
-    "repositoryAudit": "passed in workflow 47087746094",
+    "unit": "passed on implementation SHA 1c1eb2d2028e41a58c688f55eba410de76f70e9b; rerun on latest documentation-only SHA pending",
+    "repositoryAudit": "passed on implementation SHA 1c1eb2d2028e41a58c688f55eba410de76f70e9b; rerun on latest documentation-only SHA pending",
     "engineValidation": "in progress at checkpoint",
     "cardBatchFastFeedback": "in progress at checkpoint",
     "milestone1000": "passed at checkpoint",
@@ -48,7 +48,7 @@
     "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/681",
     "state": "open",
     "draft": true,
-    "headSha": "1c1eb2d2028e41a58c688f55eba410de76f70e9b",
+    "headSha": "5176727a928ef38862e2c4cbc9c73d2f35e8ee36",
     "baseBranch": "feat/rea-engine-recovery-20261026",
     "baseSha": "402eea91ad5fc07849698c3b1f0100804e2da8c5",
     "mergeable": false
@@ -58,12 +58,12 @@
     "deploy": false,
     "backupVerified": false
   },
-  "nextTask": "Executar testes focados e auditoria em CI; revisar divergências antes de qualquer admissão.",
+  "nextTask": "Aguardar CI no HEAD atualizado; sincronizar o branch com o único commit de coordenação da base por procedimento não destrutivo antes de solicitar revisão; depois usar a auditoria para corrigir divergências reais.",
   "nextWindow": "2026-12-03T12:30:00-03:00",
   "limitations": [
     "Sessão abaixo de 60 minutos; runtime sem checkout local.",
-    "Nenhum workflow CI adicionado e nenhum PR criado.",
     "Sem validação Discord, merge, deploy ou backup.",
-    "PR branch diverged from current base by one commit; merge base is bebcf2e. Do not merge until safely synchronized without dropping coordination updates."
+    "PR branch diverged from current base by one commit; merge base is bebcf2e. Do not merge until safely synchronized without dropping coordination updates.",
+    "PR head avançou com atualização do próprio checkpoint; a CI focada verde pertence ao SHA anterior 1c1eb2d, e a repetição no novo HEAD ainda não apareceu."
   ]
 }
