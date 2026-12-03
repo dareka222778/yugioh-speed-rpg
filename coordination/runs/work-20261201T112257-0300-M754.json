@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "runId": "work-20261201T112257-0300-M754",
+  "mission": "M754",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "reserved-and-implementing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "8c441fc3e1b840888a1524db93dd5e2c4c7a6f5c",
+  "branch": "feat/work-m754-berserk-dragon-deal-tagduel-20261201",
+  "baseSha": "8c441fc3e1b840888a1524db93dd5e2c4c7a6f5c",
+  "branchHeadSha": "8c441fc3e1b840888a1524db93dd5e2c4c7a6f5c",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T11:22:57-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/berserkDragonTagAdapter.ts",
+    "tests/berserkDragonTagAdapter.test.cjs",
+    "docs/evidence/m754-berserk-dragon.json",
+    "scripts/audit-berserk-dragon-m754.cjs",
+    ".github/workflows/m754-berserk-dragon.yml",
+    "coordination/runs/work-20261201T112257-0300-M754.json"
+  ],
+  "cardIds": [
+    "85605684",
+    "06850209"
+  ],
+  "scope": "Pacote TagDuel clássico 2v2 isolado: A Deal with Dark Ruler (06850209/CID 5722) valida evento de monstro Level 8+ sob controle da equipe enviado ao GY no turno atual e invoca Berserk Dragon da mão/Deck físico do proprietário do Quick-Play; Berserk Dragon (85605684/CID 5700) só pode ser Invocado-Especialmente por esse método, ataca cada monstro adversário uma vez por UID/epoch e perde 500 ATK em cada End Phase da equipe. Preserva mãos/decks por assento e campo 3+3 compartilhado.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "M754 permanece adapter-only; integração do summon hook, battle declaration e End Phase aguarda liberação explícita no PR #17. Sem alterações em arquivos centrais ou reservas de terceiros.",
+  "nextTask": "Implementar ledger de Level 8+ enviado ao GY, ativação/resolve de A Deal com privacidade física, summon permit exclusivo, multiataque por alvo e ATK decay End Phase; 50+ cenários.",
+  "nextWindow": "2026-12-01T13:30:00-03:00",
+  "sources": [
+    {
+      "id": "85605684",
+      "name": "Berserk Dragon",
+      "konamiCid": 5700,
+      "level": 8,
+      "atk": 3500,
+      "def": 0,
+      "firstOcgRelease": "2002-11-21",
+      "firstTcgRelease": "2003-12-01",
+      "officialUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5700&ope=2&request_locale=ae",
+      "rulingSource": "https://ftp.yugipedia.com/wiki/Card_Rulings:Berserk_Dragon"
+    },
+    {
+      "id": "06850209",
+      "name": "A Deal with Dark Ruler",
+      "konamiCid": 5722,
+      "type": "Quick-Play Spell",
+      "firstOcgRelease": "2004-05-13",
+      "firstTcgRelease": "2003-12-01",
+      "officialUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5722&ope=2&request_locale=en",
+      "rulingSource": "https://mciii.jp/card/a-deal-with-dark-ruler/"
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: IDs 85605684/06850209 ausentes de metadata, certificações, allowlist, reservas, branches e PRs; branch própria criada a partir do HEAD compartilhado 8c441fc3.",
+    "Identidade, texto e primeira impressão TCG 2003-12-01 conferidos; OCG oficial confirma Berserk Dragon e A Deal com CID 5700/5722."
+  ],
+  "scopeReleasedToAuxiliary": [],
+  "limitations": [
+    "Adapter-only; não integra o ledger de GY, o invocador central, a contagem de ataques ou o gatilho de End Phase.",
+    "Nenhuma nova certificação engine-v9 até integração e regressão central aprovadas.",
+    "Sem concessões de inventário, teste live do Discord, merge ou deploy."
+  ]
+}

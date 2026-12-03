@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "runId": "work-20261201T062200-0300-M750",
+  "mission": "M750",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "released-to-auxiliary-awaiting-CI",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
+  "branch": "feat/work-m750-mystic-swordsman-damage-step-20261201",
+  "branchBaseHead": "e91d2a27a6235f9221ce44987a9339abd26c10d8",
+  "branchHeadSha": "477074ea02306e0839479e8ff31478ce022ad715",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T06:22:00-03:00",
+  "resumedAt": "2026-12-01T10:25:59-03:00",
+  "endedAt": "2026-12-01T10:45:53-03:00",
+  "effectiveWorkMinutes": 16,
+  "effectiveWorkMeasured": true,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/mysticSwordsmanTagAdapter.ts",
+    "tests/mysticSwordsmanTagAdapter.test.cjs",
+    "docs/evidence/m750-mystic-swordsman.json",
+    "scripts/audit-mystic-swordsman-m750.cjs",
+    ".github/workflows/m750-mystic-swordsman.yml"
+  ],
+  "cardIds": [
+    "47507260",
+    "74591968",
+    "60482781"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Mystic Swordsman LV2 (47507260/CID 6103), LV4 (74591968/CID 6104) e LV6 (60482781/CID 6179): destruição de monstro face-down no início da Damage Step sem revelação/cálculo; LV6 pode colocar o alvo no topo do Deck físico do dono; LV2/LV4 podem evoluir na End Phase após destruição por batalha real. Sem integração central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorPlannedCards": 3,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "queued",
+    "build": "queued",
+    "focused": "queued",
+    "audit": "queued",
+    "fullRegression": "not run",
+    "workflowRuns": [
+      {
+        "id": 46658928573,
+        "name": "Card batch fast feedback",
+        "status": "queued"
+      },
+      {
+        "id": 46658928583,
+        "name": "Milestone 1000 - certified-card progress and triage",
+        "status": "queued"
+      },
+      {
+        "id": 46658928575,
+        "name": "Engine validation",
+        "status": "queued"
+      }
+    ],
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": {
+    "created": true,
+    "number": 659,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/659",
+    "draft": true,
+    "merge": false
+  },
+  "handoff": "Solicitada transferência cooperativa no PR #17 (comentário 7306979962) para o hook anterior à revelação na Damage Step e gatilhos de End Phase. M749 permanece em PR #658; solicitada liberação explícita da reserva no comentário 7306980621. Nenhum arquivo central ou M749 será alterado sem liberação.",
+  "nextTask": "Auxiliar: acompanhar CI do PR #659, corrigir falhas apenas na branch M750 e aguardar liberação explícita no PR #17 antes de qualquer integração central.",
+  "nextWindow": "2026-12-01T13:30:00-03:00",
+  "blocksCompleted": [
+    "Revalidado HEAD compartilhado e checkpoint M750; branch isolada atualizada por lease esperado e commit 477074ea02306e0839479e8ff31478ce022ad715.",
+    "Implementado adapter puro para LV2/LV4/LV6: janela pré-revelação da Damage Step, destino físico do alvo, prova de destruição real por batalha e Level Up End Phase com custo persistente.",
+    "Adicionados 68 cenários, auditoria de privacidade/inventário/regras e workflow focado; execução CI ainda queued, portanto nenhum teste foi declarado aprovado.",
+    "PR draft #659 criado; sem merge, deploy, live Discord, catálogo ou certificação."
+  ],
+  "scopeReleasedToAuxiliary": [
+    "src/mysticSwordsmanTagAdapter.ts",
+    "tests/mysticSwordsmanTagAdapter.test.cjs",
+    "docs/evidence/m750-mystic-swordsman.json",
+    "scripts/audit-mystic-swordsman-m750.cjs",
+    ".github/workflows/m750-mystic-swordsman.yml",
+    "coordination/runs/work-20261201T062200-0300-M750.json"
+  ],
+  "limitations": [
+    "CI do PR #659 ainda queued no checkpoint; 68 cenários são planejados, não aprovados.",
+    "Adapter não está integrado ao resolver central; hook pré-revelação e End Phase aguardam liberação no PR #17.",
+    "Nenhuma certificação engine-v9 nova; catálogo e inventário não foram alterados."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "runId": "work-20261128T222827-0300-M712",
+  "mission": "M712",
+  "priority": "P1",
+  "status": "reserved-and-implementing",
+  "startedAt": "2026-11-28T22:28:27-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "minimumEffectiveWorkMinutes": 60,
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "ac4fe1c09f3704ba378381bf88f4c60e7474f650",
+  "branch": "feat/work-m712-dark-jeroid-summon-atk-20261128",
+  "branchBaseRef": "feat/rea-engine-recovery-20261026",
+  "branchBaseHead": "ac4fe1c09f3704ba378381bf88f4c60e7474f650",
+  "branchHeadSha": null,
+  "conditionalHeadUpdate": true,
+  "reservedFiles": [
+    "src/darkJeroidTagAdapter.ts",
+    "tests/darkJeroidTagAdapter.test.cjs",
+    "docs/evidence/m712-dark-jeroid.json",
+    "scripts/audit-dark-jeroid-m712.cjs",
+    ".github/workflows/m712-dark-jeroid.yml",
+    "coordination/runs/work-20261128T222827-0300-M712.json"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Dark Jeroid (90980792/CID 5499): gatilho em Normal/Flip/Special Summon, seleção de monstro face-up em qualquer equipe e redução de 800 ATK enquanto o alvo permanecer face-up no campo. Vincula source/target por UID+epoch, preserva controlador/equipe, negação, imunidade, replay idempotente e inventário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados de jogadores, concessão de inventário ou produção.",
+  "research": {
+    "historicalCutoff": "2004-09-30",
+    "officialCards": [
+      {
+        "id": "90980792",
+        "name": "Dark Jeroid",
+        "konamiCid": 5499,
+        "firstTCGRelease": "2003-07-18",
+        "set": "Pharaonic Guardian (PGD-056)",
+        "officialText": "If this card is Summoned: Target 1 face-up monster on the field; it loses 800 ATK.",
+        "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5499&ope=2&request_locale=en"
+      }
+    ]
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertified": 0,
+    "inventoryGranted": 0
+  },
+  "handoff": {
+    "pr": 17,
+    "commentId": 7248850604,
+    "status": "requested-awaiting-explicit-release",
+    "centralFiles": [
+      "src/duelEngineCurrent.ts",
+      "src/monsterEffects.ts",
+      "src/effectRegistry.ts",
+      "src/cardMetadata.ts",
+      "src/cardCertifications.ts",
+      "src/effectDefinitions.ts",
+      "src/releasedCardIds.ts"
+    ]
+  },
+  "blocksCompleted": [
+    "Coordination lida e reservas de terceiros preservadas; M711 permanece ativo em sua branch e PR #630.",
+    "HEAD compartilhado confirmado: ac4fe1c09f3704ba378381bf88f4c60e7474f650 (um commit após f720655, apenas coordenação M711).",
+    "Branch M712 criada exatamente do SHA compartilhado confirmado.",
+    "Pedido cooperativo de handoff publicado no PR #17 (comentário 7248850604); arquivos centrais continuam bloqueados até liberação explícita.",
+    "Dark Jeroid confirmado no banco oficial Konami (CID 5499; PGD-056, 2003-07-18); ID ausente das certificações explícitas e sem reserva/PR correspondente."
+  ],
+  "changes": [],
+  "tests": {
+    "focused": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "pullRequest": null,
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "Handoff central pendente; nenhum arquivo central, catálogo ou certificação será editado.",
+    "Engine validation da linha compartilhada falha no conjunto reservado por M696; M696 não será tocado.",
+    "Discord live/SQLite não são acessados pelo adapter isolado."
+  ],
+  "nextTask": "Implementar e testar o adapter isolado Dark Jeroid; validar alvos aliados/adversários, UID/epoch, face-up, negação/imunidade, replay e regras 2v2.",
+  "nextWindow": "2026-11-29T03:30:00-03:00",
+  "releasedToAuxiliary": []
+}

@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "runId": "work-20261130T203156-0300-M743",
+  "mission": "M743",
+  "priority": "P1",
+  "branch": "feat/work-m743-stealth-bird-flip-burn-20261130",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "8d5afc3e426ec081e13eba085e06785fa292a245",
+  "branchBaseHead": null,
+  "branchHeadSha": null,
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-30T20:31:56-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": true,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "state": "reserved-and-implementing",
+  "reservedFiles": [
+    "src/stealthBirdTagAdapter.ts",
+    "tests/stealthBirdTagAdapter.test.cjs",
+    "docs/evidence/m743-stealth-bird.json",
+    "scripts/audit-stealth-bird-m743.cjs",
+    ".github/workflows/m743-stealth-bird.yml",
+    "coordination/runs/work-20261130T203156-0300-M743.json"
+  ],
+  "cardIds": [
+    "03510565"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Stealth Bird (03510565; Konami CID 5882): efeito Ignition uma vez por turno para mudar a própria carta face-up para face-down Defense na Main Phase; Trigger obrigatório após Flip Summon para causar 1000 de dano ao time adversário. Uso por UID+epoch, assento físico ativo, LP compartilhado por equipe, negação, remoção da fonte após ativação, rotação 2v2, replay, conservação de inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes, concessões ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "M741 e M742 continuam em reservas próprias e não serão tocados. O handoff dos arquivos centrais segue pendente no PR #17; M743 permanecerá adapter-only até liberação explícita.",
+  "nextTask": "Implementar adapter de flip-down/Flip Summon, 30+ cenários comportamentais e auditoria; depois validar CI e escolher a próxima família sem sobreposição.",
+  "sources": [
+    {
+      "id": "03510565",
+      "name": "Stealth Bird",
+      "konamiCid": 5882,
+      "attribute": "DARK",
+      "race": "Winged Beast",
+      "level": 3,
+      "atk": 700,
+      "def": 1700,
+      "firstTcgRelease": "2004-03-01",
+      "effect": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Inflict 1000 damage to your opponent.",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5882&request_locale=en"
+    },
+    {
+      "kind": "official-database",
+      "finding": "Identity, stats, exact effect text and IOC-068 TCG release 2004-03-01 verified in Konami Card Database."
+    }
+  ],
+  "blocksCompleted": [
+    "HEAD compartilhado confirmado em 8d5afc3e426ec081e13eba085e06785fa292a245; coordination/state.json lido e checkpoint M740/M741/M742 conferido.",
+    "M741 e M742 permanecem ativos em arquivos próprios; 03510565 não consta em cardCertifications, cardMetadata nem reservas ativas.",
+    "Candidato verificado na base oficial Konami: Stealth Bird, CID 5882, 700/1700, texto de flip-down e dano de 1000 após Flip Summon."
+  ],
+  "scopeReleasedToAuxiliary": []
+}

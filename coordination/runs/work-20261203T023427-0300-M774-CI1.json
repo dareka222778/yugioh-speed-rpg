@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "runId": "work-20261203T023427-0300-M774-CI1",
+  "mission": "M774-CI1",
+  "owner": "Work principal",
+  "priority": "P1",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "031e11172fe098a00eace3fd63e75325d2923342",
+  "branch": "feat/work-m774-castle-pumpking-aura-adapter-20261202",
+  "branchBaseHead": "031e11172fe098a00eace3fd63e75325d2923342",
+  "branchHeadSha": "0feff8d32cea014e5a7072a5ed76be1f6c0e7a0b",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-03T02:34:27-03:00",
+  "endedAt": "2026-12-03T02:40:00.993-03:00",
+  "effectiveWorkMinutes": 5,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "ciWaitExcluded": true,
+  "scope": "Triagem e correção da suíte M774 Castle/Pumpking; apenas arquivo de testes reservado. Nenhuma alteração em resolver, catálogo, certificados, inventário ou produção.",
+  "reservedFiles": [
+    "tests/castlePumpkingTagAdapter.test.cjs"
+  ],
+  "cardIds": [
+    "00062121",
+    "29155212"
+  ],
+  "counts": {
+    "engineCatalogCards": 969,
+    "explicitCardCertificates": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 83,
+    "inventoryGrants": 0
+  },
+  "blocksCompleted": [
+    "Coordination/checkpoint lidos; HEAD compartilhado confirmado em 031e11172fe098a00eace3fd63e75325d2923342.",
+    "Logs 46956730955/46956730960 inspecionados: build/typecheck focados passaram; teste M774 não iniciou por SyntaxError causado por literal \\\\n no sufixo.",
+    "Sufixo corrigido em tests/castlePumpkingTagAdapter.test.cjs; commit 9a29dd36f5b9d138ce002375a8c9be0abf045695.",
+    "Regressão PR merge 4323b51: 7382/7386 passaram; 3 falhas independentes em testes M696, sem tocar arquivos reservados.",
+    "Após liberar a reserva, verificado que o PR #680 usa branch auxiliar distinta (f616c023): workflow focado passou 86/86 e auditoria passou; regressão geral 7468/7471, com três falhas exclusivamente M696."
+  ],
+  "tests": {
+    "typecheck": "passed on M774 PR branch f616c023",
+    "build": "passed on M774 PR branch f616c023",
+    "focused": "86/86 passed on feat/work-m774-castle-pumpking-aura-ci-20261202 @ f616c023",
+    "audit": "passed on PR branch; 86 scenarios; 0 new engine certificates; 0 inventory grants",
+    "fullRegression": "7468/7471; three M696-reserved Raging Flame Sprite tests fail",
+    "discordLive": false
+  },
+  "pullRequest": {
+    "number": 680,
+    "state": "open",
+    "draft": true,
+    "headBranch": "feat/work-m774-castle-pumpking-aura-ci-20261202",
+    "headSha": "f616c023bf4c6739fd7fd796695b96e452e480ad",
+    "baseBranch": "feat/rea-engine-recovery-20261026",
+    "baseSha": "031e11172fe098a00eace3fd63e75325d2923342"
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "handoff": "M773/M696 e demais reservas preservadas; handoff central segue pendente no PR #17.",
+  "scopeReleasedToAuxiliary": [
+    "tests/castlePumpkingTagAdapter.test.cjs",
+    "coordination/runs/work-20261203T023427-0300-M774-CI1.json"
+  ],
+  "nextTask": "Manter M696 intocado até resposta ao handoff cooperativo já solicitado; em paralelo, selecionar família sem sobreposição e não tratar adapters como certificações engine.",
+  "nextWindow": "2026-12-03T03:30:00-03:00",
+  "limitations": [
+    "Sessão inferior a 60 minutos; tempo ocioso de CI não contabilizado.",
+    "959 certificações explícitas; nenhuma certificação nova.",
+    "Sem Discord live, merge, deploy ou backup de produção.",
+    "O CI verde de 86/86 pertence à branch auxiliar do PR (#680), não ao branch próprio do Work (0feff8d); não atribuir esse resultado ao commit 9a29dd3."
+  ],
+  "state": "completed-isolated; own branch fix committed; PR #680 focused CI green on separate auxiliary branch; full regression blocked by M696"
+}

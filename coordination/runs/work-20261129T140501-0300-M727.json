@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "runId": "work-20261129T140501-0300-M727",
+  "mission": "M727",
+  "priority": "P1",
+  "branch": "feat/work-m727-reservation-overlap-audit-20261129",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "31bbf37a4a5034a8440ea34e5b2f4cf7b702b4cc",
+  "branchBaseHead": null,
+  "branchHeadSha": "0367c1fe856bdc83cf508ba7d0c4badfa2654820",
+  "status": "reserved-and-implementing",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-29T14:05:01-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": true,
+  "minimumEffectiveWorkMinutes": 60,
+  "reservedFiles": [
+    "scripts/audit-reservation-overlaps.cjs",
+    "tests/reservationOverlapAudit.test.cjs",
+    "docs/evidence/m727-reservation-overlap-audit.json",
+    ".github/workflows/m727-reservation-overlap-audit.yml",
+    "coordination/runs/work-20261129T140501-0300-M727.json"
+  ],
+  "scope": "Auditoria advisory de sobreposição de card passcodes e caminhos em reservas ativas; não reserva nem implementa cartas específicas. Sem alteração de resolver, catálogo/certificações, comandos, SQLite, dados de jogadores, inventário ou produção.",
+  "nextTask": "Concluir o auditor de sobreposição de card IDs/arquivos, executar suíte isolada, publicar branch e abrir PR draft; depois reconciliar colisões somente com liberação explícita dos agentes proprietários.",
+  "nextWindow": "2026-11-29T18:30:00-03:00",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "integration": {
+    "adapterOnly": false,
+    "coordinationOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false,
+    "productionTouched": false
+  },
+  "counts": {
+    "certifiedEngineCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "nodeTest": "pending",
+    "cliFixture": "pending",
+    "workflow": "pending",
+    "discordLive": false
+  },
+  "pullRequest": {
+    "number": null,
+    "draft": true,
+    "merge": false
+  },
+  "deployment": {
+    "deploy": false,
+    "backupVerified": false,
+    "liveDiscordValidation": false
+  },
+  "coordination": {
+    "conflictsDetected": [
+      {
+        "cardId": "03773196",
+        "missions": [
+          "M701",
+          "M725"
+        ]
+      },
+      {
+        "cardId": "94192409",
+        "missions": [
+          "M676",
+          "M681"
+        ]
+      }
+    ],
+    "handoffCommentPR": 17,
+    "handoffStatus": "requested-awaiting-explicit-owner-resolution"
+  },
+  "limitations": [
+    "Auditoria advisory; passcodes extraídos de campos estruturados e do texto do escopo podem exigir revisão humana.",
+    "Não certifica cartas nem resolve conflitos, não libera reservas e não altera inventário.",
+    "O total de 969 foi confirmado no log da CI de Engine validation; nenhuma certificação nova nesta tarefa."
+  ],
+  "latestCommit": "0367c1fe856bdc83cf508ba7d0c4badfa2654820"
+}

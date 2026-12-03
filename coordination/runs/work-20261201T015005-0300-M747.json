@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "runId": "work-20261201T015005-0300-M747",
+  "mission": "M747",
+  "priority": "P1",
+  "status": "reserved; implementation pending",
+  "startedAt": "2026-12-01T01:50:05-03:00",
+  "finishedAt": null,
+  "durationSeconds": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": true,
+  "branch": "feat/work-m747-negation-suite-20261201",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+  "reservationCommit": null,
+  "branchBaseSha": null,
+  "branchHeadBeforeCommit": null,
+  "branchHead": null,
+  "commitSha": null,
+  "conditionalHeadUpdate": {
+    "expectedSha": "2b2be56de4656daaaa9139c8eda47c01bcde3ac2",
+    "result": "pending",
+    "force": false
+  },
+  "coordination": {
+    "activeAgentAtStart": "M745",
+    "activeAgentBranch": "feat/work-m745-battle-lp-retaliation-20261201",
+    "m746BranchPreserved": true,
+    "conflictAvoided": true,
+    "reservedFiles": [
+      "src/royalCommandRyuSenshiTagAdapter.ts",
+      "tests/royalCommandRyuSenshiTagAdapter.test.cjs",
+      "docs/evidence/m747-royal-command-ryu-senshi.json",
+      "scripts/audit-royal-command-ryu-senshi-m747.cjs",
+      ".github/workflows/m747-royal-command-ryu-senshi.yml",
+      "coordination/runs/work-20261201T015005-0300-M747.json"
+    ],
+    "handoffRequest": {
+      "pr": 619,
+      "commentId": 7300009383,
+      "status": "awaiting-explicit-release",
+      "files": [
+        "tests/ragingFlameSpriteTagAdapter.test.cjs"
+      ]
+    }
+  },
+  "cards": [
+    {
+      "id": "33950246",
+      "name": "Royal Command",
+      "konamiCid": 5262,
+      "type": "Continuous Trap",
+      "tcgFirstRelease": "2003-03-01",
+      "ocgFirstRelease": "2003-06-26",
+      "eligibleByHistoricalUnion": true,
+      "effect": "Flip monsters' effects cannot be activated, also their effects are negated.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5262&ope=2&request_locale=en"
+    },
+    {
+      "id": "49868263",
+      "name": "Ryu Senshi",
+      "konamiCid": 5319,
+      "type": "EARTH Warrior Fusion/Effect Level 6 2000 ATK/1200 DEF",
+      "tcgFirstRelease": "2003-06-06",
+      "ocgFirstRelease": "2003-09-18",
+      "eligibleByHistoricalUnion": true,
+      "effect": "When a Normal Trap Card is activated (Quick Effect): You can pay 1000 LP; negate that effect. This card must be face-up on the field to activate and to resolve this effect. Negate the effects of any Spell Card that targets this card and destroy it.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5319&ope=2&request_locale=en"
+    }
+  ],
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "handLimit": 6,
+    "handCheck": "End Phase",
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "extraDeckMax": 5
+  },
+  "counts": {
+    "engineCertifiedCardsBefore": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": {
+      "tests": null,
+      "pass": null,
+      "fail": null
+    },
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "Integração/certificação central aguarda handoff explícito no PR #17; M747 permanecerá adapter-only.",
+    "M745 continua em CI focada; M746 trabalha em branch separada e não será alterado."
+  ],
+  "blocksCompleted": [
+    "HEAD compartilhado verificado em 2b2be56de4656daaaa9139c8eda47c01bcde3ac2.",
+    "IDs 33950246 e 49868263 ausentes do catálogo efetivo, das certificações, das reservas ativas, das branches M747 e das PRs correspondentes.",
+    "Textos, CIDs e primeiras impressões TCG/OCG conferidos na base oficial Konami; ambos dentro do corte histórico 2004-09-30."
+  ],
+  "scopeReleasedToAuxiliary": [],
+  "nextTask": "Implementar o adapter isolado e 35+ cenários: FLIP negado por Royal Command; Ryu Senshi contra Normal Trap e Spell que o alveja; custo LP, source face-up, chain/replay, owner/control, UID/epoch, mãos privadas e conservação.",
+  "nextExecution": {
+    "nextWorkWindow": "2026-12-01T06:30:00-03:00"
+  }
+}

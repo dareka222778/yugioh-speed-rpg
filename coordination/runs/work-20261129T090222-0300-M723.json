@@ -1,0 +1,27 @@
+{
+  "runId": "work-20261129T090222-0300-M723",
+  "mission": "M723",
+  "priority": "P1",
+  "branch": "feat/work-m723-nobleman-banish-reveal-20261129",
+  "sharedBaseHead": "39ae5ef2d30ea65075e625d2cdb55c71e06d914f",
+  "branchBaseHead": null,
+  "branchHeadSha": null,
+  "status": "reserved-and-implementing",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-29T09:02:22-03:00",
+  "nextTask": "Implementar Nobleman of Crossout e Nobleman of Extermination em adapter TagDuel isolado; testar alvo face-down, Flip/Trap, decks privados dos quatro assentos, banimento por proprietário físico, shuffle HMAC, negação, UID/epoch e invariantes do proprietário; abrir PR draft após CI focada verde.",
+  "nextWindow": "2026-11-29T12:30:00-03:00",
+  "reservedFiles": [
+    "src/noblemanTagAdapter.ts",
+    "tests/noblemanTagAdapter.test.cjs",
+    "docs/evidence/m723-nobleman-banish-reveal.json",
+    "scripts/audit-nobleman-m723.cjs",
+    ".github/workflows/m723-nobleman-banish-reveal.yml",
+    "coordination/runs/work-20261129T090222-0300-M723.json"
+  ],
+  "scope": "Família Nobleman: Nobleman of Crossout (71044499 / Konami CID 4963) e Nobleman of Extermination (17449108 / Konami CID 4964). Alvos face-down vinculados por UID/epoch; destruir e banir somente se a destruição resolver; revelar os Main Decks dos quatro assentos e banir cópias homônimas quando o alvo for Flip monster (Crossout) ou Trap (Extermination), com shuffle HMAC persistido e ownerSeat/ownerTeam preservados. Adapter isolado, sem catálogo/certificações, resolver central, comandos, SQLite, dados de jogadores ou produção.",
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "handoff": "M722 permanece ativo em arquivos próprios; nenhum caminho M722 será alterado. Handoff central solicitado no PR #17 (comentário 7255601879); integração/certificação aguardará liberação explícita."
+}

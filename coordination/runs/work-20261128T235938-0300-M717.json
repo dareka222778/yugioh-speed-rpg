@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "runId": "work-20261128T235938-0300-M717",
+  "mission": "M717",
+  "priority": "P1",
+  "status": "reserved-and-implementing",
+  "startedAt": "2026-11-28T23:59:38-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "bc8d3bb69d0e1a63c4218010de9d4e7b6c31009a",
+  "branch": "feat/work-m717-dark-scorpion-chick-gorg-20261128",
+  "branchBaseRef": "feat/rea-engine-recovery-20261026",
+  "branchBaseHead": null,
+  "branchHeadSha": null,
+  "conditionalHeadUpdate": true,
+  "reservedFiles": [
+    "src/darkScorpionChickGorgBattleDamageTagAdapter.ts",
+    "tests/darkScorpionChickGorgBattleDamageTagAdapter.test.cjs",
+    "docs/evidence/m717-dark-scorpion-chick-gorg.json",
+    "scripts/audit-dark-scorpion-chick-gorg-m717.cjs",
+    ".github/workflows/m717-dark-scorpion-chick-gorg.yml",
+    "coordination/runs/work-20261128T235938-0300-M717.json"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 para Dark Scorpion - Chick the Yellow (61587183/CID 5718) e Dark Scorpion - Gorg the Strong (48768179/CID 5765). Modela gatilho por dano de batalha positivo, retorno de cartas/monstros ao Deck/Mão/Extra do proprietário físico, peek privado do topo do Deck adversário e mill público. Sem alterar resolver central, catálogo, certificações, comandos, SQLite, inventário ou produção.",
+  "cards": [
+    {
+      "id": "61587183",
+      "konamiCid": 5718,
+      "name": "Dark Scorpion - Chick the Yellow",
+      "firstTCGRelease": "2003-12-01",
+      "firstOCGRelease": "2002-11-21",
+      "historicallyEligible": true,
+      "officialText": "When this card inflicts battle damage to your opponent: You can activate 1 of these effects. Target 1 card on the field; return that target to the hand. Look at the top card of their Deck, then place it on the top or bottom of the Deck.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5718&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    },
+    {
+      "id": "48768179",
+      "konamiCid": 5765,
+      "name": "Dark Scorpion - Gorg the Strong",
+      "firstTCGRelease": "2003-12-01",
+      "firstOCGRelease": "2003-02-20",
+      "historicallyEligible": true,
+      "officialText": "When this card inflicts battle damage to your opponent, you can activate 1 of these effects: Target 1 monster your opponent controls; return that target to the top of the Deck. Send the top card of their Deck to the GY.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5765&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "inventoryGranted": 0,
+    "source": "Último checkpoint M715; revalidar contagem no próximo audit de milestone."
+  },
+  "behaviorTests": {
+    "suite": "tests/darkScorpionChickGorgBattleDamageTagAdapter.test.cjs",
+    "authoredCases": 0,
+    "passedCases": 0,
+    "failedCases": 0,
+    "verifiedCards": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "invariants": {
+    "positiveBattleDamageOnly": true,
+    "physicalDamageRecipient": true,
+    "preservePhysicalUid": true,
+    "preserveOwnerSeat": true,
+    "privateDeckPeek": true,
+    "noDeckMutationBeforeCentralResolution": true,
+    "noHandMutationBeforeCentralResolution": true,
+    "noGraveMutationBeforeCentralResolution": true,
+    "noLPMutation": true,
+    "noInventoryGrant": true,
+    "noRandomness": true
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "releasedCardIdsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false,
+    "productionTouched": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "handoffRequests": [
+    {
+      "pr": 635,
+      "commentId": 7249833370,
+      "status": "requested-awaiting-explicit-release",
+      "scope": "M716 branch and six reserved paths; no edits until release"
+    },
+    {
+      "pr": 17,
+      "commentId": 7249483302,
+      "status": "requested-awaiting-explicit-release",
+      "scope": "central resolver/catalog/certification/command files; no edits until release"
+    }
+  ],
+  "blocksCompleted": [
+    "HEAD compartilhado confirmado via GitHub branch API: bc8d3bb69d0e1a63c4218010de9d4e7b6c31009a.",
+    "M716 está ativo em branch própria e PR #635; pedido de transferência cooperativa publicado. Nenhum caminho M716 será alterado.",
+    "M633 PR #575 já cobre Cliff e Burglars; este bloco cobre somente Chick e Gorg, sem duplicar seus arquivos.",
+    "Chick/Gorg confirmados no catálogo histórico até 2004-09-30 e na base oficial Konami; ausentes das certificações explícitas e sem PR dedicado encontrado."
+  ],
+  "changes": [],
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "blockers": [
+    "Handoff M716/central permanece pendente; integração não autorizada.",
+    "A contagem engine-v9 é herdada do checkpoint M715 e será revalidada por CI."
+  ],
+  "nextTask": "Implementar adapter Chick/Gorg com escolhas privadas, target binding, roteamento por proprietário físico e suíte comportamental.",
+  "nextWindow": "2026-11-29T03:30:00-03:00",
+  "pr": null,
+  "scopeReleasedToAuxiliary": [],
+  "centralFilesReleased": [],
+  "updatedAt": "2026-11-28T23:59:38-03:00"
+}

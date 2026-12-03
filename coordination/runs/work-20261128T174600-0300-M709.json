@@ -1,0 +1,105 @@
+{
+  "runId": "work-20261128T174600-0300-M709",
+  "mission": "M709",
+  "priority": "P1",
+  "status": "reserved-and-implementing",
+  "branch": "feat/work-m709-piercing-battle-family-20261128",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "startedAt": "2026-11-28T17:46:00-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "minimumEffectiveWorkMinutes": 60,
+  "sharedBaseHead": "04808ceaa9180abbf4af48d89903656a2d1ab0ce",
+  "branchBaseHead": null,
+  "headSha": null,
+  "conditionalHeadUpdate": true,
+  "reservedFiles": [
+    "src/piercingBattleDamageTagAdapter.ts",
+    "tests/piercingBattleDamageTagAdapter.test.cjs",
+    "docs/evidence/m709-piercing-battle-damage.json",
+    "scripts/audit-piercing-battle-damage-m709.cjs",
+    ".github/workflows/m709-piercing-battle-damage.yml",
+    "coordination/runs/work-20261128T174600-0300-M709.json"
+  ],
+  "scope": "Adapter TagDuel 2v2 isolado para Spear Dragon (88369727/CID 5334), Dark Driceratops (65240384/CID 5887), Mefist the Infernal General (46820049/CID 5771) e Enraged Battle Ox (90846359/CID 5884): cálculo de piercing em Defesa com ATK/DEF efetivos; aura de piercing para Beast/Beast-Warrior/Winged Beast; mudança de Spear Dragon para Defesa ao fim do Damage Step; descarte aleatório de Mefist apenas quando dano de batalha realmente foi aplicado, usando HMAC persistido e mão física ativa do oponente. Sem resolver central, catálogo/certificações, comandos, banco, inventário ou produção.",
+  "nonOverlap": [
+    "M696 permanece ativo e reservado; não tocar nos seus testes/adapter/evidências.",
+    "M707 permanece ativo no PR #627; nenhum arquivo reservado por M707 será alterado.",
+    "M708 permanece no PR #628; M709 usa arquivos próprios e branch própria.",
+    "Nenhum resolver, catálogo, certificação, comando Discord, SQLite ou dados centrais será alterado sem handoff explícito."
+  ],
+  "research": {
+    "historicalCutoff": "2004-09-30",
+    "officialCards": [
+      {
+        "id": "88369727",
+        "name": "Spear Dragon",
+        "konamiCid": 5334,
+        "firstTcgRelease": "2003-06-06 (LOD-035)",
+        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5334&ope=2&request_locale=en",
+        "effect": "Piercing damage against Defense Position; changes to Defense Position at the end of the Damage Step."
+      },
+      {
+        "id": "65240384",
+        "name": "Dark Driceratops",
+        "konamiCid": 5887,
+        "firstTcgRelease": "2004-03-01 (IOC-073)",
+        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5887&ope=2",
+        "effect": "Piercing battle damage against Defense Position."
+      },
+      {
+        "id": "46820049",
+        "name": "Mefist the Infernal General",
+        "konamiCid": 5771,
+        "firstTcgRelease": "2003-12-01 (DCR-066)",
+        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5771&ope=2&request_locale=en",
+        "effect": "Piercing battle damage; opponent discards 1 random card when this card inflicts battle damage."
+      },
+      {
+        "id": "90846359",
+        "name": "Enraged Battle Ox",
+        "konamiCid": 5884,
+        "firstTcgRelease": "2004-03-01 (IOC-070)",
+        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5884&ope=2&request_locale=en",
+        "effect": "Beast, Beast-Warrior and Winged Beast monsters you control inflict piercing battle damage when attacking Defense Position monsters."
+      }
+    ]
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "m708AdapterBehaviorVerifiedCards": 2,
+    "m709AdapterBehaviorVerifiedCards": 0,
+    "newEngineCertified": 0,
+    "inventoryGranted": 0
+  },
+  "blocksCompleted": [
+    "HEAD compartilhado 04808ceaa9180abbf4af48d89903656a2d1ab0ce e coordenação relidos após o primeiro lote M708.",
+    "M696/M707 continuam ativos; arquivos reservados preservados.",
+    "Solicitação cooperativa de handoff central publicada no PR #17 (comentário 7245565309); aguardar liberação explícita.",
+    "Quatro cartas de piercing pré-2004-09-30 ausentes de cardMetadata/cardCertifications, sem PR ou reserva, selecionadas para implementação isolada."
+  ],
+  "changes": [],
+  "tests": {
+    "focused": null,
+    "typecheck": null,
+    "build": null,
+    "audit": null,
+    "fullRegression": null,
+    "discordLive": false
+  },
+  "pullRequest": null,
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "Integração central depende de handoff explícito; adapter permanecerá isolado.",
+    "O adapter não altera LP por si; piercingDamage é retornado para o resolver aplicar sem dupla contagem.",
+    "Gateway Discord live e SQLite não são exercitados por adapter isolado."
+  ],
+  "nextTask": "Implementar cálculo de piercing e efeitos pós-Damage Step com preservação de mão física, Deck, RNG HMAC e regras 3+3.",
+  "nextWindow": "2026-11-28T22:30:00-03:00",
+  "releasedToAuxiliary": []
+}

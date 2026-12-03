@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "runId": "work-20261201T003210-0300-M745",
+  "mission": "M745",
+  "priority": "P1",
+  "branch": "feat/work-m745-battle-lp-retaliation-20261201",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
+  "branchBaseHead": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
+  "branchHeadSha": "c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T00:32:10-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": true,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "state": "resumed-isolated-implementation",
+  "reservedFiles": [
+    "src/battleLpRetaliationTagAdapter.ts",
+    "tests/battleLpRetaliationTagAdapter.test.cjs",
+    "docs/evidence/m745-battle-lp-retaliation.json",
+    "scripts/audit-battle-lp-retaliation-m745.cjs",
+    ".github/workflows/m745-battle-lp-retaliation.yml",
+    "coordination/runs/work-20261201T003210-0300-M745.json"
+  ],
+  "cardIds": [
+    "94004268",
+    "02851070"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Amazoness Swords Woman (94004268) e Reflect Bounder (02851070): redirecionamento de dano de batalha que o controlador de Amazoness Swords Woman receberia para a equipe adversária; Reflect Bounder, se estava face-up em Ataque no início da Damage Step e foi atacado, causa dano igual ao ATK snapshot do atacante antes do cálculo e, se o dano for aplicado, destrói a própria instância após o cálculo. Ledger eventId/battleId/sequence, assento físico ativo, LP compartilhado, negação, fonte removida/reentrada, ownerSeat/UID/epoch, idempotência, mãos privadas e conservação de inventário. Sem resolver central, catálogo/certificações, registry, comandos, SQLite, dados persistentes, concessões ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "Solicitada transferência cooperativa apenas de tests/ragingFlameSpriteTagAdapter.test.cjs ao agente M696 no PR #619 (comentário 7300009383); nenhum arquivo M696 será tocado sem liberação. Reservas M743/M744 e demais agentes permanecem intactas; arquivos centrais continuam aguardando handoff explícito no PR #17.",
+  "nextTask": "Implementar adapter de redirecionamento/retaliação de dano de batalha para Amazoness Swords Woman e Reflect Bounder; adicionar 35+ cenários, auditoria e CI isolada.",
+  "sources": [
+    {
+      "id": "94004268",
+      "name": "Amazoness Swords Woman",
+      "attribute": "EARTH",
+      "race": "Warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "firstTcgRelease": "2003-10-10",
+      "firstOcgRelease": "2002-09-19",
+      "effect": "Your opponent takes any battle damage you would have taken from battles involving this card instead.",
+      "historicalText": "Your opponent takes all Battle Damage that you would have taken from a battle involving this monster.",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?keyword=Amazoness+Swords+Woman&ope=1&request_locale=en",
+      "secondarySource": "https://www.yugiohcardguide.com/single/amazoness-swords-woman.html"
+    },
+    {
+      "id": "02851070",
+      "name": "Reflect Bounder",
+      "konamiCid": 4762,
+      "attribute": "LIGHT",
+      "race": "Machine",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "firstTcgRelease": "2003-12-01",
+      "firstOcgRelease": "2002-11-21",
+      "effect": "Before damage calculation, if this card is being attacked by an opponent's monster, and was in face-up Attack Position at the start of the Damage Step: Inflict damage to your opponent equal to the attacking monster's ATK. If you do, after damage calculation: Destroy this card.",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4762&ope=2&request_locale=en"
+    }
+  ],
+  "blocksCompleted": [
+    "HEAD da branch compartilhada confirmado em 8c60bd8f692bfc25cd287f0d1181d2556ab30fea; state e último checkpoint M744 lidos.",
+    "IDs 94004268 e 02851070 ausentes de cardCertifications e de todas as reservas ativas no preflight.",
+    "Textos/estatísticas e datas pré-corte verificados; Reflect Bounder CID 4762 confirmado na base oficial Konami.",
+    "CI atual triada: feedback rápido e Milestone 1000 verdes; Engine validation falha em três testes M696; extended-soak passou.",
+    "Solicitada transferência cooperativa de um único arquivo de teste M696; nenhuma alteração em arquivos reservados.",
+    "Revalidado HEAD real: branch compartilhada e branch M745 estavam em c63bcd50f4eeea4cf23b2df0142ebfdaecb03a76; o observedHead anterior (8c60bd8) estava defasado.",
+    "Confirmado que nenhum outro run reserva os IDs 94004268/02851070 ou os seis caminhos exclusivos de M745; reservas de terceiros preservadas."
+  ],
+  "scopeReleasedToAuxiliary": [],
+  "resumedAt": "2026-12-01T01:00:09-03:00"
+}

@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "runId": "work-202612012040-0300-M761",
+  "mission": "M761",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "released-to-auxiliary; focused CI green; broad regression blocked by M696",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "branch": "feat/work-m761-sasuke-samurai-effects-20261201",
+  "baseSha": "dedebc3308311b67f2a5b2a2b786b4afb1c38a33",
+  "branchHeadSha": "a4ceb62b4b557e5265fcb9c2dc270c884303e98e",
+  "testedSha": "a4ceb62b4b557e5265fcb9c2dc270c884303e98e",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T20:40:42-03:00",
+  "endedAt": "2026-12-01T20:54:53-03:00",
+  "effectiveWorkMinutes": 15,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/sasukeSamuraiTagAdapter.ts",
+    "tests/sasukeSamuraiTagAdapter.test.cjs",
+    "docs/evidence/m761-sasuke-samurai.json",
+    "scripts/audit-sasuke-samurai-m761.cjs",
+    ".github/workflows/m761-sasuke-samurai.yml",
+    "coordination/runs/work-202612012040-0300-M761.json"
+  ],
+  "cardIds": [
+    "16222645",
+    "11760174"
+  ],
+  "scope": "Adapter isolado TagDuel clássico 2v2 para Sasuke Samurai (16222645/CID 5412): destruição de monstro face-down em Defesa no início da Damage Step sem revelá-lo nem calcular dano; e Sasuke Samurai #2 (11760174/CID 5764): efeito Ignition de Main Phase que paga 800 LP compartilhados e impede ativações de cartas Spell/Trap até a End Phase. Bindings UID/epoch, prioridade/turno, negação, custo, uso por cópia, privacidade e invariantes 20–30/Extra 5/zonas 3+3/mão 6 na End Phase.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 42,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "42/42 passed",
+    "audit": "passed; 959 explicit certificates, 969 allowlist IDs, both passcodes remain absent",
+    "fullRegression": "7424/7427; exactly 3 M696 failures in tests/ragingFlameSpriteTagAdapter.test.cjs",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": {
+    "number": 666,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/666",
+    "draft": true,
+    "merged": false,
+    "mergeable": true,
+    "headSha": "a4ceb62b4b557e5265fcb9c2dc270c884303e98e",
+    "baseSha": "d8da4e1afdd7b91a86cac9f91237f28c5f87f425"
+  },
+  "handoff": "Integração central permanece pendente de transferência explícita no PR #17; nenhum arquivo central será alterado.",
+  "nextTask": "M762: implementar Magical Scientist e Summoner of Illusions com Extra Deck do assento físico ativo, custo LP/tributo, Fusion Level <=6, restrição de ataque direto, cleanup End Phase por UID/epoch e testes 2v2.",
+  "nextWindow": "2026-12-01T22:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5412&ope=2&request_locale=en",
+      "supports": [
+        "Sasuke Samurai identity",
+        "CID 5412",
+        "official text",
+        "first TCG print 2003-07-18"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5764&ope=2&request_locale=en",
+      "supports": [
+        "Sasuke Samurai #2 identity",
+        "CID 5764",
+        "official text",
+        "first TCG print 2003-12-01"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Wiki",
+      "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai",
+      "supports": [
+        "passcode 16222645"
+      ]
+    },
+    {
+      "publisher": "Yu-Gi-Oh! Wiki",
+      "url": "https://yugioh.fandom.com/wiki/Sasuke_Samurai_2",
+      "supports": [
+        "passcode 11760174"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: ambos passcodes ausentes de metadata, definições, registry, certificados e allowlist; sem reserva, branch ou PR conflitante. Fontes oficiais Konami CID 5412/5764 verificadas.",
+    "Implementados adapters read-only para Sasuke Samurai e Sasuke Samurai #2; 42 cenários cobrem Damage Step, face-down Defense, UID/epoch, Main Phase, 800 LP compartilhados, uso por cópia, lock Spell/Trap, negação, End Phase e 2v2.",
+    "npm run check e npm run build passaram; 42/42 testes focados passaram; auditoria confirmou 959 certificados, 969 allowlist, dois passcodes não admitidos e zero grants.",
+    "CI push e PR concluídas; full-regression 7424/7427, com três falhas M696 preexistentes. PR #666 atualizado e permanece draft/mergeable.",
+    "Reserva M761 liberada apenas para os seis caminhos próprios; nenhuma reserva de terceiro ou arquivo central foi alterado."
+  ],
+  "limitations": [
+    "Os passcodes reais continuam fora do catálogo; fixtures habilitadas serão usadas para testar o contrato do adapter sem certificá-los.",
+    "Sem integração ao resolver, comandos Discord, validação live, merge ou deploy.",
+    "A regressão ampla permanece bloqueada por três falhas na reserva M696: cartas físicas indisponíveis 54652250 e 86318356, mais uma expectativa de exceção no Extra Deck.",
+    "Sessão M761 teve aproximadamente 15 minutos ativos registrados; meta de 60 minutos não atingida."
+  ],
+  "workflowRuns": {
+    "push": 46773193498,
+    "pullRequest": 46773199711
+  }
+}

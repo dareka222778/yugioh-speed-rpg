@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "runId": "work-20261128T223907-0300-M713",
+  "mission": "M713",
+  "priority": "P1",
+  "status": "reserved-and-implementing",
+  "startedAt": "2026-11-28T22:39:07-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "minimumEffectiveWorkMinutes": 60,
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "e4027d38e6333aeadeadcb40c6c7e41ffdce20ad",
+  "branch": "feat/work-m713-spear-cretin-team-grave-revival-20261128",
+  "branchBaseRef": "feat/rea-engine-recovery-20261026",
+  "branchBaseHead": "e4027d38e6333aeadeadcb40c6c7e41ffdce20ad",
+  "branchHeadSha": null,
+  "conditionalHeadUpdate": true,
+  "reservedFiles": [
+    "src/spearCretinTagAdapter.ts",
+    "tests/spearCretinTagAdapter.test.cjs",
+    "docs/evidence/m713-spear-cretin.json",
+    "scripts/audit-spear-cretin-m713.cjs",
+    ".github/workflows/m713-spear-cretin.yml",
+    "coordination/runs/work-20261128T223907-0300-M713.json"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Spear Cretin (58551308/CID 4923): após o monstro ser virado face-up e enviado ao Cemitério, cada equipe escolhe um monstro de seu Cemitério compartilhado e uma posição legal (face-up ATK ou face-down DEF). Uma escolha por equipe representa os dois campos/Cemitérios compartilhados do modelo TagDuel; UIDs preservam o proprietário físico. Sem resolver central, catálogo/certificações, comandos, SQLite, dados de jogadores, concessão de inventário ou produção.",
+  "research": {
+    "historicalCutoff": "2004-09-30",
+    "officialCards": [
+      {
+        "id": "58551308",
+        "name": "Spear Cretin",
+        "konamiCid": 4923,
+        "firstTCGRelease": "2002-09-16",
+        "set": "MRL-087 / Magic Ruler",
+        "officialText": "FLIP: When this card is sent to the Graveyard after being flipped, each player selects 1 monster from their Graveyard, and Special Summons it in face-up Attack Position or face-down Defense Position.",
+        "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4923&ope=2&request_locale=en"
+      }
+    ]
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertified": 0,
+    "inventoryGranted": 0
+  },
+  "handoff": {
+    "pr": 17,
+    "commentId": 7248939370,
+    "status": "requested-awaiting-explicit-release",
+    "centralFiles": [
+      "src/duelEngineCurrent.ts",
+      "src/monsterEffects.ts",
+      "src/effectRegistry.ts",
+      "src/cardMetadata.ts",
+      "src/cardCertifications.ts",
+      "src/effectDefinitions.ts",
+      "src/releasedCardIds.ts"
+    ]
+  },
+  "blocksCompleted": [
+    "Coordination lida; M711/M712 e todas as reservas de terceiros preservadas.",
+    "HEAD compartilhado confirmado em e4027d38e6333aeadeadcb40c6c7e41ffdce20ad.",
+    "Branch M713 criada exatamente do HEAD compartilhado confirmado.",
+    "Pedido cooperativo de handoff publicado no PR #17 (comentário 7248939370); arquivos centrais continuam bloqueados.",
+    "Spear Cretin confirmado no banco oficial Konami (CID 4923; MRL-087, 2002-09-16); ID ausente das certificações explícitas e sem reserva ativa."
+  ],
+  "changes": [],
+  "tests": {
+    "focused": "pending",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "pullRequest": null,
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "Handoff central pendente; nenhum arquivo central, catálogo ou certificação será editado.",
+    "Interpretação 2v2 explicitada: uma seleção por equipe no Cemitério compartilhado, não quatro seleções físicas.",
+    "Discord live/SQLite não são acessados pelo adapter isolado."
+  ],
+  "nextTask": "Implementar trigger pós-flip enviado ao Cemitério e escolhas por equipe; testar propriedade física, posição, espaço 3 zonas, elegibilidade e idempotência.",
+  "nextWindow": "2026-11-29T03:30:00-03:00",
+  "releasedToAuxiliary": []
+}

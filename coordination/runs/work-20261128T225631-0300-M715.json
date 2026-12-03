@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "runId": "work-20261128T225631-0300-M715",
+  "mission": "M715",
+  "priority": "P1",
+  "status": "completed-isolated-adapter; PR #634 draft; focused 43/43, typecheck/build/audit passed; PR-level regression pending",
+  "startedAt": "2026-11-28T22:56:31-03:00",
+  "endedAt": "2026-11-28T23:16:55-03:00",
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "831fb04094faf9b09391a5682eefc9b0bfbe1182",
+  "branch": "feat/work-m715-battle-modifier-family-20261128",
+  "branchBaseRef": "feat/rea-engine-recovery-20261026",
+  "branchBaseHead": "28c33e9972ef28590c71aef321980994b3445cf4",
+  "branchHeadSha": "46872cdec821933e4c26aa56a61376d503d8ac2a",
+  "conditionalHeadUpdate": true,
+  "reservedFiles": [
+    "src/battleModifierTagAdapter.ts",
+    "tests/battleModifierTagAdapter.test.cjs",
+    "docs/evidence/m715-battle-modifier-family.json",
+    "scripts/audit-battle-modifier-family-m715.cjs",
+    ".github/workflows/m715-battle-modifier-family.yml",
+    "coordination/runs/work-20261128T225631-0300-M715.json"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para The Hunter with 7 Weapons (01525329/CID 5324), Amazoness Swords Woman (94004268/CID 5284) e Rocket Warrior (30860696/CID 5067): declaração de Raça na Invocação-Normal, +1000 ATK na Damage Calculation contra a Raça declarada, redirecionamento do dano de batalha da equipe controladora para a adversária, proteção de Rocket Warrior durante a própria Battle Phase e redução de 500 ATK do alvo após atacar. Preserva Deck 20–30, mão 6 na End Phase, zonas 3+3, Field Zone separada, Extra 5, UID/epoch, propriedade física e inventário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados de jogadores, concessão de inventário, Discord live ou produção.",
+  "research": {
+    "historicalCutoff": "2004-09-30",
+    "cards": [
+      {
+        "id": "01525329",
+        "name": "The Hunter with 7 Weapons",
+        "konamiCid": 5324,
+        "firstTCGRelease": "2003-06-06",
+        "firstOCGRelease": "2001-09-20",
+        "officialText": "When this card is Normal Summoned, declare 1 Type of monster. When battling that Type of monster, increase the ATK of this card by 1000 points during Damage Calculation.",
+        "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5324&ope=2&request_locale=en",
+        "admitted": false,
+        "certified": false
+      },
+      {
+        "id": "94004268",
+        "name": "Amazoness Swords Woman",
+        "konamiCid": 5284,
+        "firstTCGRelease": "2003-10-10",
+        "firstOCGRelease": "2002-09-19",
+        "officialText": "Your opponent takes any battle damage you would have taken from battles involving this card instead.",
+        "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5284&ope=2&request_locale=en",
+        "admitted": false,
+        "certified": false
+      },
+      {
+        "id": "30860696",
+        "name": "Rocket Warrior",
+        "konamiCid": 5067,
+        "firstTCGRelease": "2005-09-05",
+        "firstOCGRelease": "2000-12-21",
+        "officialText": "During your Battle Phase, this card cannot be destroyed by battle, also you take no damage from battles involving this card. If this card attacks a monster, after damage calculation: That attack target loses 500 ATK until the end of this turn.",
+        "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5067&ope=2&request_locale=en",
+        "ocgOfficialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5067&ope=2&request_locale=ja",
+        "admitted": false,
+        "certified": false
+      }
+    ]
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 3,
+    "newEngineCertified": 0,
+    "inventoryGranted": 0
+  },
+  "handoff": {
+    "pr": 17,
+    "commentId": 7249196569,
+    "status": "requested-awaiting-explicit-release",
+    "centralFiles": [
+      "src/duelEngineCurrent.ts",
+      "src/monsterEffects.ts",
+      "src/effectRegistry.ts",
+      "src/cardMetadata.ts",
+      "src/cardCertifications.ts",
+      "src/effectDefinitions.ts",
+      "src/releasedCardIds.ts"
+    ]
+  },
+  "blocksCompleted": [
+    "HEAD remoto verificado: 831fb04094faf9b09391a5682eefc9b0bfbe1182; coordination/state.json estava em 42789a2cd2cb61cd07231590b2a65b8ad3558a8f e foi relido antes do CAS.",
+    "PRs #630–#633 e checks reais revisados; M711 focused 38/38, M712/M713 regressão bloqueada por M696, M714 typecheck TS2367 em fase standby.",
+    "Handoff cooperativo solicitado no PR #17 (comentário 7249196569); arquivos centrais continuam bloqueados.",
+    "Triagem cruzada com catálogo histórico, cardMetadata/cardCertifications e reservas: três IDs sem admissão/certificação nem reserva ativa; textos e datas confirmados na base oficial Konami.",
+    "Implementados 5 arquivos isolados; commit inicial b656a1fc e correção de fixtures be2e58ce.",
+    "CI 46214566759: typecheck/build verdes; 40/43 focados; três falhas de fixture corrigidas e novo CI 46214725569 iniciado."
+  ],
+  "changes": [],
+  "tests": {
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "43/43 passed (workflow 46215019078)",
+    "audit": "passed (workflow 46215019078)",
+    "fullRegression": "PR #634 checks in progress; shared baseline has 3 M696-reserved failures",
+    "discordLive": false
+  },
+  "pullRequest": {
+    "number": 634,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/634",
+    "state": "open",
+    "draft": true,
+    "mergeable": true,
+    "headSha": "46872cdec821933e4c26aa56a61376d503d8ac2a"
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "Handoff central pendente; não editar resolver, catálogo, certificações ou comandos.",
+    "M696 mantém três falhas de regressão no HEAD compartilhado; M696 não será alterado.",
+    "A API de deployments não está exposta pelo conector GitHub desta sessão; produção não pode ser confirmada por essa via."
+  ],
+  "nextTask": "M716: Dark Scorpion battle-damage trigger family; M715 stays draft pending complete PR CI/review.",
+  "nextWindow": "2026-11-29T03:30:00-03:00",
+  "lastCheckpoint": "CI 46215019078: npm run check, build, 43/43 testes e audit passaram; evidência atualizada com audit=passed. PR #634 draft aberto; verify verde, demais checks de PR ainda em andamento.",
+  "verification": {
+    "status": "verified",
+    "typecheck": "passed",
+    "build": "passed",
+    "focusedTests": "43/43 passed",
+    "audit": "passed",
+    "workflowRun": 46215019078,
+    "fullRegression": "pending PR checks"
+  },
+  "behaviorTests": {
+    "suite": "tests/battleModifierTagAdapter.test.cjs",
+    "authoredCases": 43,
+    "passedCases": 43,
+    "failedCases": 0,
+    "workflowRun": 46215019078,
+    "verifiedCards": 3
+  },
+  "lastUpdated": "2026-11-28T23:12:45-03:00",
+  "observedElapsedMinutes": 20,
+  "scopeReleasedToAuxiliary": [
+    "src/battleModifierTagAdapter.ts",
+    "tests/battleModifierTagAdapter.test.cjs",
+    "docs/evidence/m715-battle-modifier-family.json",
+    "scripts/audit-battle-modifier-family-m715.cjs",
+    ".github/workflows/m715-battle-modifier-family.yml",
+    "coordination/runs/work-20261128T225631-0300-M715.json"
+  ],
+  "centralFilesReleased": []
+}

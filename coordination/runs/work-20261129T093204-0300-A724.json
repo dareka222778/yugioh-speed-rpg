@@ -1,0 +1,76 @@
+{
+  "runId": "work-20261129T093204-0300-A724",
+  "mission": "A724",
+  "priority": "P1",
+  "branch": "feat/aux-work-a724-dark-necrofear-20261129",
+  "sharedBaseHead": "7e1a582cb4152c774e1d78f52ef9782ce296cda4",
+  "branchBaseHead": null,
+  "branchHeadSha": null,
+  "status": "reserved-and-implementing",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-29T09:32:04-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "reservedFiles": [
+    "src/darkNecrofearTagAdapter.ts",
+    "tests/darkNecrofearTagAdapter.test.cjs",
+    "docs/evidence/a724-dark-necrofear.json",
+    "scripts/audit-dark-necrofear-a724.cjs",
+    ".github/workflows/a724-dark-necrofear.yml",
+    "coordination/runs/work-20261129T093204-0300-A724.json"
+  ],
+  "scope": "Dark Necrofear (31829185 / Konami CID 5222; primeira impressão TCG 2003-03-01): invocação especial da mão por banimento de 3 Fiends do Cemitério compartilhado da equipe; gatilho obrigatório na End Phase somente se destruído na Monster Zone por carta da equipe adversária e enviado ao GY no mesmo turno; alvo face-up adversário vinculado por UID/epoch; equipagem na S/T Zone e mudança de controle, com proprietário físico e controle restaurados quando a equipagem termina. Adapter isolado, testes comportamentais, auditoria e CI. Sem resolver central, catálogo/certificações, comandos, SQLite, dados persistentes ou produção.",
+  "nextTask": "Implementar adapter Dark Necrofear isolado; testar custo de 3 Fiends no GY compartilhado, trigger End Phase condicionado à destruição por carta adversária, target UID/epoch, equipagem, controle por equipe, restauração, rotação 2v2 e conservação de inventário; validar com CI dedicada.",
+  "nextWindow": "2026-11-29T12:30:00-03:00",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "invariants": {
+    "sharedTeamGraveyard": true,
+    "physicalOwnerSeatPreserved": true,
+    "privateHandsPreserved": true,
+    "targetUidEpochBound": true,
+    "noRetargetAfterTargetLeaves": true,
+    "equipUsesSharedSpellTrapZone": true,
+    "controlReturnsWhenEquipLeaves": true,
+    "idempotent": true,
+    "noInventoryGrant": true
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false,
+    "productionTouched": false
+  },
+  "tests": {
+    "focused": "not started",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "scopeReleasedToAuxiliary": [],
+  "handoff": "M723 permanece Work principal ativo em branch/arquivos próprios; A724 não toca reservas M723/M722/M696 nem arquivos centrais. Pedido de handoff test-only M696 registrado no PR #619; aguardando liberação explícita."
+}

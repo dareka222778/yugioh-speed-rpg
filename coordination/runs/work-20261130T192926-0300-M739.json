@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "runId": "work-20261130T192926-0300-M739",
+  "mission": "M739",
+  "priority": "P1",
+  "branch": "feat/work-m739-flip-bounce-family-20261130",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedBaseHead": "bf535fdb9c729aa6660faa62360993839fe3e6e5",
+  "branchBaseHead": "bf535fdb9c729aa6660faa62360993839fe3e6e5",
+  "branchHeadSha": "c0bc09ab4835a10fd95d4e9e615f881e2c35af79",
+  "testedSha": "c0bc09ab4835a10fd95d4e9e615f881e2c35af79",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-30T19:29:26-03:00",
+  "endedAt": "2026-11-30T19:45:09-03:00",
+  "effectiveWorkMinutes": 15,
+  "effectiveWorkMeasured": true,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "state": "abandoned-duplicate-candidate; no PR, merge or deployment",
+  "reservedFiles": [
+    "src/flipBounceTagAdapter.ts",
+    "tests/flipBounceTagAdapter.test.cjs",
+    "docs/evidence/m739-flip-bounce.json",
+    "scripts/audit-flip-bounce-m739.cjs",
+    ".github/workflows/m739-flip-bounce.yml",
+    "coordination/runs/work-20261130T192926-0300-M739.json"
+  ],
+  "cardIds": [
+    "07089711",
+    "93920745"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Hane-Hane (07089711 / Konami CID 4547) e Penguin Soldier (93920745 / Konami CID 4608): gatilho FLIP; Hane-Hane devolve exatamente 1 monstro e Penguin Soldier devolve 1–2 monstros escolhidos no campo. Bindings UID/zone epoch, seleção antes da cadeia, resolução parcial sem retarget, retorno à mão/Extra Deck do proprietário físico, ficha desaparece, preservação de mãos privadas, propriedade, inventário e regras do proprietário. Sem resolver central, catálogo/certificações, comandos, SQLite, dados de jogadores, concessões ou produção.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "passed on initial CI run",
+    "build": "passed on initial CI run",
+    "focused": "failed 3 of 28 scenarios (run 46529261557); test fixture assumptions were not accepted as evidence",
+    "audit": "failed because Hane-Hane and Penguin Soldier are already engine-playable/certified",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "integration": {
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "M737 foi liberado após CI focada 29/29. M738 permanece reservado por agente auxiliar e não será tocado. A integração/certificação central continua aguardando handoff explícito no PR #17; nenhum arquivo central será alterado.",
+  "nextTask": "M740: implementar adapter isolado para Cipher Soldier/Kinetic Soldier (79853073), Trigger Effect obrigatório durante Damage Calculation, sem tocar nos arquivos centrais até handoff explícito no PR #17.",
+  "sources": [
+    {
+      "id": "07089711",
+      "name": "Hane-Hane",
+      "konamiCid": 4547,
+      "attribute": "EARTH",
+      "race": "Beast/Flip/Effect",
+      "level": 2,
+      "atk": 450,
+      "def": 500,
+      "firstTcgRelease": "2002-03-08",
+      "effect": "FLIP: Select 1 monster on the field and return it to its owner's hand.",
+      "url": "https://ftp.yugipedia.com/wiki/07089711"
+    },
+    {
+      "id": "93920745",
+      "name": "Penguin Soldier",
+      "konamiCid": 4608,
+      "attribute": "WATER",
+      "race": "Aqua/Flip/Effect",
+      "level": 2,
+      "atk": 750,
+      "def": 500,
+      "firstTcgRelease": "2003-03-30",
+      "effect": "FLIP: You can target up to 2 monsters on the field; return those targets to the hand.",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4608&ope=2&request_locale=en"
+    }
+  ],
+  "blocksCompleted": [
+    "Verificado HEAD real ee896e37cd1655e0d0871fb6c3403790ad36aa9f; estado de coordenação tinha 78 reservas, incluindo M737 e M738.",
+    "Concluída M737 adapter-only: CI focada 29/29 e auditoria passaram; 969 certificações engine permanecem, 0 novas certificações, 0 concessões.",
+    "M737 liberou somente seus próprios seis caminhos; M738 e reservas de terceiros permanecem intactos.",
+    "Confirmados os candidatos Hane-Hane e Penguin Soldier como FLIP bounce pré-corte; ambos ainda ausentes de cardMetadata no checkpoint.",
+    "Auditoria cruzada encontrou Hane-Hane (07089711) e Penguin Soldier (93920745) já presentes em src/cardCertifications.ts e disponíveis no registry; não são novos candidatos.",
+    "Branch isolada descartada antes de PR/merge/deploy; nenhum arquivo central, inventário ou dado de jogador foi alterado."
+  ],
+  "scopeReleasedToAuxiliary": [
+    "src/flipBounceTagAdapter.ts",
+    "tests/flipBounceTagAdapter.test.cjs",
+    "docs/evidence/m739-flip-bounce.json",
+    "scripts/audit-flip-bounce-m739.cjs",
+    ".github/workflows/m739-flip-bounce.yml",
+    "coordination/runs/work-20261130T192926-0300-M739.json"
+  ],
+  "releasedAt": "2026-11-30T19:45:09-03:00"
+}

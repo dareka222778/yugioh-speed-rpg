@@ -1,0 +1,102 @@
+{
+  "runId": "work-20261128T125935-0300-M706",
+  "mission": "M706",
+  "priority": "P1",
+  "status": "reserved-and-implementing",
+  "branch": "feat/work-m706-battle-damage-deck-effects-20261128",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "startedAt": "2026-11-28T12:59:35-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "minimumEffectiveWorkMinutes": 60,
+  "sharedBaseHead": "0e79ea473368988024dc1d9ca12c1e34c418bf81",
+  "branchBaseHead": null,
+  "headSha": null,
+  "conditionalHeadUpdate": true,
+  "reservedFiles": [
+    "src/battleDamageDeckTagAdapter.ts",
+    "tests/battleDamageDeckTagAdapter.test.cjs",
+    "docs/evidence/m706-battle-damage-deck-effects.json",
+    "scripts/audit-battle-damage-deck-m706.cjs",
+    ".github/workflows/m706-battle-damage-deck.yml",
+    "coordination/runs/work-20261128T125935-0300-M706.json"
+  ],
+  "scope": "Adapter TagDuel 2v2 isolado para Vampire Lady (26495087/CID 5958) e Nubian Guard (51616747/CID 6028): gatilhos após dano de batalha positivo; Vampire Lady declara tipo e permite que o assento adversário ativo escolha privadamente uma carta daquele tipo do próprio Deck para o Cemitério compartilhado; Nubian Guard retorna uma Magia Contínua do Cemitério da equipe ao topo do Deck do proprietário físico. Sem resolver central, catálogo, certificações, inventário, comandos, banco ou produção.",
+  "nonOverlap": [
+    "M700–M705 e todas as reservas ativas preservadas; M696 continua proprietário de tests/ragingFlameSpriteTagAdapter.test.cjs.",
+    "Aswan Apparition, Airknight Parshath e Absorbing Kid já estão em M688; The Bistro Butcher consta como candidato reservado em M561 e foi excluído.",
+    "Nenhuma alteração em src/monsterEffects.ts, src/duelEngineCurrent.ts, src/effectRegistry.ts, src/cardMetadata.ts ou src/cardCertifications.ts."
+  ],
+  "research": {
+    "historicalCutoff": "2004-09-30",
+    "officialCards": [
+      {
+        "id": "26495087",
+        "name": "Vampire Lady",
+        "konamiCid": 5958,
+        "firstTCGRelease": "2004-06-01 (AST-013)",
+        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5958&request_locale=en",
+        "text": "Ao causar dano de batalha ao oponente, declara Monstro/Magia/Armadilha; o oponente envia do próprio Deck uma carta do tipo declarado ao Cemitério."
+      },
+      {
+        "id": "51616747",
+        "name": "Nubian Guard",
+        "konamiCid": 6028,
+        "firstTCGRelease": "2004-06-01 (AST-066)",
+        "firstOCGRelease": "2004-02-26 (309-011)",
+        "source": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=6028&request_locale=en",
+        "text": "Ao causar dano de batalha ao oponente, pode devolver uma Magia Contínua do próprio Cemitério ao topo do Deck."
+      }
+    ]
+  },
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "candidateCards": 2,
+    "newEngineCertified": 0,
+    "inventoryGranted": 0
+  },
+  "coordination": {
+    "stateBlobBefore": "9c2035c4e5cf948913c008a1dccad5b541ecb88d",
+    "headGuard": "0e79ea473368988024dc1d9ca12c1e34c418bf81",
+    "headGuardResult": "pending",
+    "handoffRequest": {
+      "pr": 17,
+      "status": "requested-after-adapter; awaiting-explicit-release",
+      "files": [
+        "src/monsterEffects.ts",
+        "src/duelEngineCurrent.ts",
+        "src/effectRegistry.ts",
+        "src/cardMetadata.ts",
+        "src/cardCertifications.ts"
+      ]
+    }
+  },
+  "blocksCompleted": [
+    "HEAD compartilhado verificado em 0e79ea473368988024dc1d9ca12c1e34c418bf81; comparação f88f97b..branch confirmou avanço de um commit e HEAD atual idêntico a 0e79ea.",
+    "IDs 26495087 e 51616747 ausentes de cardMetadata/cardCertifications e sem PR/branch específica encontrada; nenhuma reserva conflitante identificada.",
+    "Reserva P1 M706 preparada em seis caminhos exclusivos; escrita de coordenação protegida por compare-and-swap."
+  ],
+  "changes": [],
+  "tests": {
+    "focused": null,
+    "typecheck": null,
+    "build": null,
+    "audit": null,
+    "fullRegression": null,
+    "discordLive": false
+  },
+  "pullRequest": null,
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blockers": [
+    "Integração central/certificação depende de transferência explícita; nenhum arquivo central será editado antes da liberação.",
+    "Validação live do gateway Discord ainda não executada."
+  ],
+  "nextTask": "Implementar e testar os dois efeitos pós-dano de batalha, incluindo seleção privada do oponente, deck físico, Cemitério compartilhado, UID/epoch, replay e regras 20–30/3+3/Extra 5/mão 6 End Phase.",
+  "nextWindow": "2026-11-28T17:30:00-03:00",
+  "releasedToAuxiliary": []
+}

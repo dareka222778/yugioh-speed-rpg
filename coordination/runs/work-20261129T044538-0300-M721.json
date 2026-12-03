@@ -1,0 +1,151 @@
+{
+  "runId": "work-20261129T044538-0300-M721",
+  "mission": "M721",
+  "priority": "P1",
+  "branch": "feat/work-m721-tribute-target-destruction-20261129",
+  "sharedBaseHead": "a229c4c1847e0b532a2b8792cde4a2c94da7cece",
+  "branchBaseRef": "feat/rea-engine-recovery-20261026",
+  "branchBaseHead": "a229c4c1847e0b532a2b8792cde4a2c94da7cece",
+  "branchHeadSha": null,
+  "status": "reserved-and-implementing",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-11-29T04:45:38-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "reservedFiles": [
+    "src/tributeTargetDestructionTagAdapter.ts",
+    "tests/tributeTargetDestructionTagAdapter.test.cjs",
+    "docs/evidence/m721-tribute-target-destruction.json",
+    "scripts/audit-tribute-target-destruction-m721.cjs",
+    ".github/workflows/m721-tribute-target-destruction.yml",
+    "coordination/runs/work-20261129T044538-0300-M721.json"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2 isolado para Exiled Force (74131780 / Konami CID 5323) e Zaborg the Thunder Monarch (51945556 / Konami CID 5965): custo de Tributo próprio, gatilho após Tribute Summon, alvos de monstro vinculados por UID/epoch, custo preservado em negação, propriedade física e inventário conservados. Sem resolver central, catálogo/certificações, comandos, SQLite, dados de jogadores ou produção.",
+  "cards": [
+    {
+      "id": "74131780",
+      "konamiCid": 5323,
+      "name": "Exiled Force",
+      "firstTCGRelease": "2003-06-06",
+      "historicallyEligible": true,
+      "officialText": "You can Tribute this card; target 1 monster on the field; destroy that target.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5323&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    },
+    {
+      "id": "51945556",
+      "konamiCid": 5965,
+      "name": "Zaborg the Thunder Monarch",
+      "firstOCGRelease": "2003-11-20",
+      "firstTCGRelease": "2004-06-01",
+      "historicallyEligible": true,
+      "officialText": "If this card is Tribute Summoned: Target 1 monster on the field; destroy that target.",
+      "officialSource": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5965&ope=2&request_locale=en",
+      "admitted": false,
+      "certified": false
+    }
+  ],
+  "baseline": {
+    "engineV9Certified": 969,
+    "remainingTo1000": 31,
+    "adapterBehaviorVerifiedCards": 0,
+    "newEngineCertifiedCards": 0,
+    "inventoryGrants": 0,
+    "source": "Checkpoint M715 e milestone CI do HEAD a229c4c; revalidar no PR final."
+  },
+  "behaviorTests": {
+    "suite": "tests/tributeTargetDestructionTagAdapter.test.cjs",
+    "authoredCases": 0,
+    "passedCases": 0,
+    "failedCases": 0,
+    "verifiedCards": 0
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "invariants": {
+    "exiledForceTributesSelfAsCost": true,
+    "zaborgRequiresTributeSummon": true,
+    "targetUidEpochBound": true,
+    "noRetargetAfterTargetLeaves": true,
+    "activationNegationDoesNotRefundTribute": true,
+    "physicalOwnerSeatPreserved": true,
+    "teamGraveyardShared": true,
+    "handPrivacyPreserved": true,
+    "idempotent": true,
+    "noInventoryGrant": true
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "monsterEffectsModified": false,
+    "effectRegistryModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectDefinitionsModified": false,
+    "releasedCardIdsModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false,
+    "productionTouched": false,
+    "handoff": "requested-awaiting-explicit-release-on-PR-17"
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "blocksCompleted": [
+    "Coordination/state.json lido; HEAD real da branch compartilhada confirmado em a229c4c1847e0b532a2b8792cde4a2c94da7cece.",
+    "Último checkpoint de Work disponível: M718; reserva M720 registrada no state, mas o arquivo de run M720 ainda não existe no HEAD.",
+    "PRs #635/#636/#637 abertos em draft; CI focada e Engine validation falham nos três; Milestone 1000 e Card batch fast feedback passam.",
+    "Pedido de handoff cooperativo publicado no PR #17 (comentário 7252731178); nenhum arquivo central será alterado até liberação explícita."
+  ],
+  "changes": [],
+  "tests": {
+    "focused": "not started",
+    "typecheck": "pending",
+    "build": "pending",
+    "audit": "pending",
+    "fullRegression": "not run",
+    "discordLive": false
+  },
+  "blockers": [
+    "Handoff dos arquivos centrais pendente no PR #17; sem integração/certificação.",
+    "CI de regressão Engine validation falha nos PRs #635–#637; causa não presumida sem logs.",
+    "Gateway Discord ao vivo e endpoint de deploy não verificáveis pelo ambiente/conector nesta etapa."
+  ],
+  "handoffRequests": [
+    {
+      "pr": 17,
+      "commentId": 7252731178,
+      "status": "requested-awaiting-explicit-release",
+      "files": [
+        "src/duelEngineCurrent.ts",
+        "src/monsterEffects.ts",
+        "src/effectRegistry.ts",
+        "src/cardMetadata.ts",
+        "src/cardCertifications.ts",
+        "src/effectDefinitions.ts",
+        "src/releasedCardIds.ts"
+      ],
+      "scope": "Integração/certificação futura de Exiled Force e Zaborg; adapter permanece isolado até liberação explícita, checkpoint e backup verificável."
+    }
+  ],
+  "nextTask": "Implementar adapter isolado, testes comportamentais, evidência factual, auditoria e workflow; depois revalidar PRs/CI e procurar a próxima família independente.",
+  "nextWindow": "2026-11-29T07:30:00-03:00",
+  "pr": null,
+  "scopeReleasedToAuxiliary": [],
+  "updatedAt": "2026-11-29T04:45:38-03:00"
+}

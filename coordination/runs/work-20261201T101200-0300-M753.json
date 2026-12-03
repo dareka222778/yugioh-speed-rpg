@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "runId": "work-20261201T101200-0300-M753",
+  "mission": "M753",
+  "owner": "Work principal",
+  "priority": "P2",
+  "state": "released-to-auxiliary-awaiting-full-regression",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
+  "branch": "feat/work-m753-life-absorbing-machine-20261201",
+  "baseSha": "1a59cb631d122f19e2e7bf0f66e6fa1247ae29c7",
+  "branchHeadSha": "ad0859a972b9304435e868df99e72a20c523a5fb",
+  "testedSha": "765c6d24e60abe16affdf9c191d71e0e5a484ebf",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-01T10:12:00-03:00",
+  "endedAt": "2026-12-01T14:37:02.884Z",
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/lifeAbsorbingMachineTagAdapter.ts",
+    "tests/lifeAbsorbingMachineTagAdapter.test.cjs",
+    "docs/evidence/m753-life-absorbing-machine.json",
+    "scripts/audit-life-absorbing-machine-m753.cjs",
+    ".github/workflows/m753-life-absorbing-machine.yml",
+    "coordination/runs/work-20261201T101200-0300-M753.json"
+  ],
+  "cardIds": [
+    "14318794"
+  ],
+  "scope": "Adapter isolado para Life Absorbing Machine (14318794/CID 5312): somar apenas custos de LP pagos no último turno da própria equipe, excluindo dano/perda/halving, e recuperar metade por custo durante a janela de Standby. Em TagDuel 2v2, a última vez da equipe é turno-2; o adaptador recebe ledger validado e não altera o resolver central.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 1,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "passed",
+    "audit": "passed",
+    "fullRegression": "failed-unrelated-3-tests",
+    "extendedSoak": "in-progress",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "duelEngineCurrentModified": false,
+    "monsterEffectsModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": {
+    "number": 661,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/661",
+    "state": "open",
+    "draft": true,
+    "mergeable": true
+  },
+  "handoff": "Solicitado no PR #17 para ledger/Standby central e no PR #619 para corrigir fixtures/guard Extra Deck do M696. Nenhum arquivo central ou reservado foi alterado.",
+  "nextTask": "Prosseguir no próximo lote independente de cartas não reservado; integrar M753 somente após handoff explícito do ledger de custos e janela de Standby.",
+  "nextWindow": "2026-12-01T13:30:00-03:00",
+  "sources": [
+    {
+      "id": "14318794",
+      "name": "Life Absorbing Machine",
+      "konamiCid": 5312,
+      "firstTcgRelease": "2003-06-06",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5312&ope=2&request_locale=en"
+    }
+  ],
+  "blocksCompleted": [
+    "M752 concluiu três adapters de coin flip em branch isolada; CI focada passou no SHA a3ebe8dab824f7a76a661c3821e1ef5e5606f1b1.",
+    "M753: card ID ausente de metadata/certificações e sem reserva ativa/PR concorrente; primeira aparição TCG em 2003-06-06 confirmada no banco oficial.",
+    "Implementado recibo idempotente por janela de Standby + UID da cópia; cópias distintas continuam acumulando.",
+    "Adicionados sete cenários: replay, duas cópias, turno adversário, recibos inválidos, overflow, fase e arredondamento individual.",
+    "CI focada, typecheck, build e auditoria passaram no SHA 765c6d24; 1 comportamento de adapter verificado.",
+    "PR draft #661 aberto; regressão global falhou em 3 testes externos ao M753; handoff solicitado no PR #619."
+  ],
+  "scopeReleasedToAuxiliary": [
+    "Monitorar o soak do PR #661 e a resposta de handoff nos PRs #17 e #619; não editar arquivos centrais sem liberação explícita."
+  ],
+  "limitations": [
+    "O adapter depende do ledger de custos fornecido pelo motor; não grava eventos nem integra o resolver central.",
+    "Nova certificação engine-v9 = 0 até integração e testes centrais autorizados.",
+    "Sem concessões de inventário, Discord live, merge ou deploy.",
+    "A meta de 60 minutos efetivos não foi medida nem atingida nesta execução; não contabilizar espera do CI como trabalho."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "runId": "work-20261202T122903-0300-M774",
+  "mission": "M774",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "reserved-and-implementing",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
+  "branch": "feat/work-m774-castle-pumpking-aura-adapter-20261202",
+  "baseSha": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
+  "branchHeadSha": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
+  "testedSha": null,
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-02T12:29:03-03:00",
+  "effectiveWorkStartedAt": "2026-12-02T12:29:03-03:00",
+  "endedAt": null,
+  "minimumEffectiveWorkMinutes": 60,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumWorkTargetMet": false,
+  "ciWaitExcluded": true,
+  "reservedFiles": [
+    "src/castlePumpkingTagAdapter.ts",
+    "tests/castlePumpkingTagAdapter.test.cjs",
+    "docs/evidence/m774-castle-pumpking.json",
+    "scripts/audit-castle-pumpking-m774.cjs",
+    ".github/workflows/m774-castle-pumpking.yml",
+    "coordination/runs/work-20261202T122903-0300-M774.json"
+  ],
+  "cardIds": [
+    "29155212",
+    "00062121"
+  ],
+  "scope": "Adapter TagDuel clássico 2v2, read-only e isolado para Castle of Dark Illusions (00062121/CID 4089): ao ser virado para cima, concede +200 ATK/DEF aos Zombies face-up presentes e +200 nas quatro Standby Phases seguintes do controlador enquanto Castle permanecer face-up; Pumpking the King of Ghosts (29155212/CID 4105): +100 ATK/DEF enquanto Castle estiver no campo e +100 nas quatro Standby Phases próprias, contando a primeira; os ganhos temporários reiniciam quando Castle sai do campo. Usar UID/epoch, snapshot de alvos, equipe controladora, replay idempotente e cálculo read-only; sem integrar resolver central ou alterar inventário.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCatalogCards": 969,
+    "explicitCardCertificates": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 0,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "pending",
+    "build": "pending",
+    "focused": "pending",
+    "audit": "pending",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "effectDefinitionsModified": false,
+    "effectRegistryModified": false,
+    "cardCertificationsModified": false,
+    "releasedAllowlistModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": null,
+  "handoff": "M773 tem PR #676 e commits recentes; pedido de transferência cooperativa registrado no comentário 7350455592, sem liberação explícita até este checkpoint. Não tocar nos arquivos M773. M772 e demais reservas permanecem intactas.",
+  "nextTask": "Implementar e testar a família Castle/Pumpking em branch isolada; após CI focada, conferir HEAD/coordenação e preparar a próxima família sem conflito.",
+  "nextWindow": "2026-12-02T17:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4089&ope=2&request_locale=en",
+      "supports": [
+        "Castle of Dark Illusions: FLIP +200 ATK/DEF para Zombies e incrementos de +200 nas quatro Standby Phases seguintes enquanto face-up; TCG release 2002-06-26"
+      ]
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4105&ope=2&request_locale=en",
+      "supports": [
+        "Pumpking: +100 ATK/DEF enquanto Castle estiver no campo; incremento próprio nas quatro Standby Phases, contando a primeira; reset se Castle sair; TCG release 2002-06-26"
+      ]
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
+      "supports": [
+        "Passcodes, CIDs, stats e datas históricas; IDs ausentes do catálogo executável e das certificações atuais"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Preflight: HEAD compartilhado 6aaa601 confirmado por compare; coordination/state.json e reservas lidos.",
+    "Passcodes 29155212 e 00062121 ausentes de metadata executável, definições, certificações, allowlist, reservas, branches e PRs; sem duplicação identificada.",
+    "Texto oficial Konami verificado para os dois efeitos e data TCG 2002-06-26."
+  ],
+  "limitations": [
+    "Adapter-only até handoff explícito dos arquivos centrais; sem comando, SQLite, persistência de jogador ou Discord live.",
+    "O resolver atual não expõe fase Standby explícita; o adapter exigirá evento de Standby confiável do host e não simulará sozinho a transição de turno.",
+    "Nenhuma certificação automática, concessão de inventário, merge ou deploy."
+  ]
+}
