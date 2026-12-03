@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "runId": "work-20261203T073400-0300-M775",
+  "mission": "M775",
+  "scope": "Read-only reconciliation of explicit engine certificates versus distribution allowlist.",
+  "baseHead": "bebcf2e10d165c21ffa753fa4a4aab04137ec264",
+  "engineCertifiedCardsAdded": 0,
+  "inventoryGrants": 0,
+  "discordLive": false,
+  "merge": false,
+  "deploy": false,
+  "backupVerified": false,
+  "tests": "Authored; pending remote execution",
+  "limitations": [
+    "No local checkout/runtime; tests not executed here.",
+    "No catalogue, certification, allowlist, runtime or player-data changes."
+  ]
+}
