@@ -1,0 +1,22 @@
+name: M775 certification ledger audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit-certification-ledger-m775.cjs'
+      - 'tests/certificationLedgerM775.test.cjs'
+      - 'src/cardCertifications.ts'
+      - 'src/releasedCardIds.ts'
+      - 'tests/**'
+  workflow_dispatch:
+jobs:
+  ledger-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/certificationLedgerM775.test.cjs
+      - run: node scripts/audit-certification-ledger-m775.cjs

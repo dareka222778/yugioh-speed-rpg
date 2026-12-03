@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "runId": "work-20261203T073400-0300-M775",
+  "mission": "M775",
+  "owner": "Work principal",
+  "priority": "P1",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "bebcf2e10d165c21ffa753fa4a4aab04137ec264",
+  "branch": "feat/work-m775-certification-ledger-audit-20261203",
+  "branchBaseHead": "bebcf2e10d165c21ffa753fa4a4aab04137ec264",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-03T07:33:54-03:00",
+  "endedAt": "2026-12-03T07:37:30-03:00",
+  "effectiveWorkMinutes": 4,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "ciWaitExcluded": true,
+  "reservedFiles": [
+    "scripts/audit-certification-ledger-m775.cjs",
+    "tests/certificationLedgerM775.test.cjs",
+    "docs/evidence/m775-certification-ledger-audit.json",
+    "coordination/runs/work-20261203T073400-0300-M775.json"
+  ],
+  "counts": {
+    "engineCatalogCards": 969,
+    "explicitCardCertificates": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "inventoryGrants": 0
+  },
+  "blocksCompleted": [
+    "Coordination e checkpoint lidos; 96 reservas ativas encontradas.",
+    "HEAD da branch compartilhada verificado por comparação: bebcf2e está um commit atrás; delta limitado a state.json e run anterior.",
+    "Branch isolada criada a partir de bebcf2e.",
+    "Auditor somente leitura e quatro testes unitários adicionados; nenhuma alteração no runtime ou catálogo.",
+    "PR #681 criado em draft; CI focada M775 executou npm ci, 4 testes Node e auditoria do ledger com sucesso."
+  ],
+  "tests": {
+    "unit": "passed on implementation SHA 1c1eb2d2028e41a58c688f55eba410de76f70e9b; rerun on latest documentation-only SHA pending",
+    "repositoryAudit": "passed on implementation SHA 1c1eb2d2028e41a58c688f55eba410de76f70e9b; rerun on latest documentation-only SHA pending",
+    "engineValidation": "in progress at checkpoint",
+    "cardBatchFastFeedback": "in progress at checkpoint",
+    "milestone1000": "passed at checkpoint",
+    "discordLive": false
+  },
+  "pullRequest": {
+    "number": 681,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/681",
+    "state": "open",
+    "draft": true,
+    "headSha": "5176727a928ef38862e2c4cbc9c73d2f35e8ee36",
+    "baseBranch": "feat/rea-engine-recovery-20261026",
+    "baseSha": "402eea91ad5fc07849698c3b1f0100804e2da8c5",
+    "mergeable": false
+  },
+  "production": {
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "nextTask": "Aguardar CI no HEAD atualizado; sincronizar o branch com o único commit de coordenação da base por procedimento não destrutivo antes de solicitar revisão; depois usar a auditoria para corrigir divergências reais.",
+  "nextWindow": "2026-12-03T12:30:00-03:00",
+  "limitations": [
+    "Sessão abaixo de 60 minutos; runtime sem checkout local.",
+    "Sem validação Discord, merge, deploy ou backup.",
+    "PR branch diverged from current base by one commit; merge base is bebcf2e. Do not merge until safely synchronized without dropping coordination updates.",
+    "PR head avançou com atualização do próprio checkpoint; a CI focada verde pertence ao SHA anterior 1c1eb2d, e a repetição no novo HEAD ainda não apareceu."
+  ]
+}
