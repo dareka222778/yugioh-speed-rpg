@@ -10,8 +10,8 @@
   "branchBaseHead": "bebcf2e10d165c21ffa753fa4a4aab04137ec264",
   "conditionalHeadUpdate": true,
   "startedAt": "2026-12-03T07:33:54-03:00",
-  "endedAt": "2026-12-03T07:36:00-03:00",
-  "effectiveWorkMinutes": 2,
+  "endedAt": "2026-12-03T07:37:30-03:00",
+  "effectiveWorkMinutes": 4,
   "minimumEffectiveWorkMinutes": 60,
   "minimumWorkTargetMet": false,
   "ciWaitExcluded": true,
@@ -32,14 +32,27 @@
     "Coordination e checkpoint lidos; 96 reservas ativas encontradas.",
     "HEAD da branch compartilhada verificado por comparação: bebcf2e está um commit atrás; delta limitado a state.json e run anterior.",
     "Branch isolada criada a partir de bebcf2e.",
-    "Auditor somente leitura e quatro testes unitários adicionados; nenhuma alteração no runtime ou catálogo."
+    "Auditor somente leitura e quatro testes unitários adicionados; nenhuma alteração no runtime ou catálogo.",
+    "PR #681 criado em draft; CI focada M775 executou npm ci, 4 testes Node e auditoria do ledger com sucesso."
   ],
   "tests": {
-    "unit": "authored, not executed",
-    "audit": "not executed",
+    "unit": "passed (4 tests) in workflow 47087746094",
+    "repositoryAudit": "passed in workflow 47087746094",
+    "engineValidation": "in progress at checkpoint",
+    "cardBatchFastFeedback": "in progress at checkpoint",
+    "milestone1000": "passed at checkpoint",
     "discordLive": false
   },
-  "pullRequest": null,
+  "pullRequest": {
+    "number": 681,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/681",
+    "state": "open",
+    "draft": true,
+    "headSha": "1c1eb2d2028e41a58c688f55eba410de76f70e9b",
+    "baseBranch": "feat/rea-engine-recovery-20261026",
+    "baseSha": "402eea91ad5fc07849698c3b1f0100804e2da8c5",
+    "mergeable": false
+  },
   "production": {
     "merge": false,
     "deploy": false,
@@ -50,6 +63,7 @@
   "limitations": [
     "Sessão abaixo de 60 minutos; runtime sem checkout local.",
     "Nenhum workflow CI adicionado e nenhum PR criado.",
-    "Sem validação Discord, merge, deploy ou backup."
+    "Sem validação Discord, merge, deploy ou backup.",
+    "PR branch diverged from current base by one commit; merge base is bebcf2e. Do not merge until safely synchronized without dropping coordination updates."
   ]
 }
