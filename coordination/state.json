@@ -1,8 +1,8 @@
 {
   "format": 1,
   "sharedBranch": "feat/rea-engine-recovery-20261026",
-  "observedHead": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
-  "updatedAt": "2026-12-02T12:29:03-03:00",
+  "observedHead": "031e11172fe098a00eace3fd63e75325d2923342",
+  "updatedAt": "2026-12-03T02:36:38-03:00",
   "activeReservations": [
     {
       "runId": "work-20261125T203259-0300-M635",
@@ -2194,57 +2194,6 @@
         "No automatic certification or inventory grant; this adapter does not increase the 959 explicit engine certificates.",
         "No merge, deploy or production backup without current owner authorization."
       ]
-    },
-    {
-      "runId": "work-20261202T122903-0300-M774",
-      "mission": "M774",
-      "owner": "Work principal",
-      "priority": "P1",
-      "branch": "feat/work-m774-castle-pumpking-aura-adapter-20261202",
-      "sharedBranch": "feat/rea-engine-recovery-20261026",
-      "sharedBaseHead": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
-      "branchBaseHead": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
-      "branchHeadSha": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
-      "state": "reserved-and-implementing",
-      "conditionalHeadUpdate": true,
-      "startedAt": "2026-12-02T12:29:03-03:00",
-      "endedAt": null,
-      "effectiveWorkMinutes": 0,
-      "effectiveWorkMeasured": false,
-      "minimumEffectiveWorkMinutes": 60,
-      "minimumWorkTargetMet": false,
-      "reservedFiles": [
-        "src/castlePumpkingTagAdapter.ts",
-        "tests/castlePumpkingTagAdapter.test.cjs",
-        "docs/evidence/m774-castle-pumpking.json",
-        "scripts/audit-castle-pumpking-m774.cjs",
-        ".github/workflows/m774-castle-pumpking.yml",
-        "coordination/runs/work-20261202T122903-0300-M774.json"
-      ],
-      "cardIds": [
-        "29155212",
-        "00062121"
-      ],
-      "scope": "Adapter TagDuel clássico 2v2, read-only e isolado para Castle of Dark Illusions (00062121/CID 4089): ao ser virado para cima, concede +200 ATK/DEF aos Zombies face-up presentes e +200 nas quatro Standby Phases seguintes do controlador enquanto Castle permanecer face-up; Pumpking the King of Ghosts (29155212/CID 4105): +100 ATK/DEF enquanto Castle estiver no campo e +100 nas quatro Standby Phases próprias, contando a primeira; os ganhos temporários reiniciam quando Castle sai do campo. Usar UID/epoch, snapshot de alvos, equipe controladora, replay idempotente e cálculo read-only; sem integrar resolver central ou alterar inventário.",
-      "ownerRules": {
-        "mainDeckMin": 20,
-        "mainDeckMax": 30,
-        "extraDeckMax": 5,
-        "monsterZones": 3,
-        "spellTrapZones": 3,
-        "fieldZoneSeparate": true,
-        "handLimit": 6,
-        "handCheck": "End Phase"
-      },
-      "counts": {
-        "engineCatalogCards": 969,
-        "explicitCardCertificates": 959,
-        "releasedAllowlistIds": 969,
-        "newEngineCertifiedCards": 0,
-        "adapterBehaviorVerifiedCards": 0,
-        "adapterBehaviorScenarios": 0,
-        "inventoryGrants": 0
-      }
     }
   ],
   "handoffRequests": [
@@ -3157,282 +3106,186 @@
     "2026-12-02T12:29:03-03:00: M774 reservado por CAS no HEAD 6aaa601c1d6f961b53369af1a98d52cf6dbe403b para Castle of Dark Illusions 00062121/CID4089 e Pumpking 29155212/CID4105; adapter isolado, sem certificação ou inventário."
   ],
   "lastWorkRun": {
-    "runId": "work-20261202T065300-0300-M771",
-    "mission": "M771",
+    "runId": "work-20261203T023427-0300-M774-CI1",
+    "mission": "M774-CI1",
     "priority": "P1",
-    "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
-    "branchHeadSha": "3015ba96f4575e4a0a26a0c8051051041b262bc5",
-    "testedSha": "3015ba96f4575e4a0a26a0c8051051041b262bc5",
-    "state": "released-to-auxiliary; PR #675 draft; focused CI green; full regression 7461/7464 with 3 failures in M696",
-    "pr": 675,
-    "focusedTests": "75/75 passed",
-    "typecheck": "passed",
-    "build": "passed",
-    "audit": "passed",
-    "fullRegression": "7461/7464; three failures in tests/ragingFlameSpriteTagAdapter.test.cjs, M696-reserved",
+    "branch": "feat/work-m774-castle-pumpking-aura-adapter-20261202",
+    "branchHeadSha": "9a29dd36f5b9d138ce002375a8c9be0abf045695",
+    "status": "test syntax fix committed; CI pending; released to auxiliary",
+    "conditionalHeadUpdate": true,
+    "startedAt": "2026-12-03T02:34:27-03:00",
+    "endedAt": "2026-12-03T02:36:38-03:00",
+    "effectiveWorkMinutes": 2,
+    "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
+    "minimumWorkTargetMet": false,
+    "pr": 680,
+    "focusedTests": "pending on 9a29dd3",
+    "typecheck": "passed on prior SHA",
+    "build": "passed on prior SHA",
+    "audit": "pending",
+    "fullRegression": "7382/7386; three M696-reserved failures",
     "engineCatalogCards": 969,
     "explicitCardCertificates": 959,
-    "releasedAllowlistIds": 969,
-    "adapterBehaviorVerifiedCards": 2,
-    "adapterBehaviorScenarios": 75,
     "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 83,
     "inventoryGrants": 0,
     "discordLive": false,
     "merge": false,
     "deploy": false,
     "backupVerified": false,
     "scopeReleasedToAuxiliary": [
-      "src/handFieldSummonConditionTagAdapter.ts",
-      "tests/handFieldSummonConditionTagAdapter.test.cjs",
-      "docs/evidence/m771-hand-field-summons.json",
-      "scripts/audit-hand-field-summon-m771.cjs",
-      ".github/workflows/m771-hand-field-summon.yml",
-      "coordination/runs/work-20261202T065300-0300-M771.json"
-    ]
+      "tests/castlePumpkingTagAdapter.test.cjs"
+    ],
+    "nextTask": "Aguardar CI do commit 9a29dd3; se a suíte passar, executar auditoria e avançar família sem arquivos reservados. M696 somente após handoff explícito.",
+    "nextWindow": "2026-12-03T03:30:00-03:00"
   },
   "nextExecution": {
-    "scheduledAt": "2026-12-02T17:30:00-03:00",
+    "scheduledAt": "2026-12-03T03:30:00-03:00",
     "branch": "feat/rea-engine-recovery-20261026",
     "status": "scheduled",
-    "task": "Revalidar CI/HEAD de M774, checar resposta de handoff M773 e avançar a próxima família sem conflito."
+    "task": "Aguardar CI do commit 9a29dd3; se a suíte passar, executar auditoria e avançar família sem arquivos reservados. M696 somente após handoff explícito."
   },
   "currentWorkRun": {
     "schema": 1,
-    "runId": "work-20261202T122903-0300-M774",
-    "mission": "M774",
+    "runId": "work-20261203T023427-0300-M774-CI1",
+    "mission": "M774-CI1",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
+    "sharedHeadAtStart": "031e11172fe098a00eace3fd63e75325d2923342",
     "branch": "feat/work-m774-castle-pumpking-aura-adapter-20261202",
-    "baseSha": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
-    "branchHeadSha": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
-    "testedSha": null,
+    "branchBaseHead": "031e11172fe098a00eace3fd63e75325d2923342",
+    "branchHeadSha": "9a29dd36f5b9d138ce002375a8c9be0abf045695",
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-02T12:29:03-03:00",
-    "effectiveWorkStartedAt": "2026-12-02T12:29:03-03:00",
-    "endedAt": null,
-    "minimumEffectiveWorkMinutes": 60,
-    "effectiveWorkMinutes": 0,
+    "startedAt": "2026-12-03T02:34:27-03:00",
+    "endedAt": "2026-12-03T02:36:38-03:00",
+    "effectiveWorkMinutes": 2,
     "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "ciWaitExcluded": true,
+    "scope": "Triagem e correção da suíte M774 Castle/Pumpking; apenas arquivo de testes reservado. Nenhuma alteração em resolver, catálogo, certificados, inventário ou produção.",
     "reservedFiles": [
-      "src/castlePumpkingTagAdapter.ts",
-      "tests/castlePumpkingTagAdapter.test.cjs",
-      "docs/evidence/m774-castle-pumpking.json",
-      "scripts/audit-castle-pumpking-m774.cjs",
-      ".github/workflows/m774-castle-pumpking.yml",
-      "coordination/runs/work-20261202T122903-0300-M774.json"
+      "tests/castlePumpkingTagAdapter.test.cjs"
     ],
     "cardIds": [
-      "29155212",
-      "00062121"
+      "00062121",
+      "29155212"
     ],
-    "scope": "Adapter TagDuel clássico 2v2, read-only e isolado para Castle of Dark Illusions (00062121/CID 4089): ao ser virado para cima, concede +200 ATK/DEF aos Zombies face-up presentes e +200 nas quatro Standby Phases seguintes do controlador enquanto Castle permanecer face-up; Pumpking the King of Ghosts (29155212/CID 4105): +100 ATK/DEF enquanto Castle estiver no campo e +100 nas quatro Standby Phases próprias, contando a primeira; os ganhos temporários reiniciam quando Castle sai do campo. Usar UID/epoch, snapshot de alvos, equipe controladora, replay idempotente e cálculo read-only; sem integrar resolver central ou alterar inventário.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
     "counts": {
       "engineCatalogCards": 969,
       "explicitCardCertificates": 959,
       "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
-      "adapterBehaviorScenarios": 0,
+      "adapterBehaviorScenarios": 83,
       "inventoryGrants": 0
     },
+    "blocksCompleted": [
+      "Coordination/checkpoint lidos; HEAD compartilhado confirmado em 031e11172fe098a00eace3fd63e75325d2923342.",
+      "Logs 46956730955/46956730960 inspecionados: build/typecheck focados passaram; teste M774 não iniciou por SyntaxError causado por literal \\\\n no sufixo.",
+      "Sufixo corrigido em tests/castlePumpkingTagAdapter.test.cjs; commit 9a29dd36f5b9d138ce002375a8c9be0abf045695.",
+      "Regressão PR merge 4323b51: 7382/7386 passaram; 3 falhas independentes em testes M696, sem tocar arquivos reservados."
+    ],
     "tests": {
-      "typecheck": "pending",
-      "build": "pending",
-      "focused": "pending",
-      "audit": "pending",
-      "fullRegression": "not-run",
+      "typecheck": "passed on prior M774 SHA",
+      "build": "passed on prior M774 SHA",
+      "focused": "pending rerun on 9a29dd3",
+      "audit": "blocked behind focused test step",
+      "fullRegression": "7382/7386; three M696 failures and one pre-fix M774 syntax failure",
       "discordLive": false
     },
-    "integration": {
-      "adapterOnly": true,
-      "centralResolverModified": false,
-      "cardMetadataModified": false,
-      "effectDefinitionsModified": false,
-      "effectRegistryModified": false,
-      "cardCertificationsModified": false,
-      "releasedAllowlistModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
+    "pullRequest": 680,
     "production": {
       "discordLive": false,
       "merge": false,
       "deploy": false,
       "backupVerified": false
     },
-    "pullRequest": null,
-    "handoff": "M773 tem PR #676 e commits recentes; pedido de transferência cooperativa registrado no comentário 7350455592, sem liberação explícita até este checkpoint. Não tocar nos arquivos M773. M772 e demais reservas permanecem intactas.",
-    "nextTask": "Implementar e testar a família Castle/Pumpking em branch isolada; após CI focada, conferir HEAD/coordenação e preparar a próxima família sem conflito.",
-    "nextWindow": "2026-12-02T17:30:00-03:00",
-    "sources": [
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4089&ope=2&request_locale=en",
-        "supports": [
-          "Castle of Dark Illusions: FLIP +200 ATK/DEF para Zombies e incrementos de +200 nas quatro Standby Phases seguintes enquanto face-up; TCG release 2002-06-26"
-        ]
-      },
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4105&ope=2&request_locale=en",
-        "supports": [
-          "Pumpking: +100 ATK/DEF enquanto Castle estiver no campo; incremento próprio nas quatro Standby Phases, contando a primeira; reset se Castle sair; TCG release 2002-06-26"
-        ]
-      },
-      {
-        "publisher": "Repository historical catalog",
-        "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
-        "supports": [
-          "Passcodes, CIDs, stats e datas históricas; IDs ausentes do catálogo executável e das certificações atuais"
-        ]
-      }
+    "handoff": "M773/M696 e demais reservas preservadas; handoff central segue pendente no PR #17.",
+    "scopeReleasedToAuxiliary": [
+      "tests/castlePumpkingTagAdapter.test.cjs"
     ],
-    "blocksCompleted": [
-      "Preflight: HEAD compartilhado 6aaa601 confirmado por compare; coordination/state.json e reservas lidos.",
-      "Passcodes 29155212 e 00062121 ausentes de metadata executável, definições, certificações, allowlist, reservas, branches e PRs; sem duplicação identificada.",
-      "Texto oficial Konami verificado para os dois efeitos e data TCG 2002-06-26."
-    ],
+    "nextTask": "Aguardar CI do commit 9a29dd3; se a suíte passar, executar auditoria e avançar família sem arquivos reservados. M696 somente após handoff explícito.",
+    "nextWindow": "2026-12-03T03:30:00-03:00",
     "limitations": [
-      "Adapter-only até handoff explícito dos arquivos centrais; sem comando, SQLite, persistência de jogador ou Discord live.",
-      "O resolver atual não expõe fase Standby explícita; o adapter exigirá evento de Standby confiável do host e não simulará sozinho a transição de turno.",
-      "Nenhuma certificação automática, concessão de inventário, merge ou deploy."
+      "Sessão inferior a 60 minutos; tempo ocioso de CI não contabilizado.",
+      "959 certificações explícitas; nenhuma certificação nova.",
+      "Sem Discord live, merge, deploy ou backup de produção."
     ]
   },
   "preparedNextRun": null,
   "workPrincipalRun": {
     "schema": 1,
-    "runId": "work-20261202T122903-0300-M774",
-    "mission": "M774",
+    "runId": "work-20261203T023427-0300-M774-CI1",
+    "mission": "M774-CI1",
     "owner": "Work principal",
     "priority": "P1",
-    "state": "reserved-and-implementing",
     "repository": "dareka222778/yugioh-speed-rpg",
     "sharedBranch": "feat/rea-engine-recovery-20261026",
-    "sharedHeadAtStart": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
+    "sharedHeadAtStart": "031e11172fe098a00eace3fd63e75325d2923342",
     "branch": "feat/work-m774-castle-pumpking-aura-adapter-20261202",
-    "baseSha": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
-    "branchHeadSha": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
-    "testedSha": null,
+    "branchBaseHead": "031e11172fe098a00eace3fd63e75325d2923342",
+    "branchHeadSha": "9a29dd36f5b9d138ce002375a8c9be0abf045695",
     "conditionalHeadUpdate": true,
-    "startedAt": "2026-12-02T12:29:03-03:00",
-    "effectiveWorkStartedAt": "2026-12-02T12:29:03-03:00",
-    "endedAt": null,
-    "minimumEffectiveWorkMinutes": 60,
-    "effectiveWorkMinutes": 0,
+    "startedAt": "2026-12-03T02:34:27-03:00",
+    "endedAt": "2026-12-03T02:36:38-03:00",
+    "effectiveWorkMinutes": 2,
     "effectiveWorkMeasured": false,
+    "minimumEffectiveWorkMinutes": 60,
     "minimumWorkTargetMet": false,
     "ciWaitExcluded": true,
+    "scope": "Triagem e correção da suíte M774 Castle/Pumpking; apenas arquivo de testes reservado. Nenhuma alteração em resolver, catálogo, certificados, inventário ou produção.",
     "reservedFiles": [
-      "src/castlePumpkingTagAdapter.ts",
-      "tests/castlePumpkingTagAdapter.test.cjs",
-      "docs/evidence/m774-castle-pumpking.json",
-      "scripts/audit-castle-pumpking-m774.cjs",
-      ".github/workflows/m774-castle-pumpking.yml",
-      "coordination/runs/work-20261202T122903-0300-M774.json"
+      "tests/castlePumpkingTagAdapter.test.cjs"
     ],
     "cardIds": [
-      "29155212",
-      "00062121"
+      "00062121",
+      "29155212"
     ],
-    "scope": "Adapter TagDuel clássico 2v2, read-only e isolado para Castle of Dark Illusions (00062121/CID 4089): ao ser virado para cima, concede +200 ATK/DEF aos Zombies face-up presentes e +200 nas quatro Standby Phases seguintes do controlador enquanto Castle permanecer face-up; Pumpking the King of Ghosts (29155212/CID 4105): +100 ATK/DEF enquanto Castle estiver no campo e +100 nas quatro Standby Phases próprias, contando a primeira; os ganhos temporários reiniciam quando Castle sai do campo. Usar UID/epoch, snapshot de alvos, equipe controladora, replay idempotente e cálculo read-only; sem integrar resolver central ou alterar inventário.",
-    "ownerRules": {
-      "mainDeckMin": 20,
-      "mainDeckMax": 30,
-      "extraDeckMax": 5,
-      "monsterZones": 3,
-      "spellTrapZones": 3,
-      "fieldZoneSeparate": true,
-      "handLimit": 6,
-      "handCheck": "End Phase"
-    },
     "counts": {
       "engineCatalogCards": 969,
       "explicitCardCertificates": 959,
       "releasedAllowlistIds": 969,
       "newEngineCertifiedCards": 0,
       "adapterBehaviorVerifiedCards": 0,
-      "adapterBehaviorScenarios": 0,
+      "adapterBehaviorScenarios": 83,
       "inventoryGrants": 0
     },
+    "blocksCompleted": [
+      "Coordination/checkpoint lidos; HEAD compartilhado confirmado em 031e11172fe098a00eace3fd63e75325d2923342.",
+      "Logs 46956730955/46956730960 inspecionados: build/typecheck focados passaram; teste M774 não iniciou por SyntaxError causado por literal \\\\n no sufixo.",
+      "Sufixo corrigido em tests/castlePumpkingTagAdapter.test.cjs; commit 9a29dd36f5b9d138ce002375a8c9be0abf045695.",
+      "Regressão PR merge 4323b51: 7382/7386 passaram; 3 falhas independentes em testes M696, sem tocar arquivos reservados."
+    ],
     "tests": {
-      "typecheck": "pending",
-      "build": "pending",
-      "focused": "pending",
-      "audit": "pending",
-      "fullRegression": "not-run",
+      "typecheck": "passed on prior M774 SHA",
+      "build": "passed on prior M774 SHA",
+      "focused": "pending rerun on 9a29dd3",
+      "audit": "blocked behind focused test step",
+      "fullRegression": "7382/7386; three M696 failures and one pre-fix M774 syntax failure",
       "discordLive": false
     },
-    "integration": {
-      "adapterOnly": true,
-      "centralResolverModified": false,
-      "cardMetadataModified": false,
-      "effectDefinitionsModified": false,
-      "effectRegistryModified": false,
-      "cardCertificationsModified": false,
-      "releasedAllowlistModified": false,
-      "commandsModified": false,
-      "sqliteModified": false,
-      "playerDataModified": false
-    },
+    "pullRequest": 680,
     "production": {
       "discordLive": false,
       "merge": false,
       "deploy": false,
       "backupVerified": false
     },
-    "pullRequest": null,
-    "handoff": "M773 tem PR #676 e commits recentes; pedido de transferência cooperativa registrado no comentário 7350455592, sem liberação explícita até este checkpoint. Não tocar nos arquivos M773. M772 e demais reservas permanecem intactas.",
-    "nextTask": "Implementar e testar a família Castle/Pumpking em branch isolada; após CI focada, conferir HEAD/coordenação e preparar a próxima família sem conflito.",
-    "nextWindow": "2026-12-02T17:30:00-03:00",
-    "sources": [
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4089&ope=2&request_locale=en",
-        "supports": [
-          "Castle of Dark Illusions: FLIP +200 ATK/DEF para Zombies e incrementos de +200 nas quatro Standby Phases seguintes enquanto face-up; TCG release 2002-06-26"
-        ]
-      },
-      {
-        "publisher": "Konami Official Card Database",
-        "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=4105&ope=2&request_locale=en",
-        "supports": [
-          "Pumpking: +100 ATK/DEF enquanto Castle estiver no campo; incremento próprio nas quatro Standby Phases, contando a primeira; reset se Castle sair; TCG release 2002-06-26"
-        ]
-      },
-      {
-        "publisher": "Repository historical catalog",
-        "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json",
-        "supports": [
-          "Passcodes, CIDs, stats e datas históricas; IDs ausentes do catálogo executável e das certificações atuais"
-        ]
-      }
+    "handoff": "M773/M696 e demais reservas preservadas; handoff central segue pendente no PR #17.",
+    "scopeReleasedToAuxiliary": [
+      "tests/castlePumpkingTagAdapter.test.cjs"
     ],
-    "blocksCompleted": [
-      "Preflight: HEAD compartilhado 6aaa601 confirmado por compare; coordination/state.json e reservas lidos.",
-      "Passcodes 29155212 e 00062121 ausentes de metadata executável, definições, certificações, allowlist, reservas, branches e PRs; sem duplicação identificada.",
-      "Texto oficial Konami verificado para os dois efeitos e data TCG 2002-06-26."
-    ],
+    "nextTask": "Aguardar CI do commit 9a29dd3; se a suíte passar, executar auditoria e avançar família sem arquivos reservados. M696 somente após handoff explícito.",
+    "nextWindow": "2026-12-03T03:30:00-03:00",
     "limitations": [
-      "Adapter-only até handoff explícito dos arquivos centrais; sem comando, SQLite, persistência de jogador ou Discord live.",
-      "O resolver atual não expõe fase Standby explícita; o adapter exigirá evento de Standby confiável do host e não simulará sozinho a transição de turno.",
-      "Nenhuma certificação automática, concessão de inventário, merge ou deploy."
+      "Sessão inferior a 60 minutos; tempo ocioso de CI não contabilizado.",
+      "959 certificações explícitas; nenhuma certificação nova.",
+      "Sem Discord live, merge, deploy ou backup de produção."
     ]
   },
   "workPrincipalRuns": [
@@ -7107,6 +6960,42 @@
         "O resolver atual não expõe fase Standby explícita; o adapter exigirá evento de Standby confiável do host e não simulará sozinho a transição de turno.",
         "Nenhuma certificação automática, concessão de inventário, merge ou deploy."
       ]
+    },
+    {
+      "runId": "work-20261203T023427-0300-M774-CI1",
+      "mission": "M774-CI1",
+      "priority": "P1",
+      "branch": "feat/work-m774-castle-pumpking-aura-adapter-20261202",
+      "branchHeadSha": "9a29dd36f5b9d138ce002375a8c9be0abf045695",
+      "status": "test syntax fix committed; CI pending; released to auxiliary",
+      "conditionalHeadUpdate": true,
+      "startedAt": "2026-12-03T02:34:27-03:00",
+      "endedAt": "2026-12-03T02:36:38-03:00",
+      "effectiveWorkMinutes": 2,
+      "effectiveWorkMeasured": false,
+      "minimumEffectiveWorkMinutes": 60,
+      "minimumWorkTargetMet": false,
+      "pr": 680,
+      "focusedTests": "pending on 9a29dd3",
+      "typecheck": "passed on prior SHA",
+      "build": "passed on prior SHA",
+      "audit": "pending",
+      "fullRegression": "7382/7386; three M696-reserved failures",
+      "engineCatalogCards": 969,
+      "explicitCardCertificates": 959,
+      "newEngineCertifiedCards": 0,
+      "adapterBehaviorVerifiedCards": 0,
+      "adapterBehaviorScenarios": 83,
+      "inventoryGrants": 0,
+      "discordLive": false,
+      "merge": false,
+      "deploy": false,
+      "backupVerified": false,
+      "scopeReleasedToAuxiliary": [
+        "tests/castlePumpkingTagAdapter.test.cjs"
+      ],
+      "nextTask": "Aguardar CI do commit 9a29dd3; se a suíte passar, executar auditoria e avançar família sem arquivos reservados. M696 somente após handoff explícito.",
+      "nextWindow": "2026-12-03T03:30:00-03:00"
     }
   ],
   "parallelAuxiliaryRuns": [
@@ -7325,24 +7214,18 @@
       ]
     }
   ],
-  "conditionalExpectedHead": "6aaa601c1d6f961b53369af1a98d52cf6dbe403b",
+  "conditionalExpectedHead": "031e11172fe098a00eace3fd63e75325d2923342",
   "lastCheckpoint": {
-    "runId": "work-20261202T065300-0300-M771",
-    "mission": "M771",
-    "branch": "feat/work-m771-hand-field-summon-conditions-20261202",
-    "sha": "3015ba96f4575e4a0a26a0c8051051041b262bc5",
-    "pr": 675,
-    "state": "released-to-auxiliary; PR #675 draft; focused CI green; full regression 7461/7464 with 3 failures in M696",
+    "runId": "work-20261203T023427-0300-M774-CI1",
+    "mission": "M774-CI1",
+    "branch": "feat/work-m774-castle-pumpking-aura-adapter-20261202",
+    "sha": "9a29dd36f5b9d138ce002375a8c9be0abf045695",
+    "pr": 680,
+    "state": "test syntax fix committed; CI pending; released to auxiliary",
     "scopeReleasedToAuxiliary": [
-      "src/handFieldSummonConditionTagAdapter.ts",
-      "tests/handFieldSummonConditionTagAdapter.test.cjs",
-      "docs/evidence/m771-hand-field-summons.json",
-      "scripts/audit-hand-field-summon-m771.cjs",
-      ".github/workflows/m771-hand-field-summon.yml",
-      "coordination/runs/work-20261202T065300-0300-M771.json"
+      "tests/castlePumpkingTagAdapter.test.cjs"
     ],
-    "nextRunId": "work-20261202T073020-0300-M772",
-    "nextTask": "Implementar efeitos condicionados por atributos para Element Dragon e Element Saurus; testar FIRE/WIND/EARTH face-up/face-down, equipes, batalha, negação, replay, UID/epoch, zonas e inventário; corrigir contagem de milestone para distinguir catálogo de certificados explícitos.",
-    "nextWindow": "2026-12-02T08:30:00-03:00"
+    "nextTask": "Aguardar CI do commit 9a29dd3; se a suíte passar, executar auditoria e avançar família sem arquivos reservados. M696 somente após handoff explícito.",
+    "nextWindow": "2026-12-03T03:30:00-03:00"
   }
 }
