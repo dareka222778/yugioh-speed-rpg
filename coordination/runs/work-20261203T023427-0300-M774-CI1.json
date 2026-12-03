@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "runId": "work-20261203T023427-0300-M774-CI1",
+  "mission": "M774-CI1",
+  "owner": "Work principal",
+  "priority": "P1",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "031e11172fe098a00eace3fd63e75325d2923342",
+  "branch": "feat/work-m774-castle-pumpking-aura-adapter-20261202",
+  "branchBaseHead": "031e11172fe098a00eace3fd63e75325d2923342",
+  "branchHeadSha": "9a29dd36f5b9d138ce002375a8c9be0abf045695",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-03T02:34:27-03:00",
+  "endedAt": "2026-12-03T02:36:38-03:00",
+  "effectiveWorkMinutes": 2,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "ciWaitExcluded": true,
+  "scope": "Triagem e correção da suíte M774 Castle/Pumpking; apenas arquivo de testes reservado. Nenhuma alteração em resolver, catálogo, certificados, inventário ou produção.",
+  "reservedFiles": [
+    "tests/castlePumpkingTagAdapter.test.cjs"
+  ],
+  "cardIds": [
+    "00062121",
+    "29155212"
+  ],
+  "counts": {
+    "engineCatalogCards": 969,
+    "explicitCardCertificates": 959,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 0,
+    "adapterBehaviorScenarios": 83,
+    "inventoryGrants": 0
+  },
+  "blocksCompleted": [
+    "Leitura de coordination/state.json e checkpoint M774; HEAD compartilhado confirmado como 031e11172fe098a00eace3fd63e75325d2923342, 12 commits da branch M774 sobre a base antes da correção.",
+    "Inspeção dos logs dos workflows 46956730955 e 46956730960: typecheck/build focados passaram; suíte M774 falhou por literal \\\\n no fechamento do arquivo, gerando SyntaxError antes de executar qualquer cenário.",
+    "Correção do sufixo escapado em tests/castlePumpkingTagAdapter.test.cjs; commit 9a29dd36f5b9d138ce002375a8c9be0abf045695 na branch isolada.",
+    "Regressão geral no SHA do merge PR 4323b51: 7.382/7.386 passaram; três falhas pertencem aos testes reservados M696 e uma era a sintaxe M774. Nenhum arquivo M696 foi tocado."
+  ],
+  "tests": {
+    "typecheck": "passed on prior M774 SHA",
+    "build": "passed on prior M774 SHA",
+    "focused": "pending rerun on 9a29dd3",
+    "audit": "blocked behind focused test step",
+    "fullRegression": "7382/7386; 3 unrelated M696 failures plus M774 syntax failure on pre-fix SHA",
+    "discordLive": false
+  },
+  "pullRequest": 680,
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "handoff": "M773/M696 e demais reservas preservadas. Handoff de arquivos centrais ainda não liberado no PR #17.",
+  "scopeReleasedToAuxiliary": [
+    "tests/castlePumpkingTagAdapter.test.cjs"
+  ],
+  "nextTask": "Aguardar CI do commit 9a29dd3; se suíte focada passar, auditar evidência e então preparar próxima família em arquivos sem reserva. Corrigir M696 somente após handoff explícito.",
+  "nextWindow": "2026-12-03T03:30:00-03:00",
+  "limitations": [
+    "A duração efetiva desta sessão foi inferior a 60 minutos; não contar espera de CI.",
+    "Nenhuma certificação nova: 959 explícitas; adapter candidates não são certificações.",
+    "Sem teste Discord live, merge, deploy ou backup de produção."
+  ]
+}
