@@ -40,5 +40,21 @@
     "No new card certifications",
     "No live Discord or production deployment",
     "No production backup verification"
-  ]
+  ],
+  "ciRuns": [
+    {
+      "id": 47326725270,
+      "name": "Engine validation",
+      "status": "in_progress",
+      "sha": "a58a1fee0841a4802255013ba7cecdc6589535ae"
+    },
+    {
+      "id": 47326742986,
+      "name": "Engine validation",
+      "status": "in_progress",
+      "sha": "4d8df60d9b93bde3e35e61194d8d501aff5c7d5b"
+    }
+  ],
+  "finalBranchHead": "4d8df60d9b93bde3e35e61194d8d501aff5c7d5b",
+  "pullRequestState": "open-draft-mergeable"
 }
