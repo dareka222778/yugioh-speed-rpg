@@ -26,5 +26,19 @@
   "deploy": false,
   "nextTask": "Review rulesFor() call sites and validate the actual classic duel creation path without modifying legacy saved-duel semantics.",
   "nextWindow": "Next Work session; no unattended reservation expiry assumed.",
-  "status": "implementation committed; CI pending; reservation released after PR handoff"
+  "status": "published in isolated draft PR; own reservation released",
+  "endedAt": "2026-12-04T08:42:30-03:00",
+  "effectiveWorkMinutes": 8,
+  "sixtyMinuteTargetReached": false,
+  "checkpoint": "a58a1fee0841a4802255013ba7cecdc6589535ae",
+  "pullRequest": 682,
+  "reservationReleased": true,
+  "sharedStateModified": false,
+  "sharedBranchModified": false,
+  "limitations": [
+    "CI pending; no test result claimed",
+    "No new card certifications",
+    "No live Discord or production deployment",
+    "No production backup verification"
+  ]
 }
