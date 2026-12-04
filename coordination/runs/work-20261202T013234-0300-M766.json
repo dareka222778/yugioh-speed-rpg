@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "runId": "work-20261202T013234-0300-M766",
+  "mission": "M766",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "released-to-auxiliary; PR #670 draft; focused CI green; full regression blocked by M696",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "149a193bca32221f187b47dd297683a9da893974",
+  "branch": "feat/work-m766-slate-warrior-flip-battle-20261202",
+  "baseSha": "149a193bca32221f187b47dd297683a9da893974",
+  "branchHeadSha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
+  "testedSha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
+  "conditionalHeadUpdate": true,
+  "startedAt": "2026-12-02T01:32:34-03:00",
+  "endedAt": "2026-12-02T02:30:00-03:00",
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "reservedFiles": [
+    "src/slateWarriorTagAdapter.ts",
+    "tests/slateWarriorTagAdapter.test.cjs",
+    "docs/evidence/m766-slate-warrior.json",
+    "scripts/audit-slate-warrior-m766.cjs",
+    ".github/workflows/m766-slate-warrior.yml",
+    "coordination/runs/work-20261202T013234-0300-M766.json"
+  ],
+  "cardIds": [
+    "78636495"
+  ],
+  "scope": "Slate Warrior (78636495 / Konami CID 5037): FLIP +500 ATK/DEF; se destruído por batalha, o monstro destruidor perde 500 ATK/DEF. Adapter read-only TagDuel 2v2, eventos idempotentes, bindings UID/epoch e invariantes do proprietário.",
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 1,
+    "adapterBehaviorScenarios": 70,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "passed (workflow run 46814644489)",
+    "build": "passed (workflow run 46814644489)",
+    "focused": "70/70 passed (workflow run 46814644489)",
+    "audit": "passed (workflow run 46814644489)",
+    "fullRegression": "failed 7446/7449; 3 failures isolated to M696 tests/ragingFlameSpriteTagAdapter.test.cjs",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "pullRequest": {
+    "number": 670,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/670",
+    "draft": true,
+    "merged": false,
+    "headSha": "93872ddf832432aed5eb31178ddaf7843f0949b8",
+    "baseSha": "387ad6f246122f4fe01fac88618e54b7694f8914"
+  },
+  "handoff": "Integração central solicitada cooperativamente no PR #17, comentário 7336129583; aguardando liberação explícita e backup/SHA-base. Nenhum arquivo central foi tocado.",
+  "nextTask": "M769: adapter comportamental isolado para Karate Man e The Little Swordsman of Aile; após CI focada, revalidar HEAD/coordenação e escolher a próxima família livre.",
+  "nextWindow": "2026-12-02T07:30:00-03:00",
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5037&ope=2&request_locale=en",
+      "supports": [
+        "Slate Warrior identity and official FLIP/battle text"
+      ]
+    }
+  ],
+  "blocksCompleted": [
+    "Reserva M766 criada com HEAD lease 149a193bca32221f187b47dd297683a9da893974.",
+    "Adapter, 64 testes, auditoria e workflow preparados; CI pendente.",
+    "Revisão adversarial M766: contagem física do Extra Deck corrigida para manter Fusion Monsters contabilizados após saírem da zona Extra; gatilho de batalha agora confirma UID+ID na zona de destino e rejeita destino inválido.",
+    "CI real do PR #670 no SHA 93872ddf832432aed5eb31178ddaf7843f0949b8: typecheck e build passaram; 70/70 cenários focados passaram; auditoria passou.",
+    "Regressão completa diagnóstica permaneceu em 7446/7449, com três falhas na suíte M696 reservada por outro agente; nenhum arquivo M696 foi alterado.",
+    "Escopo M766 liberado para continuação auxiliar; PR #670 permanece draft, sem merge/deploy."
+  ],
+  "limitations": [
+    "Adapter-only; nenhum passcode adicionado à certificação/allowlist.",
+    "Sem Discord live, integração central, merge ou deploy.",
+    "O adapter continua read-only; o resolvedor/host ainda precisa consumir deltas e IDs de evento sem duplicação.",
+    "A regressão completa falha em três fixtures reservadas M696; não corrigir sem handoff explícito.",
+    "A meta mínima de 60 minutos efetivos não foi atingida nesta retomada; minutos efetivos não foram medidos e não foram contabilizados como espera."
+  ],
+  "scopeReleasedToAuxiliary": [
+    "src/slateWarriorTagAdapter.ts",
+    "tests/slateWarriorTagAdapter.test.cjs",
+    "docs/evidence/m766-slate-warrior.json",
+    "scripts/audit-slate-warrior-m766.cjs",
+    ".github/workflows/m766-slate-warrior.yml",
+    "coordination/runs/work-20261202T013234-0300-M766.json"
+  ]
+}
