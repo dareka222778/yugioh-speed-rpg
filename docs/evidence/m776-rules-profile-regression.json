@@ -1,0 +1,23 @@
+{
+  "mission": "M776",
+  "scope": "Isolated regression coverage for immutable versioned duel rules profiles",
+  "baselineSharedHead": "402eea91ad5fc07849698c3b1f0100804e2da8c5",
+  "assertions": 6,
+  "covered": [
+    "classic Deck 20-30",
+    "classic Extra Deck 5",
+    "classic 3+3 zones",
+    "classic hand limit 6 at End Phase",
+    "legacy v1 Extra Deck 6",
+    "legacy v2 hand 7 and before-draw check",
+    "unknown rules version rejected"
+  ],
+  "behaviorChanges": 0,
+  "cardCertificationsAdded": 0,
+  "inventoryGranted": 0,
+  "limitations": [
+    "Tests not yet executed by GitHub Actions",
+    "No live Discord validation",
+    "No production deployment"
+  ]
+}
