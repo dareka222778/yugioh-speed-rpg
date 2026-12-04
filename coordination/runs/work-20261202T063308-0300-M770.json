@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "runId": "work-20261202T063308-0300-M770",
+  "mission": "M770",
+  "owner": "Work principal",
+  "priority": "P1",
+  "state": "focused-ci-green; draft PR awaiting owner review",
+  "repository": "dareka222778/yugioh-speed-rpg",
+  "sharedBranch": "feat/rea-engine-recovery-20261026",
+  "sharedHeadAtStart": "8724841614768a4c2f062c6b48d40689c734913f",
+  "sharedHeadAfterReservation": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
+  "branch": "feat/work-m770-gearfried-woodland-equip-interaction-20261202",
+  "baseSha": "8f265d75e9e8be1cc58f7e2f82c32582f92930d7",
+  "branchHeadSha": "754f07bb6f9a080cbb37d1700f634f622387ad81",
+  "testedSha": "754f07bb6f9a080cbb37d1700f634f622387ad81",
+  "pullRequest": {
+    "number": 674,
+    "url": "https://github.com/dareka222778/yugioh-speed-rpg/pull/674",
+    "state": "open",
+    "draft": true,
+    "mergeable": true
+  },
+  "startedAt": "2026-12-02T06:33:08-03:00",
+  "endedAt": null,
+  "effectiveWorkMinutes": 0,
+  "effectiveWorkMeasured": false,
+  "minimumEffectiveWorkMinutes": 60,
+  "minimumWorkTargetMet": false,
+  "ciWaitExcluded": true,
+  "reservedFiles": [
+    "src/gearfriedWoodlandEquipTagAdapter.ts",
+    "tests/gearfriedWoodlandEquipTagAdapter.test.cjs",
+    "docs/evidence/m770-gearfried-woodland.json",
+    "scripts/audit-gearfried-woodland-m770.cjs",
+    ".github/workflows/m770-gearfried-woodland.yml",
+    "coordination/runs/work-20261202T063308-0300-M770.json"
+  ],
+  "cardIds": [
+    "00423705",
+    "06979239"
+  ],
+  "counts": {
+    "engineCertifiedCards": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "adapterBehaviorScenarios": 75,
+    "inventoryGrants": 0
+  },
+  "blocksCompleted": [
+    "Preflight real: HEAD 8724841614768a4c2f062c6b48d40689c734913f; branches/PRs/CI/deployments consultados; M765/M768/M769 ativos em arquivos e branches separados.",
+    "Reserva M770 registrada em coordination/state.json por CAS; branch atualizada em fast-forward para o novo HEAD 8f265d75e9e8be1cc58f7e2f82c32582f92930d7.",
+    "Validação do catálogo histórico e fontes oficiais: Gearfried 00423705/CID5059; Woodland Sprite 06979239/CID5032; corrigido um passcode incorreto antes do commit de código.",
+    "Adapter read-only implementado: evento de Gearfried, custo e dano de Woodland Sprite, UID/epoch, proprietário físico, equipe, negação e idempotência.",
+    "Testes escritos com 60 cenários comportamentais; auditoria de não-admissão central e CI focada preparadas.",
+    "CI focada M770 no SHA 754f07bb: typecheck, build, 75/75 cenários e auditoria de não-admissão passaram; 2 cartas verificadas no adapter, 0 certificações centrais e 0 inventário concedido.",
+    "Regressão ampla diagnóstica: 7.457/7.460 passaram; 3 falhas permanecem em tests/ragingFlameSpriteTagAdapter.test.cjs (IDs físicos indisponíveis e expectativa de limite do Extra Deck), fora do escopo M770."
+  ],
+  "handoff": "M765, M768 e M769 permanecem ativos. Escopo M770 não altera os arquivos deles; nenhuma transferência conflitante foi solicitada ou presumida.",
+  "tests": {
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "passed: 75/75",
+    "audit": "passed",
+    "fullRegression": "diagnostic-failed: 3 unrelated tests in tests/ragingFlameSpriteTagAdapter.test.cjs",
+    "discordLive": false
+  },
+  "integration": {
+    "adapterOnly": true,
+    "centralResolverModified": false,
+    "cardMetadataModified": false,
+    "cardCertificationsModified": false,
+    "effectRegistryModified": false,
+    "commandsModified": false,
+    "sqliteModified": false,
+    "playerDataModified": false
+  },
+  "production": {
+    "discordLive": false,
+    "merge": false,
+    "deploy": false,
+    "backupVerified": false
+  },
+  "limitations": [
+    "Adapter ainda não integrado ao resolver/commands; não conta como certificação do engine.",
+    "Não houve acesso de escrita ao Discord nem teste live.",
+    "Tempo efetivo mínimo de 60 minutos não foi atingido nesta execução; tempo de espera de CI não será contado."
+  ],
+  "nextTask": "Manter PR #674 em draft para revisão; não mergear sem autorização do proprietário e CI central adequada. Work segue para M771.",
+  "nextWindow": "2026-12-02T08:30:00-03:00",
+  "scopeReleasedToAuxiliary": []
+}
