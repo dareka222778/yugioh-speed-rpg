@@ -1,0 +1,39 @@
+name: M771 hand and field summon conditions
+on:
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - 'src/handFieldSummonConditionTagAdapter.ts'
+      - 'tests/handFieldSummonConditionTagAdapter.test.cjs'
+      - 'docs/evidence/m771-hand-field-summons.json'
+      - 'scripts/audit-hand-field-summon-m771.cjs'
+      - '.github/workflows/m771-hand-field-summon.yml'
+      - 'coordination/runs/work-20261202T065300-0300-M771.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/handFieldSummonConditionTagAdapter.test.cjs
+      - run: node scripts/audit-hand-field-summon-m771.cjs
+  full-regression-diagnostic:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
