@@ -1,0 +1,30 @@
+{
+  "runId": "work-20261204T083441-0300-M776",
+  "mission": "M776",
+  "priority": "P1",
+  "startedAt": "2026-12-04T08:34:41-03:00",
+  "branch": "feat/work-m776-rules-profile-regression-20261204",
+  "baseBranch": "feat/rea-engine-recovery-20261026",
+  "baseHead": "402eea91ad5fc07849698c3b1f0100804e2da8c5",
+  "scope": "Isolated regression tests for immutable versioned rules profiles; no production rules mutation.",
+  "reservedFiles": [
+    "tests/rulesProfileM776.test.cjs",
+    ".github/workflows/m776-rules-profile-regression.yml",
+    "docs/evidence/m776-rules-profile-regression.json",
+    "coordination/runs/work-20261204T083441-0300-M776.json"
+  ],
+  "completed": [
+    "Created isolated branch from verified shared HEAD",
+    "Added six assertions covering classic and legacy rules profiles",
+    "Added Node 22 GitHub Actions workflow",
+    "Added evidence manifest"
+  ],
+  "tests": "Not executed locally; GitHub Actions triggered only after PR creation/push events.",
+  "certificationsAdded": 0,
+  "inventoryGranted": 0,
+  "merge": false,
+  "deploy": false,
+  "nextTask": "Review rulesFor() call sites and validate the actual classic duel creation path without modifying legacy saved-duel semantics.",
+  "nextWindow": "Next Work session; no unattended reservation expiry assumed.",
+  "status": "implementation committed; CI pending; reservation released after PR handoff"
+}
