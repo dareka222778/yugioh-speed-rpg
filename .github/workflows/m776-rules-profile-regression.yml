@@ -1,0 +1,28 @@
+name: M776 rules profile regression
+on:
+  pull_request:
+    paths:
+      - 'src/rulesProfile.ts'
+      - 'tests/rulesProfileM776.test.cjs'
+      - '.github/workflows/m776-rules-profile-regression.yml'
+  push:
+    branches:
+      - 'feat/work-m776-rules-profile-regression-20261204'
+    paths:
+      - 'src/rulesProfile.ts'
+      - 'tests/rulesProfileM776.test.cjs'
+      - '.github/workflows/m776-rules-profile-regression.yml'
+permissions:
+  contents: read
+jobs:
+  rules-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node --test tests/rulesProfileM776.test.cjs
