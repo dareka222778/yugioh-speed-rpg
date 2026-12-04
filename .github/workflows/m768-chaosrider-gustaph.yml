@@ -1,0 +1,39 @@
+name: M768 Chaosrider Gustaph graveyard Spell cost and ATK
+on:
+  pull_request:
+    branches: [feat/rea-engine-recovery-20261026]
+    paths:
+      - 'src/chaosriderGustaphTagAdapter.ts'
+      - 'tests/chaosriderGustaphTagAdapter.test.cjs'
+      - 'docs/evidence/m768-chaosrider-gustaph.json'
+      - 'scripts/audit-chaosrider-gustaph-m768.cjs'
+      - '.github/workflows/m768-chaosrider-gustaph.yml'
+      - 'coordination/runs/work-20261202T021217-0300-M768.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: node --test tests/chaosriderGustaphTagAdapter.test.cjs
+      - run: node scripts/audit-chaosrider-gustaph-m768.cjs
+  full-regression-diagnostic:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test

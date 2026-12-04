@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const read=file=>fs.readFileSync(path.join(process.cwd(),file),'utf8');
+const id='47829960';
+const centralFiles=['src/cardMetadata.ts','src/effectDefinitions.ts','src/effectRegistry.ts','src/monsterEffects.ts','src/cardCertifications.ts','src/releasedCardIds.ts','src/duelEngineCurrent.ts'];
+for(const file of centralFiles)assert.equal(read(file).includes(id),false,'Chaosrider Gustaph was promoted centrally without authorization: '+file);
+const certificationIds=[...read('src/cardCertifications.ts').matchAll(/"([0-9]{8})"\s*:\s*\{/g)].map(m=>m[1]);
+const allowlistIds=[...read('src/releasedCardIds.ts').matchAll(/"([0-9]{8})"/g)].map(m=>m[1]);
+assert.equal(new Set(certificationIds).size,969,'Unexpected engine certification baseline');
+assert.equal(new Set(allowlistIds).size,969,'Unexpected distribution allowlist baseline');
+const tests=read('tests/chaosriderGustaphTagAdapter.test.cjs');
+const scenarioCount=(tests.match(/\btest\(/g)||[]).length;
+assert.equal(scenarioCount,48,'Expected 48 executable behavior scenarios');
+assert.doesNotMatch(tests,/test\.skip|test\.todo|TODO/,'Skipped or TODO scenario found');
+const adapter=read('src/chaosriderGustaphTagAdapter.ts');
+for(const required of ['assertChaosriderTagRules','createChaosriderGustaphAdapter','paySpellBanishCost','expireBonuses','effectiveAtk','targetBindingValid','atkGain','expiresAfterTeam']){
+ assert.ok(adapter.includes(required),'Missing adapter contract: '+required);
+}
+const evidence=JSON.parse(read('docs/evidence/m768-chaosrider-gustaph.json'));
+assert.equal(evidence.cards.length,1);
+assert.equal(evidence.cards[0].passcode,id);
+assert.equal(evidence.behavior.scenarioCount,48);
+assert.equal(evidence.counts.engineCertifiedCards,969);
+assert.equal(evidence.counts.releasedAllowlistIds,969);
+assert.equal(evidence.counts.newEngineCertifiedCards,0);
+assert.equal(evidence.counts.inventoryGrants,0);
+assert.equal(evidence.integration.adapterOnly,true);
+assert.equal(evidence.production.discordLive,false);
+assert.equal(evidence.production.merge,false);
+assert.equal(evidence.production.deploy,false);
+console.log(JSON.stringify({mission:'M768',passcodes:[id],scenarioCount,engineCertifiedCards:new Set(certificationIds).size,releasedAllowlistIds:new Set(allowlistIds).size,centralAdmission:false,inventoryGrants:0,adapterOnly:true},null,2));
