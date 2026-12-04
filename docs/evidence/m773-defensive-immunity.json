@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "mission": "M773",
+  "cards": [
+    {
+      "name": "Guardian Kay'est",
+      "passcode": "09633505",
+      "konamiCid": 5710,
+      "firstTcgRelease": "2003-12-01",
+      "behavior": "Rod of Silence face-up at summon; Spell immunity; cannot be selected as attack target; direct attacks remain legal",
+      "adapterBehaviorVerified": true,
+      "explicitEngineCertificate": false
+    },
+    {
+      "name": "Different Dimension Dragon",
+      "passcode": "50939127",
+      "konamiCid": 5696,
+      "firstTcgRelease": "2003-12-01",
+      "behavior": "Cannot be destroyed by non-targeting Spell/Trap effects; cannot be destroyed in battle by monsters with current ATK <= 1900",
+      "adapterBehaviorVerified": true,
+      "explicitEngineCertificate": false
+    }
+  ],
+  "supportDependency": {
+    "name": "Rod of Silence - Kay'est",
+    "passcode": "95515060",
+    "konamiCid": 5728,
+    "firstTcgRelease": "2003-12-01",
+    "scope": "Face-up summon prerequisite only; its own Equip effect is excluded and not certified"
+  },
+  "ownerRules": {
+    "mainDeckMin": 20,
+    "mainDeckMax": 30,
+    "extraDeckMax": 5,
+    "monsterZones": 3,
+    "spellTrapZones": 3,
+    "fieldZoneSeparate": true,
+    "handLimit": 6,
+    "handCheck": "End Phase"
+  },
+  "counts": {
+    "engineCatalogCards": 969,
+    "explicitCardCertificates": 969,
+    "releasedAllowlistIds": 969,
+    "newEngineCertifiedCards": 0,
+    "adapterBehaviorVerifiedCards": 2,
+    "adapterBehaviorScenarios": 99,
+    "inventoryGrants": 0
+  },
+  "tests": {
+    "typecheck": "passed",
+    "build": "passed",
+    "focused": "passed (99/99)",
+    "audit": "pending rerun",
+    "fullRegression": "not-run",
+    "discordLive": false
+  },
+  "sources": [
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5710&ope=2&request_locale=en"
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5696&ope=2&request_locale=en"
+    },
+    {
+      "publisher": "Konami Official Card Database",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=5728&ope=2&request_locale=en"
+    },
+    {
+      "publisher": "Repository historical catalog",
+      "url": "https://github.com/dareka222778/yugioh-speed-rpg/blob/feat/rea-engine-recovery-20261026/catalog/historical/2004-10-01/cards.json"
+    }
+  ],
+  "limitations": [
+    "Adapter-only until explicit central handoff; no command, SQLite, player-persistence or Discord-live integration.",
+    "Rod of Silence - Kay'est is checked only as a face-up summon prerequisite; its Equip effect is outside scope.",
+    "No automatic certification, release allowlist change or inventory grant.",
+    "No merge/deploy without owner authorization, adequate CI and a verified backup."
+  ]
+}
